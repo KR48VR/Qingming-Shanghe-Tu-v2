@@ -16,7 +16,10 @@ im = Image.open(src).convert('RGB').crop(box)
 if im.width != WIDTH: im = im.resize((WIDTH, round(WIDTH * im.height / im.width)), Image.LANCZOS)
 W, H = im.size; rgb = np.asarray(im).astype(np.float32) / 255
 lum = lambda a: a[..., 0] * 0.299 + a[..., 1] * 0.587 + a[..., 2] * 0.114
-G = max(1, round(W / 2000))                                 # how many dots here make one dot of a picture 2000 wide: small radii grow with it
+# Every size below is measured against the picture's height, since a handscroll can be any length. S is the width a picture of this height
+# would have if it were shaped like the bridge scene (1,960 across by 872 high), which is the shape the step was first tuned on.
+S = round(H * 1960 / 872)
+G = max(1, round(S / 2000))                                 # how many dots here make one dot of a picture 2000 wide: small radii grow with it
 Y = lum(rgb)
 
 def box_blur(a, r):
@@ -37,7 +40,7 @@ def up(a):                                           # a small map enlarged smoo
     return np.asarray(Image.fromarray(a.astype(np.float32), 'F').resize((W, H), Image.BICUBIC))
 
 # ---- the silk: in each small square take the lighter dots; in each wide neighbourhood keep the lightest squares
-c = max(8, W // 125); Hc, Wc = H // c, W // c
+c = max(8, S // 125); Hc, Wc = H // c, W // c
 sq = rgb[:Hc * c, :Wc * c].reshape(Hc, c, Wc, c, 3).transpose(0, 2, 1, 3, 4).reshape(Hc, Wc, c * c, 3)
 sqY = lum(sq); lo, hi = np.percentile(sqY, [60, 95], axis=2)
 keep = (sqY >= lo[..., None]) & (sqY <= hi[..., None])
@@ -50,18 +53,20 @@ silk = np.clip(box_blur(up(silk_small), c), 0, 1); Ys = lum(silk)
 # ---- the picture's own grain: how much bare silk wanders about its tone
 d = Ys - Y
 hist, edges = np.histogram(d, bins=400, range=(-0.2, 0.4)); mode = float(edges[hist.argmax()] + (edges[1] - edges[0]) / 2)
-below = d[d < mode]; sigma = float(np.sqrt(((below - mode) ** 2).mean()))
+below = d[d < mode]; sigma = float(np.sqrt(((below - mode) ** 2).mean())); own_grain = sigma
+cap = float(os.environ.get('LAYERS_GRAIN_CAP', 0)) / 255                                        # a worn stretch may not count its wear as grain beyond this: see layers_scroll.py
+if cap and sigma > cap: sigma = cap
 dark = np.sort(Y.ravel())[:max(50, Y.size // 300)]; ink_colour = rgb.reshape(-1, 3)[np.argsort(Y.ravel())[:max(50, Y.size // 300)]].mean(0); Yk = float(lum(ink_colour))
 silk = silk * ((Ys - mode) / Ys)[..., None]; Ys = lum(silk); d = Ys - Y                          # bare silk now sits at its usual tone, not at its lightest
 t0 = 2.0 * sigma
 a_total = np.clip((d - t0) / np.maximum(Ys - Yk - t0, 1e-3), 0, 1)                           # all darkening, as a share of full ink
-r = max(3, W // 500)
+r = max(3, S // 500)
 closed = lambda a: run_min(run_min(run_max(run_max(a, r, 0), r, 1), r, 0), r, 1)                  # the tone just round each spot, with thin lines closed over
 Yloc = np.minimum(box_blur(closed(Y), G), Ys)
 a_line = np.clip((Yloc - Y - t0) / np.maximum(Yloc - Yk - t0, 1e-3), 0, 1)                   # darkening by thin lines only
 # faint lines, such as ripples on the water: a line carries on along its length and the silk's grain does not,
 # so the darkness is averaged along short strokes in twelve directions and the strongest direction is kept
-D = box_blur(d, G); L = max(7, W // 180); P = L + 3 * G + 2; Dp = np.pad(D, P, mode='reflect'); along = np.full(D.shape, -1.0, np.float32); across = np.zeros(D.shape, np.float32)
+D = box_blur(d, G); L = max(7, S // 180); P = L + 3 * G + 2; Dp = np.pad(D, P, mode='reflect'); along = np.full(D.shape, -1.0, np.float32); across = np.zeros(D.shape, np.float32)
 def stroke(ang, off):
     acc = np.zeros(D.shape, np.float32); ca, sa = np.cos(ang), np.sin(ang)
     for k in range(-L, L + 1):
@@ -114,5 +119,5 @@ Image.fromarray(np.dstack([u8(ink_rgb), u8(a_ink)]), 'RGBA').save(os.path.join(o
 Image.fromarray(u8(silk_weave)).save(os.path.join(out, 'silk-weave.png')); Image.fromarray(u8(stacked_weave)).save(os.path.join(out, 'stacked-weave.png'))
 Image.fromarray(np.dstack([u8(col), u8(m)]), 'RGBA').save(os.path.join(out, 'colour.png'))
 Image.fromarray(u8(stacked)).save(os.path.join(out, 'stacked.png'))
-print(f'size {im.size}; grain of bare silk {sigma * 255:.1f} in 255; ink tone {tuple(int(v * 255) for v in ink_colour)}')
+print(f'size {im.size}; grain of bare silk {own_grain * 255:.1f} in 255' + (f' (held to {sigma * 255:.1f})' if sigma != own_grain else '') + f'; ink tone {tuple(int(v * 255) for v in ink_colour)}')
 print(f'ink covers {a_ink.mean():.1%} of the picture, colour {m.mean():.1%}; hue grain {s_rg * 255:.2f} and {s_by * 255:.2f} in 255')

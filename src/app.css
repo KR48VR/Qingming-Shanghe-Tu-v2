@@ -26,9 +26,8 @@ a { color: var(--accent); }
 .stage { height: min(53vh, 580px); min-height: 240px; overflow: auto; background: var(--mount); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overscroll-behavior: contain; -webkit-overflow-scrolling: touch; cursor: pointer; }
 .stage[hidden], .zoom[hidden] { display: none; }
 .sheet { position: relative; margin: 0 auto; overflow: hidden; }
-/* The bridge has its own place on the scroll. Its ink, colour and silk lie over the painting there, and the lighting works there. */
+/* The bridge has its own place on the scroll. The lighting works there, and the rest of the scroll steps back at its sides. */
 .scenebox { position: absolute; pointer-events: none; }
-.scenebox .tiles:empty { display: none; }
 .side { position: absolute; top: 0; bottom: 0; background: rgba(var(--veil), 0.76); pointer-events: none; opacity: 0; transition: opacity 0.35s ease; }
 #sidel { left: 0; } #sider { right: 0; }
 .sheet.dim .side { opacity: 1; }

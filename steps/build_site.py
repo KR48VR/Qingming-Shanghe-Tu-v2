@@ -1,9 +1,10 @@
 """Builds the site folder: the whole scroll as one long picture, cut into tiles; a thin strip of it for finding your way;
 the bridge's three sheets, its activities and their pieces; the lists as one data file; and the viewer.
-usage: build_site.py <sheets folder from layers.py, for the bridge> <site folder>
+usage: build_site.py <sheets folder from layers_scroll.py, for the whole scroll> <site folder>
 
 The picture is read from the five parts named in content/painting.json and trimmed to the painted silk.
-The painting is cut at its full size. The sheets are cut at the size layers.py was run at (half size, for now), and only for the bridge.
+The painting is cut at its full size. The three sheets are cut at the size the layers step was run at (half size, for now).
+The bridge's own sheets and pieces, for pulling apart, are cut from the same sheets at the bridge's place.
 Each is cut into tiles 512 dots square at several sizes, so a phone loads only the part being looked at."""
 import sys, os, json, shutil
 from PIL import Image, ImageDraw, ImageFilter
@@ -44,14 +45,17 @@ def on_card(name, trace=None):
     if trace:                                       # a faint trace of another sheet underneath, so a nearly empty sheet can still be placed
         g = Image.open(os.path.join(sheets, trace)); g.putalpha(g.getchannel('A').point(lambda a: int(a * 0.2))); v.paste(g, (0, 0), g)
     v.paste(s, (0, 0), s); return v
-half = Image.open(os.path.join(sheets, 'silk.png')).convert('RGB')
-assert abs(half.width * 2 - painting.width) <= 1, 'the sheets must be half the painting\'s size'
-local = {'ink': pyramid(on_card('ink.png'), 'ink', 1, 86), 'colour': pyramid(on_card('colour.png', trace='ink.png'), 'colour', 1, 86), 'silk': pyramid(half, 'silk', 1, 80)}
+long_silk = Image.open(os.path.join(sheets, 'silk.png')).convert('RGB')
+assert abs(long_silk.width * 2 - whole.width) <= 1 and abs(long_silk.height * 2 - whole.height) <= 1, 'the sheets must be half the painting\'s size'
+out['ink'] = pyramid(on_card('ink.png'), 'ink', 1, 86); out['colour'] = pyramid(on_card('colour.png', trace='ink.png'), 'colour', 1, 86); out['silk'] = pyramid(long_silk, 'silk', 1, 80)
+# the bridge's own sheets: the same sheets, cut at the bridge's place
+bx, by = round((box['left'] - silk['left']) / 2), round((box['top'] - silk['top']) / 2); cut = (bx, by, bx + painting.width // 2, by + painting.height // 2)
+half = long_silk.crop(cut)
 # the three sheets whole, with their clear ground kept, for the view where they stand apart
 sh = os.path.join(site, 'sheets'); os.makedirs(sh, exist_ok=True)
 painting.resize(half.size, Image.LANCZOS).save(os.path.join(sh, 'painting.jpg'), quality=84, optimize=True, progressive=True)
 half.save(os.path.join(sh, 'silk.jpg'), quality=80, optimize=True)
-for name in ('ink', 'colour'): Image.open(os.path.join(sheets, name + '.png')).save(os.path.join(sh, name + '.webp'), quality=86, method=6)
+for name in ('ink', 'colour'): Image.open(os.path.join(sheets, name + '.png')).crop(cut).save(os.path.join(sh, name + '.webp'), quality=86, method=6)
 # a fourth sheet: the activities, left as painted and with a soft edge, everything else clear. Their places come from the lists.
 (a0, a1), (d0, d1) = scene['along'], scene['down']
 lit = Image.new('L', half.size, 0); pen = ImageDraw.Draw(lit)
@@ -68,8 +72,8 @@ for act in scene['activities']:
 data = {'painting': about,
         'sources': json.load(open(os.path.join(content, 'sources.json'), encoding='utf-8')),
         'scene': scene,
-        'tiles': {'size': TILE, 'full': [whole.width, whole.height], 'levels': out, 'strip': list(strip.size), 'scene': {'full': [painting.width, painting.height], 'levels': local}}}
+        'tiles': {'size': TILE, 'full': [whole.width, whole.height], 'levels': out, 'strip': list(strip.size), 'scene': {'full': [painting.width, painting.height]}}}
 open(os.path.join(site, 'data.js'), 'w', encoding='utf-8').write('window.RIVER_ATLAS = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
 for f in ('index.html', 'app.css', 'app.js'): shutil.copy(os.path.join(here, 'src', f), os.path.join(site, f))
 n = sum(len(files) for _, _, files in os.walk(os.path.join(site, 'tiles'))); print('sheets', {f: os.path.getsize(os.path.join(sh, f)) // 1024 for f in sorted(os.listdir(sh))}, 'KB'); size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(site) for f in fs)
-print(f'{n} tiles, site {size / 1e6:.1f} MB; the whole scroll', out['painting'], '; the bridge', local)
+print(f'{n} tiles, site {size / 1e6:.1f} MB; the whole scroll', {k: len(v) for k, v in out.items()}, 'sizes each; painting', out['painting'])

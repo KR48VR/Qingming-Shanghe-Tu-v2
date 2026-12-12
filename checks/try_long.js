@@ -58,9 +58,17 @@ const url = process.argv[2], shots = process.argv[3];
     await p.screenshot({ path: `${shots}/${name}-long-3-show.png` });
     await p.click('[data-do="hide"]'); await p.keyboard.press('Home').catch(() => {}); await p.evaluate(() => { const s = document.getElementById('stage'); s.scrollLeft = s.scrollWidth; }); await p.waitForTimeout(150);
     await p.click('[data-do="tour"]'); await p.waitForTimeout(400); v = await view(); o.walk = { title: v.title, bridgeInView: +v.bridgeInView.toFixed(2) };
-    await p.click('[data-layer="ink"]'); await p.waitForLoadState('networkidle'); await p.waitForTimeout(300);
-    o.ink = await p.evaluate(() => ({ over: document.querySelectorAll('#ltiles img').length, loaded: [...document.querySelectorAll('#ltiles img')].filter(i => i.complete && i.naturalWidth).length, says: document.getElementById('about').innerText, restStepsBack: document.getElementById('sheet').classList.contains('dim') }));
-    await p.screenshot({ path: `${shots}/${name}-long-4-ink.png` });
+    // ink, colour and silk, each along the whole scroll: at ten places no gaps, and sharp enough for the size shown
+    await p.click('[data-do="back"]').catch(() => {}); o.layers = {};
+    for (const layer of ['ink', 'colour', 'silk']) {
+      await p.click(`[data-layer="${layer}"]`); let holes = 0, least = 9;
+      for (let i = 0; i <= 9; i++) {
+        await p.evaluate(f => { const s = document.getElementById('stage'); s.scrollLeft = (1 - f) * (s.scrollWidth - s.clientWidth); }, i / 9); await p.waitForLoadState('networkidle'); await p.waitForTimeout(300);
+        const q = await sharp(); holes += q.holes; least = Math.min(least, q.least);
+        if (layer !== 'silk' && (i === 0 || i === 5)) await p.screenshot({ path: `${shots}/${name}-long-4-${layer}-place${i}.png` });
+      }
+      o.layers[layer] = { holes, sharp: least, says: await p.evaluate(() => document.getElementById('about').innerText), tiles: await p.evaluate(l => [...document.querySelectorAll('#tiles img[src]')].every(i => i.src.includes('/tiles/' + l + '/')), layer), restStepsBack: await p.evaluate(() => document.getElementById('sheet').classList.contains('dim')) };
+    }
     await p.click('[data-layer="painting"]'); await p.evaluate(() => { const s = document.getElementById('stage'); s.scrollLeft = s.scrollWidth; }); await p.waitForTimeout(150);
     await p.click('[data-layer="apart"]'); await p.waitForTimeout(300); o.apartTitle = await p.evaluate(() => document.querySelector('#panel .title').innerText); await p.click('[data-layer="painting"]'); await p.waitForTimeout(300);
     v = await view(); o.backFromApart = { bridgeInView: +v.bridgeInView.toFixed(2), stripShown: await p.evaluate(() => !document.getElementById('strip').hidden) };

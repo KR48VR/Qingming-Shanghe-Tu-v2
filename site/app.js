@@ -17,11 +17,11 @@
     cards_title: { en: function (n) { return 'The ' + (n === 8 ? 'eight' : n) + ' activities'; }, zh: function (n) { return (n === 8 ? '八' : n) + '处活动'; } }, cards_lead: { en: 'Each is where it is in the painting, only larger and set apart. Tap one to see it there.', zh: '每一处都在画中原来的位置，只是放大、拉开了。点一处，回到画中看它。' }, names_label: { en: 'The same eight, by name', zh: '同样八处，按名称' },
     s_acts: { en: ['The activities.', ' The places written about so far, left as painted. Tap this sheet to pull them apart again.'], zh: ['活动。', '目前写到的几处，保持画中的原样。点这一层，可以把它们再拆开。'] },
     shown: { en: function (n) { return n + ' places are written about so far, all at the bridge. Tap any of them.'; }, zh: function (n) { return '目前写了' + n + '处，都在桥这一段，点哪一处都可以。'; } },
-    only_bridge: { en: ' So far this is worked out for the bridge only.', zh: '目前只做了桥这一段。' }, strip: { en: 'Where you are on the scroll. It is read from the right-hand end.', zh: '你在长卷上的位置。长卷从右端读起。' },
+    strip: { en: 'Where you are on the scroll. It is read from the right-hand end.', zh: '你在长卷上的位置。长卷从右端读起。' },
     strip_at: { en: function (n) { return n + ' in every 100 of the way from the right-hand end'; }, zh: function (n) { return '从右端起，走了百分之' + n; } },
     partshint: { en: 'The lit parts can be tapped. Or choose from this list.', zh: '点亮的部分都可以点，也可以从下面选。' },
-    about_ink: { en: 'The ink alone: its lines and grey washes.', zh: '只看墨：线条和淡墨。' },
-    about_colour: { en: 'The colour alone, over a faint trace of the ink. There is very little: red paint on the wineshop, green buds on the willows, a few red garments.', zh: '只看颜色，底下留着一层淡淡的墨迹。颜色很少：脚店的红漆、柳树的新芽、几件红衣。' },
+    about_ink: { en: 'The ink alone: its lines and grey washes. At the right-hand end the silk is badly worn: there some pale washes are lost, and some stains show as ink.', zh: '只看墨：线条和淡墨。长卷右端的绢磨损严重：那里有些淡墨没有显出来，有些污渍被当成了墨。' },
+    about_colour: { en: 'The colour alone, over a faint trace of the ink. There is very little: the red seals at each end and along the way, red paint on a few buildings and signs, green buds on the willows, a few red garments. At the very left edge, bare silk shows falsely as pale paint.', zh: '只看颜色，底下留着一层淡淡的墨迹。颜色很少：卷首、卷尾和途中的红色印章，几处建筑和招牌上的红漆，柳树的新芽，几件红衣。最左边缘有一条空白的绢，被误当成了浅色颜料。' },
     about_silk: { en: 'The silk alone. Its tone is worked out from the bare places. Under the drawing it cannot be seen, so this is an estimate.', zh: '只看绢。它的色调是从画面的空白处推算出来的；画迹底下的绢看不见，所以这只是估计。' },
     tour: { en: function (n) { return 'Or walk through it: ' + n + ' stops'; }, zh: function (n) { return '或者，一处一处走过去：共' + n + '处'; } },
     stop: { en: function (i, n) { return i + ' of ' + n; }, zh: function (i, n) { return '第' + i + '处，共' + n + '处'; } },
@@ -78,13 +78,13 @@
   var S = { act: null, part: null, known: false, closer: false, layer: 'painting', sub: 'sheets', zoom: 1, miss: false, missPart: false };
 
   // ---------- the painting: tiles at several sizes, only the ones in view are fetched
-  var LONG = T.full[0] / T.full[1], ASPECT = T.scene.full[0] / T.scene.full[1], shown = '', shownOver = '', watcher = null, overEl = $('ltiles'), sceneBox = $('scenebox');
+  var LONG = T.full[0] / T.full[1], ASPECT = T.scene.full[0] / T.scene.full[1], shown = '', watcher = null, sceneBox = $('scenebox');
   sceneBox.style.cssText = 'left:' + sx0 * 100 + '%;width:' + (sx1 - sx0) * 100 + '%;top:' + sy0 * 100 + '%;height:' + (sy1 - sy0) * 100 + '%';
   veil.style.left = sx0 * 100 + '%'; veil.style.width = (sx1 - sx0) * 100 + '%';
   $('sidel').style.width = sx0 * 100 + '%'; $('sider').style.left = sx1 * 100 + '%';
   $('written').style.left = sx0 * 100 + '%'; $('written').style.width = (sx1 - sx0) * 100 + '%'; $('writtenlab').style.left = (sx0 + sx1) / 2 * 100 + '%';   // on the strip: the stretch that is written about so far
   var zooms = function () { var max = Math.max(1, T.full[1] / stage.clientHeight), z = [1, 1.6, 2.5, 4, 6.3].filter(function (v) { return v < max * 0.97; }); if (max > 1.02) z.push(max); return z; };
-  var onlyBridge = function () { return S.layer === 'ink' || S.layer === 'colour' || S.layer === 'silk'; };     // worked out for the bridge only, so far
+  function tileLayer() { return S.layer === 'ink' || S.layer === 'colour' || S.layer === 'silk' ? S.layer : 'painting'; }     // the activities layer is the painting itself, with its activities lit
   function pickLevel(lv, height) {
     var need = height * Math.min(window.devicePixelRatio || 1, 2), keys = Object.keys(lv).map(Number).sort(function (a, b) { return a - b; }), pick = keys[0];
     keys.forEach(function (k) { if (lv[k][1] >= need * 0.85) pick = k; });     // a picture a little smaller than the screen needs is near enough, and far lighter to fetch
@@ -103,12 +103,10 @@
   }
   function drawTiles() {
     if (S.layer === 'apart') return;
-    var p = pickLevel(T.levels.painting, sheet.offsetHeight), over = onlyBridge() ? S.layer : '', q = over ? pickLevel(T.scene.levels[over], sceneBox.offsetHeight) : null;
-    var key = 'painting/' + p.level, keyOver = over ? over + '/' + q.level : '';
-    if (key === shown && keyOver === shownOver) return;
+    var name = tileLayer(), p = pickLevel(T.levels[name], sheet.offsetHeight), key = name + '/' + p.level;
+    if (key === shown) return;
     if (!watcher && 'IntersectionObserver' in window) watcher = new IntersectionObserver(function (seen) { seen.forEach(function (e) { if (e.isIntersecting) { e.target.src = e.target.getAttribute('data-src'); watcher.unobserve(e.target); } }); }, { root: stage, rootMargin: '500px' });
-    if (key !== shown) { [].forEach.call(tilesEl.children, function (im) { if (watcher) watcher.unobserve(im); }); shown = key; fill(tilesEl, 'painting', p, 0.003); }
-    if (keyOver !== shownOver) { [].forEach.call(overEl.children, function (im) { if (watcher) watcher.unobserve(im); }); shownOver = keyOver; if (over) fill(overEl, over, q, 0.02); else { overEl.textContent = ''; overEl.style.backgroundImage = ''; } }
+    [].forEach.call(tilesEl.children, function (im) { if (watcher) watcher.unobserve(im); }); shown = key; fill(tilesEl, name, p, 0.003);
   }
   function resize(centre) {
     var oldW = sheet.offsetWidth || 1, oldH = sheet.offsetHeight || 1;
@@ -179,7 +177,7 @@
     else if (S.part) light(S.part.f);
     else if (S.closer) light([].concat.apply([], S.act.parts.map(function (p) { return p.f; })));
     else light(S.act.f);
-    sheet.classList.toggle('dim', veil.classList.contains('on') || onlyBridge());
+    sheet.classList.toggle('dim', veil.classList.contains('on'));
   }
 
   // ---------- the words beside the painting
@@ -246,7 +244,7 @@
     $('layers').setAttribute('aria-label', t('layers')); $('zoomgroup').setAttribute('aria-label', t('zoom'));
     $('layers').innerHTML = ['painting', 'ink', 'colour', 'silk', 'activities', 'apart'].map(function (k) { return '<button type="button" data-layer="' + k + '" aria-pressed="' + (S.layer === k) + '">' + t(k) + '</button>'; }).join('');
     $('zin').setAttribute('aria-label', t('zin')); $('zout').setAttribute('aria-label', t('zout'));
-    $('about').textContent = W['about_' + S.layer] ? t('about_' + S.layer) + (onlyBridge() ? t('only_bridge') : '') : '';
+    $('about').textContent = W['about_' + S.layer] ? t('about_' + S.layer) : '';
     strip.setAttribute('aria-label', t('strip')); $('writtenlab').textContent = tx(scene.name);
     $('pulltog').textContent = t('together'); $('pullapa').textContent = t('apartend'); $('pull').setAttribute('aria-label', t('pull'));
     [['acts', 'activities'], ['colour', 'colour'], ['ink', 'ink'], ['silk', 'silk']].forEach(function (k) { apartBox.querySelector('.l-' + k[0]).textContent = t(k[1]); });
@@ -294,7 +292,7 @@
     if (layer === 'activities') fetchPieces();
     if (!(layer === 'apart' && S.sub === 'cards')) { cardsBox.classList.remove('flying'); cardsBox.classList.remove('landed'); }
     chrome(); standApart(was, wasSub); drawTiles(); relight(); render();
-    if (layer !== 'painting' && layer !== 'apart') toBridge();
+    if (layer === 'activities') toBridge();           // the lit places are all at the bridge so far: go and see them
   }
   var kept = null;
   $('layers').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; go(b.getAttribute('data-layer')); var again = $('layers').querySelector('[data-layer="' + S.layer + '"]'); if (again) again.focus(); });
