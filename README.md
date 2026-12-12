@@ -21,6 +21,7 @@ this painting, or known about the time.
 | Folder or file | What it holds |
 |---|---|
 | `content/painting.json` | The painting, and the picture of it used here. |
+| `picture/` | The picture itself, at full size, in five parts, with where it came from and what has been checked. |
 | `content/bridge.json` | The bridge scene: its activities, the people and objects in each, and every note. English and simplified Chinese. |
 | `content/sources.json` | The sources the notes rest on, with the date each was checked. |
 | `src/` | The viewer: one page, its styles and its script. |
@@ -58,9 +59,9 @@ Python with Pillow and numpy. Run Python with `-I`, and keep downloaded pictures
 apart from these scripts.
 
 ```bash
-python3 -I steps/layers.py picture.jpg sheets x0 y0 x1 y1 1960
+python3 -I steps/layers.py picture/section3.jpg sheets 1360 24 5280 1768 1960
 python3 -I checks/judge_layers.py sheets
-python3 -I steps/build_site.py picture.jpg x0 y0 x1 y1 sheets site
+python3 -I steps/build_site.py picture/section3.jpg 1360 24 5280 1768 sheets site
 ```
 
 ## Trying it

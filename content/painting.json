@@ -43,7 +43,31 @@
    "bottom": 1775,
    "how": "Measured from brightness. Left and right on a copy reduced ten times, so good to about 10 dots."
   },
-  "checked": "2026-12-12"
+  "checked": "2026-12-12",
+  "parts": {
+   "files": [
+    "picture/section1.jpg",
+    "picture/section2.jpg",
+    "picture/section3.jpg",
+    "picture/section4.jpg",
+    "picture/section5.jpg"
+   ],
+   "each_dots": [
+    7683,
+    1800
+   ],
+   "from": "Wikimedia Commons, the files \"Along the River During the Qingming Festival Section 1.jpg\" to \"Section 5.jpg\"",
+   "order": "Part 1 is the left-hand end. Part 5 is the right-hand end, where reading begins. The bridge is in part 3.",
+   "note": "Together 38,415 dots long, one more than the single file. No column is shared at the joins.",
+   "sha256": {
+    "section1.jpg": "0c3072ea1b6a6d8253b4d6e1f7c6c22c88834d2ad052fda1db0f516b6e1dedf8",
+    "section2.jpg": "dac8ac8fa71694d1ee7e46f8a3a3d86c84ee64a69aec290ab75bc63d65dc9f82",
+    "section3.jpg": "f347cce0a45b661da5b27f22ea37da8ab30b65761e236bb1d341bc7d00654fb9",
+    "section4.jpg": "54269774e5614751ea435d846609271e5c7541eac49e1b2044603f46112011e1",
+    "section5.jpg": "67dd467f5ce675c0bbc87f095e96348196ffeab1347d8c7e83d67b56a6191ce5"
+   },
+   "fetched": "2026-12-12"
+  }
  },
  "positions": "Every place is written as [along, down]. along is the share of the painting's length, measured from its right-hand end, where reading begins. down is the share of its height, measured from the top. Both run from 0 to 1."
 }
