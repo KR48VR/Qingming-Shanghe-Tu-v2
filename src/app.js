@@ -243,7 +243,7 @@
     if (act === 'tour') { choose(acts[0], true); focusOn('[data-do="known"]'); }
     else if (act === 'show') { S.miss = false; go('activities'); focusOn('[data-do="hide"]'); }
     else if (act === 'hide') { go('painting'); focusOn('[data-do="show"]'); }
-    else if (act === 'pullacts') { go('apart', 'cards'); focusOn('[data-do="backsheets"]'); }
+    else if (act === 'pullacts') toPieces();
     else if (act === 'backsheets') { go('apart', 'sheets'); focusOn('[data-do="pullacts"]'); }
     else if (act === 'known') { S.known = !S.known; render(); focusOn('[data-do="known"]'); }
     else if (act === 'closer') { S.closer = !S.closer; S.part = null; S.missPart = false; relight(); render(); mark(); focusOn('[data-do="closer"]'); }
@@ -255,6 +255,8 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && S.act) { choose(null); focusOn('[data-do="tour"]'); } });
   function go(layer, sub) {                             // change what is shown: a layer, the sheets pulled apart, or the activities pulled apart again
     var was = S.layer, wasSub = S.sub; S.layer = layer; S.sub = layer === 'apart' && sub === 'cards' ? 'cards' : 'sheets';
+    if (layer === 'activities') fetchPieces();
+    if (!(layer === 'apart' && S.sub === 'cards')) cardsBox.classList.remove('flying');
     chrome(); standApart(was, wasSub); drawTiles(); relight(); render();
   }
   $('layers').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; go(b.getAttribute('data-layer')); var again = $('layers').querySelector('[data-layer="' + S.layer + '"]'); if (again) again.focus(); });
@@ -289,12 +291,51 @@
         '<span class="cap"><span class="num">' + (i + 1) + '</span> ' + esc(tx(a.name)) + '</span></button></li>';
     }).join('') + '</ul>';
   }
-  cardsBox.addEventListener('click', function (e) { var b = e.target.closest('[data-card]'); if (!b) return; var a = acts.filter(function (x) { return x.tag === b.getAttribute('data-card'); })[0]; go('painting'); choose(a, true); focusOn('[data-do="known"]'); });
-  apartBox.querySelector('.p-acts').addEventListener('click', function () { go('apart', 'cards'); });
+  cardsBox.addEventListener('click', function (e) { var b = e.target.closest('[data-card]'); if (!b) return; var a = acts.filter(function (x) { return x.tag === b.getAttribute('data-card'); })[0]; go('painting'); choose(a, true); focusOn('[data-do="known"]'); bringUp(stage, true); });
+  apartBox.querySelector('.p-acts').addEventListener('click', function () { toPieces(); });
+  // From the activities to their pieces, each piece is seen to travel: it starts where it sits in the painting and glides to its place.
+  var fetched = false;
+  function fetchPieces() { if (fetched) return; fetched = true; acts.forEach(function (a) { var im = new Image(); im.src = 'pieces/' + a.tag + '.jpg'; }); }
+  function placesNow() {                                // where each activity is on the screen at this moment
+    var onSheet = S.layer === 'apart' && S.sub === 'sheets', el = onSheet ? apartBox.querySelector('.p-acts') : sheet, r = el.getBoundingClientRect();
+    if (!r.width || !r.height) return null;
+    var narrow = 1;                                     // a tilted sheet is narrower along its far edge than its near one
+    if (onSheet) { var open = +apartBox.style.getPropertyValue('--open') || 0, d = el.offsetHeight / 2 * Math.sin(open * (+apartBox.style.getPropertyValue('--tilt') || 0) * Math.PI / 180); narrow = (2400 - d) / (2400 + d); }
+    return acts.map(function (a) {
+      var b = boxOf(a.f), y0 = Math.max(0, b[1]), y1 = Math.min(1, b[3]), ym = (y0 + y1) / 2, w = r.width * (narrow + (1 - narrow) * ym), cx = r.left + r.width / 2;
+      return { l: cx + (b[0] - 0.5) * w, t: r.top + y0 * r.height, w: (b[2] - b[0]) * w, h: (y1 - y0) * r.height };
+    });
+  }
+  function bringUp(el, now) {                           // if what has just appeared is off the screen, bring its top into view
+    var r = el.getBoundingClientRect(); if (r.top >= 0 && r.top < window.innerHeight * 0.4) return;
+    var y = Math.max(0, window.pageYOffset + r.top - 10);
+    if (now || calm || !('scrollBehavior' in document.documentElement.style)) window.scrollTo(0, y); else window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+  function toPieces() {
+    fetchPieces();
+    if (calm) { cardsBox.classList.remove('flying'); go('apart', 'cards'); focusOn('[data-do="backsheets"]'); return; }
+    var fromSheets = S.layer === 'apart' && S.sub === 'sheets';
+    var leave = function () {
+      var from = placesNow(), was = window.pageYOffset; apartBox.classList.remove('leaving'); cardsBox.classList.toggle('flying', !!from);
+      go('apart', 'cards'); focusOn('[data-do="backsheets"]'); bringUp(cardsBox, true);
+      if (!from) return;
+      var slid = window.pageYOffset - was; from.forEach(function (f) { f.t -= slid; });        // the page may have moved to bring the pieces into view
+      var pics = [].slice.call(cardsBox.querySelectorAll('.pic'));
+      pics.forEach(function (im, i) {
+        var to = im.getBoundingClientRect(), f = from[i]; if (!to.width || !to.height) return;
+        im.style.transition = 'none'; im.style.transformOrigin = '0 0';
+        im.style.transform = 'translate(' + (f.l - to.left) + 'px,' + (f.t - to.top) + 'px) scale(' + (f.w / to.width) + ',' + (f.h / to.height) + ')';
+      });
+      void cardsBox.offsetWidth;                         // let the starting places take hold before the glide begins
+      pics.forEach(function (im, i) { im.style.transition = 'transform 0.95s cubic-bezier(.3, .7, .2, 1) ' + (i * 45) + 'ms'; im.style.transform = 'none'; });
+    };
+    if (fromSheets) { apartBox.classList.add('leaving'); setTimeout(leave, 260); } else leave();   // the other sheets step back first, so only the activities are left to travel
+  }
   function standApart(was, wasSub) {
     var on = S.layer === 'apart', sheetsOn = on && S.sub === 'sheets';
     apartBox.hidden = !sheetsOn; cardsBox.hidden = !(on && S.sub === 'cards'); stage.hidden = on; $('zoomgroup').hidden = on; cancelAnimationFrame(opening);
     if (!on) { setOpen(0); if (was === 'apart') resize(); return; }
+    fetchPieces();
     if (!sheetsOn) return;
     [].forEach.call(apartBox.querySelectorAll('img[data-src]'), function (im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); });
     layApart();

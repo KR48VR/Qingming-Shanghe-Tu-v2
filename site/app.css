@@ -42,16 +42,25 @@ a { color: var(--accent); }
 .plane img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .p-silk::before, .p-whole::before { display: none; }
 .p-whole { opacity: calc(1 - var(--open) * 6); box-shadow: none; pointer-events: none; }
-.p-acts { cursor: pointer; }
+/* The activities are not a sheet of anything: they are pieces of the painting, lifted. No backing, and each piece casts its own shadow. */
+.p-acts { cursor: pointer; box-shadow: none; }
+.p-acts::before { display: none; }
+.p-acts img { filter: drop-shadow(0 calc(var(--open) * 9px) calc(var(--open) * 10px) rgba(40, 30, 10, calc(var(--open) * 0.38))); }
 
 /* The activities pulled apart again: eight pieces of the painting, each with its name, each a way in. */
 .cards { background: var(--mount); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 18px; }
 .cards[hidden] { display: none; }
 .cards ul { list-style: none; margin: 0 auto; padding: 0; max-width: 1180px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; align-items: start; }
 .card { display: flex; flex-direction: column; gap: 8px; width: 100%; padding: 0 0 10px; border: 0; background: none; cursor: pointer; text-align: left; font-size: 15.5px; line-height: 1.35; animation: lift 0.6s cubic-bezier(.3, .7, .2, 1) both; animation-delay: calc(var(--i) * 70ms); }
-.card .pic { display: block; width: 100%; height: auto; box-shadow: 0 8px 18px rgba(40, 30, 10, 0.22); }
+.card .pic { display: block; width: 100%; height: auto; background: #9a8259; box-shadow: 0 8px 18px rgba(40, 30, 10, 0.22); }
 .card .num { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 0.5em; }
 .card:hover .cap, .card:focus-visible .cap { text-decoration: underline; text-underline-offset: 3px; }
+.cards.flying .card { animation: none; }
+.cards.flying .pic { will-change: transform; position: relative; z-index: 1; }
+.cards.flying .cap { animation: appear 0.5s ease 0.55s both; }
+.apart .plane, .apart .lab, .apart .pull { transition: opacity 0.25s ease; }
+.apart.leaving .plane:not(.p-acts), .apart.leaving .lab, .apart.leaving .pull { opacity: 0; }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 @keyframes lift { from { opacity: 0; transform: translateY(18px) scale(0.9); } to { opacity: 1; transform: none; } }
 @media (min-width: 900px) { .cards ul { grid-template-columns: repeat(4, 1fr); gap: 22px; } }
 .lab { position: absolute; left: calc(50% - var(--w) * 0.5px); top: calc(var(--ly) * 1px); margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); opacity: calc((var(--open) - 0.6) * 2.5); }
@@ -114,4 +123,4 @@ a { color: var(--accent); }
   .stage { height: min(64vh, 700px); }
   .tools, .top { padding-left: 28px; padding-right: 28px; }
 }
-@media (prefers-reduced-motion: reduce) { .veil { transition: none; } .card { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .veil { transition: none; } .card, .cards.flying .cap { animation: none; } .apart .plane, .apart .lab, .apart .pull { transition: none; } }
