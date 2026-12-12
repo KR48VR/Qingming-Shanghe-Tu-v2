@@ -5,6 +5,8 @@ Northern Song dynasty, kept at the Palace Museum, Beijing.
 
 Work in progress. One scene, the bridge, is built as a first version.
 
+It is published at https://kr48vr.github.io/Qingming-Shanghe-Tu-v2/
+
 ## How it is meant to be used
 
 The painting comes first. Nothing is marked on it. A visitor taps whatever catches the eye, and what is
