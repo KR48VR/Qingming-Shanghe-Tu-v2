@@ -3,26 +3,56 @@
 An atlas of one painting: 清明上河图 (Along the River During the Qingming Festival) by Zhang Zeduan,
 Northern Song dynasty, kept at the Palace Museum, Beijing.
 
-Work in progress. There is no site here yet.
+Work in progress. One scene, the bridge, is built as a first version.
+
+## How it is meant to be used
+
+The painting comes first. Nothing is marked on it. A visitor taps whatever catches the eye, and what is
+there lights up while the rest steps back. "What is known" opens the notes. "Look closer" opens the people
+and objects an activity is made of. Every note says where it comes from: seen in the picture, said about
+this painting, or known about the time.
 
 ## What is here
 
-| File | What it does |
+| Folder or file | What it holds |
 |---|---|
+| `content/painting.json` | The painting, and the picture of it used here. |
+| `content/bridge.json` | The bridge scene: its activities, the people and objects in each, and every note. English and simplified Chinese. |
+| `content/sources.json` | The sources the notes rest on, with the date each was checked. |
+| `src/` | The viewer: one page, its styles and its script. |
 | `steps/layers.py` | Takes a painting on silk apart by how it was made: the silk, the ink, the colour. |
+| `steps/build_site.py` | Cuts the picture and its three sheets into tiles and puts the site together. |
 | `checks/judge_layers.py` | Measures the three sheets against pass marks set before the step is run. |
+| `site/` | The built site, ready to be served as it is. |
+
+## How places are written
+
+Every place in the lists is written as `[along, down]`. `along` is the share of the painting's length,
+measured from its right-hand end, where reading begins. `down` is the share of its height, measured from
+the top. Both run from 0 to 1, so a better picture can be swapped in later and everything still lines up.
+
+Name-tags, such as `boat-in-trouble`, do not change once given.
 
 ## The picture
 
-No picture is stored here yet. The work so far uses the Wikimedia Commons file
-"Alongtheriver QingMing.jpg", a photograph of the original. Who took the photograph is not recorded there.
+The work so far uses the Wikimedia Commons file "Alongtheriver QingMing.jpg", a photograph of the
+original. Who took the photograph is not recorded there. It is marked public domain there. Only the part
+that shows the bridge is stored here, as tiles in `site/tiles/`.
 
-## Running the steps
+## What is rough in this first version
 
-They need Python with Pillow and numpy. Run Python with `-I`, and keep downloaded pictures in a folder
-of their own, apart from these scripts.
+- The lit areas were placed by hand and are rough. Each says so in the lists (`outline_from`).
+- The ink, colour and silk sheets are made at half the picture's sharpness. The silk sheet is an estimate,
+  carried across from the bare places.
+- The Chinese text has not yet been checked by a Chinese reader.
+
+## Building it
+
+Python with Pillow and numpy. Run Python with `-I`, and keep downloaded pictures in a folder of their own,
+apart from these scripts.
 
 ```bash
-python3 -I steps/layers.py picture.jpg out-folder x0 y0 x1 y1 2000
-python3 -I checks/judge_layers.py out-folder
+python3 -I steps/layers.py picture.jpg sheets x0 y0 x1 y1 1960
+python3 -I checks/judge_layers.py sheets
+python3 -I steps/build_site.py picture.jpg x0 y0 x1 y1 sheets site
 ```

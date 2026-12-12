@@ -1,0 +1,49 @@
+{
+ "title": {
+  "en": "Along the River During the Qingming Festival",
+  "zh": "清明上河图",
+  "reading": "Qīngmíng shànghé tú"
+ },
+ "painter": {
+  "en": "Zhang Zeduan",
+  "zh": "张择端",
+  "reading": "Zhāng Zéduān"
+ },
+ "date": {
+  "en": "Northern Song dynasty",
+  "zh": "北宋"
+ },
+ "holder": {
+  "en": "The Palace Museum, Beijing",
+  "zh": "故宫博物院"
+ },
+ "museum_number": "新00087177",
+ "size_cm": {
+  "height": 24.8,
+  "length": [
+   528,
+   528.7
+  ],
+  "note": "The museum gives the length as 528 cm on its record and 528.7 cm on its 2015 exhibition entry."
+ },
+ "picture": {
+  "file": "Alongtheriver QingMing.jpg",
+  "from": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Alongtheriver_QingMing.jpg",
+  "maker": "not recorded",
+  "size_dots": [
+   38414,
+   1800
+  ],
+  "terms": "Marked public domain on Wikimedia Commons. Exact wording still to be copied from the page.",
+  "painted_silk_in_this_picture": {
+   "left": 800,
+   "right": 37624,
+   "top": 18,
+   "bottom": 1775,
+   "how": "Measured from brightness. Left and right on a copy reduced ten times, so good to about 10 dots."
+  },
+  "checked": "2026-12-12"
+ },
+ "positions": "Every place is written as [along, down]. along is the share of the painting's length, measured from its right-hand end, where reading begins. down is the share of its height, measured from the top. Both run from 0 to 1."
+}

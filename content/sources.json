@@ -1,0 +1,67 @@
+[
+ {
+  "id": "dpm-record",
+  "cite": {
+   "en": "The Palace Museum, record of the scroll (张择端清明上河图卷), entry by Yang Xin (杨新).",
+   "zh": "故宫博物院，《张择端清明上河图卷》藏品条目，撰稿人杨新。"
+  },
+  "link": "https://www.dpm.org.cn/collection/paint/228226.html",
+  "checked": "2026-12-12",
+  "short": {
+   "en": "The Palace Museum’s record",
+   "zh": "故宫博物院藏品条目"
+  }
+ },
+ {
+  "id": "dpm-2015",
+  "cite": {
+   "en": "The Palace Museum, entry for its 2015 exhibition of works listed in the Qing court catalogue (宋 张择端 清明上河图卷), by Li Shi (李湜).",
+   "zh": "故宫博物院，《石渠宝笈》特展条目《宋 张择端 清明上河图卷》，李湜。"
+  },
+  "link": "https://www.dpm.org.cn/vr/stone-moat/wyd_17.html",
+  "checked": "2026-12-12",
+  "short": {
+   "en": "The Palace Museum, 2015 exhibition entry",
+   "zh": "故宫博物院《石渠宝笈》特展条目"
+  }
+ },
+ {
+  "id": "hansen-1996",
+  "cite": {
+   "en": "Valerie Hansen, The Beijing Qingming Scroll and Its Significance for the Study of Chinese History. Journal of Sung-Yuan Studies, 1996.",
+   "zh": "韩森（Valerie Hansen），《北京藏清明上河图及其对中国史研究的意义》（英文），《宋元研究》学刊，1996年。书名为 Claude 所译。"
+  },
+  "link": "https://songyuan.org/JSYS/publications.html",
+  "checked": "2026-12-12",
+  "short": {
+   "en": "Hansen 1996",
+   "zh": "韩森 1996"
+  }
+ },
+ {
+  "id": "yuhui-2012",
+  "cite": {
+   "en": "Yu Hui (余辉), “Secrets of Zhang Zeduan's Qingming shanghe tu” (北宋张择端《清明上河图》揭秘), lecture in the Palace Museum's lecture series, 22 September 2012. Title translated by Claude.",
+   "zh": "余辉，《北宋张择端〈清明上河图〉揭秘》，故宫讲坛，2012年9月22日。"
+  },
+  "link": "https://www.dpm.org.cn/forum_detail/99722.html",
+  "checked": "2026-12-12",
+  "short": {
+   "en": "Yu Hui 2012",
+   "zh": "余辉 2012"
+  }
+ },
+ {
+  "id": "yuhui-2014",
+  "cite": {
+   "en": "Yu Hui (余辉), article on the scroll in People's Daily Overseas Edition (人民日报海外版), 14 February 2014, page 15.",
+   "zh": "余辉，《〈清明上河图〉：宋徽宗咋就没看懂？》，《人民日报海外版》2014年2月14日第15版。"
+  },
+  "link": "https://paper.people.com.cn/rmrbhwb/html/2014-02/14/content_1390784.htm",
+  "checked": "2026-12-12",
+  "short": {
+   "en": "Yu Hui 2014",
+   "zh": "余辉 2014"
+  }
+ }
+]

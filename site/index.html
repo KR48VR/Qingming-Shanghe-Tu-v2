@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River Atlas · the bridge</title>
+<meta name="description" content="One scene of the handscroll Along the River During the Qingming Festival (清明上河图): the bridge. Look, tap what catches your eye, and find out what is known about it.">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <p class="brand"><span class="name">River Atlas</span> <span class="work" lang="zh-Hans">清明上河图</span></p>
+  <button id="lang" class="quiet" type="button"></button>
+</header>
+
+<main>
+  <div class="stagebox">
+    <h1 id="stagelabel" class="hide"></h1>
+    <div id="stage" class="stage" tabindex="0" role="region" aria-labelledby="stagelabel">
+      <div id="sheet" class="sheet">
+        <div id="tiles" class="tiles"></div>
+        <canvas id="veil" class="veil" width="560" height="249" aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <div class="tools">
+      <div id="layers" class="seg" role="group"></div>
+      <div class="zoom" role="group" id="zoomgroup">
+        <button id="zout" class="round" type="button">−</button>
+        <button id="zin" class="round" type="button">+</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="panel" class="panel" aria-live="polite"></section>
+</main>
+
+<footer class="foot">
+  <div id="credit" class="credit"></div>
+  <details id="sources" class="sources"></details>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

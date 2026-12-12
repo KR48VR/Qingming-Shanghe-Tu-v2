@@ -1,0 +1,2019 @@
+{
+ "tag": "bridge",
+ "name": {
+  "en": "The bridge",
+  "zh": "桥"
+ },
+ "along": [
+  0.46106,
+  0.56751
+ ],
+ "down": [
+  0.0034,
+  0.996
+ ],
+ "picture_box_dots": {
+  "left": 16726,
+  "right": 20646,
+  "top": 24,
+  "bottom": 1768,
+  "of": "the whole Wikimedia picture",
+  "note": "A few dots inside the painted silk at top and bottom, to keep the mounting out of the picture."
+ },
+ "chinese": "Simplified. Written by Claude and not yet checked by a Chinese reader. Words on the scroll are given as written there.",
+ "activities": [
+  {
+   "tag": "boat-in-trouble",
+   "name": {
+    "en": "A boat in trouble at the bridge",
+    "zh": "桥下，一条船遇险"
+   },
+   "areas": [
+    [
+     [
+      0.50034,
+      0.0537
+     ],
+     [
+      0.46489,
+      0.0537
+     ],
+     [
+      0.46489,
+      0.4553
+     ],
+     [
+      0.50034,
+      0.4553
+     ]
+    ],
+    [
+     [
+      0.48235,
+      0.5032
+     ],
+     [
+      0.47836,
+      0.5032
+     ],
+     [
+      0.47836,
+      0.626
+     ],
+     [
+      0.48235,
+      0.626
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough",
+   "disagree": {
+    "en": "The three accounts do not agree on why the boat is in trouble.",
+    "zh": "船为什么遇险，三种说法并不一致。"
+   },
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A large boat lies at an angle just below the bridge. Its mast is tilted back. Men on its roof and at its bow push with poles and fling out their arms. Above them, people crowd the rail and lean over to look.",
+     "zh": "一条大船斜在桥下，桅杆向后倾倒。船顶和船头的人撑着篙，伸开手臂。桥上的人挤在栏杆边，探身往下看。",
+     "sources": [],
+     "checked": "2026-12-12"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "The Palace Museum's record: a grain boat is lowering its mast to pass under the bridge, and the boatmen's tense work has drawn a crowd.",
+     "zh": "故宫博物院的条目：“桥下一艘漕船正放倒桅杆欲穿过桥孔，艄工们的紧张工作吸引了许多群众围观。”",
+     "sources": [
+      {
+       "id": "dpm-record"
+      }
+     ],
+     "checked": "2026-12-12",
+     "quote": {
+      "zh": "桥下一艘漕船正放倒桅杆欲穿过桥孔，艄工们的紧张工作吸引了许多群众围观。",
+      "translated_by": "Claude, not checked"
+     }
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: the boat's tow-line has snapped, and the current has pushed it almost at a right angle to the bank. One boatman reaches for the bridge with a hook, others lower the mast, and a man on the bridge has tossed down a rope.",
+     "zh": "韩森：纤绳断了，水流把船冲得几乎横了过来。一名船工用钩子去够桥身，另一些人放倒桅杆，桥上有人抛下一根绳子。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 13"
+      }
+     ],
+     "checked": "2026-12-12"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui: the men towing the boat were not paying attention, and pulled it right up to the bridge before the mast was down. People on the bridge shout a warning and throw down two ropes.",
+     "zh": "余辉：拉纤的人走了神，把船一直拉到桥下，忘了提前松开纤绳，让船工放倒桅杆。桥上的人大声呼叫，扔下两根绳子。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-12"
+    },
+    {
+     "kind": "time",
+     "mark": "documented",
+     "en": "The river through the capital had thirteen bridges there. A boat coming into the city had to lower its mast for the first of them.",
+     "zh": "汴河在开封一段架有十三座桥。船要进城，过第一座桥时就得把桅杆放下来。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-12",
+     "to_check": "Yu Hui gives this from the Song memoir of the capital. Read the memoir itself."
+    }
+   ],
+   "parts": [
+    {
+     "tag": "boatmen",
+     "kind": "people",
+     "name": {
+      "en": "The boatmen",
+      "zh": "船工"
+     },
+     "areas": [
+      [
+       [
+        0.49166,
+        0.269
+       ],
+       [
+        0.47516,
+        0.269
+       ],
+       [
+        0.47516,
+        0.4397
+       ],
+       [
+        0.49166,
+        0.4397
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "Men stand on the boat's roof and at its bow. Several hold long poles.",
+       "zh": "船顶和船头都站着人，有几个握着长篙。",
+       "sources": [],
+       "checked": "2026-12-12"
+      }
+     ]
+    },
+    {
+     "tag": "people-at-the-rail",
+     "kind": "people",
+     "name": {
+      "en": "People at the rail",
+      "zh": "栏杆边的人"
+     },
+     "areas": [
+      [
+       [
+        0.50034,
+        0.0738
+       ],
+       [
+        0.48874,
+        0.0626
+       ],
+       [
+        0.47703,
+        0.124
+       ],
+       [
+        0.47676,
+        0.2244
+       ],
+       [
+        0.48395,
+        0.1853
+       ],
+       [
+        0.4914,
+        0.1574
+       ],
+       [
+        0.49832,
+        0.1853
+       ],
+       [
+        0.50034,
+        0.2132
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "A row of people leans over the bridge's rail, looking down at the boat. Some point.",
+       "zh": "一排人伏在桥栏上往下看，有人伸手指着。",
+       "sources": [],
+       "checked": "2026-12-12"
+      },
+      {
+       "kind": "said",
+       "mark": "reading",
+       "en": "Valerie Hansen: two of the onlookers have climbed over the rail to see if they can help.",
+       "zh": "韩森：有两个围观的人翻过了栏杆，想看看能不能帮上忙。",
+       "sources": [
+        {
+         "id": "hansen-1996",
+         "where": "section 13"
+        }
+       ],
+       "checked": "2026-12-12",
+       "to_check": "Not yet found in the picture by Claude."
+      }
+     ]
+    },
+    {
+     "tag": "man-waving",
+     "kind": "people",
+     "name": {
+      "en": "A man waving from a boat's roof",
+      "zh": "站在船篷上挥手的人"
+     },
+     "areas": [
+      [
+       [
+        0.48235,
+        0.5032
+       ],
+       [
+        0.47836,
+        0.5032
+       ],
+       [
+        0.47836,
+        0.626
+       ],
+       [
+        0.48235,
+        0.626
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "A man stands on the mat roof of a boat moored at the near bank, both arms raised toward the boat in trouble.",
+       "zh": "近岸停着一条船，一个人站在船篷上，朝遇险的船举起双臂。",
+       "sources": [],
+       "checked": "2026-12-12"
+      },
+      {
+       "kind": "said",
+       "mark": "reading",
+       "en": "Valerie Hansen: crowds gather “on the bridge and on the near bank where they urge on the boatmen.”",
+       "zh": "韩森：桥上和近岸都聚了人，为船工鼓劲。",
+       "sources": [
+        {
+         "id": "hansen-1996",
+         "where": "page 2"
+        }
+       ],
+       "checked": "2026-12-12"
+      }
+     ]
+    },
+    {
+     "tag": "the-boat",
+     "kind": "object",
+     "name": {
+      "en": "The boat",
+      "zh": "大船"
+     },
+     "areas": [
+      [
+       [
+        0.49235,
+        0.395
+       ],
+       [
+        0.48767,
+        0.3303
+       ],
+       [
+        0.47703,
+        0.2076
+       ],
+       [
+        0.46745,
+        0.1385
+       ],
+       [
+        0.46489,
+        0.1742
+       ],
+       [
+        0.46627,
+        0.2991
+       ],
+       [
+        0.47373,
+        0.4218
+       ],
+       [
+        0.48235,
+        0.4508
+       ],
+       [
+        0.4915,
+        0.4441
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "A long wooden boat with a cabin along most of its length.",
+       "zh": "一条长长的木船，船舱几乎占了整个船身。",
+       "sources": [],
+       "checked": "2026-12-12"
+      },
+      {
+       "kind": "said",
+       "mark": "reading",
+       "en": "The Palace Museum's record calls it a grain boat (漕船, cáochuán), one of the boats that carried grain to the capital.",
+       "zh": "故宫博物院的条目称它为“漕船”，也就是往京城运粮的船。",
+       "sources": [
+        {
+         "id": "dpm-record"
+        }
+       ],
+       "checked": "2026-12-12"
+      }
+     ]
+    },
+    {
+     "tag": "the-mast",
+     "kind": "object",
+     "name": {
+      "en": "The mast",
+      "zh": "桅杆"
+     },
+     "areas": [
+      [
+       [
+        0.47782,
+        0.124
+       ],
+       [
+        0.47197,
+        0.124
+       ],
+       [
+        0.47197,
+        0.3805
+       ],
+       [
+        0.47782,
+        0.3805
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "The mast leans back toward the stern, partly lowered.",
+       "zh": "桅杆向船尾倾斜，放下了一半。",
+       "sources": [],
+       "checked": "2026-12-12"
+      }
+     ]
+    },
+    {
+     "tag": "the-bridge",
+     "kind": "object",
+     "name": {
+      "en": "The bridge",
+      "zh": "桥"
+     },
+     "areas": [
+      [
+       [
+        0.50976,
+        0.6036
+       ],
+       [
+        0.5087,
+        0.453
+       ],
+       [
+        0.50497,
+        0.308
+       ],
+       [
+        0.49885,
+        0.1909
+       ],
+       [
+        0.49193,
+        0.1318
+       ],
+       [
+        0.48448,
+        0.1385
+       ],
+       [
+        0.47729,
+        0.202
+       ],
+       [
+        0.47692,
+        0.2411
+       ],
+       [
+        0.48448,
+        0.1831
+       ],
+       [
+        0.49193,
+        0.1764
+       ],
+       [
+        0.49805,
+        0.2322
+       ],
+       [
+        0.50284,
+        0.3326
+       ],
+       [
+        0.50603,
+        0.4642
+       ],
+       [
+        0.50747,
+        0.6148
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "A single wooden arch crosses the river with no pier in the water. A railing runs along each side.",
+       "zh": "一道木拱跨过河面，水中没有桥墩，两边都有栏杆。",
+       "sources": [],
+       "checked": "2026-12-12"
+      },
+      {
+       "kind": "said",
+       "mark": "reading",
+       "en": "Valerie Hansen: the bridge is built of “cantilevered wooden beams, held together by iron bands”, with a walkway at water level beneath it.",
+       "zh": "韩森：桥身由悬挑的木梁搭成，用铁箍箍紧；桥下贴着水面还有一条走道。",
+       "sources": [
+        {
+         "id": "hansen-1996",
+         "where": "section 13"
+        }
+       ],
+       "checked": "2026-12-12"
+      },
+      {
+       "kind": "said",
+       "mark": "disagree",
+       "en": "No name is written on the bridge in the painting. The Palace Museum's record calls it Shangtu Bridge (上土桥), commonly known as the Rainbow Bridge (虹桥). Yu Hui holds that the painter left it unnamed on purpose, and that it stands for the capital's many bridges.",
+       "zh": "画中的桥上没有写桥名。故宫博物院的条目说它“概称‘虹桥’，正名‘上土桥’”。余辉则认为画家有意不写桥名，这座桥概括了京城的许多座桥。",
+       "sources": [
+        {
+         "id": "dpm-record"
+        },
+        {
+         "id": "yuhui-2012"
+        }
+       ],
+       "checked": "2026-12-12"
+      },
+      {
+       "kind": "time",
+       "mark": "documented",
+       "en": "Bridges of this kind were not unique to the capital. Other cities had them too.",
+       "zh": "这样的桥并非京城独有，别的城市也有。",
+       "sources": [
+        {
+         "id": "hansen-1996",
+         "where": "page 5"
+        }
+       ],
+       "checked": "2026-12-12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "chair-and-rider",
+   "name": {
+    "en": "A sedan chair and a rider meet, and neither gives way",
+    "zh": "轿子与骑马人相遇，互不相让"
+   },
+   "areas": [
+    [
+     [
+      0.51428,
+      0.1128
+     ],
+     [
+      0.50194,
+      0.1128
+     ],
+     [
+      0.50194,
+      0.3359
+     ],
+     [
+      0.51428,
+      0.3359
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A covered sedan chair, carried on poles, comes up onto the bridge. A man on horseback comes toward it from the other side. Between them, men fling out their arms. Nothing in the picture says who either traveller is.",
+     "zh": "一顶带篷的轿子被人抬着上桥，对面来了一个骑马的人。两边之间，有人张开了手臂。画面上没有交代这两位是谁。",
+     "sources": [],
+     "checked": "2026-12-12"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: “another potential collision is about to occur where a man on horseback refuses to give way to a sedan-chair accompanied by several adamant servants.”",
+     "zh": "韩森：桥顶上又一场冲撞眼看要发生，骑马的人不肯给轿子让路，轿子身边的几个仆从也毫不退让。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 14"
+      }
+     ],
+     "checked": "2026-12-12"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui takes the man in the chair for a civil official and the rider for a military officer, each side standing on its rank.",
+     "zh": "余辉：“坐轿的文官与骑马的武官互不相让，轿夫与马弁各仗其势，争吵不休。”",
+     "sources": [
+      {
+       "id": "yuhui-2014"
+      }
+     ],
+     "checked": "2026-12-12",
+     "quote": {
+      "zh": "坐轿的文官与骑马的武官互不相让，轿夫与马弁各仗其势，争吵不休。",
+      "translated_by": "Claude, not checked"
+     }
+    }
+   ],
+   "parts": [
+    {
+     "tag": "sedan-chair",
+     "kind": "object",
+     "name": {
+      "en": "The sedan chair",
+      "zh": "轿子"
+     },
+     "areas": [
+      [
+       [
+        0.51396,
+        0.2255
+       ],
+       [
+        0.5113,
+        0.2255
+       ],
+       [
+        0.5113,
+        0.3303
+       ],
+       [
+        0.51396,
+        0.3303
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "A closed chair with lattice sides, slung on carrying poles.",
+       "zh": "一顶四面围着格子的轿子，架在轿杆上。",
+       "sources": [],
+       "checked": "2026-12-12"
+      }
+     ]
+    },
+    {
+     "tag": "bearers",
+     "kind": "people",
+     "name": {
+      "en": "The bearers and attendants",
+      "zh": "轿夫和随从"
+     },
+     "areas": [
+      [
+       [
+        0.51482,
+        0.1965
+       ],
+       [
+        0.50949,
+        0.1965
+       ],
+       [
+        0.50949,
+        0.3415
+       ],
+       [
+        0.51482,
+        0.3415
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "Men carry the chair's poles. Another walks ahead of it with an arm thrust out.",
+       "zh": "有人抬着轿杆，另有一人走在轿前，伸出一只手臂。",
+       "sources": [],
+       "checked": "2026-12-12"
+      }
+     ]
+    },
+    {
+     "tag": "rider",
+     "kind": "people",
+     "name": {
+      "en": "The rider",
+      "zh": "骑马的人"
+     },
+     "areas": [
+      [
+       [
+        0.5063,
+        0.1128
+       ],
+       [
+        0.50194,
+        0.1128
+       ],
+       [
+        0.50194,
+        0.1764
+       ],
+       [
+        0.5063,
+        0.1764
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "A man in a hat sits a pale horse, facing the chair.",
+       "zh": "一个戴帽子的人骑着一匹浅色的马，正对着轿子。",
+       "sources": [],
+       "checked": "2026-12-12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "food-stalls",
+   "name": {
+    "en": "Selling food on the bridge",
+    "zh": "桥上的食摊"
+   },
+   "areas": [
+    [
+     [
+      0.5252,
+      0.2355
+     ],
+     [
+      0.51455,
+      0.2355
+     ],
+     [
+      0.51455,
+      0.3415
+     ],
+     [
+      0.50843,
+      0.3415
+     ],
+     [
+      0.50843,
+      0.5869
+     ],
+     [
+      0.5252,
+      0.5869
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Stalls line the way up onto the bridge: tables under lattice awnings and wide umbrellas, with round trays set out on them. Porters with loads on shoulder poles squeeze between.",
+     "zh": "上桥的路两边摆着摊子：格子棚和大伞底下支着桌子，桌上摆着一个个圆盘。挑担的人从中间挤过去。",
+     "sources": [],
+     "checked": "2026-12-12"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: “Food stands run along the two sides of the bridge, leaving little room for traffic.”",
+     "zh": "韩森：食摊沿桥的两边一路摆开，留给行人车马的路很窄。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 14"
+      }
+     ],
+     "checked": "2026-12-12"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui reads the stalls as a fault: trading has taken over the roadway.",
+     "zh": "余辉认为这是弊病：“再看桥上，占道经营十分严重。”",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-12",
+     "quote": {
+      "zh": "再看桥上，占道经营十分严重。",
+      "translated_by": "Claude, not checked"
+     }
+    },
+    {
+     "kind": "time",
+     "mark": "documented",
+     "en": "In earlier centuries markets were kept inside city walls, in set quarters, and opened only from noon to sunset. By the twelfth century they had spread outside the walls and stayed open day and night.",
+     "zh": "早先的城市里，集市只能设在城内划定的地段，正午开市，日落收市。到了十二世纪，集市已经开到城外，昼夜不歇。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "page 2"
+      }
+     ],
+     "checked": "2026-12-12"
+    }
+   ],
+   "parts": [
+    {
+     "tag": "stall-under-awning",
+     "kind": "object",
+     "name": {
+      "en": "A stall under a lattice awning",
+      "zh": "格子棚下的摊子"
+     },
+     "areas": [
+      [
+       [
+        0.52493,
+        0.2355
+       ],
+       [
+        0.51631,
+        0.2355
+       ],
+       [
+        0.51631,
+        0.3805
+       ],
+       [
+        0.52493,
+        0.3805
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "A table stands under a flat awning of woven lattice. Round trays sit on it, and coils lie on the ground beside it.",
+       "zh": "一张桌子支在平顶的格子棚下，桌上放着圆盘，旁边地上盘着一圈一圈的东西。",
+       "sources": [],
+       "checked": "2026-12-12"
+      }
+     ]
+    },
+    {
+     "tag": "big-umbrellas",
+     "kind": "object",
+     "name": {
+      "en": "The big umbrellas",
+      "zh": "大伞"
+     },
+     "areas": [
+      [
+       [
+        0.51577,
+        0.4843
+       ],
+       [
+        0.50939,
+        0.4843
+       ],
+       [
+        0.50939,
+        0.5557
+       ],
+       [
+        0.51577,
+        0.5557
+       ]
+      ],
+      [
+       [
+        0.52493,
+        0.2545
+       ],
+       [
+        0.52067,
+        0.2545
+       ],
+       [
+        0.52067,
+        0.3136
+       ],
+       [
+        0.52493,
+        0.3136
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "Wide round umbrellas on poles shade the sellers.",
+       "zh": "撑在杆子上的大圆伞，给卖东西的人遮阳。",
+       "sources": [],
+       "checked": "2026-12-12"
+      }
+     ]
+    },
+    {
+     "tag": "porters",
+     "kind": "people",
+     "name": {
+      "en": "Porters with shoulder poles",
+      "zh": "挑担的人"
+     },
+     "areas": [
+      [
+       [
+        0.52142,
+        0.4285
+       ],
+       [
+        0.51769,
+        0.4285
+       ],
+       [
+        0.51769,
+        0.5021
+       ],
+       [
+        0.52142,
+        0.5021
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "Men carry a load at each end of a pole laid across one shoulder.",
+       "zh": "一根扁担横在肩上，两头各挑着一份东西。",
+       "sources": [],
+       "checked": "2026-12-12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "drinks-stand",
+   "name": {
+    "en": "Stopping for a drink",
+    "zh": "停下来喝一碗"
+   },
+   "areas": [
+    [
+     [
+      0.52546,
+      0.7565
+     ],
+     [
+      0.51216,
+      0.7565
+     ],
+     [
+      0.51216,
+      0.9918
+     ],
+     [
+      0.52546,
+      0.9918
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Two wide umbrellas shade a small stand at the foot of the bridge. A little sign hangs beneath one of them. Men have stopped beside it.",
+     "zh": "桥脚下，两把大伞遮着一个小摊，伞下挂着一块小牌子。有人在旁边停了下来。",
+     "sources": [],
+     "checked": "2026-12-12"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: three lightly clad workmen put down their loads and buy refreshments from a stand whose sign reads “Drinks” (飲子, yǐnzi).",
+     "zh": "韩森：三个衣着单薄的工人放下担子，在摊前买喝的；摊上的牌子写着“饮子”。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 14"
+      }
+     ],
+     "checked": "2026-12-12",
+     "to_check": "The sign is too small in this picture to read. The reading is Hansen's."
+    }
+   ],
+   "parts": [
+    {
+     "tag": "two-umbrellas",
+     "kind": "object",
+     "name": {
+      "en": "The two umbrellas",
+      "zh": "两把伞"
+     },
+     "areas": [
+      [
+       [
+        0.52264,
+        0.7565
+       ],
+       [
+        0.51216,
+        0.7565
+       ],
+       [
+        0.51216,
+        0.8569
+       ],
+       [
+        0.52264,
+        0.8569
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "Two flat round umbrellas, one a little above the other.",
+       "zh": "两把平顶的圆伞，一高一低。",
+       "sources": [],
+       "checked": "2026-12-12"
+      }
+     ]
+    },
+    {
+     "tag": "hanging-sign",
+     "kind": "words",
+     "name": {
+      "en": "The hanging sign",
+      "zh": "挂着的牌子"
+     },
+     "areas": [
+      [
+       [
+        0.52131,
+        0.8122
+       ],
+       [
+        0.5195,
+        0.8122
+       ],
+       [
+        0.5195,
+        0.8591
+       ],
+       [
+        0.52131,
+        0.8591
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "A small upright tablet hangs under the lower umbrella.",
+       "zh": "低的那把伞下，挂着一块竖着的小牌子。",
+       "sources": [],
+       "checked": "2026-12-12"
+      },
+      {
+       "kind": "said",
+       "mark": "uncertain",
+       "en": "Valerie Hansen reads it as 飲子 (yǐnzi), “Drinks”. It is too small in this picture to check.",
+       "zh": "韩森读作“饮子”。这张图片上字太小，无法核对。",
+       "sources": [
+        {
+         "id": "hansen-1996",
+         "where": "section 14"
+        }
+       ],
+       "checked": "2026-12-12"
+      }
+     ]
+    },
+    {
+     "tag": "workmen-resting",
+     "kind": "people",
+     "name": {
+      "en": "Men with their loads set down",
+      "zh": "放下担子的人"
+     },
+     "areas": [
+      [
+       [
+        0.52546,
+        0.8546
+       ],
+       [
+        0.52067,
+        0.8546
+       ],
+       [
+        0.52067,
+        0.9918
+       ],
+       [
+        0.52546,
+        0.9918
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "Men stand by the stand with baskets at their feet.",
+       "zh": "几个人站在摊边，筐子放在脚下。",
+       "sources": [],
+       "checked": "2026-12-12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "tools-for-sale",
+   "name": {
+    "en": "Tools laid out for sale",
+    "zh": "地摊上的工具"
+   },
+   "areas": [
+    [
+     [
+      0.53116,
+      0.578
+     ],
+     [
+      0.52642,
+      0.578
+     ],
+     [
+      0.52642,
+      0.6628
+     ],
+     [
+      0.53116,
+      0.6628
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Small things are laid out in neat rows on the ground beside a stall.",
+     "zh": "摊子旁边的地上，整整齐齐摆着一排排小物件。",
+     "sources": [],
+     "checked": "2026-12-12"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a vendor has set out tools, “including pincer-shaped scissors”, on a cloth spread on the ground.",
+     "zh": "韩森：摊贩在地上铺了一块布，摆出各样工具，其中有钳子形状的剪刀。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 14"
+      }
+     ],
+     "checked": "2026-12-12"
+    }
+   ],
+   "parts": [
+    {
+     "tag": "tools",
+     "kind": "object",
+     "name": {
+      "en": "The tools",
+      "zh": "工具"
+     },
+     "areas": [
+      [
+       [
+        0.53089,
+        0.5836
+       ],
+       [
+        0.52663,
+        0.5836
+       ],
+       [
+        0.52663,
+        0.6583
+       ],
+       [
+        0.53089,
+        0.6583
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "Rows of small objects of several shapes. Which tools they are cannot be told at this sharpness.",
+       "zh": "几排大小形状不一的小物件。这张图片的清晰度还不足以分辨是哪些工具。",
+       "sources": [],
+       "checked": "2026-12-12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "wheelbarrow",
+   "name": {
+    "en": "A loaded wheelbarrow, pushed and pulled",
+    "zh": "前拉后推的独轮车"
+   },
+   "areas": [
+    [
+     [
+      0.53568,
+      0.6717
+     ],
+     [
+      0.52557,
+      0.6717
+     ],
+     [
+      0.52557,
+      0.8993
+     ],
+     [
+      0.53568,
+      0.8993
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A barrow with one large wheel is piled high with goods. One man pushes at its handles. Another pulls from the front on a rope, and a donkey pulls ahead of him.",
+     "zh": "一辆独轮车堆得高高的。一人在后面扶着车把推，一人在前面拽着绳子拉，再往前还有一头驴在拉。",
+     "sources": [],
+     "checked": "2026-12-12"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: “a man pushing a center-wheeled wheelbarrow is aided by a donkey and a man in front.”",
+     "zh": "韩森：一人推着独轮车，前面有一头驴和一个人帮着拉。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 14"
+      }
+     ],
+     "checked": "2026-12-12"
+    }
+   ],
+   "parts": [
+    {
+     "tag": "barrow",
+     "kind": "object",
+     "name": {
+      "en": "The wheelbarrow",
+      "zh": "独轮车"
+     },
+     "areas": [
+      [
+       [
+        0.53036,
+        0.6762
+       ],
+       [
+        0.52493,
+        0.6762
+       ],
+       [
+        0.52493,
+        0.8279
+       ],
+       [
+        0.53036,
+        0.8279
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "One wheel in the middle, with the load built up on both sides of it.",
+       "zh": "车轮在正中，货物堆在轮子两边。",
+       "sources": [],
+       "checked": "2026-12-12"
+      }
+     ]
+    },
+    {
+     "tag": "man-pushing",
+     "kind": "people",
+     "name": {
+      "en": "The man pushing",
+      "zh": "推车的人"
+     },
+     "areas": [
+      [
+       [
+        0.52748,
+        0.6717
+       ],
+       [
+        0.52461,
+        0.6717
+       ],
+       [
+        0.52461,
+        0.7342
+       ],
+       [
+        0.52748,
+        0.7342
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "He leans in behind the load, hands on the handles.",
+       "zh": "他在车后俯着身子，双手扶着车把。",
+       "sources": [],
+       "checked": "2026-12-12"
+      }
+     ]
+    },
+    {
+     "tag": "man-pulling",
+     "kind": "people",
+     "name": {
+      "en": "The man pulling",
+      "zh": "拉车的人"
+     },
+     "areas": [
+      [
+       [
+        0.53238,
+        0.7319
+       ],
+       [
+        0.52876,
+        0.7319
+       ],
+       [
+        0.52876,
+        0.8301
+       ],
+       [
+        0.53238,
+        0.8301
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "He walks bent forward in front of the wheel, hauling on a rope.",
+       "zh": "他走在车轮前面，弓着身子拽绳子。",
+       "sources": [],
+       "checked": "2026-12-12"
+      }
+     ]
+    },
+    {
+     "tag": "donkey",
+     "kind": "animal",
+     "name": {
+      "en": "The donkey",
+      "zh": "驴"
+     },
+     "areas": [
+      [
+       [
+        0.53568,
+        0.8279
+       ],
+       [
+        0.53121,
+        0.8279
+       ],
+       [
+        0.53121,
+        0.897
+       ],
+       [
+        0.53568,
+        0.897
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "A dark donkey pulls on ropes at the very front.",
+       "zh": "最前面是一头深色的驴，拉着绳子。",
+       "sources": [],
+       "checked": "2026-12-12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "peddler",
+   "name": {
+    "en": "A peddler shows his wares to a woman and a child",
+    "zh": "货郎向妇人和孩子兜售"
+   },
+   "areas": [
+    [
+     [
+      0.54665,
+      0.8524
+     ],
+     [
+      0.53792,
+      0.8524
+     ],
+     [
+      0.53792,
+      0.9918
+     ],
+     [
+      0.54665,
+      0.9918
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough",
+   "disagree": {
+    "en": "The two counts of people and of women in the scroll do not agree.",
+    "zh": "画中有多少人、多少妇女，两家数出来的并不一样。"
+   },
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A man in a wide hat holds up a rack hung with strips. A figure in a long robe and a small child stand looking at it.",
+     "zh": "一个戴宽檐帽的人举着一副挂满长条的架子。一个穿长袍的人带着一个小孩，站在跟前看。",
+     "sources": [],
+     "checked": "2026-12-12"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: “a woman and small child examine banners from a peddler.”",
+     "zh": "韩森：一位妇人和一个小孩在看货郎手里的幡子。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 15"
+      }
+     ],
+     "checked": "2026-12-12"
+    },
+    {
+     "kind": "said",
+     "mark": "disagree",
+     "en": "Women are rare in the scroll. Hansen counts “twenty or so” among five hundred people. Yu Hui counts more than eight hundred people, and only a dozen or so women.",
+     "zh": "画中妇女很少。韩森说五百人里只有二十来个；余辉说：“张择端画了八百多人，但只画了十几个妇女。”",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "page 4"
+      },
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-12"
+    },
+    {
+     "kind": "time",
+     "mark": "uncertain",
+     "en": "Women, especially those of high birth, may have stayed indoors much of the time.",
+     "zh": "妇女，尤其是出身高的，平日可能多半待在家里。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "page 4"
+      }
+     ],
+     "checked": "2026-12-12"
+    }
+   ],
+   "parts": [
+    {
+     "tag": "the-peddler",
+     "kind": "people",
+     "name": {
+      "en": "The peddler",
+      "zh": "货郎"
+     },
+     "areas": [
+      [
+       [
+        0.54164,
+        0.8546
+       ],
+       [
+        0.53813,
+        0.8546
+       ],
+       [
+        0.53813,
+        0.9773
+       ],
+       [
+        0.54164,
+        0.9773
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "He wears a wide-brimmed hat and carries a container at his side.",
+       "zh": "他戴着宽檐帽，身边挎着一个容器。",
+       "sources": [],
+       "checked": "2026-12-12"
+      }
+     ]
+    },
+    {
+     "tag": "his-rack",
+     "kind": "object",
+     "name": {
+      "en": "His rack",
+      "zh": "他的货架"
+     },
+     "areas": [
+      [
+       [
+        0.54345,
+        0.8792
+       ],
+       [
+        0.54058,
+        0.8792
+       ],
+       [
+        0.54058,
+        0.9305
+       ],
+       [
+        0.54345,
+        0.9305
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "A bar hung with a row of narrow strips.",
+       "zh": "一根横杆，上面挂着一排细长的条子。",
+       "sources": [],
+       "checked": "2026-12-12"
+      },
+      {
+       "kind": "said",
+       "mark": "reading",
+       "en": "Valerie Hansen calls them banners.",
+       "zh": "韩森称之为幡子。",
+       "sources": [
+        {
+         "id": "hansen-1996",
+         "where": "section 15"
+        }
+       ],
+       "checked": "2026-12-12"
+      }
+     ]
+    },
+    {
+     "tag": "woman-and-child",
+     "kind": "people",
+     "name": {
+      "en": "A woman and a child",
+      "zh": "妇人和孩子"
+     },
+     "areas": [
+      [
+       [
+        0.54654,
+        0.8881
+       ],
+       [
+        0.54313,
+        0.8881
+       ],
+       [
+        0.54313,
+        0.9885
+       ],
+       [
+        0.54654,
+        0.9885
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "A figure in a long robe, with a small child close beside.",
+       "zh": "一个穿长袍的人，身边紧跟着一个小孩。",
+       "sources": [],
+       "checked": "2026-12-12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tag": "wineshop",
+   "name": {
+    "en": "At the wineshop: a horse waits, and food goes out",
+    "zh": "脚店门前：马在等，饭菜往外送"
+   },
+   "areas": [
+    [
+     [
+      0.56538,
+      0.2746
+     ],
+     [
+      0.5509,
+      0.2746
+     ],
+     [
+      0.5509,
+      0.4977
+     ],
+     [
+      0.54409,
+      0.4977
+     ],
+     [
+      0.54409,
+      0.6315
+     ],
+     [
+      0.54611,
+      0.6315
+     ],
+     [
+      0.54611,
+      0.9918
+     ],
+     [
+      0.56123,
+      0.9918
+     ],
+     [
+      0.56123,
+      0.7877
+     ],
+     [
+      0.56538,
+      0.7877
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A tall frame of lashed poles rises over the door of a large building. A box sign by the door reads 脚店 in big characters, with 十千 beside them. A saddled horse stands tied near the sign, with no rider. A man walks past with something in both hands. A striped flag hangs from a pole.",
+     "zh": "一座大房子的门上，高高扎着一副木杆搭成的架子。门边的方形招牌上写着大字“脚店”，旁边还有“十千”二字。一匹备着鞍的马拴在招牌旁，不见骑马的人。一个人双手端着东西走过。一面条纹旗挂在杆子上。",
+     "sources": [],
+     "checked": "2026-12-12"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: the horse's master has gone into the inn. A man “brings two bowls and chopsticks to someone who has ordered take-out food.”",
+     "zh": "韩森：马的主人进了店。一个人端着两只碗和筷子，送给叫了外卖的人。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 15"
+      }
+     ],
+     "checked": "2026-12-12"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "The Palace Museum's record: large shops tie up a decorated gateway of poles at their doors (彩楼欢门, cǎilóu huānmén).",
+     "zh": "故宫博物院的条目：“大店门首还扎结着彩楼欢门。”",
+     "sources": [
+      {
+       "id": "dpm-record"
+      }
+     ],
+     "checked": "2026-12-12",
+     "quote": {
+      "zh": "大店门首还扎结着彩楼欢门，小店铺只是一个敞棚。",
+      "translated_by": "Claude, not checked"
+     }
+    },
+    {
+     "kind": "time",
+     "mark": "documented",
+     "en": "Wineshops were of two kinds. The main shops (正店, zhèngdiàn) were licensed to brew, and the capital had seventy-two of them. Branch shops (脚店, jiǎodiàn) like this one ranked below them and bought their wine from them.",
+     "zh": "酒店分两种。正店可以自己酿酒，京城共有七十二家；脚店比正店低一档，酒从正店买来。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "page 5"
+      },
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-12"
+    }
+   ],
+   "parts": [
+    {
+     "tag": "tall-frame",
+     "kind": "object",
+     "name": {
+      "en": "The tall frame over the door",
+      "zh": "门前的彩楼"
+     },
+     "areas": [
+      [
+       [
+        0.56538,
+        0.2746
+       ],
+       [
+        0.5509,
+        0.2746
+       ],
+       [
+        0.5509,
+        0.7877
+       ],
+       [
+        0.56538,
+        0.7877
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "Poles lashed into a tower several storeys high, standing in front of the building.",
+       "zh": "用木杆绑扎起来的架子，有好几层楼高，立在房子前面。",
+       "sources": [],
+       "checked": "2026-12-12"
+      },
+      {
+       "kind": "said",
+       "mark": "reading",
+       "en": "Valerie Hansen calls it “a towering lattice structure built above its gate”.",
+       "zh": "韩森称它是搭在门上的高大格架。",
+       "sources": [
+        {
+         "id": "hansen-1996",
+         "where": "section 15"
+        }
+       ],
+       "checked": "2026-12-12"
+      }
+     ]
+    },
+    {
+     "tag": "shop-sign",
+     "kind": "words",
+     "name": {
+      "en": "The sign",
+      "zh": "招牌"
+     },
+     "areas": [
+      [
+       [
+        0.56048,
+        0.8725
+       ],
+       [
+        0.55782,
+        0.8725
+       ],
+       [
+        0.55782,
+        0.9573
+       ],
+       [
+        0.56048,
+        0.9573
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "The large characters read 脚店 (jiǎodiàn). Smaller ones beside them read 十千 (shíqiān).",
+       "zh": "大字是“脚店”，旁边的小字是“十千”。",
+       "sources": [],
+       "checked": "2026-12-12"
+      },
+      {
+       "kind": "said",
+       "mark": "reading",
+       "en": "Valerie Hansen translates the sign as “Branch Wineshop”. Yu Hui gives the shop's name as 十千脚店.",
+       "zh": "韩森把招牌译作“分号酒店”。余辉称这家店为“十千脚店”。",
+       "sources": [
+        {
+         "id": "hansen-1996",
+         "where": "section 15"
+        },
+        {
+         "id": "yuhui-2012"
+        }
+       ],
+       "checked": "2026-12-12"
+      },
+      {
+       "kind": "said",
+       "mark": "reading",
+       "en": "Yu Hui reads the sign as a box covered in white paper with a candle inside at night: “the earliest lightbox advertisement”.",
+       "zh": "余辉：“瞧门口的方柱标牌，外面蒙上白纸，写上店名，晚上在箱内点上蜡烛，这应该是最早的灯箱广告了。”",
+       "sources": [
+        {
+         "id": "yuhui-2012"
+        }
+       ],
+       "checked": "2026-12-12",
+       "quote": {
+        "zh": "瞧门口的方柱标牌，外面蒙上白纸，写上店名，晚上在箱内点上蜡烛，这应该是最早的灯箱广告了。",
+        "translated_by": "Claude, not checked"
+       }
+      }
+     ]
+    },
+    {
+     "tag": "waiting-horse",
+     "kind": "animal",
+     "name": {
+      "en": "The waiting horse",
+      "zh": "等候的马"
+     },
+     "areas": [
+      [
+       [
+        0.55548,
+        0.8903
+       ],
+       [
+        0.55016,
+        0.8903
+       ],
+       [
+        0.55016,
+        0.9918
+       ],
+       [
+        0.55548,
+        0.9918
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "A pale horse with a saddle cloth, tied near the sign. Nobody is on it.",
+       "zh": "一匹浅色的马，背上搭着鞍垫，拴在招牌旁，没有人骑。",
+       "sources": [],
+       "checked": "2026-12-12"
+      }
+     ]
+    },
+    {
+     "tag": "man-with-bowls",
+     "kind": "people",
+     "name": {
+      "en": "A man carrying bowls",
+      "zh": "端碗的人"
+     },
+     "areas": [
+      [
+       [
+        0.54984,
+        0.8769
+       ],
+       [
+        0.54654,
+        0.8769
+       ],
+       [
+        0.54654,
+        0.9751
+       ],
+       [
+        0.54984,
+        0.9751
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "He walks away from the door with something held in both hands.",
+       "zh": "他从门口走出来，双手端着东西。",
+       "sources": [],
+       "checked": "2026-12-12"
+      },
+      {
+       "kind": "said",
+       "mark": "reading",
+       "en": "Valerie Hansen sees two bowls and chopsticks, a meal carried out to a customer.",
+       "zh": "韩森看出是两只碗和筷子，是送给客人的饭菜。",
+       "sources": [
+        {
+         "id": "hansen-1996",
+         "where": "section 15"
+        }
+       ],
+       "checked": "2026-12-12"
+      }
+     ]
+    },
+    {
+     "tag": "wine-flag",
+     "kind": "object",
+     "name": {
+      "en": "The flag",
+      "zh": "酒旗"
+     },
+     "areas": [
+      [
+       [
+        0.54856,
+        0.5044
+       ],
+       [
+        0.5443,
+        0.5044
+       ],
+       [
+        0.5443,
+        0.6293
+       ],
+       [
+        0.54856,
+        0.6293
+       ]
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "notes": [
+      {
+       "kind": "seen",
+       "mark": "seen",
+       "en": "A flag of three hanging strips, dark and light.",
+       "zh": "一面由三条垂下的长幅组成的旗，深浅相间。",
+       "sources": [],
+       "checked": "2026-12-12"
+      },
+      {
+       "kind": "said",
+       "mark": "uncertain",
+       "en": "Valerie Hansen: such a flag marks a tavern, and the middle strip reads “New wine” (新酒, xīnjiǔ). The writing is too small in this picture to check.",
+       "zh": "韩森：这种三条幅的旗是酒家的标志，中间一条写着“新酒”。这张图片上字太小，无法核对。",
+       "sources": [
+        {
+         "id": "hansen-1996",
+         "where": "section 15"
+        }
+       ],
+       "checked": "2026-12-12"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -16,6 +16,7 @@ im = Image.open(src).convert('RGB').crop(box)
 if im.width != WIDTH: im = im.resize((WIDTH, round(WIDTH * im.height / im.width)), Image.LANCZOS)
 W, H = im.size; rgb = np.asarray(im).astype(np.float32) / 255
 lum = lambda a: a[..., 0] * 0.299 + a[..., 1] * 0.587 + a[..., 2] * 0.114
+G = max(1, round(W / 2000))                                 # how many dots here make one dot of a picture 2000 wide: small radii grow with it
 Y = lum(rgb)
 
 def box_blur(a, r):
@@ -56,18 +57,18 @@ t0 = 2.0 * sigma
 a_total = np.clip((d - t0) / np.maximum(Ys - Yk - t0, 1e-3), 0, 1)                           # all darkening, as a share of full ink
 r = max(3, W // 500)
 closed = lambda a: run_min(run_min(run_max(run_max(a, r, 0), r, 1), r, 0), r, 1)                  # the tone just round each spot, with thin lines closed over
-Yloc = np.minimum(box_blur(closed(Y), 1), Ys)
+Yloc = np.minimum(box_blur(closed(Y), G), Ys)
 a_line = np.clip((Yloc - Y - t0) / np.maximum(Yloc - Yk - t0, 1e-3), 0, 1)                   # darkening by thin lines only
 # faint lines, such as ripples on the water: a line carries on along its length and the silk's grain does not,
 # so the darkness is averaged along short strokes in twelve directions and the strongest direction is kept
-D = box_blur(d, 1); L = max(7, W // 180); P = L + 2; Dp = np.pad(D, P, mode='reflect'); along = np.full(D.shape, -1.0, np.float32); across = np.zeros(D.shape, np.float32)
+D = box_blur(d, G); L = max(7, W // 180); P = L + 3 * G + 2; Dp = np.pad(D, P, mode='reflect'); along = np.full(D.shape, -1.0, np.float32); across = np.zeros(D.shape, np.float32)
 def stroke(ang, off):
     acc = np.zeros(D.shape, np.float32); ca, sa = np.cos(ang), np.sin(ang)
     for k in range(-L, L + 1):
         dy, dx = int(round(k * sa - off * ca)), int(round(k * ca + off * sa)); acc += Dp[P + dy:P + dy + H, P + dx:P + dx + W]
     return acc / (2 * L + 1)
 for i in range(12):
-    ang = np.pi * i / 12; mid = stroke(ang, 0); side = (stroke(ang, 3) + stroke(ang, -3)) / 2      # a line is darker than the strips on either side of it
+    ang = np.pi * i / 12; mid = stroke(ang, 0); side = (stroke(ang, 3 * G) + stroke(ang, -3 * G)) / 2      # a line is darker than the strips on either side of it
     better = (mid - side) > along; along = np.where(better, mid - side, along)
 quiet = along[a_total == 0]; t1 = float(np.median(quiet) + 4.0 * 1.4826 * np.median(np.abs(quiet - np.median(quiet))))
 if os.environ.get('LAYERS_DEBUG'): Image.fromarray((np.clip(along / t1 / 3, 0, 1) * 255).astype(np.uint8)).save(os.path.join(out, 'debug-along.png')); print('faint-line gate t1 = %.2f in 255; share of bare silk over the gate %.1f%%' % (t1 * 255, 100 * (quiet > t1).mean()))
@@ -77,7 +78,7 @@ a_total = np.clip(np.maximum(a_total, a_faint), 0, 1); a_line = np.clip(np.maxim
 
 # ---- the colour: what is left when silk-with-ink is taken away
 pred = silk * (1 - a_total[..., None]) + ink_colour * a_total[..., None]
-res = box_blur(rgb - pred, 2)
+res = box_blur(rgb - pred, 2 * G)
 rg = res[..., 0] - res[..., 1]; by = res[..., 2] - (res[..., 0] + res[..., 1]) / 2
 bins = np.clip((a_total * 20).astype(int), 0, 19)                                            # plain ink bends the tone a little as it darkens: measure that bend and take it away
 for ch in (rg, by):
@@ -87,10 +88,10 @@ bare = a_total == 0
 mad = lambda v: float(1.4826 * np.median(np.abs(v - np.median(v))))
 s_rg, s_by = mad(rg[bare]), mad(by[bare])
 hue = np.hypot(rg / s_rg, by / s_by)
-light = box_blur(-(d - mode), 2); s_light = mad(light[bare])
+light = box_blur(-d, 2 * G); s_light = mad(light[bare])
 m = np.maximum(np.clip((hue - 4.0) / 4.0, 0, 1), np.clip((light / s_light - 4.0) / 4.0, 0, 1))  # a clear hue shift, or clearly paler than bare silk
 m = m * np.clip((0.92 - a_total) / 0.15, 0, 1)                                                # no colour can be read through solid ink
-m = np.clip(box_blur(m, 1) * 1.15, 0, 1)
+m = np.clip(box_blur(m, G) * 1.15, 0, 1)
 
 # ---- three sheets
 a_ink = a_total * (1 - m) + a_line * m                                                         # under colour only the lines count as ink: the rest of the darkness is the pigment's

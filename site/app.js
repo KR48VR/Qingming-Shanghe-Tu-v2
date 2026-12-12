@@ -1,0 +1,237 @@
+/* River Atlas: one scene. The painting comes first. Nothing is marked on it until a visitor taps.
+   Look, tap, reveal, go deeper: an activity lights up and the rest steps back; "What is known" opens its notes;
+   "Look closer" opens the people and objects it is made of. Everything shown comes from the lists in data.js. */
+(function () {
+  'use strict';
+  var A = window.RIVER_ATLAS, scene = A.scene, acts = scene.activities, T = A.tiles;
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), sheet = $('sheet'), tilesEl = $('tiles'), veil = $('veil'), panel = $('panel');
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- the words of the page, in two languages
+  var W = {
+    invite: { en: 'Tap anything that catches your eye.', zh: '看到什么，就点哪里。' },
+    miss: { en: 'Nothing is written about that spot yet.', zh: '这个地方还没有写下什么。' },
+    tour: { en: function (n) { return 'Or walk through it: ' + n + ' stops'; }, zh: function (n) { return '或者，一处一处走过去：共' + n + '处'; } },
+    stop: { en: function (i, n) { return i + ' of ' + n; }, zh: function (i, n) { return '第' + i + '处，共' + n + '处'; } },
+    known: { en: 'What is known', zh: '已知的' }, closer: { en: 'Look closer', zh: '再看细些' },
+    prev: { en: 'Previous', zh: '上一处' }, next: { en: 'Next', zh: '下一处' }, back: { en: 'Back to the painting', zh: '回到画面' },
+    seen: { en: 'Seen in the picture', zh: '画中所见' }, said: { en: 'Said about this painting', zh: '关于此画的说法' }, time: { en: 'Known about the time', zh: '当时的情形' },
+    reading: { en: 'a reading', zh: '一种解读' }, disagree: { en: 'The sources disagree', zh: '说法不一' }, uncertain: { en: 'uncertain', zh: '未定' },
+    gap: { en: 'Nothing here yet. Still to be researched.', zh: '暂时空缺，有待查考。' },
+    people: { en: 'People', zh: '人物' }, object: { en: 'Objects', zh: '器物' }, animal: { en: 'Animals', zh: '动物' }, words: { en: 'Words on the scroll', zh: '画上的字' },
+    quote: { en: 'In the source’s own words', zh: '' }, byclaude: { en: 'The English above is Claude’s wording of it, and has not been checked.', zh: '' },
+    painting: { en: 'The painting', zh: '原画' }, ink: { en: 'Ink', zh: '墨' }, colour: { en: 'Colour', zh: '色' }, silk: { en: 'Silk', zh: '绢' },
+    layers: { en: 'Layers', zh: '图层' }, zoom: { en: 'Size', zh: '大小' }, zin: { en: 'Closer', zh: '放大' }, zout: { en: 'Wider', zh: '缩小' },
+    stage: { en: 'The bridge, one scene of the painting. It opens at its right-hand end. Scroll sideways to travel left.', zh: '画中的一段：桥。画面从右端开始，向左展开。' },
+    title: { en: 'River Atlas · the bridge', zh: 'River Atlas · 清明上河图 · 桥' },
+    other: { en: '中文', zh: 'English' },
+    sources: { en: 'Sources', zh: '资料来源' }, checked: { en: 'checked', zh: '核对于' },
+    credit: {
+      en: '<p><strong>The painting.</strong> Zhang Zeduan (<span lang="zh-Hans">张择端</span>), Along the River During the Qingming Festival (<span lang="zh-Hans">清明上河图</span>), Northern Song dynasty. The Palace Museum, Beijing.</p>' +
+        '<p><strong>The picture.</strong> Wikimedia Commons, “Alongtheriver QingMing.jpg”. Who took the photograph is not recorded there. It is marked public domain there.</p>' +
+        '<p><strong>A first version of one scene.</strong> The lit areas are rough and were placed by hand. The ink, colour and silk layers are worked out from the picture by a step, at half its sharpness. The silk layer is an estimate, carried across from the bare places. The Chinese text has not yet been checked by a Chinese reader.</p>',
+      zh: '<p><strong>原画。</strong>张择端《清明上河图》，北宋，故宫博物院藏。</p>' +
+        '<p><strong>图片。</strong>维基共享资源，“Alongtheriver QingMing.jpg”。该处未记载拍摄者，标注为公有领域。</p>' +
+        '<p><strong>这是一个场景的初版。</strong>点亮的区域是手工粗略划定的。墨、色、绢三层由程序从图片推算而来，清晰度为原图的一半；绢层是根据画面空白处推算出的估计。中文尚未经中文读者校对。</p>'
+    }
+  };
+  var lang = 'en';
+  try { lang = window.localStorage.getItem('river-atlas-lang') || lang; } catch (e) { /* storage may be closed off */ }
+  if (lang !== 'zh') lang = 'en';
+  var t = function (k) { return W[k][lang]; };
+  var tx = function (o) { return o[lang] || o.en; };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var SRC = {}; A.sources.forEach(function (s) { SRC[s.id] = s; });
+
+  // ---------- where things are. Lists hold [along, down] shares of the painting; the page needs shares of this scene's picture.
+  var a0 = scene.along[0], a1 = scene.along[1], d0 = scene.down[0], d1 = scene.down[1];
+  var toScene = function (areas) { return areas.map(function (poly) { return poly.map(function (p) { return [(a1 - p[0]) / (a1 - a0), (p[1] - d0) / (d1 - d0)]; }); }); };
+  var areaOf = function (polys) { var s = 0; polys.forEach(function (p) { var a = 0; for (var i = 0; i < p.length; i++) { var q = p[(i + 1) % p.length]; a += p[i][0] * q[1] - q[0] * p[i][1]; } s += Math.abs(a) / 2; }); return s; };
+  var inside = function (polys, x, y) {
+    return polys.some(function (p) { var hit = false; for (var i = 0, j = p.length - 1; i < p.length; j = i++) { if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) hit = !hit; } return hit; });
+  };
+  var boxOf = function (polys) { var b = [1, 1, 0, 0]; polys.forEach(function (p) { p.forEach(function (q) { b[0] = Math.min(b[0], q[0]); b[1] = Math.min(b[1], q[1]); b[2] = Math.max(b[2], q[0]); b[3] = Math.max(b[3], q[1]); }); }); return b; };
+  acts.forEach(function (a, i) { a.i = i; a.f = toScene(a.areas); a.size = areaOf(a.f); a.parts.forEach(function (p) { p.f = toScene(p.areas); p.size = areaOf(p.f); }); });
+  var bySize = function (x, y) { return x.size - y.size; };
+
+  // ---------- what the visitor has chosen
+  var S = { act: null, part: null, known: false, closer: false, layer: 'painting', zoom: 1, miss: false };
+
+  // ---------- the painting: tiles at several sizes, only the ones in view are fetched
+  var ASPECT = T.full[0] / T.full[1], shown = '', watcher = null;
+  var zooms = function () { var max = Math.max(1, T.full[1] / stage.clientHeight), z = [1, 1.6, 2.5, 4, 6.3].filter(function (v) { return v < max * 0.97; }); if (max > 1.02) z.push(max); return z; };
+  function pickLevel() {
+    var need = sheet.offsetHeight * Math.min(window.devicePixelRatio || 1, 2), lv = T.levels[S.layer];
+    var keys = Object.keys(lv).map(Number).sort(function (a, b) { return a - b; }), pick = keys[0];
+    keys.forEach(function (k) { if (lv[k][1] >= need * 0.85) pick = k; });     // a picture a little smaller than the screen needs is near enough, and far lighter to fetch
+    return { level: pick, w: lv[pick][0], h: lv[pick][1], smallest: keys[keys.length - 1] };
+  }
+  function drawTiles() {
+    var p = pickLevel(), key = S.layer + '/' + p.level;
+    if (key === shown) return;
+    shown = key;
+    if (watcher) watcher.disconnect();
+    tilesEl.textContent = '';
+    tilesEl.style.backgroundImage = 'url(tiles/' + S.layer + '/' + p.smallest + '/0_0.jpg)';
+    watcher = 'IntersectionObserver' in window ? new IntersectionObserver(function (seen) { seen.forEach(function (e) { if (e.isIntersecting) { e.target.src = e.target.getAttribute('data-src'); watcher.unobserve(e.target); } }); }, { root: stage, rootMargin: '500px' }) : null;
+    for (var ty = 0; ty * T.size < p.h; ty++) for (var tcol = 0; tcol * T.size < p.w; tcol++) {
+      var im = document.createElement('img'), tw = Math.min(T.size, p.w - tcol * T.size), th = Math.min(T.size, p.h - ty * T.size);
+      im.alt = ''; im.decoding = 'async'; im.draggable = false;
+      im.style.cssText = 'left:' + (tcol * T.size / p.w * 100) + '%;top:' + (ty * T.size / p.h * 100) + '%;width:' + (tw / p.w * 100 + 0.02) + '%;height:' + (th / p.h * 100 + 0.02) + '%';
+      im.setAttribute('data-src', 'tiles/' + key + '/' + tcol + '_' + ty + '.jpg');
+      tilesEl.appendChild(im);
+      if (watcher) watcher.observe(im); else im.src = im.getAttribute('data-src');
+    }
+  }
+  function resize(centre) {
+    var oldW = sheet.offsetWidth || 1, oldH = sheet.offsetHeight || 1;
+    var c = centre || [(stage.scrollLeft + stage.clientWidth / 2) / oldW, (stage.scrollTop + stage.clientHeight / 2) / oldH];
+    var h = Math.round(stage.clientHeight * S.zoom), w = Math.round(h * ASPECT);
+    sheet.style.width = w + 'px'; sheet.style.height = h + 'px';
+    stage.scrollLeft = c[0] * w - stage.clientWidth / 2; stage.scrollTop = c[1] * h - stage.clientHeight / 2;
+    drawTiles();
+    var z = zooms(); $('zin').disabled = S.zoom >= z[z.length - 1] - 0.001; $('zout').disabled = S.zoom <= 1.001;
+  }
+  function step(dir, centre) {
+    var z = zooms(), i = 0; z.forEach(function (v, n) { if (v <= S.zoom + 0.001) i = n; });
+    i = Math.max(0, Math.min(z.length - 1, i + dir)); if (z[i] === S.zoom) return;
+    S.zoom = z[i]; resize(centre);
+  }
+  function travelTo(polys) {
+    var b = boxOf(polys), x = (b[0] + b[2]) / 2 * sheet.offsetWidth - stage.clientWidth / 2, y = (b[1] + b[3]) / 2 * sheet.offsetHeight - stage.clientHeight / 2;
+    if (stage.scrollTo && !calm) stage.scrollTo({ left: x, top: y, behavior: 'smooth' }); else { stage.scrollLeft = x; stage.scrollTop = y; }
+  }
+
+  // ---------- lighting: one thing is left as painted and the rest steps back under a pale veil with a soft edge
+  var VW = veil.width, VH = veil.height, vctx = veil.getContext('2d'), mask = document.createElement('canvas'); mask.width = VW; mask.height = VH;
+  var mctx = mask.getContext('2d', { willReadFrequently: true });
+  function soften(a, r) {                              // a soft edge: average each spot with its neighbours, across and then down
+    var out = new Float32Array(a.length), x, y, s, k, n = 2 * r + 1;
+    for (y = 0; y < VH; y++) { s = 0; for (k = -r; k <= r; k++) s += a[y * VW + Math.min(VW - 1, Math.max(0, k))]; for (x = 0; x < VW; x++) { out[y * VW + x] = s / n; s += a[y * VW + Math.min(VW - 1, x + r + 1)] - a[y * VW + Math.max(0, x - r)]; } }
+    var res = new Float32Array(a.length);
+    for (x = 0; x < VW; x++) { s = 0; for (k = -r; k <= r; k++) s += out[Math.min(VH - 1, Math.max(0, k)) * VW + x]; for (y = 0; y < VH; y++) { res[y * VW + x] = s / n; s += out[Math.min(VH - 1, y + r + 1) * VW + x] - out[Math.max(0, y - r) * VW + x]; } }
+    return res;
+  }
+  function light(polys) {
+    if (!polys) { veil.classList.remove('on'); return; }
+    mctx.fillStyle = '#000'; mctx.fillRect(0, 0, VW, VH); mctx.fillStyle = '#fff';
+    polys.forEach(function (p) { mctx.beginPath(); p.forEach(function (q, i) { if (i) mctx.lineTo(q[0] * VW, q[1] * VH); else mctx.moveTo(q[0] * VW, q[1] * VH); }); mctx.closePath(); mctx.fill(); });
+    var d = mctx.getImageData(0, 0, VW, VH).data, a = new Float32Array(VW * VH), i;
+    for (i = 0; i < a.length; i++) a[i] = d[i * 4] / 255;
+    a = soften(soften(a, 3), 3);
+    var rgb = getComputedStyle(document.documentElement).getPropertyValue('--veil').split(',').map(Number), out = vctx.createImageData(VW, VH);
+    for (i = 0; i < a.length; i++) { out.data[i * 4] = rgb[0]; out.data[i * 4 + 1] = rgb[1]; out.data[i * 4 + 2] = rgb[2]; out.data[i * 4 + 3] = Math.round((1 - a[i]) * 0.76 * 255); }
+    vctx.putImageData(out, 0, 0); veil.classList.add('on');
+  }
+  function relight() {
+    if (!S.act) light(null);
+    else if (S.part) light(S.part.f);
+    else if (S.closer) light([].concat.apply([], S.act.parts.map(function (p) { return p.f; })));
+    else light(S.act.f);
+  }
+
+  // ---------- the words beside the painting
+  function where(s) {
+    if (!s.where) return '';
+    if (lang === 'en') return ', ' + s.where;
+    var m = /^(section|page) (\S+)$/.exec(s.where); return m ? '，第' + m[2] + (m[1] === 'section' ? '段' : '页') : '，' + s.where;
+  }
+  function notesHTML(list, clash, whole) {
+    var h = '<div class="notes">';
+    ['seen', 'said', 'time'].forEach(function (kind) {
+      var mine = list.filter(function (n) { return n.kind === kind; });
+      if (!mine.length && !(whole && kind === 'time')) return;
+      h += '<h3 class="kind">' + t(kind) + '</h3>';
+      if (kind === 'said' && clash) h += '<p class="clash"><span class="mark disagree">' + t('disagree') + '</span>' + esc(tx(clash)) + '</p>';
+      if (!mine.length) h += '<p class="gap">' + t('gap') + '</p>';
+      mine.forEach(function (n) {
+        var mark = n.mark === 'reading' || n.mark === 'uncertain' ? '<span class="mark">' + t(n.mark) + '</span>' : n.mark === 'disagree' ? '<span class="mark disagree">' + t('disagree') + '</span>' : '';
+        h += '<div class="note"><p>' + esc(tx(n)) + mark + '</p>';
+        if (n.sources.length) h += '<span class="src">' + n.sources.map(function (s) { var d = SRC[s.id]; return '<a href="' + esc(d.link) + '">' + esc(tx(d.short)) + '</a>' + esc(where(s)); }).join(lang === 'en' ? '; ' : '；') + '</span>';
+        if (n.quote && lang === 'en') h += '<details><summary>' + t('quote') + '</summary><p lang="zh-Hans">' + esc(n.quote.zh) + '</p><p>' + t('byclaude') + '</p></details>';
+        h += '</div>';
+      });
+    });
+    return h + '</div>';
+  }
+  function partsHTML(a) {
+    var h = '<div class="parts">';
+    ['people', 'object', 'animal', 'words'].forEach(function (kind) {
+      var mine = a.parts.filter(function (p) { return p.kind === kind; }); if (!mine.length) return;
+      h += '<h3>' + t(kind) + '</h3><ul>' + mine.map(function (p) { return '<li><button type="button" class="chip" data-part="' + esc(p.tag) + '" aria-pressed="' + (S.part === p) + '">' + esc(tx(p.name)) + '</button></li>'; }).join('') + '</ul>';
+    });
+    if (S.part) h += '<div class="part"><h3>' + esc(tx(S.part.name)) + '</h3>' + notesHTML(S.part.notes, null, false) + '</div>';
+    return h + '</div>';
+  }
+  function render() {
+    var a = S.act, h = '';
+    if (!a) {
+      h = '<p class="invite">' + t('invite') + '</p>' + (S.miss ? '<p class="minor">' + t('miss') + '</p>' : '') +
+        '<button type="button" class="textlink" data-do="tour">' + t('tour')(acts.length) + '</button>';
+    } else {
+      h = '<p class="where">' + t('stop')(a.i + 1, acts.length) + '</p><h2 class="title">' + esc(tx(a.name)) + '</h2>' +
+        '<div class="row"><button type="button" class="pill" data-do="known" aria-expanded="' + S.known + '">' + t('known') + '</button>' +
+        '<button type="button" class="pill" data-do="closer" aria-expanded="' + S.closer + '">' + t('closer') + '</button></div>' +
+        (S.known ? notesHTML(a.notes, a.disagree, true) : '') + (S.closer ? partsHTML(a) : '') +
+        '<div class="nav"><button type="button" class="textlink" data-do="prev">' + t('prev') + '</button><span class="count">' + t('stop')(a.i + 1, acts.length) + '</span>' +
+        '<button type="button" class="textlink" data-do="next">' + t('next') + '</button><button type="button" class="textlink" data-do="back">' + t('back') + '</button></div>';
+    }
+    panel.innerHTML = h;
+  }
+  function chrome() {
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en'; document.title = t('title');
+    $('stagelabel').textContent = t('stage');
+    var lb = $('lang'); lb.textContent = t('other'); lb.lang = lang === 'en' ? 'zh-Hans' : 'en';
+    $('layers').setAttribute('aria-label', t('layers')); $('zoomgroup').setAttribute('aria-label', t('zoom'));
+    $('layers').innerHTML = ['painting', 'ink', 'colour', 'silk'].map(function (k) { return '<button type="button" data-layer="' + k + '" aria-pressed="' + (S.layer === k) + '">' + t(k) + '</button>'; }).join('');
+    $('zin').setAttribute('aria-label', t('zin')); $('zout').setAttribute('aria-label', t('zout'));
+    $('credit').innerHTML = t('credit');
+    $('sources').innerHTML = '<summary>' + t('sources') + '</summary><ul>' + A.sources.map(function (s) { return '<li>' + esc(tx(s.cite)) + ' <a href="' + esc(s.link) + '">' + esc(s.link.replace(/^https?:\/\//, '').split('/')[0]) + '</a> (' + t('checked') + ' ' + esc(s.checked) + ')</li>'; }).join('') + '</ul>';
+  }
+
+  // ---------- choosing
+  // the address is a plain name, such as #wineshop or #wineshop--shop-sign, so it can be passed on anywhere
+  function mark() { var h = S.act ? '#' + S.act.tag + (S.part ? '--' + S.part.tag : '') : ' '; try { history.replaceState(null, '', h === ' ' ? location.pathname + location.search : h); } catch (e) { /* not allowed everywhere */ } }
+  function choose(a, travel) { S.act = a; S.part = null; S.known = false; S.closer = false; S.miss = false; relight(); render(); mark(); if (a && travel) travelTo(a.f); }
+  function tap(x, y) {
+    if (S.act && S.closer) { var ps = S.act.parts.filter(function (p) { return inside(p.f, x, y); }).sort(bySize); if (ps[0]) { S.part = ps[0]; relight(); render(); mark(); return; } }
+    var hit = acts.filter(function (a) { return inside(a.f, x, y); }).sort(bySize)[0];
+    if (!hit) { choose(null); S.miss = true; render(); }
+    else if (hit !== S.act) choose(hit);
+    else if (S.part) { S.part = null; relight(); render(); mark(); }
+  }
+  sheet.addEventListener('click', function (e) { var r = sheet.getBoundingClientRect(); tap((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
+  sheet.addEventListener('dblclick', function (e) { var r = sheet.getBoundingClientRect(); step(1, [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]); });
+  panel.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var act = b.getAttribute('data-do'), part = b.getAttribute('data-part'), n = acts.length;
+    if (part) { var p = S.act.parts.filter(function (q) { return q.tag === part; })[0]; S.part = S.part === p ? null : p; relight(); render(); mark(); if (S.part) travelTo(S.part.f); focusOn('[data-part="' + part + '"]'); return; }
+    if (act === 'tour') { choose(acts[0], true); focusOn('[data-do="known"]'); }
+    else if (act === 'known') { S.known = !S.known; render(); focusOn('[data-do="known"]'); }
+    else if (act === 'closer') { S.closer = !S.closer; S.part = null; relight(); render(); mark(); focusOn('[data-do="closer"]'); }
+    else if (act === 'prev') { choose(acts[(S.act.i + n - 1) % n], true); focusOn('[data-do="prev"]'); }
+    else if (act === 'next') { choose(acts[(S.act.i + 1) % n], true); focusOn('[data-do="next"]'); }
+    else if (act === 'back') { choose(null); focusOn('[data-do="tour"]'); }
+  });
+  function focusOn(sel) { var el = panel.querySelector(sel); if (el) el.focus({ preventScroll: true }); }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && S.act) { choose(null); focusOn('[data-do="tour"]'); } });
+  $('layers').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S.layer = b.getAttribute('data-layer'); chrome(); drawTiles(); var again = $('layers').querySelector('[data-layer="' + S.layer + '"]'); if (again) again.focus(); });
+  $('zin').addEventListener('click', function () { step(1); }); $('zout').addEventListener('click', function () { step(-1); });
+  $('lang').addEventListener('click', function () { lang = lang === 'en' ? 'zh' : 'en'; try { window.localStorage.setItem('river-atlas-lang', lang); } catch (e) { /* fine */ } chrome(); render(); });
+  var waiting; window.addEventListener('resize', function () { clearTimeout(waiting); waiting = setTimeout(function () { var z = zooms(); S.zoom = Math.min(S.zoom, z[z.length - 1]); resize(); }, 120); });
+  if (window.matchMedia) { var dark = window.matchMedia('(prefers-color-scheme: dark)'); if (dark.addEventListener) dark.addEventListener('change', relight); }
+
+  // ---------- begin: the untouched painting, at its right-hand end
+  function fromAddress() {
+    var m = /^#([a-z0-9]+(?:-[a-z0-9]+)*)(?:--([a-z0-9-]+))?$/.exec(location.hash || ''); if (!m) return false;
+    var a = acts.filter(function (x) { return x.tag === m[1]; })[0]; if (!a) return false;
+    choose(a, false);
+    if (m[2]) { var p = a.parts.filter(function (x) { return x.tag === m[2]; })[0]; if (p) { S.closer = true; S.part = p; relight(); render(); } }
+    return true;
+  }
+  chrome(); render(); resize([1, 0.5]);
+  stage.scrollLeft = stage.scrollWidth;
+  if (fromAddress()) { var b0 = boxOf((S.part || S.act).f); stage.scrollLeft = (b0[0] + b0[2]) / 2 * sheet.offsetWidth - stage.clientWidth / 2; }
+  window.addEventListener('hashchange', function () { if (fromAddress()) travelTo((S.part || S.act).f); });
+})();
