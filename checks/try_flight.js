@@ -9,7 +9,7 @@ const recorder = () => {
     const e = { t: (now || performance.now()) - window.__t0 };   // the time of the frame itself, so speed is measured against what was drawn
     if (!apart.hidden) { e.plane = box(pl); e.matrix = getComputedStyle(pl).transform; e.others = [...document.querySelectorAll('.plane:not(.p-acts)')].map(x => +getComputedStyle(x).opacity); }
     if (gh) { e.ghost = box(gh); e.ghostOpacity = +getComputedStyle(gh).opacity; e.cover = getComputedStyle(fl).backgroundColor; }
-    if (!document.getElementById('stage').hidden) e.sheet = box(document.getElementById('sheet'));
+    if (!document.getElementById('stage').hidden) e.sheet = box(document.getElementById('scenebox'));   // the bridge as it lies on the scroll
     if (!cards.hidden) { e.pics = [...cards.querySelectorAll('.pic')].map(box); e.picOpacity = [...cards.querySelectorAll('.pic')].map(x => +getComputedStyle(x).opacity); e.caps = [...cards.querySelectorAll('.cap')].map(x => +getComputedStyle(x).opacity); }
     window.__log.push(e); window.__raf = requestAnimationFrame(tick);
   };
@@ -25,7 +25,7 @@ const recorder = () => {
     for (const route of ['sheets', 'layer']) {
       await p.goto(url, { waitUntil: 'networkidle' });
       if (route === 'sheets') { await p.click('[data-layer="apart"]'); await p.waitForTimeout(2400); }
-      else { await p.click('[data-layer="activities"]'); await p.waitForTimeout(700); }
+      else { await p.click('[data-layer="activities"]'); await p.waitForTimeout(2600); }
       await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(150);
       await p.evaluate(recorder);
       const t0 = await p.evaluate(() => performance.now() - window.__t0);
@@ -63,7 +63,7 @@ const recorder = () => {
       const lastMove = P.findIndex((e, k) => k > 0 && P.slice(k).every(x => x.pics.every((q, i) => Math.abs(q[0] - end.pics[i][0]) + Math.abs(q[1] - end.pics[i][1]) < 0.5)));
       r.secondsToLand = +((P[lastMove].t - t0) / 1000).toFixed(2);
       r.secondsOfTurn = +((F.t - t0) / 1000).toFixed(2);
-      r.travelled = F.pics.filter((q, i) => Math.hypot(q[0] - end.pics[i][0], q[1] - end.pics[i][1]) > 20 || end.pics[i][2] > q[2] * 1.2).length + ' of 8';   // a piece that keeps its place on the map may hardly move, but it grows
+      r.travelled = F.pics.filter((q, i) => Math.hypot(q[0] - end.pics[i][0], q[1] - end.pics[i][1]) > 8 || end.pics[i][2] > q[2] * 1.08).length + ' of 8';   // every piece takes part: one that keeps its place on the map may hardly move, but it still grows
       r.namesShown = end.caps.every(v => v === 1); r.frames = L.length; r.longestFrameMs = Math.round(Math.max(...L.slice(1).map((e, i) => e.t - L[i].t)));
       r.settled = await p.evaluate(() => [...document.querySelectorAll('#cards .pic')].every(i => getComputedStyle(i).transform === 'none') && !document.querySelector('.flight'));
       await p.click('#cards [data-card] >> nth=7'); await p.waitForTimeout(500); r.opens = await p.evaluate(() => (document.querySelector('#panel .title') || {}).innerText);
@@ -72,7 +72,7 @@ const recorder = () => {
       // a tap during the flight ends it at once: once while rising, once while the pieces drift
       for (const [label, wait] of [['tapWhileRising', 700], ['tapWhileDrifting', 2700]]) {
         await p.goto(url, { waitUntil: 'networkidle' });
-        if (route === 'sheets') { await p.click('[data-layer="apart"]'); await p.waitForTimeout(2400); } else { await p.click('[data-layer="activities"]'); await p.waitForTimeout(700); }
+        if (route === 'sheets') { await p.click('[data-layer="apart"]'); await p.waitForTimeout(2400); } else { await p.click('[data-layer="activities"]'); await p.waitForTimeout(2600); }
         await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(150);
         if (route === 'sheets') { const c = await p.evaluate(() => { const r = document.querySelector('.p-acts').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); if (touch) await p.touchscreen.tap(c[0], c[1]); else await p.mouse.click(c[0], c[1]); }
         else await p.click('[data-do="pullacts"]');

@@ -3,13 +3,16 @@
 An atlas of one painting: 清明上河图 (Along the River During the Qingming Festival) by Zhang Zeduan,
 Northern Song dynasty, kept at the Palace Museum, Beijing.
 
-Work in progress. One scene, the bridge, is built as a first version.
+Work in progress. The whole scroll can be travelled, from its right-hand end to its left. One stretch of it,
+the bridge, is written about so far.
 
 It is published at https://kr48vr.github.io/Qingming-Shanghe-Tu-v2/
 
 ## How it is meant to be used
 
-The painting comes first. Nothing is marked on it. A visitor taps whatever catches the eye, and what is
+The painting comes first. Nothing is marked on it. It is one long picture, and it opens at its right-hand
+end, where a handscroll is begun. A strip of the whole scroll under it shows where you are and takes you
+anywhere. A visitor taps whatever catches the eye, and what is
 there lights up while the rest steps back. "What is known" opens the notes. "Look closer" opens the people
 and objects an activity is made of. The painting can also be pulled apart into four sheets (the
 activities, the colour, the ink, the silk), and the activities sheet pulled apart again into its pieces,
@@ -26,7 +29,7 @@ this painting, or known about the time.
 | `content/sources.json` | The sources the notes rest on, with the date each was checked. |
 | `src/` | The viewer: one page, its styles and its script. |
 | `steps/layers.py` | Takes a painting on silk apart by how it was made: the silk, the ink, the colour. |
-| `steps/build_site.py` | Cuts the picture and its three sheets into tiles and puts the site together. |
+| `steps/build_site.py` | Joins the picture's five parts, cuts the whole scroll into tiles, makes the strip, cuts the bridge's three sheets and its pieces, and puts the site together. |
 | `checks/judge_layers.py` | Measures the three sheets against pass marks set before the step is run. |
 | `checks/try_all.sh` | Tries the site as a visitor would, at a phone's size and a computer's, and prints every pass mark with its result. It runs the try-outs beside it (`try_*.js`) and `verdict.js` reads what they found. |
 | `site/` | The built site, ready to be served as it is. |
@@ -52,6 +55,8 @@ that shows the bridge is stored here, as tiles in `site/tiles/`.
 - The ink, colour and silk sheets are made at half the picture's sharpness. The silk sheet is an estimate,
   carried across from the bare places.
 - The Chinese text has not yet been checked by a Chinese reader.
+- Only the bridge is written about. The ink, colour and silk sheets, and pulling apart, are worked out for
+  the bridge only; the page says so.
 
 ## Building it
 
@@ -61,7 +66,7 @@ apart from these scripts.
 ```bash
 python3 -I steps/layers.py picture/section3.jpg sheets 1360 24 5280 1768 1960
 python3 -I checks/judge_layers.py sheets
-python3 -I steps/build_site.py picture/section3.jpg 1360 24 5280 1768 sheets site
+python3 -I steps/build_site.py sheets site
 ```
 
 ## Trying it

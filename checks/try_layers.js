@@ -12,14 +12,14 @@ const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
     const veilAt = (fx, fy) => p.evaluate(([fx, fy]) => { const v = document.getElementById('veil'); return v.classList.contains('on') ? v.getContext('2d').getImageData(Math.round(fx * v.width), Math.round(fy * v.height), 1, 1).data[3] : -1; }, [fx, fy]);
     o.buttons = await p.evaluate(() => [...document.querySelectorAll('#layers button')].map(b => b.innerText));
     // 1. the Activities layer
-    await p.click('[data-layer="activities"]'); await p.waitForTimeout(400);
+    await p.click('[data-layer="activities"]'); await p.waitForTimeout(2600);   // the page travels to the bridge first
     o.activities = { water: await veilAt(0.36, 0.3), boat: await veilAt(0.8, 0.25), words: await p.evaluate(() => document.getElementById('panel').innerText.split('\n').filter(Boolean)) };
     await p.evaluate(() => { document.getElementById('stage').scrollLeft = 1e6; }); await p.screenshot({ path: `${shots}/${name}-L1-activities.png` });
     const mids = await p.evaluate(() => window.RIVER_ATLAS.scene.activities.map(a => { const q = a.f[0], xs = q.map(v => v[0]), ys = q.map(v => v[1]); return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2]; }));
     let ok = 0;
     for (let i = 0; i < mids.length; i++) {
-      await p.evaluate(m => { window.scrollTo(0, 0); const s = document.getElementById('stage'), sh = document.getElementById('sheet'); s.scrollLeft = m[0] * sh.offsetWidth - s.clientWidth / 2; }, mids[i]);
-      const r = await p.evaluate(() => { const r = document.getElementById('sheet').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }); const x = r[0] + mids[i][0] * r[2], y = r[1] + mids[i][1] * r[3];
+      await p.evaluate(m => { window.scrollTo(0, 0); const s = document.getElementById('stage'), sh = document.getElementById('scenebox'); s.scrollLeft = sh.offsetLeft + m[0] * sh.offsetWidth - s.clientWidth / 2; }, mids[i]);
+      const r = await p.evaluate(() => { const r = document.getElementById('scenebox').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }); const x = r[0] + mids[i][0] * r[2], y = r[1] + mids[i][1] * r[3];
       if (touch) await p.touchscreen.tap(x, y); else await p.mouse.click(x, y); await p.waitForTimeout(450);
       if (await p.evaluate(() => (document.querySelector('#panel .title') || {}).innerText) === names[i]) ok++;
       await p.click('[data-do="back"]'); await p.waitForTimeout(150);

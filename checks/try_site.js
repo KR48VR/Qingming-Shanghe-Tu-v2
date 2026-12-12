@@ -20,9 +20,9 @@ const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
     const acts = await p.evaluate(() => window.RIVER_ATLAS.scene.activities.map(a => ({ tag: a.tag, name: a.name.en, mid: (() => { const q = a.f[0]; const xs = q.map(v => v[0]), ys = q.map(v => v[1]); return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2]; })() })));
     let right = 0; const wrong = [];
     for (const a of acts) {
-      await p.evaluate(m => { const s = document.getElementById('stage'), sh = document.getElementById('sheet'); s.scrollLeft = m[0] * sh.offsetWidth - s.clientWidth / 2; s.scrollTop = m[1] * sh.offsetHeight - s.clientHeight / 2; }, a.mid);
+      await p.evaluate(m => { const s = document.getElementById('stage'), sh = document.getElementById('scenebox'); s.scrollLeft = sh.offsetLeft + m[0] * sh.offsetWidth - s.clientWidth / 2; s.scrollTop = sh.offsetTop + m[1] * sh.offsetHeight - s.clientHeight / 2; }, a.mid);
       // nudge the tap a little toward the shape's inside for L-shaped areas
-      const box = await p.evaluate(() => { const r = document.getElementById('sheet').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
+      const box = await p.evaluate(() => { const r = document.getElementById('scenebox').getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; });
       const x = box.x + a.mid[0] * box.w, y = box.y + a.mid[1] * box.h;
       if (touch) await p.touchscreen.tap(x, y); else await p.mouse.click(x, y);
       await p.waitForTimeout(120);

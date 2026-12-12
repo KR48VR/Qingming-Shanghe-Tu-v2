@@ -9,6 +9,7 @@ const empty = a => Array.isArray(a) && a.length === 0, all = o => Object.values(
 each(read('try_site'), (dev, o) => {
   mark('first version', dev, 'the painting comes first: nothing marked, one quiet line', o.first.veil === false && o.first.words[0]);
   mark('first version', dev, 'it opens at the right-hand end, fits the screen, and no text is too small', o.first.atRight && o.first.spill === 0 && o.first.smallText === 0);
+  mark('first version', dev, 'the first screen is under 800 KB', o.weightKB < 800);
   mark('first version', dev, 'a tap on each of the eight activities opens the right one', o.tapped === '8 of 8' && empty(o.wrong));
   mark('first version', dev, 'notes come in their three kinds, and a part can be opened by its own address', o.notes.kinds.length === 3 && /--/.test(o.part.address));
   mark('first version', dev, 'Chinese works', o.zh.lang === 'zh-Hans' && o.zh.button === 'English');
@@ -64,6 +65,19 @@ each(read('try_flight'), (dev, o) => {
     mark('the map', `${d.sweep.widthsTried} widths and languages in between`, `nothing touches or runs off, and at least 48 of 53 keep their order (fewest ${d.sweep.fewestKept})`, d.sweep.anyTouching.length === 0 && d.sweep.allInside && d.sweep.fewestKept >= 48 && d.sweep.smallestPiece >= 44);
     mark('the map', 'phone, with movement', 'from the button to the last piece landing, nothing needs scrolling', all(d.phoneFlight));
   } }
+
+each(read('try_long'), (dev, o) => {
+  if (dev === 'walkWithMovement') { mark('the long scroll', 'phone, with movement', '"walk through it" from the far end of the scroll arrives at the first stop', o.arrived && !!o.title); return; }
+  mark('the long scroll', dev, 'it opens at the right-hand end of the whole scroll, with nothing marked', o.opens.atRightEnd && o.opens.nothingMarked && o.opens.length > 15);
+  mark('the long scroll', dev, 'you can travel the whole length: at ten places there are no gaps and the picture is sharp, and at the closest look too', o.travel.length === 10 && o.travel.every(t => t.holes === 0 && t.sharp >= 0.85) && o.reachedLeftEnd && o.closest.holes === 0 && o.closest.least >= 0.85);
+  mark('the long scroll', dev, 'the strip\'s frame matches what is in view, within 1 in 100 of the length', o.travel.every(t => t.stripOff <= 0.01) && o.closest.stripOff <= 0.01);
+  mark('the long scroll', dev, 'a tap or a drag on the strip takes you there, within 1 in 100; the keyboard works it too', o.stripTaps.every(d => d <= 0.01) && o.stripDrag <= 0.01 && o.stripKeys.homeIsTheRightEnd && o.stripKeys.arrowLeftTravelsLeft && o.stripKeys.endIsTheLeftEnd && o.stripKeys.saysAtTheEnds === '0 and 100');
+  mark('the long scroll', dev, 'the strip marks the bridge where the bridge is', o.bridgeMark.off <= 0.005 && !!o.bridgeMark.label);
+  mark('the long scroll', dev, 'a tap elsewhere on the scroll says nothing is written there; "Show me where to tap" and "walk through it" bring you to the bridge', /Nothing is written/.test(o.tapElsewhere) && o.showMeWhere.bridgeInView >= 0.5 && o.showMeWhere.lit && o.showMeWhere.restStepsBack && o.walk.bridgeInView >= 0.5 && !!o.walk.title);
+  mark('the long scroll', dev, 'ink, colour and silk show at the bridge, and the page says they are for the bridge only so far', o.ink.over > 0 && o.ink.loaded === o.ink.over && /bridge only/.test(o.ink.says) && o.ink.restStepsBack && /bridge/i.test(o.apartTitle));
+  mark('the long scroll', dev, 'coming back from pulling apart, you are at the bridge; an address that names a thing opens with it in view', o.backFromApart.bridgeInView >= 0.5 && o.backFromApart.stripShown && o.address.bridgeInView >= 0.5 && !!o.address.title);
+  mark('the long scroll', dev, 'the first screen is under 800 KB, nothing spills, Chinese works, and the page raises no errors', o.firstScreenKB < 800 && o.spill === 0 && /长卷/.test(o.zh.strip) && o.errs.length === 0);
+}) || mark('the long scroll', '-', 'the try-out ran', false);
 
 let last = ''; marks.forEach(([t, w, what, ok]) => { if (t !== last) { console.log('\n' + t.toUpperCase()); last = t; } console.log(`  ${ok ? 'pass' : 'FAIL'}  ${w}: ${what}`); });
 const failed = marks.filter(m => !m[3]).length;
