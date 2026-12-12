@@ -26,6 +26,7 @@ this painting, or known about the time.
 | `steps/build_site.py` | Cuts the picture and its three sheets into tiles and puts the site together. |
 | `checks/judge_layers.py` | Measures the three sheets against pass marks set before the step is run. |
 | `site/` | The built site, ready to be served as it is. |
+| `.github/workflows/publish.yml` | Puts the `site/` folder on the project's public web address each time the project changes. It does nothing until that address is switched on in the project's settings (Pages, Source: GitHub Actions). |
 
 ## How places are written
 

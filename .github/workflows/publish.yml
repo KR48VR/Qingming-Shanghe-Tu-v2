@@ -1,0 +1,53 @@
+# Publishes the finished site (the "site" folder) at the project's public web address, every time the project changes.
+# If the web address has not been switched on yet (Settings, Pages, Source: GitHub Actions), it says so and publishes nothing.
+name: Publish the site
+
+on:
+  push:
+    branches: [claude/exciting-rubin-i67vyb, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      switched_on: ${{ steps.switch.outputs.switched_on }}
+    steps:
+      - id: switch
+        name: Is the web address switched on?
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api "repos/${{ github.repository }}/pages" --jq .build_type 2>/dev/null)" = "workflow" ]; then
+            echo "switched_on=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "switched_on=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::The web address is not switched on yet (Settings, Pages, Source: GitHub Actions). Nothing was published."
+          fi
+      - uses: actions/checkout@v4
+        if: steps.switch.outputs.switched_on == 'true'
+      - uses: actions/configure-pages@v5
+        if: steps.switch.outputs.switched_on == 'true'
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.switch.outputs.switched_on == 'true'
+        with:
+          path: site
+  deploy:
+    needs: build
+    if: needs.build.outputs.switched_on == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
