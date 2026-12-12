@@ -14,7 +14,7 @@
     miss: { en: 'Nothing is written about that spot yet.', zh: '这个地方还没有写下什么。' },
     show: { en: 'Show me where to tap', zh: '告诉我可以点哪里' }, hide: { en: 'Hide them again', zh: '收起来' },
     activities: { en: 'Activities', zh: '活动' }, pullacts: { en: 'Pull the activities apart', zh: '把活动拆开看' }, backsheets: { en: 'Back to the sheets', zh: '回到分层' },
-    cards_title: { en: function (n) { return 'The ' + (n === 8 ? 'eight' : n) + ' activities'; }, zh: function (n) { return (n === 8 ? '八' : n) + '处活动'; } }, cards_lead: { en: 'Tap one to see it in the painting.', zh: '点一处，回到画中看它。' },
+    cards_title: { en: function (n) { return 'The ' + (n === 8 ? 'eight' : n) + ' activities'; }, zh: function (n) { return (n === 8 ? '八' : n) + '处活动'; } }, cards_lead: { en: 'Each is where it is in the painting, only larger and set apart. Tap one to see it there.', zh: '每一处都在画中原来的位置，只是放大、拉开了。点一处，回到画中看它。' }, names_label: { en: 'The same eight, by name', zh: '同样八处，按名称' },
     s_acts: { en: ['The activities.', ' The places written about so far, left as painted. Tap this sheet to pull them apart again.'], zh: ['活动。', '目前写到的几处，保持画中的原样。点这一层，可以把它们再拆开。'] },
     shown: { en: function (n) { return n + ' places are written about so far. Tap any of them.'; }, zh: function (n) { return '目前写了' + n + '处，点哪一处都可以。'; } },
     partshint: { en: 'The lit parts can be tapped. Or choose from this list.', zh: '点亮的部分都可以点，也可以从下面选。' },
@@ -185,12 +185,11 @@
   function render() {
     var a = S.act, h = '';
     if (S.layer === 'apart' && S.sub === 'cards') {
-      h = '<h2 class="title">' + t('cards_title')(acts.length) + '</h2><p class="minor">' + t('cards_lead') + '</p><button type="button" class="textlink" data-do="backsheets">' + t('backsheets') + '</button>';
+      h = '<h2 class="title">' + t('cards_title')(acts.length) + '</h2><p class="minor">' + t('cards_lead') + '</p>';
       drawCards();
     } else if (S.layer === 'apart') {
       h = '<h2 class="title">' + t('apart_title') + '</h2><p class="minor">' + t('apart_lead') + '</p><div class="notes">' +
-        ['s_acts', 's_colour', 's_ink', 's_silk'].map(function (k) { return '<div class="note"><p><strong>' + t(k)[0] + '</strong>' + t(k)[1] + '</p></div>'; }).join('') + '</div>' +
-        '<div class="row"><button type="button" class="pill" data-do="pullacts">' + t('pullacts') + '</button></div>';
+        ['s_acts', 's_colour', 's_ink', 's_silk'].map(function (k) { return '<div class="note"><p><strong>' + t(k)[0] + '</strong>' + t(k)[1] + '</p></div>'; }).join('') + '</div>';
     } else if (!a) {
       var all = S.layer === 'activities';
       h = '<p class="invite">' + t('invite') + '</p>' + (S.miss ? '<p class="minor">' + t('miss') + '</p>' : '') + (all ? '<p class="minor">' + t('shown')(acts.length) + '</p>' : '') +
@@ -217,6 +216,7 @@
     $('about').textContent = W['about_' + S.layer] ? t('about_' + S.layer) : '';
     $('pulltog').textContent = t('together'); $('pullapa').textContent = t('apartend'); $('pull').setAttribute('aria-label', t('pull'));
     [['acts', 'activities'], ['colour', 'colour'], ['ink', 'ink'], ['silk', 'silk']].forEach(function (k) { apartBox.querySelector('.l-' + k[0]).textContent = t(k[1]); });
+    $('pullhere').textContent = t('pullacts');
     $('credit').innerHTML = t('credit');
     $('sources').innerHTML = '<summary>' + t('sources') + '</summary><ul>' + A.sources.map(function (s) { return '<li>' + esc(tx(s.cite)) + ' <a href="' + esc(s.link) + '">' + esc(s.link.replace(/^https?:\/\//, '').split('/')[0]) + '</a> (' + t('checked') + ' ' + esc(s.checked) + ')</li>'; }).join('') + '</ul>';
   }
@@ -244,7 +244,6 @@
     else if (act === 'show') { S.miss = false; go('activities'); focusOn('[data-do="hide"]'); }
     else if (act === 'hide') { go('painting'); focusOn('[data-do="show"]'); }
     else if (act === 'pullacts') toPieces();
-    else if (act === 'backsheets') { go('apart', 'sheets'); focusOn('[data-do="pullacts"]'); }
     else if (act === 'known') { S.known = !S.known; render(); focusOn('[data-do="known"]'); }
     else if (act === 'closer') { S.closer = !S.closer; S.part = null; S.missPart = false; relight(); render(); mark(); focusOn('[data-do="closer"]'); }
     else if (act === 'prev') { choose(acts[(S.act.i + n - 1) % n], true); focusOn('[data-do="prev"]'); }
@@ -264,7 +263,7 @@
   $('lang').addEventListener('click', function () { lang = lang === 'en' ? 'zh' : 'en'; try { window.localStorage.setItem('river-atlas-lang', lang); } catch (e) { /* fine */ } chrome(); render(); });
   // ---------- pulled apart: the sheets lifted off one another, and the activities pulled apart again into their pieces
   var apartBox = $('apart'), cardsBox = $('cards'), pull = $('pull'), opening = 0, SHEETS = ['acts', 'colour', 'ink', 'silk'];
-  function setOpen(v) { apartBox.style.setProperty('--open', v); pull.value = Math.round(v * 100); }
+  function setOpen(v) { apartBox.style.setProperty('--open', v); pull.value = Math.round(v * 100); apartBox.classList.toggle('shut', v < 0.62); }
   function layApart() {
     var n = SHEETS.length, cw = apartBox.clientWidth, ch = apartBox.clientHeight - 64, tilt = cw < 600 ? 48 : 58, cos = Math.cos(tilt * Math.PI / 180), lab = 28, gap = 10;
     var h = Math.min((ch - n * lab - (n - 1) * gap - 20) / (n * cos), cw * 0.9 / ASPECT), pitch = h * cos + lab + gap;
@@ -282,17 +281,86 @@
     }
     planes.forEach(function (pl, i) { pl.style.setProperty('--dy', dy[i]); });
     SHEETS.forEach(function (k, i) { apartBox.querySelector('.l-' + k).style.setProperty('--ly', planes[i].getBoundingClientRect().top - top - 26); });
+    $('pullhere').style.setProperty('--ly', Math.max(2, planes[0].getBoundingClientRect().top - top - 36));   // beside the name of the activities sheet, so it is in reach without scrolling
+    var pb = $('pullhere'); pb.style.right = '';        // on the smallest screens the sheet is narrow: let the button run on to the edge of the box sooner than cover the name
+    var nameEnd = apartBox.querySelector('.l-acts').getBoundingClientRect().right + 10, br = pb.getBoundingClientRect(), edge = apartBox.getBoundingClientRect().right;
+    if (br.left < nameEnd) pb.style.right = Math.max(6, edge - br.right - (nameEnd - br.left)) + 'px';
     apartBox.style.setProperty('--open', now);
   }
-  function drawCards() {                                // each activity as its own piece of the painting, with its name
-    cardsBox.innerHTML = '<ul>' + acts.map(function (a, i) {
+  function drawCards() {                                // each activity as its own piece of the painting, left where it is on the map
+    cardsBox.innerHTML = '<div class="cardsbar"><button type="button" class="textlink" id="backtop">' + t('backsheets') + '</button></div><ul class="map">' + acts.map(function (a, i) {
       var b = boxOf(a.f), ratio = ((b[2] - b[0]) * ASPECT / (Math.min(1, b[3]) - Math.max(0, b[1]))).toFixed(3);
-      return '<li style="--i:' + i + '"><button type="button" class="card" data-card="' + esc(a.tag) + '"><img class="pic" alt="" src="pieces/' + esc(a.tag) + '.jpg" style="aspect-ratio:' + ratio + '">' +
+      return '<li style="--i:' + i + '"><button type="button" class="card" data-card="' + esc(a.tag) + '"><span class="badge" aria-hidden="true">' + (i + 1) + '</span><img class="pic" alt="" src="pieces/' + esc(a.tag) + '.jpg" style="aspect-ratio:' + ratio + '">' +
         '<span class="cap"><span class="num">' + (i + 1) + '</span> ' + esc(tx(a.name)) + '</span></button></li>';
-    }).join('') + '</ul>';
+    }).join('') + '</ul><ol class="names" aria-label="' + esc(t('names_label')) + '">' + acts.map(function (a, i) {
+      return '<li><button type="button" class="nameline" data-card="' + esc(a.tag) + '"><span class="num">' + (i + 1) + '</span><span>' + esc(tx(a.name)) + '</span></button></li>';
+    }).join('') + '</ol>';
+    layCards();
   }
-  cardsBox.addEventListener('click', function (e) { var b = e.target.closest('[data-card]'); if (!b) return; var a = acts.filter(function (x) { return x.tag === b.getAttribute('data-card'); })[0]; go('painting'); choose(a, true); focusOn('[data-do="known"]'); bringUp(stage, true); });
+  // The pieces stay a map. Each one grows, and moves only as far as it must to stand clear of its neighbours:
+  // what was left of something stays left of it, and what was above stays above. Small pieces are enlarged more than large ones, so that all can be seen and tapped.
+  function part(P, W, gap, bias) {
+    var n = P.length, it, i, k, moved;
+    for (it = 0; it < 6900; it++) {
+      var pullBack = it < 720 ? 0.02 : 0; moved = 0;
+      if (pullBack) for (i = 0; i < n; i++) { P[i].x += (P[i].ax - P[i].x) * pullBack; P[i].y += (P[i].ay - P[i].y) * pullBack; }
+      for (i = 0; i < n; i++) for (k = i + 1; k < n; k++) {
+        var p = P[i], q = P[k], ox = (p.bw + q.bw) / 2 + gap - Math.abs(p.x - q.x), oy = (p.bh + q.bh) / 2 + gap - Math.abs(p.y - q.y);
+        if (ox > 0.3 && oy > 0.3) {                      // too close: part them along the direction they already lie in
+          var dx = q.ax - p.ax, dy = q.ay - p.ay, m; moved++;
+          if (ox * Math.abs(dy) * bias < oy * Math.abs(dx) || Math.abs(dy) < 1e-6) { m = ox / 4 * (dx >= 0 ? 1 : -1); p.x -= m; q.x += m; }
+          else { m = oy / 4 * (dy >= 0 ? 1 : -1); p.y -= m; q.y += m; }
+        }
+      }
+      for (i = 0; i < n; i++) P[i].x = Math.min(Math.max(P[i].x, P[i].bw / 2), W - P[i].bw / 2);
+      if (it > 900 && !moved) return true;
+    }
+    return false;
+  }
+  function layCards() {
+    var map = cardsBox.querySelector('.map'), W = map ? map.clientWidth : 0; if (!W) return;
+    var narrow = W < 900; cardsBox.classList.toggle('narrow', narrow);   // a narrow screen has no room for a name under every piece: each carries its number, and the names are listed below
+    var lis = [].slice.call(map.children), B = acts.map(function (a) { var b = boxOf(a.f); return { x0: b[0], x1: b[2], y0: Math.max(0, b[1]), y1: Math.min(1, b[3]) }; });
+    var wref = B.reduce(function (t, b) { return t + b.x1 - b.x0; }, 0) / B.length;
+    var grow = narrow ? 1.75 : 1.22, squeeze = narrow ? 0.5 : 0.35, minw = narrow ? 70 : 110, gap = narrow ? 9 : 20, labw = narrow ? 0 : 150, bias = narrow ? 2.2 : 1;
+    var tall = narrow ? Math.max(400, window.innerHeight * 0.62) : Math.max(480, window.innerHeight - 130);   // how much height one screen can give the map
+    var spreads = narrow ? [Math.min(W * 1.29, 560)] : [1.25, 1.12, 1, 0.9].map(function (k) { return W / ASPECT * k; });
+    var best = null, P, H, top;
+    // Look for the largest pieces that stand clear, fit one screen, and keep the map: first with the most room up and down, then flatter, and only then smaller.
+    search: for (var tryNo = 0; tryNo < 12; tryNo++) {
+      var sized = B.map(function (b, i) {
+        var fw = b.x1 - b.x0, w = Math.max(minw, fw * W * grow * Math.pow(fw / wref, -squeeze)), bw = Math.max(w, labw);
+        lis[i].style.width = bw + 'px'; lis[i].querySelector('.pic').style.width = w + 'px';
+        return { w: w, h: w * (b.y1 - b.y0) / (fw * ASPECT), bw: bw };
+      });
+      sized.forEach(function (p, i) { p.bh = narrow ? p.h : lis[i].offsetHeight; });
+      for (var si = 0; si < spreads.length; si++) {
+        var H0 = spreads[si];
+        P = sized.map(function (z, i) { var b = B[i]; return { i: i, w: z.w, bw: z.bw, bh: z.bh, ax: (b.x0 + b.x1) / 2 * W, ay: (b.y0 + b.y1) / 2 * H0, x: (b.x0 + b.x1) / 2 * W, y: (b.y0 + b.y1) / 2 * H0 }; });
+        var clear = part(P, W, gap, bias), kept = 0, pairs = 0;
+        top = Math.min.apply(null, P.map(function (p) { return p.y - p.bh / 2; })); H = Math.max.apply(null, P.map(function (p) { return p.y + p.bh / 2; })) - top;
+        for (var i = 0; i < P.length; i++) for (var k = i + 1; k < P.length; k++) {      // of the pairs clearly side by side or one above the other in the painting, how many still are
+          var dx = P[k].ax - P[i].ax, dy = P[k].ay - P[i].ay;
+          if (Math.abs(dx) > 0.04 * W) { pairs++; if ((P[k].x - P[i].x) * dx > 0) kept++; }
+          if (Math.abs(dy) > 0.04 * H0) { pairs++; if ((P[k].y - P[i].y) * dy > 0) kept++; }
+        }
+        var fits = clear && H <= tall, score = (fits ? 1000 : clear ? 500 : 0) + kept;
+        if (!best || score > best.score) best = { score: score, P: P, H: H, top: top, sized: sized };
+        if (fits && kept >= pairs - 3) break search;
+      }
+      grow *= 0.94; minw = Math.max(60, minw * 0.97);
+    }
+    P = best.P; H = best.H; top = best.top;
+    best.sized.forEach(function (z, i) { lis[i].style.width = z.bw + 'px'; lis[i].querySelector('.pic').style.width = z.w + 'px'; });
+    P.forEach(function (p, i) { lis[i].style.left = (p.x - p.bw / 2) + 'px'; lis[i].style.top = (p.y - p.bh / 2 - top) + 'px'; });
+    map.style.height = H + 'px';
+  }
+  var focusBack = function () { var b = $('backtop'); if (b) b.focus({ preventScroll: true }); };
+  cardsBox.addEventListener('click', function (e) {
+    if (e.target.closest('#backtop')) { go('apart', 'sheets'); $('pullhere').focus({ preventScroll: true }); return; }
+    var b = e.target.closest('[data-card]'); if (!b) return; var a = acts.filter(function (x) { return x.tag === b.getAttribute('data-card'); })[0]; go('painting'); choose(a, true); focusOn('[data-do="known"]'); bringUp(stage, true); });
   apartBox.querySelector('.p-acts').addEventListener('click', function () { toPieces(); });
+  $('pullhere').addEventListener('click', function () { toPieces(); });
   // From the activities to their pieces, each piece is seen to travel: it starts where it sits in the painting and glides to its place.
   var fetched = false;
   function fetchPieces() { if (fetched) return; fetched = true; acts.forEach(function (a) { var im = new Image(); im.src = 'pieces/' + a.tag + '.jpg'; }); var sh = new Image(); sh.src = 'sheets/activities.webp'; }
@@ -311,7 +379,7 @@
   function skipFlight(e) {
     if (!flight || (e.type === 'keydown' && (e.repeat || /^(Shift|Control|Alt|Meta)$/.test(e.key)))) return;
     endFlight();
-    if (e.type !== 'pointerdown' || !e.target.closest || !e.target.closest('#apart, #cards, #stage')) return;   // a tap among the moving pieces only ends the flight; a tap on a button elsewhere also does its own work
+    if (e.type !== 'pointerdown' || !e.target.closest || !e.target.closest('#apart, #cards, #stage') || e.target.closest('#backtop')) return;   // a tap among the moving pieces only ends the flight; a tap on a button elsewhere also does its own work
     var eat = function (c) { c.stopPropagation(); c.preventDefault(); done(); }, done = function () { document.removeEventListener('click', eat, true); };
     document.addEventListener('click', eat, true); setTimeout(done, 500);
   }
@@ -319,7 +387,7 @@
   function toPieces() {
     fetchPieces(); endFlight();
     var fromSheets = S.layer === 'apart' && S.sub === 'sheets', box = fromSheets ? apartBox : stage, pl = apartBox.querySelector('.p-acts');
-    var plain = function () { cardsBox.classList.remove('flying'); cardsBox.classList.add('landed'); go('apart', 'cards'); focusOn('[data-do="backsheets"]'); bringUp(cardsBox, true); };
+    var plain = function () { cardsBox.classList.remove('flying'); cardsBox.classList.add('landed'); go('apart', 'cards'); focusBack(); bringUp(cardsBox, true); };
     if (calm || !box.getBoundingClientRect().width) { plain(); return; }
     bringUp(box, true);
     var over = document.createElement('div'), ghost = new Image(), timers = [], pics = [], landed = false;
@@ -337,7 +405,7 @@
       var from = placesIn(R), was = window.pageYOffset; landed = true;
       box.parentNode.appendChild(over); lay(R);
       cardsBox.classList.remove('landed'); cardsBox.classList.add('flying');
-      go('apart', 'cards'); focusOn('[data-do="backsheets"]'); bringUp(cardsBox, true);
+      go('apart', 'cards'); focusBack(); bringUp(cardsBox, true);
       apartBox.classList.remove('leaving'); pl.style.removeProperty('--open'); pl.style.removeProperty('--grow');
       var slid = window.pageYOffset - was; from.forEach(function (f) { f.t -= slid; });        // the page may have moved to bring the pieces into view
       pics = [].slice.call(cardsBox.querySelectorAll('.pic'));
@@ -384,9 +452,9 @@
     var t0 = null; setOpen(0);
     opening = requestAnimationFrame(function tick(now) { if (t0 === null) t0 = now + 350; var k = Math.max(0, Math.min(1, (now - t0) / 1300)); setOpen(1 - Math.pow(1 - k, 3)); if (k < 1) opening = requestAnimationFrame(tick); });
   }
-  pull.addEventListener('input', function () { cancelAnimationFrame(opening); apartBox.style.setProperty('--open', pull.value / 100); });
+  pull.addEventListener('input', function () { cancelAnimationFrame(opening); apartBox.style.setProperty('--open', pull.value / 100); apartBox.classList.toggle('shut', pull.value < 62); });
 
-  var waiting; window.addEventListener('resize', function () { clearTimeout(waiting); waiting = setTimeout(function () { if (S.layer === 'apart') { if (S.sub === 'sheets') layApart(); return; } var z = zooms(); S.zoom = Math.min(S.zoom, z[z.length - 1]); resize(); }, 120); });
+  var waiting; window.addEventListener('resize', function () { clearTimeout(waiting); waiting = setTimeout(function () { if (S.layer === 'apart') { if (S.sub === 'sheets') layApart(); else layCards(); return; } var z = zooms(); S.zoom = Math.min(S.zoom, z[z.length - 1]); resize(); }, 120); });
   if (window.matchMedia) { var dark = window.matchMedia('(prefers-color-scheme: dark)'); if (dark.addEventListener) dark.addEventListener('change', relight); }
 
   // ---------- begin: the untouched painting, at its right-hand end

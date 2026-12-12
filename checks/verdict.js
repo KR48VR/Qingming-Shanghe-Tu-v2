@@ -1,4 +1,4 @@
-// Reads what the five try-outs found and holds it against the pass marks. Prints one line for each mark, then the count.
+// Reads what the try-outs found and holds it against the pass marks. Prints one line for each mark, then the count.
 // A try-out that did not finish counts as failed: a check that was not run has not passed.
 const fs = require('fs'); const dir = process.argv[2];
 const read = n => { try { return JSON.parse(fs.readFileSync(`${dir}/${n}.json`, 'utf8')); } catch (e) { return null; } };
@@ -44,11 +44,26 @@ each(read('try_flight'), (dev, o) => {
     else mark('the flight', w, 'the layer starts exactly on the painting, and the rest of the painting clears away', r.layerStartsOnThePainting <= 3 && /^rgb\(/.test(r.restOfPaintingCleared));
     mark('the flight', w, 'it takes between 3 and 5 seconds', r.secondsToLand >= 3 && r.secondsToLand <= 5);
     mark('the flight', w, 'nothing jumps: no step is more than a tenth of the journey, and each piece starts where it sat', (r.planeBiggestStep || r.layerBiggestStep || 0) <= 0.1 && r.pieceBiggestStep <= 0.1 && r.piecesStartInsideLayer);
-    mark('the flight', w, 'all eight land with their names, and still open the right activity', r.travelled === '8 of 8' && r.namesShown && r.settled && !!r.opens && r.paintingInView);
+    mark('the flight', w, 'all eight move or grow, land with their names, and still open the right activity', r.travelled === '8 of 8' && r.namesShown && r.settled && !!r.opens && r.paintingInView);
     mark('the flight', w, 'a tap during the flight ends it at once', all(r.tapWhileRising) && all(r.tapWhileDrifting) && (!r.backToSheets || all(r.backToSheets)));
   }
   mark('the flight', dev, 'no movement for those who ask their device for less, and the page raises no errors', all(o.lessMovement) && empty(o.errs));
 }) || mark('the flight', '-', 'the try-out ran', false);
+
+{ const d = read('try_map');
+  if (!d) mark('the map', '-', 'the try-out ran', false);
+  else {
+    Object.entries(d.widths).forEach(([w, r]) => {
+      const at = `${w} dots wide`;
+      mark('the map', at, '"Pull the activities apart" is beside the sheet\'s name, on the first screen, and no longer down in the panel', r.button.onFirstScreen && r.button.besideTheName && !r.button.inPanel && r.backOnFirstScreen);
+      mark('the map', at, 'no two pieces or names touch, and nothing runs off the screen, in English and Chinese', r.touching === 0 && r.inside && r.spill === 0 && r.zh.touching === 0 && r.zh.inside && r.zh.spill === 0);
+      mark('the map', at, `left stays left and above stays above, for at least 48 of the 53 clear pairs (${r.kept}, Chinese ${r.zh.kept})`, r.kept >= 48 && r.zh.kept >= 48);
+      mark('the map', at, 'every piece is at least finger-sized, and all eight show without scrolling', r.smallest >= 44 && r.allInView);
+      mark('the map', at, 'each piece, and each name where names are listed, opens the right activity; the way back works', r.piecesOpen === '8 of 8' && (r.namesOpen === '8 of 8' || (!r.narrow && r.namesUnder)) && r.backWorks && r.errs.length === 0);
+    });
+    mark('the map', `${d.sweep.widthsTried} widths and languages in between`, `nothing touches or runs off, and at least 48 of 53 keep their order (fewest ${d.sweep.fewestKept})`, d.sweep.anyTouching.length === 0 && d.sweep.allInside && d.sweep.fewestKept >= 48 && d.sweep.smallestPiece >= 44);
+    mark('the map', 'phone, with movement', 'from the button to the last piece landing, nothing needs scrolling', all(d.phoneFlight));
+  } }
 
 let last = ''; marks.forEach(([t, w, what, ok]) => { if (t !== last) { console.log('\n' + t.toUpperCase()); last = t; } console.log(`  ${ok ? 'pass' : 'FAIL'}  ${w}: ${what}`); });
 const failed = marks.filter(m => !m[3]).length;

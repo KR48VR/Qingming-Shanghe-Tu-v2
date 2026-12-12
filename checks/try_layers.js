@@ -43,26 +43,28 @@ const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
       const got = await p.evaluate(() => ({ title: (document.querySelector('#panel .title') || {}).innerText, layer: document.querySelector('#layers [aria-pressed="true"]').getAttribute('data-layer'), lit: document.getElementById('veil').classList.contains('on'), stage: !document.getElementById('stage').hidden }));
       if (got.title === names[i] && got.layer === 'painting' && got.lit && got.stage) ok2++;
       if (i === 0) await p.screenshot({ path: `${shots}/${name}-L4-opened.png` });
-      await p.click('[data-layer="apart"]'); await p.waitForTimeout(150); await p.click('[data-do="pullacts"]'); await p.waitForTimeout(4500);
+      await p.click('[data-layer="apart"]'); await p.waitForTimeout(150); await p.click('#pullhere'); await p.waitForTimeout(4500);
     }
     o.cardsOpen = ok2 + ' of ' + names.length;
-    await p.click('[data-do="backsheets"]'); await p.waitForTimeout(300);
+    await p.click('#backtop'); await p.waitForTimeout(300);
     o.backToSheets = await p.evaluate(() => !document.getElementById('apart').hidden && document.getElementById('cards').hidden);
     // the same from the keyboard
     await p.goto(url, { waitUntil: 'networkidle' });
     const tabTo = async sel => { for (let i = 0; i < 40; i++) { await p.keyboard.press('Tab'); if (await p.evaluate(s => document.activeElement && document.activeElement.matches(s), sel)) return true; } return false; };
-    const k = []; k.push(await tabTo('[data-layer="apart"]')); await p.keyboard.press('Enter'); await p.waitForTimeout(300);
-    k.push(await tabTo('[data-do="pullacts"]')); await p.keyboard.press('Enter'); await p.waitForTimeout(4500);
-    await p.keyboard.press('Shift+Tab'); k.push(await p.evaluate(() => !!document.activeElement.closest('#cards, #layers')));
-    await p.focus('#cards [data-card] >> nth=2'); await p.keyboard.press('Enter'); await p.waitForTimeout(400);
+    const backTo = async sel => { for (let i = 0; i < 12; i++) { await p.keyboard.press('Shift+Tab'); if (await p.evaluate(s => document.activeElement && document.activeElement.matches(s), sel)) return true; } return false; };
+    const k = []; k.push(await tabTo('[data-layer="apart"]')); await p.keyboard.press('Enter'); await p.waitForTimeout(2200);
+    k.push(await backTo('#pullhere')); await p.keyboard.press('Enter'); await p.waitForTimeout(4500);   // the button is above the row of layer buttons now, beside the sheet's name: a few steps back
+    k.push(await p.evaluate(() => document.activeElement.id === 'backtop'));                         // after the flight, the keyboard is at the top of the pieces
+    await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); k.push(await p.evaluate(() => document.activeElement.matches('#cards .card') && document.activeElement.getAttribute('data-card') === window.RIVER_ATLAS.scene.activities[2].tag));
+    await p.keyboard.press('Enter'); await p.waitForTimeout(400);
     k.push(await p.evaluate(() => (document.querySelector('#panel .title') || {}).innerText)); o.keyboard = k;
     // Chinese and the checker
-    await p.click('[data-layer="apart"]'); await p.click('[data-do="pullacts"]'); await p.click('#lang'); await p.waitForTimeout(300);
+    await p.click('[data-layer="apart"]'); await p.click('#pullhere'); await p.click('#lang'); await p.waitForTimeout(300);
     o.zh = await p.evaluate(() => ({ title: document.querySelector('#panel .title').innerText, first: document.querySelector('#cards .cap').innerText, buttons: [...document.querySelectorAll('#layers button')].map(b => b.innerText) }));
     await p.click('#lang');
     const prob = {};
     await p.waitForTimeout(1600);
-    for (const [state, pre] of [['cards', null], ['sheets', '[data-do="backsheets"]'], ['activities', '[data-layer="activities"]']]) {
+    for (const [state, pre] of [['cards', null], ['sheets', '#backtop'], ['activities', '[data-layer="activities"]']]) {
       if (pre) { await p.click(pre); await p.waitForTimeout(state === 'sheets' ? 300 : 300); }
       await p.addScriptTag({ content: axe });
       prob[state] = await p.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] })).violations.map(v => v.impact + ': ' + v.id + ' ' + v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | ')));

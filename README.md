@@ -27,7 +27,7 @@ this painting, or known about the time.
 | `steps/layers.py` | Takes a painting on silk apart by how it was made: the silk, the ink, the colour. |
 | `steps/build_site.py` | Cuts the picture and its three sheets into tiles and puts the site together. |
 | `checks/judge_layers.py` | Measures the three sheets against pass marks set before the step is run. |
-| `checks/try_all.sh` | Tries the site as a visitor would, at a phone's size and a computer's, and prints every pass mark with its result. It runs the five try-outs beside it (`try_*.js`) and `verdict.js` reads what they found. |
+| `checks/try_all.sh` | Tries the site as a visitor would, at a phone's size and a computer's, and prints every pass mark with its result. It runs the try-outs beside it (`try_*.js`) and `verdict.js` reads what they found. |
 | `site/` | The built site, ready to be served as it is. |
 | `.github/workflows/publish.yml` | Puts the `site/` folder on the project's public web address each time the project changes. It does nothing until that address is switched on in the project's settings (Pages, Source: GitHub Actions). |
 

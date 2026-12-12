@@ -63,7 +63,7 @@ const recorder = () => {
       const lastMove = P.findIndex((e, k) => k > 0 && P.slice(k).every(x => x.pics.every((q, i) => Math.abs(q[0] - end.pics[i][0]) + Math.abs(q[1] - end.pics[i][1]) < 0.5)));
       r.secondsToLand = +((P[lastMove].t - t0) / 1000).toFixed(2);
       r.secondsOfTurn = +((F.t - t0) / 1000).toFixed(2);
-      r.travelled = F.pics.filter((q, i) => Math.hypot(q[0] - end.pics[i][0], q[1] - end.pics[i][1]) > 20).length + ' of 8';
+      r.travelled = F.pics.filter((q, i) => Math.hypot(q[0] - end.pics[i][0], q[1] - end.pics[i][1]) > 20 || end.pics[i][2] > q[2] * 1.2).length + ' of 8';   // a piece that keeps its place on the map may hardly move, but it grows
       r.namesShown = end.caps.every(v => v === 1); r.frames = L.length; r.longestFrameMs = Math.round(Math.max(...L.slice(1).map((e, i) => e.t - L[i].t)));
       r.settled = await p.evaluate(() => [...document.querySelectorAll('#cards .pic')].every(i => getComputedStyle(i).transform === 'none') && !document.querySelector('.flight'));
       await p.click('#cards [data-card] >> nth=7'); await p.waitForTimeout(500); r.opens = await p.evaluate(() => (document.querySelector('#panel .title') || {}).innerText);
@@ -82,7 +82,7 @@ const recorder = () => {
         o[route][label] = await p.evaluate(() => ({ piecesShown: !document.getElementById('cards').hidden, inPlace: [...document.querySelectorAll('#cards .pic')].every(i => getComputedStyle(i).transform === 'none' && getComputedStyle(i).opacity === '1'), names: [...document.querySelectorAll('#cards .cap')].every(c => getComputedStyle(c).opacity === '1'), nothingLeftOver: !document.querySelector('.flight') && !document.getElementById('apart').classList.contains('leaving'), didNothingElse: /eight activities/.test((document.querySelector('#panel .title') || {}).innerText || '') }));
         await p.screenshot({ path: `${shots}/${name}-flight-${route}-${label}.png` });
         if (label === 'tapWhileRising' && route === 'sheets') {   // and back to the sheets: they stand as before
-          await p.click('[data-do="backsheets"]'); await p.waitForTimeout(400);
+          await p.click('#backtop'); await p.waitForTimeout(400);
           o[route].backToSheets = await p.evaluate(() => { const pl = document.querySelector('.p-acts'), o = [...document.querySelectorAll('.plane:not(.p-acts):not(.p-whole)')].map(x => +getComputedStyle(x).opacity); return { sheetsShown: !document.getElementById('apart').hidden, tilted: /matrix3d/.test(getComputedStyle(pl).transform), othersBack: o.every(v => v === 1) }; });
         }
       }
