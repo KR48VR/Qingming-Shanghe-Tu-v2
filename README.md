@@ -25,6 +25,7 @@ this painting, or known about the time.
 | `steps/layers.py` | Takes a painting on silk apart by how it was made: the silk, the ink, the colour. |
 | `steps/build_site.py` | Cuts the picture and its three sheets into tiles and puts the site together. |
 | `checks/judge_layers.py` | Measures the three sheets against pass marks set before the step is run. |
+| `checks/try_all.sh` | Tries the site as a visitor would, at a phone's size and a computer's, and prints every pass mark with its result. It runs the five try-outs beside it (`try_*.js`) and `verdict.js` reads what they found. |
 | `site/` | The built site, ready to be served as it is. |
 | `.github/workflows/publish.yml` | Puts the `site/` folder on the project's public web address each time the project changes. It does nothing until that address is switched on in the project's settings (Pages, Source: GitHub Actions). |
 
@@ -59,3 +60,20 @@ python3 -I steps/layers.py picture.jpg sheets x0 y0 x1 y1 1960
 python3 -I checks/judge_layers.py sheets
 python3 -I steps/build_site.py picture.jpg x0 y0 x1 y1 sheets site
 ```
+
+## Trying it
+
+After any change to the viewer, run every try-out with one command. It needs Node, and once: `npm install` inside `checks/`.
+
+```bash
+checks/try_all.sh
+```
+
+It prints each pass mark as `pass` or `FAIL`. A try-out that does not finish counts as failed.
+To try a live address instead of the `site` folder, give the address:
+
+```bash
+checks/try_all.sh https://example.org/the-site/
+```
+
+These run in a test browser. They do not stand in for a person trying it on a real phone.

@@ -1,0 +1,56 @@
+// Reads what the five try-outs found and holds it against the pass marks. Prints one line for each mark, then the count.
+// A try-out that did not finish counts as failed: a check that was not run has not passed.
+const fs = require('fs'); const dir = process.argv[2];
+const read = n => { try { return JSON.parse(fs.readFileSync(`${dir}/${n}.json`, 'utf8')); } catch (e) { return null; } };
+const marks = []; const mark = (tryout, where, what, ok) => marks.push([tryout, where, what, !!ok]);
+const each = (d, fn) => { if (!d) return false; (Array.isArray(d) ? d.map(x => [x.name, x]) : Object.entries(d)).forEach(([k, v]) => fn(k, v)); return true; };
+const empty = a => Array.isArray(a) && a.length === 0, all = o => Object.values(o).every(Boolean);
+
+each(read('try_site'), (dev, o) => {
+  mark('first version', dev, 'the painting comes first: nothing marked, one quiet line', o.first.veil === false && o.first.words[0]);
+  mark('first version', dev, 'it opens at the right-hand end, fits the screen, and no text is too small', o.first.atRight && o.first.spill === 0 && o.first.smallText === 0);
+  mark('first version', dev, 'a tap on each of the eight activities opens the right one', o.tapped === '8 of 8' && empty(o.wrong));
+  mark('first version', dev, 'notes come in their three kinds, and a part can be opened by its own address', o.notes.kinds.length === 3 && /--/.test(o.part.address));
+  mark('first version', dev, 'Chinese works', o.zh.lang === 'zh-Hans' && o.zh.button === 'English');
+  mark('first version', dev, 'the keyboard alone can do it', o.keyboard.reached && o.keyboard.k1.title && o.keyboard.k3);
+  mark('first version', dev, 'the accessibility checker finds nothing, and the page raises no errors', all({ a: empty(o.problems.open), b: empty(o.problems.notes), c: empty(o.problems.parts), d: empty(o.errs) }));
+}) || mark('first version', '-', 'the try-out ran', false);
+
+each(read('try_new'), (dev, o) => {
+  mark('finding the places', dev, 'starts unmarked; a tap on an empty spot says so', o.startsUnmarked && /Nothing is written/.test(o.afterMiss.join(' ')));
+  mark('finding the places', dev, '"Show me where to tap" lights the places, and they can be hidden again', o.shown.water > 0 && o.shown.boat === 0 && o.hiddenAgain && o.showKept);
+  mark('finding the places', dev, 'looking closer: a tap on no part says so', /Nothing is written/.test(o.missInside.join(' ')));
+  mark('finding the places', dev, 'ink, colour and silk each say what they are, evenly lit', ['ink', 'colour', 'silk'].every(k => o[k].says && o[k].veil === -1) && empty(o.errs));
+}) || mark('finding the places', '-', 'the try-out ran', false);
+
+each(read('try_apart'), (dev, o) => {
+  mark('pulled apart', dev, 'the sheets stand apart, all loaded, nothing spills', o.open === '1' && o.stageHidden && o.spill === 0 && o.loaded.every(Boolean));
+  mark('pulled apart', dev, 'and the painting comes back', o.back.apartHidden && o.back.stageShown && empty(o.errs));
+}) || mark('pulled apart', '-', 'the try-out ran', false);
+
+each(read('try_layers'), (dev, o) => {
+  mark('activities as a layer', dev, 'on the Activities layer, a tap on each of the eight opens the right one', o.tapInActivities === '8 of 8');
+  mark('activities as a layer', dev, 'four sheets stand clear of one another, each with its name', o.sheets.clear && o.sheets.labelsClear && o.sheets.inside && o.sheets.spill === 0);
+  mark('activities as a layer', dev, 'each of the eight pieces opens the right activity, and the way back works', o.cardsOpen === '8 of 8' && o.backToSheets);
+  mark('activities as a layer', dev, 'the keyboard alone can do it', o.keyboard.every(Boolean));
+  mark('activities as a layer', dev, 'Chinese works', /活动/.test(o.zh.title));
+  mark('activities as a layer', dev, 'the accessibility checker finds nothing, and the page raises no errors', all({ a: empty(o.checker.cards), b: empty(o.checker.sheets), c: empty(o.checker.activities), d: empty(o.errs) }));
+}) || mark('activities as a layer', '-', 'the try-out ran', false);
+
+each(read('try_flight'), (dev, o) => {
+  for (const route of ['sheets', 'layer']) {
+    const r = o[route], w = `${dev}, from the ${route === 'sheets' ? 'sheets' : 'Activities layer'}`;
+    if (route === 'sheets') mark('the flight', w, 'the activities face you, flat, and the other sheets are gone, before any piece moves', r.planeFlatBeforePiecesMove && r.otherSheetsGone);
+    else mark('the flight', w, 'the layer starts exactly on the painting, and the rest of the painting clears away', r.layerStartsOnThePainting <= 3 && /^rgb\(/.test(r.restOfPaintingCleared));
+    mark('the flight', w, 'it takes between 3 and 5 seconds', r.secondsToLand >= 3 && r.secondsToLand <= 5);
+    mark('the flight', w, 'nothing jumps: no step is more than a tenth of the journey, and each piece starts where it sat', (r.planeBiggestStep || r.layerBiggestStep || 0) <= 0.1 && r.pieceBiggestStep <= 0.1 && r.piecesStartInsideLayer);
+    mark('the flight', w, 'all eight land with their names, and still open the right activity', r.travelled === '8 of 8' && r.namesShown && r.settled && !!r.opens && r.paintingInView);
+    mark('the flight', w, 'a tap during the flight ends it at once', all(r.tapWhileRising) && all(r.tapWhileDrifting) && (!r.backToSheets || all(r.backToSheets)));
+  }
+  mark('the flight', dev, 'no movement for those who ask their device for less, and the page raises no errors', all(o.lessMovement) && empty(o.errs));
+}) || mark('the flight', '-', 'the try-out ran', false);
+
+let last = ''; marks.forEach(([t, w, what, ok]) => { if (t !== last) { console.log('\n' + t.toUpperCase()); last = t; } console.log(`  ${ok ? 'pass' : 'FAIL'}  ${w}: ${what}`); });
+const failed = marks.filter(m => !m[3]).length;
+console.log(`\n${marks.length - failed} of ${marks.length} marks pass.` + (failed ? ` ${failed} FAIL.` : ''));
+process.exit(failed ? 1 : 0);
