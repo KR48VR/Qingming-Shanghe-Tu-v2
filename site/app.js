@@ -256,7 +256,7 @@
   function go(layer, sub) {                             // change what is shown: a layer, the sheets pulled apart, or the activities pulled apart again
     var was = S.layer, wasSub = S.sub; S.layer = layer; S.sub = layer === 'apart' && sub === 'cards' ? 'cards' : 'sheets';
     if (layer === 'activities') fetchPieces();
-    if (!(layer === 'apart' && S.sub === 'cards')) cardsBox.classList.remove('flying');
+    if (!(layer === 'apart' && S.sub === 'cards')) { cardsBox.classList.remove('flying'); cardsBox.classList.remove('landed'); }
     chrome(); standApart(was, wasSub); drawTiles(); relight(); render();
   }
   $('layers').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; go(b.getAttribute('data-layer')); var again = $('layers').querySelector('[data-layer="' + S.layer + '"]'); if (again) again.focus(); });
@@ -295,41 +295,79 @@
   apartBox.querySelector('.p-acts').addEventListener('click', function () { toPieces(); });
   // From the activities to their pieces, each piece is seen to travel: it starts where it sits in the painting and glides to its place.
   var fetched = false;
-  function fetchPieces() { if (fetched) return; fetched = true; acts.forEach(function (a) { var im = new Image(); im.src = 'pieces/' + a.tag + '.jpg'; }); }
-  function placesNow() {                                // where each activity is on the screen at this moment
-    var onSheet = S.layer === 'apart' && S.sub === 'sheets', el = onSheet ? apartBox.querySelector('.p-acts') : sheet, r = el.getBoundingClientRect();
-    if (!r.width || !r.height) return null;
-    var narrow = 1;                                     // a tilted sheet is narrower along its far edge than its near one
-    if (onSheet) { var open = +apartBox.style.getPropertyValue('--open') || 0, d = el.offsetHeight / 2 * Math.sin(open * (+apartBox.style.getPropertyValue('--tilt') || 0) * Math.PI / 180); narrow = (2400 - d) / (2400 + d); }
-    return acts.map(function (a) {
-      var b = boxOf(a.f), y0 = Math.max(0, b[1]), y1 = Math.min(1, b[3]), ym = (y0 + y1) / 2, w = r.width * (narrow + (1 - narrow) * ym), cx = r.left + r.width / 2;
-      return { l: cx + (b[0] - 0.5) * w, t: r.top + y0 * r.height, w: (b[2] - b[0]) * w, h: (y1 - y0) * r.height };
-    });
+  function fetchPieces() { if (fetched) return; fetched = true; acts.forEach(function (a) { var im = new Image(); im.src = 'pieces/' + a.tag + '.jpg'; }); var sh = new Image(); sh.src = 'sheets/activities.webp'; }
+  function placesIn(R) {                               // where each activity sits when the activities lie flat at R on the screen
+    return acts.map(function (a) { var b = boxOf(a.f), y0 = Math.max(0, b[1]), y1 = Math.min(1, b[3]); return { l: R.left + b[0] * R.width, t: R.top + y0 * R.height, w: (b[2] - b[0]) * R.width, h: (y1 - y0) * R.height }; });
   }
   function bringUp(el, now) {                           // if what has just appeared is off the screen, bring its top into view
     var r = el.getBoundingClientRect(); if (r.top >= 0 && r.top < window.innerHeight * 0.4) return;
     var y = Math.max(0, window.pageYOffset + r.top - 10);
     if (now || calm || !('scrollBehavior' in document.documentElement.style)) window.scrollTo(0, y); else window.scrollTo({ top: y, behavior: 'smooth' });
   }
+  // The flight. You rise above the activities until you are looking straight down on them, as a bird would; the rest falls away;
+  // then, after a breath, each piece drifts to its own place. A tap or a key ends the flight at once.
+  var TURN = 1600, HOLD = 240, MEET = 450, DRIFT = 1300, EACH = 60, flight = null;
+  function endFlight() { if (!flight) return false; var f = flight; flight = null; f.timers.forEach(clearTimeout); f.end(); return true; }
+  function skipFlight(e) {
+    if (!flight || (e.type === 'keydown' && (e.repeat || /^(Shift|Control|Alt|Meta)$/.test(e.key)))) return;
+    endFlight();
+    if (e.type !== 'pointerdown' || !e.target.closest || !e.target.closest('#apart, #cards, #stage')) return;   // a tap among the moving pieces only ends the flight; a tap on a button elsewhere also does its own work
+    var eat = function (c) { c.stopPropagation(); c.preventDefault(); done(); }, done = function () { document.removeEventListener('click', eat, true); };
+    document.addEventListener('click', eat, true); setTimeout(done, 500);
+  }
+  document.addEventListener('pointerdown', skipFlight, true); document.addEventListener('keydown', skipFlight, true);
   function toPieces() {
-    fetchPieces();
-    if (calm) { cardsBox.classList.remove('flying'); go('apart', 'cards'); focusOn('[data-do="backsheets"]'); return; }
-    var fromSheets = S.layer === 'apart' && S.sub === 'sheets';
-    var leave = function () {
-      var from = placesNow(), was = window.pageYOffset; apartBox.classList.remove('leaving'); cardsBox.classList.toggle('flying', !!from);
+    fetchPieces(); endFlight();
+    var fromSheets = S.layer === 'apart' && S.sub === 'sheets', box = fromSheets ? apartBox : stage, pl = apartBox.querySelector('.p-acts');
+    var plain = function () { cardsBox.classList.remove('flying'); cardsBox.classList.add('landed'); go('apart', 'cards'); focusOn('[data-do="backsheets"]'); bringUp(cardsBox, true); };
+    if (calm || !box.getBoundingClientRect().width) { plain(); return; }
+    bringUp(box, true);
+    var over = document.createElement('div'), ghost = new Image(), timers = [], pics = [], landed = false;
+    over.className = 'flight'; ghost.alt = ''; ghost.src = 'sheets/activities.webp'; over.appendChild(ghost);
+    over.style.left = box.offsetLeft + 'px'; over.style.top = box.offsetTop + 'px'; over.style.width = box.offsetWidth + 'px'; over.style.height = box.offsetHeight + 'px';
+    var later = function (fn, ms) { timers.push(setTimeout(fn, ms)); };
+    var lay = function (R) { var o = over.getBoundingClientRect(); ghost.style.left = (R.left - o.left) + 'px'; ghost.style.top = (R.top - o.top) + 'px'; ghost.style.width = R.width + 'px'; ghost.style.height = R.height + 'px'; };
+    var tidy = function () {
+      apartBox.classList.remove('leaving'); pl.style.removeProperty('--open'); pl.style.removeProperty('--grow'); if (over.parentNode) over.parentNode.removeChild(over);
+      pics.forEach(function (im) { im.style.transition = 'none'; im.style.transform = im.style.opacity = im.style.transformOrigin = ''; });   // 'none' stops a piece in mid-air; an empty value would let it finish its journey
+    };
+    var settle = function () { tidy(); cardsBox.classList.remove('flying'); cardsBox.classList.add('landed'); };
+    flight = { timers: timers, end: function () { if (landed) settle(); else { tidy(); plain(); } } };
+    var land = function (R) {                           // looking straight down now: the pieces take over from the layer, each exactly where it sits, and then drift apart
+      var from = placesIn(R), was = window.pageYOffset; landed = true;
+      box.parentNode.appendChild(over); lay(R);
+      cardsBox.classList.remove('landed'); cardsBox.classList.add('flying');
       go('apart', 'cards'); focusOn('[data-do="backsheets"]'); bringUp(cardsBox, true);
-      if (!from) return;
+      apartBox.classList.remove('leaving'); pl.style.removeProperty('--open'); pl.style.removeProperty('--grow');
       var slid = window.pageYOffset - was; from.forEach(function (f) { f.t -= slid; });        // the page may have moved to bring the pieces into view
-      var pics = [].slice.call(cardsBox.querySelectorAll('.pic'));
+      pics = [].slice.call(cardsBox.querySelectorAll('.pic'));
       pics.forEach(function (im, i) {
         var to = im.getBoundingClientRect(), f = from[i]; if (!to.width || !to.height) return;
-        im.style.transition = 'none'; im.style.transformOrigin = '0 0';
+        im.style.transition = 'none'; im.style.transformOrigin = '0 0'; im.style.opacity = 0;
         im.style.transform = 'translate(' + (f.l - to.left) + 'px,' + (f.t - to.top) + 'px) scale(' + (f.w / to.width) + ',' + (f.h / to.height) + ')';
       });
-      void cardsBox.offsetWidth;                         // let the starting places take hold before the glide begins
-      pics.forEach(function (im, i) { im.style.transition = 'transform 0.95s cubic-bezier(.3, .7, .2, 1) ' + (i * 45) + 'ms'; im.style.transform = 'none'; });
+      void cardsBox.offsetWidth;                         // let the starting places take hold before anything moves
+      over.classList.add('over');
+      pics.forEach(function (im, i) { im.style.transition = 'opacity ' + (MEET - 70) + 'ms ease, transform ' + DRIFT + 'ms cubic-bezier(.5, .05, .2, 1) ' + (MEET + i * EACH) + 'ms'; im.style.opacity = 1; im.style.transform = 'none'; });
+      later(function () { flight = null; settle(); }, MEET + DRIFT + (pics.length - 1) * EACH + 40);   // the last piece has landed: from here a tap is an ordinary tap again
     };
-    if (fromSheets) { apartBox.classList.add('leaving'); setTimeout(leave, 260); } else leave();   // the other sheets step back first, so only the activities are left to travel
+    if (fromSheets) {                                    // the other sheets fall away below; the activities turn to face you and grow
+      var cw = apartBox.clientWidth, ch = apartBox.clientHeight - 64, k = Math.min(cw * 0.94 / pl.offsetWidth, (ch - 24) / pl.offsetHeight);
+      if (ghost.decode) ghost.decode().catch(function () { /* it will draw when it can */ });
+      apartBox.classList.add('leaving'); pl.style.setProperty('--open', 0); pl.style.setProperty('--grow', k);
+      later(function () { land(pl.getBoundingClientRect()); }, TURN + HOLD);
+    } else {                                             // already face on: you rise until the whole scene is in view, and the rest of the painting clears away
+      var q = stage.getBoundingClientRect(), sw = stage.clientWidth, sh = stage.clientHeight, W = Math.min(sw * 0.94, (sh - 24) * ASPECT), H = W / ASPECT;
+      var R = { left: q.left + (sw - W) / 2, top: q.top + (sh - H) / 2, width: W, height: H };
+      var rise = function () {
+        if (!flight || flight.timers !== timers) return;
+        var s = sheet.getBoundingClientRect(); box.parentNode.appendChild(over); lay(R);
+        ghost.style.transformOrigin = '0 0'; ghost.style.transform = 'translate(' + (s.left - R.left) + 'px,' + (s.top - R.top) + 'px) scale(' + (s.width / W) + ',' + (s.height / H) + ')';
+        void over.offsetWidth; over.classList.add('rising'); ghost.style.transform = 'none';
+        later(function () { land(R); }, TURN + HOLD);
+      };
+      if (ghost.complete && ghost.naturalWidth) rise(); else { ghost.onload = rise; ghost.onerror = function () { if (endFlight()) { /* no picture to fly with: the pieces simply appear */ } }; }
+    }
   }
   function standApart(was, wasSub) {
     var on = S.layer === 'apart', sheetsOn = on && S.sub === 'sheets';
