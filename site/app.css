@@ -57,7 +57,7 @@ a { color: var(--accent); }
 .card:hover .cap, .card:focus-visible .cap { text-decoration: underline; text-underline-offset: 3px; }
 .cards.flying .card { animation: none; }
 .cards.flying .pic { will-change: transform; position: relative; z-index: 1; }
-.cards.flying .cap { animation: appear 0.5s ease calc(1.15s + var(--i) * 60ms) both; }
+.cards.flying .cap { animation: appear 0.4s ease calc(1.5s + var(--i) * 60ms) both; }   /* each name comes in as its piece lands */
 .cards.landed .card { animation: none; }
 .apart .plane, .apart .lab, .apart .pull { transition: opacity 0.25s ease; }
 /* The flight: the other sheets fall away below, and the activities turn to face you and grow, as if you had risen above them and were looking straight down. */

@@ -349,7 +349,9 @@
       void cardsBox.offsetWidth;                         // let the starting places take hold before anything moves
       over.classList.add('over');
       pics.forEach(function (im, i) { im.style.transition = 'opacity ' + (MEET - 70) + 'ms ease, transform ' + DRIFT + 'ms cubic-bezier(.5, .05, .2, 1) ' + (MEET + i * EACH) + 'ms'; im.style.opacity = 1; im.style.transform = 'none'; });
-      later(function () { flight = null; settle(); }, MEET + DRIFT + (pics.length - 1) * EACH + 40);   // the last piece has landed: from here a tap is an ordinary tap again
+      var down = MEET + DRIFT + (pics.length - 1) * EACH + 40;
+      later(function () { flight = null; tidy(); }, down);                       // the last piece has landed: from here a tap is an ordinary tap again
+      setTimeout(function () { if (!flight && S.layer === 'apart' && S.sub === 'cards') settle(); }, down + 500);   // and once the last name has come in, nothing is left to replay
     };
     if (fromSheets) {                                    // the other sheets fall away below; the activities turn to face you and grow
       var cw = apartBox.clientWidth, ch = apartBox.clientHeight - 64, k = Math.min(cw * 0.94 / pl.offsetWidth, (ch - 24) / pl.offsetHeight);
