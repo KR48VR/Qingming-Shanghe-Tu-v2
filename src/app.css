@@ -24,11 +24,27 @@ a { color: var(--accent); }
 
 /* The painting. It travels sideways, and opens at its right-hand end. */
 .stage { height: min(58vh, 620px); min-height: 260px; overflow: auto; background: var(--mount); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overscroll-behavior: contain; -webkit-overflow-scrolling: touch; cursor: pointer; }
+.stage[hidden], .zoom[hidden] { display: none; }
 .sheet { position: relative; margin: 0 auto; }
 .tiles { position: absolute; inset: 0; background-size: 100% 100%; background-repeat: no-repeat; }
 .tiles img { position: absolute; display: block; user-select: none; -webkit-user-drag: none; }
 .veil { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.35s ease; }
 .veil.on { opacity: 1; }
+
+/* Pulled apart: the three sheets lifted off one another, the silk lowest, then the ink, then the colour. Together they are the painting. */
+.apart { position: relative; height: min(72vh, 740px); min-height: 400px; overflow: hidden; background: var(--mount); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); perspective: 1500px; perspective-origin: 50% 40%; --open: 0; }
+.apart[hidden] { display: none; }
+.apartstack { position: absolute; left: 0; right: 0; top: 0; bottom: 64px; transform-style: preserve-3d; }
+.plane { position: absolute; left: 50%; top: 50%; width: calc(var(--w) * 1px); height: calc(var(--h) * 1px); margin: calc(var(--h) * -0.5px) 0 0 calc(var(--w) * -0.5px);
+  transform: translateY(calc(var(--open) * var(--dy) * 1px)) rotateX(calc(var(--open) * var(--tilt) * 1deg));
+  box-shadow: 0 calc(var(--open) * 16px) calc(var(--open) * 28px) rgba(40, 30, 10, calc(var(--open) * 0.24)); }
+.plane::before { content: ""; position: absolute; inset: 0; background: #f5f2ea; opacity: calc(var(--open) * 0.95); }
+.plane img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.p-silk::before, .p-whole::before { display: none; }
+.p-whole { opacity: calc(1 - var(--open) * 6); box-shadow: none; }
+.lab { position: absolute; left: calc(50% - var(--w) * 0.5px); top: calc(var(--ly) * 1px); margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); opacity: calc((var(--open) - 0.6) * 2.5); }
+.pull { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 14.5px; color: var(--muted); }
+.pull input { width: min(56%, 340px); height: 44px; accent-color: var(--ink); }
 
 .tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 18px 0; flex-wrap: wrap; }
 .seg { display: flex; flex-wrap: wrap; gap: 6px; }

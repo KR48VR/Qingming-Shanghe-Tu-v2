@@ -21,7 +21,8 @@ def pyramid(im, name, top_level, quality):
         if im.width <= TILE: break
         im = im.resize((round(im.width / 2), round(im.height / 2)), Image.LANCZOS); lv += 1
     return levels
-if os.path.isdir(os.path.join(site, 'tiles')): shutil.rmtree(os.path.join(site, 'tiles'))
+for old in ('tiles', 'sheets'):
+    if os.path.isdir(os.path.join(site, old)): shutil.rmtree(os.path.join(site, old))
 os.makedirs(site, exist_ok=True)
 painting = Image.open(src).convert('RGB').crop((x0, y0, x1, y1))
 out = {'painting': pyramid(painting, 'painting', 0, 84)}
@@ -35,6 +36,11 @@ assert abs(half.width * 2 - painting.width) <= 1, 'the sheets must be half the p
 out['ink'] = pyramid(on_card('ink.png'), 'ink', 1, 86)
 out['colour'] = pyramid(on_card('colour.png', trace='ink.png'), 'colour', 1, 86)
 out['silk'] = pyramid(half, 'silk', 1, 80)
+# the three sheets whole, with their clear ground kept, for the view where they stand apart
+sh = os.path.join(site, 'sheets'); os.makedirs(sh, exist_ok=True)
+painting.resize(half.size, Image.LANCZOS).save(os.path.join(sh, 'painting.jpg'), quality=84, optimize=True, progressive=True)
+half.save(os.path.join(sh, 'silk.jpg'), quality=80, optimize=True)
+for name in ('ink', 'colour'): Image.open(os.path.join(sheets, name + '.png')).save(os.path.join(sh, name + '.webp'), quality=86, method=6)
 content = os.path.join(here, 'content')
 data = {'painting': json.load(open(os.path.join(content, 'painting.json'), encoding='utf-8')),
         'sources': json.load(open(os.path.join(content, 'sources.json'), encoding='utf-8')),
@@ -42,5 +48,5 @@ data = {'painting': json.load(open(os.path.join(content, 'painting.json'), encod
         'tiles': {'size': TILE, 'full': [painting.width, painting.height], 'levels': out}}
 open(os.path.join(site, 'data.js'), 'w', encoding='utf-8').write('window.RIVER_ATLAS = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
 for f in ('index.html', 'app.css', 'app.js'): shutil.copy(os.path.join(here, 'src', f), os.path.join(site, f))
-n = sum(len(files) for _, _, files in os.walk(os.path.join(site, 'tiles'))); size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(site) for f in fs)
+n = sum(len(files) for _, _, files in os.walk(os.path.join(site, 'tiles'))); print('sheets', {f: os.path.getsize(os.path.join(sh, f)) // 1024 for f in sorted(os.listdir(sh))}, 'KB'); size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(site) for f in fs)
 print(f'{n} tiles, site {size / 1e6:.1f} MB; levels', {k: {l: v for l, v in d.items()} for k, d in out.items()})

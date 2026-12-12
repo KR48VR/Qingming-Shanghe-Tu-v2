@@ -28,6 +28,12 @@
     people: { en: 'People', zh: '人物' }, object: { en: 'Objects', zh: '器物' }, animal: { en: 'Animals', zh: '动物' }, words: { en: 'Words on the scroll', zh: '画上的字' },
     quote: { en: 'In the source’s own words', zh: '' }, byclaude: { en: 'The English above is Claude’s wording of it, and has not been checked.', zh: '' },
     painting: { en: 'The painting', zh: '原画' }, ink: { en: 'Ink', zh: '墨' }, colour: { en: 'Colour', zh: '色' }, silk: { en: 'Silk', zh: '绢' },
+    apart: { en: 'Pull apart', zh: '拆开看' }, together: { en: 'Together', zh: '合' }, apartend: { en: 'Apart', zh: '分' },
+    pull: { en: 'Pull the painting apart into its three sheets', zh: '把画拆成三层' },
+    apart_title: { en: 'The painting, pulled apart', zh: '把画拆开看' }, apart_lead: { en: 'Three sheets, worked out from the picture. From the top:', zh: '从图片推算出的三层，自上而下：' },
+    s_colour: { en: ['The colour.', ' The little there is: red paint on the wineshop, green buds on the willows, a few red garments.'], zh: ['色。', '很少：脚店的红漆、柳树的新芽、几件红衣。'] },
+    s_ink: { en: ['The ink.', ' Its lines and grey washes. Nearly all of the drawing is here.'], zh: ['墨。', '线条和淡墨。画面几乎都在这一层。'] },
+    s_silk: { en: ['The silk.', ' Its tone, worked out from the bare places. Under the drawing it cannot be seen, so this is an estimate.'], zh: ['绢。', '色调是从画面的空白处推算出来的；画迹底下的绢看不见，所以这只是估计。'] },
     layers: { en: 'Layers', zh: '图层' }, zoom: { en: 'Size', zh: '大小' }, zin: { en: 'Closer', zh: '放大' }, zout: { en: 'Wider', zh: '缩小' },
     stage: { en: 'The bridge, one scene of the painting. It opens at its right-hand end. Scroll sideways to travel left.', zh: '画中的一段：桥。画面从右端开始，向左展开。' },
     title: { en: 'River Atlas · the bridge', zh: 'River Atlas · 清明上河图 · 桥' },
@@ -74,6 +80,7 @@
     return { level: pick, w: lv[pick][0], h: lv[pick][1], smallest: keys[keys.length - 1] };
   }
   function drawTiles() {
+    if (S.layer === 'apart') return;
     var p = pickLevel(), key = S.layer + '/' + p.level;
     if (key === shown) return;
     shown = key;
@@ -131,7 +138,7 @@
     vctx.putImageData(out, 0, 0); veil.classList.add('on');
   }
   function relight() {
-    if (S.layer === 'colour' || S.layer === 'silk') light(null);            // lighting belongs to the drawing: the colour and the silk are shown evenly
+    if (S.layer === 'colour' || S.layer === 'silk' || S.layer === 'apart') light(null);            // lighting belongs to the drawing: the colour and the silk are shown evenly
     else if (!S.act) light(S.show ? [].concat.apply([], acts.map(function (a) { return a.f; })) : null);
     else if (S.part) light(S.part.f);
     else if (S.closer) light([].concat.apply([], S.act.parts.map(function (p) { return p.f; })));
@@ -173,7 +180,10 @@
   }
   function render() {
     var a = S.act, h = '';
-    if (!a) {
+    if (S.layer === 'apart') {
+      h = '<h2 class="title">' + t('apart_title') + '</h2><p class="minor">' + t('apart_lead') + '</p><div class="notes">' +
+        ['s_colour', 's_ink', 's_silk'].map(function (k) { return '<div class="note"><p><strong>' + t(k)[0] + '</strong>' + t(k)[1] + '</p></div>'; }).join('') + '</div>';
+    } else if (!a) {
       h = '<p class="invite">' + t('invite') + '</p>' + (S.miss ? '<p class="minor">' + t('miss') + '</p>' : '') + (S.show ? '<p class="minor">' + t('shown')(acts.length) + '</p>' : '') +
         '<div class="links"><button type="button" class="textlink" data-do="show" aria-pressed="' + S.show + '">' + t(S.show ? 'hide' : 'show') + '</button>' +
         '<button type="button" class="textlink" data-do="tour">' + t('tour')(acts.length) + '</button></div>';
@@ -192,9 +202,11 @@
     $('stagelabel').textContent = t('stage');
     var lb = $('lang'); lb.textContent = t('other'); lb.lang = lang === 'en' ? 'zh-Hans' : 'en';
     $('layers').setAttribute('aria-label', t('layers')); $('zoomgroup').setAttribute('aria-label', t('zoom'));
-    $('layers').innerHTML = ['painting', 'ink', 'colour', 'silk'].map(function (k) { return '<button type="button" data-layer="' + k + '" aria-pressed="' + (S.layer === k) + '">' + t(k) + '</button>'; }).join('');
+    $('layers').innerHTML = ['painting', 'ink', 'colour', 'silk', 'apart'].map(function (k) { return '<button type="button" data-layer="' + k + '" aria-pressed="' + (S.layer === k) + '">' + t(k) + '</button>'; }).join('');
     $('zin').setAttribute('aria-label', t('zin')); $('zout').setAttribute('aria-label', t('zout'));
-    $('about').textContent = S.layer === 'painting' ? '' : t('about_' + S.layer);
+    $('about').textContent = S.layer === 'painting' || S.layer === 'apart' ? '' : t('about_' + S.layer);
+    $('pulltog').textContent = t('together'); $('pullapa').textContent = t('apartend'); $('pull').setAttribute('aria-label', t('pull'));
+    ['colour', 'ink', 'silk'].forEach(function (k) { apartBox.querySelector('.l-' + k).textContent = t(k); });
     $('credit').innerHTML = t('credit');
     $('sources').innerHTML = '<summary>' + t('sources') + '</summary><ul>' + A.sources.map(function (s) { return '<li>' + esc(tx(s.cite)) + ' <a href="' + esc(s.link) + '">' + esc(s.link.replace(/^https?:\/\//, '').split('/')[0]) + '</a> (' + t('checked') + ' ' + esc(s.checked) + ')</li>'; }).join('') + '</ul>';
   }
@@ -228,10 +240,36 @@
   });
   function focusOn(sel) { var el = panel.querySelector(sel); if (el) el.focus({ preventScroll: true }); }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && S.act) { choose(null); focusOn('[data-do="tour"]'); } });
-  $('layers').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S.layer = b.getAttribute('data-layer'); chrome(); drawTiles(); relight(); var again = $('layers').querySelector('[data-layer="' + S.layer + '"]'); if (again) again.focus(); });
+  $('layers').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var was = S.layer; S.layer = b.getAttribute('data-layer'); chrome(); standApart(was); drawTiles(); relight(); render(); var again = $('layers').querySelector('[data-layer="' + S.layer + '"]'); if (again) again.focus(); });
   $('zin').addEventListener('click', function () { step(1); }); $('zout').addEventListener('click', function () { step(-1); });
   $('lang').addEventListener('click', function () { lang = lang === 'en' ? 'zh' : 'en'; try { window.localStorage.setItem('river-atlas-lang', lang); } catch (e) { /* fine */ } chrome(); render(); });
-  var waiting; window.addEventListener('resize', function () { clearTimeout(waiting); waiting = setTimeout(function () { var z = zooms(); S.zoom = Math.min(S.zoom, z[z.length - 1]); resize(); }, 120); });
+  // ---------- pulled apart: the three sheets lifted off one another
+  var apartBox = $('apart'), pull = $('pull'), opening = 0;
+  function setOpen(v) { apartBox.style.setProperty('--open', v); pull.value = Math.round(v * 100); }
+  function layApart() {
+    var cw = apartBox.clientWidth, ch = apartBox.clientHeight - 64, tilt = cw < 600 ? 48 : 56, cos = Math.cos(tilt * Math.PI / 180), lab = 30, gap = 14;
+    var h = Math.min((ch - 3 * lab - 2 * gap - 24) / (3 * cos), cw * 0.9 / ASPECT), w = h * ASPECT, vis = h * cos, pitch = vis + lab + gap;
+    apartBox.style.setProperty('--w', w); apartBox.style.setProperty('--h', h); apartBox.style.setProperty('--tilt', tilt);
+    [['colour', -1], ['ink', 0], ['silk', 1]].forEach(function (s) { apartBox.querySelector('.p-' + s[0]).style.setProperty('--dy', s[1] * pitch + lab / 2); });
+    apartBox.querySelector('.p-whole').style.setProperty('--dy', lab / 2);
+    var now = apartBox.style.getPropertyValue('--open') || 0, top = apartBox.getBoundingClientRect().top;      // each name stands just above its sheet, measured with the sheets fully apart
+    apartBox.style.setProperty('--open', 1);
+    ['colour', 'ink', 'silk'].forEach(function (k) { apartBox.querySelector('.l-' + k).style.setProperty('--ly', apartBox.querySelector('.p-' + k).getBoundingClientRect().top - top - 27); });
+    apartBox.style.setProperty('--open', now);
+  }
+  function standApart(was) {
+    var on = S.layer === 'apart'; if (on === (was === 'apart')) return;
+    apartBox.hidden = !on; stage.hidden = on; $('zoomgroup').hidden = on; cancelAnimationFrame(opening);
+    if (!on) { setOpen(0); resize(); return; }
+    [].forEach.call(apartBox.querySelectorAll('img[data-src]'), function (im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); });
+    layApart();
+    if (calm) { setOpen(1); return; }
+    var t0 = null; setOpen(0);
+    opening = requestAnimationFrame(function tick(now) { if (t0 === null) t0 = now + 350; var k = Math.max(0, Math.min(1, (now - t0) / 1300)); setOpen(1 - Math.pow(1 - k, 3)); if (k < 1) opening = requestAnimationFrame(tick); });
+  }
+  pull.addEventListener('input', function () { cancelAnimationFrame(opening); apartBox.style.setProperty('--open', pull.value / 100); });
+
+  var waiting; window.addEventListener('resize', function () { clearTimeout(waiting); waiting = setTimeout(function () { if (S.layer === 'apart') { layApart(); return; } var z = zooms(); S.zoom = Math.min(S.zoom, z[z.length - 1]); resize(); }, 120); });
   if (window.matchMedia) { var dark = window.matchMedia('(prefers-color-scheme: dark)'); if (dark.addEventListener) dark.addEventListener('change', relight); }
 
   // ---------- begin: the untouched painting, at its right-hand end
