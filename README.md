@@ -9,7 +9,9 @@ Work in progress. One scene, the bridge, is built as a first version.
 
 The painting comes first. Nothing is marked on it. A visitor taps whatever catches the eye, and what is
 there lights up while the rest steps back. "What is known" opens the notes. "Look closer" opens the people
-and objects an activity is made of. Every note says where it comes from: seen in the picture, said about
+and objects an activity is made of. The painting can also be pulled apart into four sheets (the
+activities, the colour, the ink, the silk), and the activities sheet pulled apart again into its pieces,
+each one a way in. Every note says where it comes from: seen in the picture, said about
 this painting, or known about the time.
 
 ## What is here

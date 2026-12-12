@@ -4,7 +4,7 @@ usage: build_site.py <picture> <x0> <y0> <x1> <y1> <sheets folder from layers.py
 The painting is cut at its full size. The sheets are cut at the size layers.py was run at (half size, for now).
 Each is cut into tiles 512 dots square at several sizes, so a phone loads only the part being looked at."""
 import sys, os, json, shutil
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 Image.MAX_IMAGE_PIXELS = None
 src, x0, y0, x1, y1, sheets, site = sys.argv[1], *[int(v) for v in sys.argv[2:6]], sys.argv[6], sys.argv[7]
 here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,7 +21,7 @@ def pyramid(im, name, top_level, quality):
         if im.width <= TILE: break
         im = im.resize((round(im.width / 2), round(im.height / 2)), Image.LANCZOS); lv += 1
     return levels
-for old in ('tiles', 'sheets'):
+for old in ('tiles', 'sheets', 'pieces'):
     if os.path.isdir(os.path.join(site, old)): shutil.rmtree(os.path.join(site, old))
 os.makedirs(site, exist_ok=True)
 painting = Image.open(src).convert('RGB').crop((x0, y0, x1, y1))
@@ -41,6 +41,19 @@ sh = os.path.join(site, 'sheets'); os.makedirs(sh, exist_ok=True)
 painting.resize(half.size, Image.LANCZOS).save(os.path.join(sh, 'painting.jpg'), quality=84, optimize=True, progressive=True)
 half.save(os.path.join(sh, 'silk.jpg'), quality=80, optimize=True)
 for name in ('ink', 'colour'): Image.open(os.path.join(sheets, name + '.png')).save(os.path.join(sh, name + '.webp'), quality=86, method=6)
+# a fourth sheet: the activities, left as painted and with a soft edge, everything else clear. Their places come from the lists.
+scene = json.load(open(os.path.join(here, 'content', 'bridge.json'), encoding='utf-8')); (a0, a1), (d0, d1) = scene['along'], scene['down']
+lit = Image.new('L', half.size, 0); pen = ImageDraw.Draw(lit)
+for act in scene['activities']:
+    for area in act['areas']: pen.polygon([((a1 - al) / (a1 - a0) * half.width, (dn - d0) / (d1 - d0) * half.height) for al, dn in area], fill=255)
+acts = painting.resize(half.size, Image.LANCZOS).convert('RGBA'); acts.putalpha(lit.filter(ImageFilter.GaussianBlur(7))); acts.save(os.path.join(sh, 'activities.webp'), quality=84, method=6)
+# and each activity as a piece of its own, cut from the painting at full size, for when the activities are pulled apart again
+pieces = os.path.join(site, 'pieces'); os.makedirs(pieces, exist_ok=True)
+for act in scene['activities']:
+    xs = [(a1 - al) / (a1 - a0) for area in act['areas'] for al, dn in area]; ys = [(dn - d0) / (d1 - d0) for area in act['areas'] for al, dn in area]
+    piece = painting.crop((round(min(xs) * painting.width), round(max(0, min(ys)) * painting.height), round(max(xs) * painting.width), round(min(1, max(ys)) * painting.height)))
+    if piece.width > 720: piece = piece.resize((720, round(720 * piece.height / piece.width)), Image.LANCZOS)
+    piece.save(os.path.join(pieces, act['tag'] + '.jpg'), quality=84, optimize=True, progressive=True)
 content = os.path.join(here, 'content')
 data = {'painting': json.load(open(os.path.join(content, 'painting.json'), encoding='utf-8')),
         'sources': json.load(open(os.path.join(content, 'sources.json'), encoding='utf-8')),
