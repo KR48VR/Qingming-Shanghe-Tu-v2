@@ -12,6 +12,12 @@
   var W = {
     invite: { en: 'Tap anything that catches your eye.', zh: '看到什么，就点哪里。' },
     miss: { en: 'Nothing is written about that spot yet.', zh: '这个地方还没有写下什么。' },
+    show: { en: 'Show me where to tap', zh: '告诉我可以点哪里' }, hide: { en: 'Hide them again', zh: '收起来' },
+    shown: { en: function (n) { return n + ' places are written about so far. Tap any of them.'; }, zh: function (n) { return '目前写了' + n + '处，点哪一处都可以。'; } },
+    partshint: { en: 'The lit parts can be tapped. Or choose from this list.', zh: '点亮的部分都可以点，也可以从下面选。' },
+    about_ink: { en: 'The ink alone: its lines and grey washes.', zh: '只看墨：线条和淡墨。' },
+    about_colour: { en: 'The colour alone, over a faint trace of the ink. There is very little: red paint on the wineshop, green buds on the willows, a few red garments.', zh: '只看颜色，底下留着一层淡淡的墨迹。颜色很少：脚店的红漆、柳树的新芽、几件红衣。' },
+    about_silk: { en: 'The silk alone. Its tone is worked out from the bare places. Under the drawing it cannot be seen, so this is an estimate.', zh: '只看绢。它的色调是从画面的空白处推算出来的；画迹底下的绢看不见，所以这只是估计。' },
     tour: { en: function (n) { return 'Or walk through it: ' + n + ' stops'; }, zh: function (n) { return '或者，一处一处走过去：共' + n + '处'; } },
     stop: { en: function (i, n) { return i + ' of ' + n; }, zh: function (i, n) { return '第' + i + '处，共' + n + '处'; } },
     known: { en: 'What is known', zh: '已知的' }, closer: { en: 'Look closer', zh: '再看细些' },
@@ -56,7 +62,7 @@
   var bySize = function (x, y) { return x.size - y.size; };
 
   // ---------- what the visitor has chosen
-  var S = { act: null, part: null, known: false, closer: false, layer: 'painting', zoom: 1, miss: false };
+  var S = { act: null, part: null, known: false, closer: false, layer: 'painting', zoom: 1, miss: false, missPart: false, show: false };
 
   // ---------- the painting: tiles at several sizes, only the ones in view are fetched
   var ASPECT = T.full[0] / T.full[1], shown = '', watcher = null;
@@ -125,7 +131,8 @@
     vctx.putImageData(out, 0, 0); veil.classList.add('on');
   }
   function relight() {
-    if (!S.act) light(null);
+    if (S.layer === 'colour' || S.layer === 'silk') light(null);            // lighting belongs to the drawing: the colour and the silk are shown evenly
+    else if (!S.act) light(S.show ? [].concat.apply([], acts.map(function (a) { return a.f; })) : null);
     else if (S.part) light(S.part.f);
     else if (S.closer) light([].concat.apply([], S.act.parts.map(function (p) { return p.f; })));
     else light(S.act.f);
@@ -156,7 +163,7 @@
     return h + '</div>';
   }
   function partsHTML(a) {
-    var h = '<div class="parts">';
+    var h = '<div class="parts">' + (S.missPart ? '<p class="minor">' + t('miss') + '</p>' : '') + '<p class="minor">' + t('partshint') + '</p>';
     ['people', 'object', 'animal', 'words'].forEach(function (kind) {
       var mine = a.parts.filter(function (p) { return p.kind === kind; }); if (!mine.length) return;
       h += '<h3>' + t(kind) + '</h3><ul>' + mine.map(function (p) { return '<li><button type="button" class="chip" data-part="' + esc(p.tag) + '" aria-pressed="' + (S.part === p) + '">' + esc(tx(p.name)) + '</button></li>'; }).join('') + '</ul>';
@@ -167,8 +174,9 @@
   function render() {
     var a = S.act, h = '';
     if (!a) {
-      h = '<p class="invite">' + t('invite') + '</p>' + (S.miss ? '<p class="minor">' + t('miss') + '</p>' : '') +
-        '<button type="button" class="textlink" data-do="tour">' + t('tour')(acts.length) + '</button>';
+      h = '<p class="invite">' + t('invite') + '</p>' + (S.miss ? '<p class="minor">' + t('miss') + '</p>' : '') + (S.show ? '<p class="minor">' + t('shown')(acts.length) + '</p>' : '') +
+        '<div class="links"><button type="button" class="textlink" data-do="show" aria-pressed="' + S.show + '">' + t(S.show ? 'hide' : 'show') + '</button>' +
+        '<button type="button" class="textlink" data-do="tour">' + t('tour')(acts.length) + '</button></div>';
     } else {
       h = '<p class="where">' + t('stop')(a.i + 1, acts.length) + '</p><h2 class="title">' + esc(tx(a.name)) + '</h2>' +
         '<div class="row"><button type="button" class="pill" data-do="known" aria-expanded="' + S.known + '">' + t('known') + '</button>' +
@@ -186,6 +194,7 @@
     $('layers').setAttribute('aria-label', t('layers')); $('zoomgroup').setAttribute('aria-label', t('zoom'));
     $('layers').innerHTML = ['painting', 'ink', 'colour', 'silk'].map(function (k) { return '<button type="button" data-layer="' + k + '" aria-pressed="' + (S.layer === k) + '">' + t(k) + '</button>'; }).join('');
     $('zin').setAttribute('aria-label', t('zin')); $('zout').setAttribute('aria-label', t('zout'));
+    $('about').textContent = S.layer === 'painting' ? '' : t('about_' + S.layer);
     $('credit').innerHTML = t('credit');
     $('sources').innerHTML = '<summary>' + t('sources') + '</summary><ul>' + A.sources.map(function (s) { return '<li>' + esc(tx(s.cite)) + ' <a href="' + esc(s.link) + '">' + esc(s.link.replace(/^https?:\/\//, '').split('/')[0]) + '</a> (' + t('checked') + ' ' + esc(s.checked) + ')</li>'; }).join('') + '</ul>';
   }
@@ -193,13 +202,15 @@
   // ---------- choosing
   // the address is a plain name, such as #wineshop or #wineshop--shop-sign, so it can be passed on anywhere
   function mark() { var h = S.act ? '#' + S.act.tag + (S.part ? '--' + S.part.tag : '') : ' '; try { history.replaceState(null, '', h === ' ' ? location.pathname + location.search : h); } catch (e) { /* not allowed everywhere */ } }
-  function choose(a, travel) { S.act = a; S.part = null; S.known = false; S.closer = false; S.miss = false; relight(); render(); mark(); if (a && travel) travelTo(a.f); }
+  function choose(a, travel) { S.act = a; S.part = null; S.known = false; S.closer = false; S.miss = false; S.missPart = false; relight(); render(); mark(); if (a && travel) travelTo(a.f); }
   function tap(x, y) {
+    S.missPart = false;
     if (S.act && S.closer) { var ps = S.act.parts.filter(function (p) { return inside(p.f, x, y); }).sort(bySize); if (ps[0]) { S.part = ps[0]; relight(); render(); mark(); return; } }
     var hit = acts.filter(function (a) { return inside(a.f, x, y); }).sort(bySize)[0];
     if (!hit) { choose(null); S.miss = true; render(); }
     else if (hit !== S.act) choose(hit);
     else if (S.part) { S.part = null; relight(); render(); mark(); }
+    else if (S.closer) { S.missPart = true; render(); }
   }
   sheet.addEventListener('click', function (e) { var r = sheet.getBoundingClientRect(); tap((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); });
   sheet.addEventListener('dblclick', function (e) { var r = sheet.getBoundingClientRect(); step(1, [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]); });
@@ -208,15 +219,16 @@
     var act = b.getAttribute('data-do'), part = b.getAttribute('data-part'), n = acts.length;
     if (part) { var p = S.act.parts.filter(function (q) { return q.tag === part; })[0]; S.part = S.part === p ? null : p; relight(); render(); mark(); if (S.part) travelTo(S.part.f); focusOn('[data-part="' + part + '"]'); return; }
     if (act === 'tour') { choose(acts[0], true); focusOn('[data-do="known"]'); }
+    else if (act === 'show') { S.show = !S.show; S.miss = false; relight(); render(); focusOn('[data-do="show"]'); }
     else if (act === 'known') { S.known = !S.known; render(); focusOn('[data-do="known"]'); }
-    else if (act === 'closer') { S.closer = !S.closer; S.part = null; relight(); render(); mark(); focusOn('[data-do="closer"]'); }
+    else if (act === 'closer') { S.closer = !S.closer; S.part = null; S.missPart = false; relight(); render(); mark(); focusOn('[data-do="closer"]'); }
     else if (act === 'prev') { choose(acts[(S.act.i + n - 1) % n], true); focusOn('[data-do="prev"]'); }
     else if (act === 'next') { choose(acts[(S.act.i + 1) % n], true); focusOn('[data-do="next"]'); }
     else if (act === 'back') { choose(null); focusOn('[data-do="tour"]'); }
   });
   function focusOn(sel) { var el = panel.querySelector(sel); if (el) el.focus({ preventScroll: true }); }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && S.act) { choose(null); focusOn('[data-do="tour"]'); } });
-  $('layers').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S.layer = b.getAttribute('data-layer'); chrome(); drawTiles(); var again = $('layers').querySelector('[data-layer="' + S.layer + '"]'); if (again) again.focus(); });
+  $('layers').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S.layer = b.getAttribute('data-layer'); chrome(); drawTiles(); relight(); var again = $('layers').querySelector('[data-layer="' + S.layer + '"]'); if (again) again.focus(); });
   $('zin').addEventListener('click', function () { step(1); }); $('zout').addEventListener('click', function () { step(-1); });
   $('lang').addEventListener('click', function () { lang = lang === 'en' ? 'zh' : 'en'; try { window.localStorage.setItem('river-atlas-lang', lang); } catch (e) { /* fine */ } chrome(); render(); });
   var waiting; window.addEventListener('resize', function () { clearTimeout(waiting); waiting = setTimeout(function () { var z = zooms(); S.zoom = Math.min(S.zoom, z[z.length - 1]); resize(); }, 120); });

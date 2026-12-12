@@ -25,12 +25,15 @@ if os.path.isdir(os.path.join(site, 'tiles')): shutil.rmtree(os.path.join(site, 
 os.makedirs(site, exist_ok=True)
 painting = Image.open(src).convert('RGB').crop((x0, y0, x1, y1))
 out = {'painting': pyramid(painting, 'painting', 0, 84)}
-def on_card(name):
-    s = Image.open(os.path.join(sheets, name)); v = Image.new('RGB', s.size, CARD); v.paste(s, (0, 0), s); return v
+def on_card(name, trace=None):
+    s = Image.open(os.path.join(sheets, name)); v = Image.new('RGB', s.size, CARD)
+    if trace:                                       # a faint trace of another sheet underneath, so a nearly empty sheet can still be placed
+        g = Image.open(os.path.join(sheets, trace)); g.putalpha(g.getchannel('A').point(lambda a: int(a * 0.2))); v.paste(g, (0, 0), g)
+    v.paste(s, (0, 0), s); return v
 half = Image.open(os.path.join(sheets, 'silk.png')).convert('RGB')
 assert abs(half.width * 2 - painting.width) <= 1, 'the sheets must be half the painting\'s size'
 out['ink'] = pyramid(on_card('ink.png'), 'ink', 1, 86)
-out['colour'] = pyramid(on_card('colour.png'), 'colour', 1, 86)
+out['colour'] = pyramid(on_card('colour.png', trace='ink.png'), 'colour', 1, 86)
 out['silk'] = pyramid(half, 'silk', 1, 80)
 content = os.path.join(here, 'content')
 data = {'painting': json.load(open(os.path.join(content, 'painting.json'), encoding='utf-8')),

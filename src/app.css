@@ -35,6 +35,9 @@ a { color: var(--accent); }
 .seg button, .round { min-height: 44px; min-width: 44px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); cursor: pointer; font-size: 15px; }
 .seg button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 .zoom { display: flex; gap: 6px; }
+.about { max-width: 44rem; margin: 10px auto 0; padding: 0 18px; color: var(--muted); font-size: 15.5px; min-height: 0; }
+.about:empty { display: none; }
+.links { display: flex; flex-wrap: wrap; gap: 0 22px; }
 .round { padding: 0; font-size: 22px; line-height: 1; }
 .round:disabled { opacity: 0.4; cursor: default; }
 
