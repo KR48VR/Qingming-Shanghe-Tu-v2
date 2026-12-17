@@ -63,5 +63,31 @@
    "en": "Yu Hui 2014",
    "zh": "余辉 2014"
   }
+ },
+ {
+  "id": "taylor-mariners",
+  "cite": {
+   "en": "R. C. Taylor, “Things Managed by Muscles Before Boat Moves”, The Mariner's Catalog, volume 3, as reprinted by Duckworks Magazine. It reprints Ham de Fontaine on the yuloh (Yachting, 1948) and quotes G. R. G. Worcester, The Junks and Sampans of the Yangtze. Worcester's book itself has not been read.",
+   "zh": "R. C. 泰勒（R. C. Taylor），《船未动，先要靠筋肉使唤的东西》（英文），载《水手目录》第三卷，Duckworks Magazine 网站转载。文中转载哈姆·德方丹（Ham de Fontaine）论橹的文章（《Yachting》杂志，1948年），并引用夏士德（G. R. G. Worcester）《长江之帆船与舢板》。夏士德原书尚未查阅。篇名为 Claude 所译。"
+  },
+  "link": "https://www.duckworksmagazine.com/03/r/vintage/marinerscatalog/03/index.htm",
+  "checked": "2026-12-17",
+  "short": {
+   "en": "Taylor, The Mariner's Catalog",
+   "zh": "泰勒《水手目录》"
+  }
+ },
+ {
+  "id": "holtzman-2010",
+  "cite": {
+   "en": "Bob Holtzman, “Lining on the Yangtze”, Indigenous Boats, 18 April 2010, quoting G. R. G. Worcester, The Junks and Sampans of the Yangtze. Worcester's book itself has not been read.",
+   "zh": "鲍勃·霍尔茨曼（Bob Holtzman），《长江上的拉纤》（英文），Indigenous Boats 网站，2010年4月18日，文中引用夏士德（G. R. G. Worcester）《长江之帆船与舢板》。夏士德原书尚未查阅。篇名为 Claude 所译。"
+  },
+  "link": "https://indigenousboats.blogspot.com/2010/04/lining-on-yangtze.html",
+  "checked": "2026-12-17",
+  "short": {
+   "en": "Holtzman 2010",
+   "zh": "霍尔茨曼 2010"
+  }
  }
 ]

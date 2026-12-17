@@ -610,20 +610,20 @@
    "areas": [
     [
      [
-      0.39768,
-      0.4326
+      0.39626,
+      0.4098
      ],
      [
-      0.42429,
-      0.4326
+      0.4257,
+      0.4098
      ],
      [
-      0.42429,
-      0.6431
+      0.4257,
+      0.6602
      ],
      [
-      0.39768,
-      0.6431
+      0.39626,
+      0.6602
      ]
     ]
    ],
@@ -663,7 +663,331 @@
      "checked": "2026-12-17"
     }
    ],
-   "parts": []
+   "parts": [],
+   "moving": {
+    "what": "The oar and the men at it, as one piece, turn a little about the point where the oar rests on the boat, and come back to rest exactly as painted.",
+    "box_dots": {
+     "left": 21148,
+     "right": 22232,
+     "top": 720,
+     "bottom": 1160,
+     "of": "the painted silk, from its left-hand end and its top"
+    },
+    "piece": {
+     "outline_dots": [
+      [
+       21256,
+       826
+      ],
+      [
+       21264,
+       810
+      ],
+      [
+       21290,
+       806
+      ],
+      [
+       21322,
+       806
+      ],
+      [
+       21330,
+       786
+      ],
+      [
+       21362,
+       784
+      ],
+      [
+       21368,
+       800
+      ],
+      [
+       21398,
+       798
+      ],
+      [
+       21404,
+       810
+      ],
+      [
+       21432,
+       812
+      ],
+      [
+       21440,
+       822
+      ],
+      [
+       21468,
+       822
+      ],
+      [
+       21486,
+       832
+      ],
+      [
+       21504,
+       848
+      ],
+      [
+       21518,
+       872
+      ],
+      [
+       21526,
+       898
+      ],
+      [
+       21540,
+       916
+      ],
+      [
+       21580,
+       934
+      ],
+      [
+       21615,
+       948
+      ],
+      [
+       21640,
+       962
+      ],
+      [
+       21648,
+       972
+      ],
+      [
+       21700,
+       994
+      ],
+      [
+       21760,
+       1011
+      ],
+      [
+       21800,
+       1022
+      ],
+      [
+       21840,
+       1034
+      ],
+      [
+       21880,
+       1045
+      ],
+      [
+       21920,
+       1052
+      ],
+      [
+       21960,
+       1057
+      ],
+      [
+       22000,
+       1062
+      ],
+      [
+       22040,
+       1062
+      ],
+      [
+       22080,
+       1058
+      ],
+      [
+       22110,
+       1052
+      ],
+      [
+       22126,
+       1042
+      ],
+      [
+       22134,
+       1032
+      ],
+      [
+       22152,
+       1034
+      ],
+      [
+       22152,
+       1052
+      ],
+      [
+       22150,
+       1070
+      ],
+      [
+       22137,
+       1088
+      ],
+      [
+       22110,
+       1091
+      ],
+      [
+       22080,
+       1094
+      ],
+      [
+       22040,
+       1098
+      ],
+      [
+       22000,
+       1097
+      ],
+      [
+       21960,
+       1092
+      ],
+      [
+       21920,
+       1087
+      ],
+      [
+       21880,
+       1079
+      ],
+      [
+       21840,
+       1071
+      ],
+      [
+       21800,
+       1054
+      ],
+      [
+       21760,
+       1040
+      ],
+      [
+       21700,
+       1021
+      ],
+      [
+       21650,
+       1004
+      ],
+      [
+       21630,
+       996
+      ],
+      [
+       21600,
+       982
+      ],
+      [
+       21560,
+       966
+      ],
+      [
+       21520,
+       955
+      ],
+      [
+       21500,
+       962
+      ],
+      [
+       21470,
+       968
+      ],
+      [
+       21440,
+       969
+      ],
+      [
+       21400,
+       969
+      ],
+      [
+       21360,
+       963
+      ],
+      [
+       21330,
+       955
+      ],
+      [
+       21300,
+       948
+      ],
+      [
+       21283,
+       932
+      ],
+      [
+       21273,
+       905
+      ],
+      [
+       21268,
+       880
+      ],
+      [
+       21260,
+       850
+      ]
+     ],
+     "outline_from": "placed by hand, rough",
+     "turns_about_dots": [
+      21640,
+      985
+     ]
+    },
+    "swing_degrees": 2.5,
+    "sweeps": 3,
+    "seconds_each": 2,
+    "notes": [
+     {
+      "kind": "moves",
+      "mark": "seen",
+      "en": "Seven or eight men are bunched at one end of a single long oar, all leaning the same way. The oar rests on the end of the boat, and its blade lies in the water. No rope from the oar to the deck can be made out.",
+      "zh": "七八个人挤在一支长橹的一头，都朝同一个方向倾着身子。橹架在船的一端，橹叶没在水里。看不出有绳子从橹连到船板上。",
+      "sources": [],
+      "checked": "2026-12-17"
+     },
+     {
+      "kind": "moves",
+      "mark": "documented",
+      "en": "On Yangtze river boats of the last century, an oar of this kind, the 橹 (lǔ, in English often “yuloh”), was pushed and pulled from side to side, and its blade followed the same path through the water as a sculling oar. A rope from its handle to the deck took the thrust and kept the blade from diving too deep. With as many as eight men on a big one, at least two worked the rope. Many boats carried one at the bow as well as the stern.",
+      "zh": "在上个世纪的长江船上，这种桨叫“橹”，是左右来回推拉的，橹叶在水中划过的路线，与在船尾用单桨左右摇动（英文叫 sculling）时的桨一样。橹柄上有一根绳子连到船板，承受推力，也防止橹叶扎得太深。一支大橹上若有八个人，至少有两人专管这根绳子。许多船在船头和船尾各有一支。",
+      "sources": [
+       {
+        "id": "taylor-mariners"
+       },
+       {
+        "id": "holtzman-2010"
+       }
+      ],
+      "checked": "2026-12-17",
+      "to_check": "Both pages quote G. R. G. Worcester, The Junks and Sampans of the Yangtze (1947), second-hand. Read the book itself. Find a source for boats of the Song period, such as Needham, Science and Civilisation in China, volume 4, part 3."
+     },
+     {
+      "kind": "moves",
+      "mark": "reading",
+      "en": "How far it moves here, and how fast, is River Atlas’s own reading. The oar turns only a little, and the men go with it as one piece. The real sweep was very likely wider, with the men stepping across the deck; showing that would mean drawing them again, so it is kept small. The twist of the blade at each end of the stroke is not shown. Whether the painter caught the oar in the middle of its sweep or at one end is not known: here the painted pose is taken as the middle.",
+      "zh": "这里动的幅度和快慢，是 River Atlas 自己的推想。橹只转动很小的角度，摇橹的人作为一个整体随它移动。真实的幅度很可能更大，人要在船板上来回迈步；要表现这一点就得把人重新画过，所以幅度有意放小。橹叶在每一下推拉尽头的翻转没有表现。画家画下的是橹摆到中间还是摆到一头，无从知道：这里把画中的姿态当作中间。",
+      "sources": [],
+      "checked": "2026-12-17"
+     },
+     {
+      "kind": "moves",
+      "mark": "reading",
+      "en": "Where the oar and the men move aside, what shows is not painting. It is only the tone of the bare silk, estimated from the bare places near by.",
+      "zh": "橹和人移开的地方，露出来的不是画。那只是绢的底色，是根据附近空白处估算出来的。",
+      "sources": [],
+      "checked": "2026-12-17"
+     }
+    ]
+   }
   },
   {
    "tag": "small-boat-with-washing",

@@ -16,7 +16,7 @@ const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
     const { places, ranges } = await p.evaluate(() => {
       const A = window.RIVER_ATLAS, list = [], ranges = [];
       A.order.forEach(tag => { const st = tag === A.scene.tag ? A.scene : A.stretches[tag]; ranges.push({ tag, x0: 1 - st.along[1], x1: 1 - st.along[0] });
-        st.activities.forEach(a => list.push({ tag: a.tag, stretch: tag, en: a.name.en, zh: a.name.zh, parts: a.parts.length, notes: a.notes.length, g: a.areas.map(poly => poly.map(q => [1 - q[0], q[1]])) })); });
+        st.activities.forEach(a => list.push({ tag: a.tag, stretch: tag, en: a.name.en, zh: a.name.zh, parts: a.parts.length, notes: a.notes.length, moves: a.moving ? a.moving.notes.length : 0, g: a.areas.map(poly => poly.map(q => [1 - q[0], q[1]])) })); });
       const inside = (polys, x, y) => polys.some(p => { let hit = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) hit = !hit; return hit; });
       const area = polys => polys.reduce((s, p) => { let a = 0; for (let i = 0; i < p.length; i++) { const q = p[(i + 1) % p.length]; a += p[i][0] * q[1] - q[0] * p[i][1]; } return s + Math.abs(a) / 2; }, 0);
       list.forEach(a => { a.size = area(a.g); const xs = a.g.flat().map(q => q[0]), ys = a.g.flat().map(q => q[1]); a.box = [Math.min(...xs), Math.max(0.01, Math.min(...ys)), Math.max(...xs), Math.min(0.99, Math.max(...ys))]; });
@@ -106,13 +106,14 @@ const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
     o.walk.paintingBackInView = await p.evaluate(() => { const r = document.getElementById('stage').getBoundingClientRect(); return r.top >= 0 && r.top < window.innerHeight * 0.4; });
 
     // 6. every place shows its notes; each note that is not simply seen names its source; "Look closer" is offered only where there is something written to look at
+    // This try-out asks for less movement, so a place that can be set moving stays still and shows what is said about its movement straight away, under a heading of its own.
     const noteCheck = async () => p.evaluate(() => { let kind = '', notes = 0, unsourced = 0; const kinds = [];
-      for (const el of document.querySelectorAll('#panel .notes > *')) { if (el.matches('h3.kind')) { kind = el.innerText; kinds.push(kind); } else if (el.matches('.note')) { notes++; if (kinds.length > 1 && !el.querySelector('.src a')) unsourced++; } }
+      for (const el of document.querySelectorAll('#panel .notes > *')) { if (el.matches('h3.kind')) { kind = el.textContent; kinds.push(kind); } else if (el.matches('.note')) { notes++; const seen = /^(Seen in|画中所见)/.test(kind), moves = /^(How it moves|它怎样动)/.test(kind); if (!seen && !el.querySelector('.src a') && !(moves && el.querySelector('.mark'))) unsourced++; } }
       return { kinds: kinds.length, notes, unsourced, closer: !!document.querySelector('#panel [data-do="closer"]'), small: [...document.querySelectorAll('#panel *')].filter(e => e.children.length === 0 && e.innerText && parseFloat(getComputedStyle(e).fontSize) < 13).length, src: [...document.querySelectorAll('#panel .src')].map(s => s.innerText) }; });
     let shown = 0, expected = 0, unsourced = 0, small = 0, closerWrong = [], left = [];
     for (const a of places) {
       await p.evaluate(t => { location.hash = t; }, a.tag); await p.waitForTimeout(25); await p.click('[data-do="known"]'); const n = await noteCheck();
-      shown += n.notes; expected += a.notes; unsourced += n.unsourced; small += n.small; if (n.closer !== (a.parts > 0)) closerWrong.push(a.tag); if (n.kinds !== 3) left.push(a.tag + ': ' + n.kinds + ' kinds');
+      shown += n.notes; expected += a.notes + a.moves; unsourced += n.unsourced; small += n.small; if (n.closer !== (a.parts > 0)) closerWrong.push(a.tag); if (n.kinds !== 3 + (a.moves ? 1 : 0)) left.push(a.tag + ': ' + n.kinds + ' kinds');
     }
     o.notes = { shown, expected, unsourced, tooSmall: small, lookCloserWrong: closerWrong, kindsWrong: left };
     await p.click('#lang'); await p.waitForTimeout(100); let english = 0, zhTitles = 0;

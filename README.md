@@ -5,7 +5,8 @@ Northern Song dynasty, kept at the Palace Museum, Beijing.
 
 Work in progress. The whole scroll can be travelled, from its right-hand end to its left, and 59 places
 along it are written about so far, in six stretches. One stretch, the bridge, is worked out further: its
-activities open into their people and objects, and it can be pulled apart.
+activities open into their people and objects, and it can be pulled apart. One place, the long oar before
+the bridge, can be set moving for a few seconds: a first trial.
 
 It is published at https://kr48vr.github.io/Qingming-Shanghe-Tu-v2/
 
@@ -15,7 +16,8 @@ The painting comes first. Nothing is marked on it. It is one long picture, and i
 end, where a handscroll is begun. A strip of the whole scroll under it shows where you are and takes you
 anywhere. A visitor taps whatever catches the eye, and what is
 there lights up while the rest steps back. "What is known" opens the notes. At the bridge, "Look closer" opens the people
-and objects an activity is made of. "Walk through it" visits every place in the order the scroll is read. Ink, colour and silk can each be seen alone, along the whole scroll. At the bridge the painting can also be pulled apart into four sheets (the
+and objects an activity is made of. "Walk through it" visits every place in the order the scroll is read.
+Where a place can be set moving, "Set it moving" does so for a few seconds and brings it to rest exactly as painted. Ink, colour and silk can each be seen alone, along the whole scroll. At the bridge the painting can also be pulled apart into four sheets (the
 activities, the colour, the ink, the silk), and the activities sheet pulled apart again into its pieces,
 each one a way in. Every note says where it comes from: seen in the picture, said about
 this painting, or known about the time.
@@ -34,6 +36,7 @@ this painting, or known about the time.
 | `steps/join.py` | Joins the picture's five parts into the whole scroll, trimmed to the painted silk. |
 | `steps/layers_scroll.py` | Runs `layers.py` along the whole scroll a stretch at a time, so each stretch is judged by its own grain, and blends the overlaps. |
 | `steps/build_site.py` | Holds the lists to their rules (every place inside its stretch, every note with its kind, its mark and both languages, every note that is not simply seen with its source). Then joins the picture's five parts, cuts the whole scroll into tiles, makes the strip, cuts the bridge's three sheets and its pieces, and puts the site together. |
+| `site/moving/` | For a place that can be set moving: the piece, cut from the painting along its outline, and a patch of the silk's tone for where it stood. Both are cut to the painting's own tiles. |
 | `checks/judge_layers.py` | Measures the three sheets of one scene against pass marks set before the step is run. |
 | `checks/judge_scroll.py` | Measures the three sheets of the whole scroll: ten stretches, the four joins between the picture's parts, and the bridge against its own run. |
 | `checks/try_all.sh` | Tries the site as a visitor would, at a phone's size and a computer's, and prints every pass mark with its result. It runs the try-outs beside it (`try_*.js`) and `verdict.js` reads what they found. |
@@ -52,6 +55,18 @@ Each note has a kind (seen in the picture, said about this painting, known about
 (seen, a reading, documented, uncertain, scholars disagree). A note that is not simply seen names its
 source, and where in the source. `to_check` holds what is still to be confirmed.
 
+## Rules for anything that moves
+
+1. The painting is the resting state. A movement begins on what is painted and returns to it. One tap stops it.
+2. Only what the painter caught moving moves.
+3. How it moves comes from sources. Each movement has its own notes, marked like every other note.
+4. Nothing new is drawn. The moving piece is cut from the painting. Where it moves aside, only the tone of the
+   bare silk shows, estimated from the bare places near by, and the page says so.
+5. Quiet: small and slow, off until asked for, and never shown to a device that asks for less movement.
+
+In the lists, a place that can move has a `moving` entry: its outline and the point it turns about, in dots of
+the painted silk, how far it swings, and its notes.
+
 ## The picture
 
 The work so far uses the Wikimedia Commons file "Alongtheriver QingMing.jpg", a photograph of the
@@ -69,6 +84,9 @@ are kept in `picture/`, with what is known of where they came from.
 - At the very left edge the colour sheet reads a strip of bare silk as pale paint.
 - The Chinese text has not yet been checked by a Chinese reader.
 - Pulling apart, and looking closer at the people and objects, work only at the bridge; the page says so.
+- The one movement is a first trial. Its outline was placed by hand. The swing is kept small, so that the men
+  need not be drawn stepping; the real sweep was very likely wider. What is known of how such an oar was
+  worked comes second-hand from a twentieth-century account of Yangtze boats, not from the painter's time.
 - The notes rest on two writers so far (Valerie Hansen 1996, Yu Hui 2012). Where they differ, both are given.
   Some of what Yu Hui says about the time has no source named in his lecture; those notes say what is
   still to be checked.

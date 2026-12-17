@@ -27,9 +27,11 @@
     tour: { en: function (n) { return 'Or walk through it: ' + n + ' stops'; }, zh: function (n) { return '或者，一处一处走过去：共' + n + '处'; } },
     stop: { en: function (i, n) { return i + ' of ' + n; }, zh: function (i, n) { return '第' + i + '处，共' + n + '处'; } },
     known: { en: 'What is known', zh: '已知的' }, closer: { en: 'Look closer', zh: '再看细些' },
+    move: { en: 'Set it moving', zh: '让它动起来' }, halt: { en: 'Stop', zh: '停下' }, moves: { en: 'How it moves', zh: '它怎样动' },
+    still: { en: 'This place can be set moving. Your device asks for less movement, so it stays still.', zh: '这一处可以动起来。你的设备要求减少动态效果，所以它保持静止。' },
     prev: { en: 'Previous', zh: '上一处' }, next: { en: 'Next', zh: '下一处' }, back: { en: 'Back to the painting', zh: '回到画面' },
     seen: { en: 'Seen in the picture', zh: '画中所见' }, said: { en: 'Said about this painting', zh: '关于此画的说法' }, time: { en: 'Known about the time', zh: '当时的情形' },
-    reading: { en: 'a reading', zh: '一种解读' }, disagree: { en: 'The sources disagree', zh: '说法不一' }, uncertain: { en: 'uncertain', zh: '未定' },
+    reading: { en: 'a reading', zh: '一种解读' }, seenmark: { en: 'seen in the picture', zh: '画中所见' }, disagree: { en: 'The sources disagree', zh: '说法不一' }, uncertain: { en: 'uncertain', zh: '未定' },
     gap: { en: 'Nothing here yet. Still to be researched.', zh: '暂时空缺，有待查考。' },
     people: { en: 'People', zh: '人物' }, object: { en: 'Objects', zh: '器物' }, animal: { en: 'Animals', zh: '动物' }, words: { en: 'Words on the scroll', zh: '画上的字' },
     quote: { en: 'In the source’s own words', zh: '' }, byclaude: { en: 'The English above is Claude’s wording of it, and has not been checked.', zh: '' },
@@ -83,7 +85,7 @@
   var bySize = function (x, y) { return x.size - y.size; };
 
   // ---------- what the visitor has chosen
-  var S = { act: null, part: null, known: false, closer: false, layer: 'painting', sub: 'sheets', zoom: 1, miss: false, missPart: false };
+  var S = { act: null, part: null, known: false, closer: false, moved: false, layer: 'painting', sub: 'sheets', zoom: 1, miss: false, missPart: false };
 
   // ---------- the painting: tiles at several sizes, only the ones in view are fetched
   var LONG = T.full[0] / T.full[1], ASPECT = T.scene.full[0] / T.scene.full[1], shown = '', watcher = null, sceneBox = $('scenebox');
@@ -95,12 +97,16 @@
     keys.forEach(function (k) { if (lv[k][1] >= need * 0.85) pick = k; });     // a picture a little smaller than the screen needs is near enough, and far lighter to fetch
     return { level: pick, w: lv[pick][0], h: lv[pick][1], smallest: keys[keys.length - 1] };
   }
-  function fill(el, name, p, lap) {                          // lay out one size of one picture as tiles; each is fetched only when it comes near the view
+  var LAP = 0.1;                                          // a hair of overlap, a tenth of a dot of the screen, so no seam shows between tiles and no tile is stretched enough to matter
+  function tilePlace(w, h, tcol, ty) {                    // where one tile of a picture w by h lies on the sheet. A moving piece is cut to the same tiles and laid by the same words, so it falls exactly on the painting.
+    var tw = Math.min(T.size, w - tcol * T.size), th = Math.min(T.size, h - ty * T.size);
+    return 'left:' + (tcol * T.size / w * 100) + '%;top:' + (ty * T.size / h * 100) + '%;width:calc(' + (tw / w * 100) + '% + ' + LAP + 'px);height:calc(' + (th / h * 100) + '% + ' + LAP + 'px)';
+  }
+  function fill(el, name, p) {                          // lay out one size of one picture as tiles; each is fetched only when it comes near the view
     el.textContent = ''; el.style.backgroundImage = 'url(tiles/' + name + '/' + p.smallest + '/0_0.jpg)';
     for (var ty = 0; ty * T.size < p.h; ty++) for (var tcol = 0; tcol * T.size < p.w; tcol++) {
-      var im = document.createElement('img'), tw = Math.min(T.size, p.w - tcol * T.size), th = Math.min(T.size, p.h - ty * T.size);
-      im.alt = ''; im.decoding = 'async'; im.draggable = false;
-      im.style.cssText = 'left:' + (tcol * T.size / p.w * 100) + '%;top:' + (ty * T.size / p.h * 100) + '%;width:' + (tw / p.w * 100 + lap) + '%;height:' + (th / p.h * 100 + 0.02) + '%';     // a hair of overlap, so no seam shows between tiles
+      var im = document.createElement('img');
+      im.alt = ''; im.decoding = 'async'; im.draggable = false; im.style.cssText = tilePlace(p.w, p.h, tcol, ty);
       im.setAttribute('data-src', 'tiles/' + name + '/' + p.level + '/' + tcol + '_' + ty + '.jpg');
       el.appendChild(im);
       if (watcher) watcher.observe(im); else im.src = im.getAttribute('data-src');
@@ -111,7 +117,7 @@
     var name = tileLayer(), p = pickLevel(T.levels[name], sheet.offsetHeight), key = name + '/' + p.level;
     if (key === shown) return;
     if (!watcher && 'IntersectionObserver' in window) watcher = new IntersectionObserver(function (seen) { seen.forEach(function (e) { if (e.isIntersecting) { e.target.src = e.target.getAttribute('data-src'); watcher.unobserve(e.target); } }); }, { root: stage, rootMargin: '500px' });
-    [].forEach.call(tilesEl.children, function (im) { if (watcher) watcher.unobserve(im); }); shown = key; fill(tilesEl, name, p, 0.003);
+    [].forEach.call(tilesEl.children, function (im) { if (watcher) watcher.unobserve(im); }); shown = key; fill(tilesEl, name, p);
   }
   function resize(centre) {
     var oldW = sheet.offsetWidth || 1, oldH = sheet.offsetHeight || 1;
@@ -212,16 +218,16 @@
     if (lang === 'en') return ', ' + s.where;
     return '，' + s.where.replace(/,? and /g, '、').replace(/sections? (\d+) to (\d+)/g, '第$1至$2段').replace(/sections (\d+)、(\d+)/g, '第$1、$2段').replace(/section (\d+)/g, '第$1段').replace(/page (\d+)/g, '第$1页');
   }
-  function notesHTML(list, clash, whole) {
+  function notesHTML(list, clash, whole, kinds) {
     var h = '<div class="notes">';
-    ['seen', 'said', 'time'].forEach(function (kind) {
+    (kinds || ['seen', 'said', 'time']).forEach(function (kind) {
       var mine = list.filter(function (n) { return n.kind === kind; });
       if (!mine.length && !(whole && kind !== 'seen')) return;     // for a whole place, an empty kind is said to be empty
       h += '<h3 class="kind">' + t(kind) + '</h3>';
       if (kind === 'said' && clash) h += '<p class="clash"><span class="mark disagree">' + t('disagree') + '</span>' + esc(tx(clash)) + '</p>';
       if (!mine.length) h += '<p class="gap">' + t('gap') + '</p>';
       mine.forEach(function (n) {
-        var mark = n.mark === 'reading' || n.mark === 'uncertain' ? '<span class="mark">' + t(n.mark) + '</span>' : n.mark === 'disagree' ? '<span class="mark disagree">' + t('disagree') + '</span>' : '';
+        var mark = n.mark === 'reading' || n.mark === 'uncertain' ? '<span class="mark">' + t(n.mark) + '</span>' : n.mark === 'disagree' ? '<span class="mark disagree">' + t('disagree') + '</span>' : kind === 'moves' && n.mark === 'seen' ? '<span class="mark">' + t('seenmark') + '</span>' : '';
         h += '<div class="note"><p>' + esc(tx(n)) + mark + '</p>';
         if (n.sources.length) h += '<span class="src">' + n.sources.map(function (s) { var d = SRC[s.id]; return '<a href="' + esc(d.link) + '">' + esc(tx(d.short)) + '</a>' + esc(where(s)); }).join(lang === 'en' ? '; ' : '；') + '</span>';
         if (n.quote && lang === 'en') h += '<details><summary>' + t('quote') + '</summary><p lang="zh-Hans">' + esc(n.quote.zh) + '</p><p>' + t('byclaude') + '</p></details>';
@@ -256,7 +262,10 @@
     } else {
       h = '<p class="where">' + esc(tx(a.stretch.name)) + '</p><h2 class="title">' + esc(tx(a.name)) + '</h2>' +
         '<div class="row"><button type="button" class="pill" data-do="known" aria-expanded="' + S.known + '">' + t('known') + '</button>' +
-        (a.parts.length ? '<button type="button" class="pill" data-do="closer" aria-expanded="' + S.closer + '">' + t('closer') + '</button>' : '') + '</div>' +     // looking closer is offered only where the people and objects have been written
+        (a.parts.length ? '<button type="button" class="pill" data-do="closer" aria-expanded="' + S.closer + '">' + t('closer') + '</button>' : '') +     // looking closer is offered only where the people and objects have been written
+        (a.moving && !calm ? '<button type="button" class="pill" data-do="move" aria-pressed="' + !!mover + '">' + t(mover ? 'halt' : 'move') + '</button>' : '') + '</div>' +
+        (a.moving && calm ? '<p class="minor">' + t('still') + '</p>' : '') +
+        (a.moving && (S.moved || calm) ? notesHTML(a.moving.notes, null, false, ['moves']) : '') +
         (S.known ? notesHTML(a.notes, a.disagree, true) : '') + (S.closer ? partsHTML(a) : '') +
         '<div class="nav"><button type="button" class="textlink" data-do="prev">' + t('prev') + '</button><span class="count">' + t('stop')(a.n + 1, all.length) + '</span>' +
         '<button type="button" class="textlink" data-do="next">' + t('next') + '</button><button type="button" class="textlink" data-do="back">' + t('back') + '</button></div>';
@@ -282,7 +291,7 @@
   // ---------- choosing
   // the address is a plain name, such as #wineshop or #wineshop--shop-sign, so it can be passed on anywhere
   function mark() { var h = S.act ? '#' + S.act.tag + (S.part ? '--' + S.part.tag : '') : ' '; try { history.replaceState(null, '', h === ' ' ? location.pathname + location.search : h); } catch (e) { /* not allowed everywhere */ } }
-  function choose(a, travel) { S.act = a; S.part = null; S.known = false; S.closer = false; S.miss = false; S.missPart = false; relight(); render(); mark(); if (a && travel) travelTo(a.g); }
+  function choose(a, travel) { quiet(); S.act = a; S.part = null; S.known = false; S.closer = false; S.moved = false; S.miss = false; S.missPart = false; relight(); render(); mark(); if (a && travel) travelTo(a.g); }
   function tap(x, y) {                                  // a spot on the scroll, in shares of its whole length and height. Where two places overlap, the smaller is meant.
     S.missPart = false;
     if (S.act && S.closer) { var ps = S.act.parts.filter(function (p) { return inside(p.g, x, y); }).sort(bySize); if (ps[0]) { S.part = ps[0]; relight(); render(); mark(); return; } }
@@ -302,6 +311,7 @@
     else if (act === 'show') { S.miss = false; go('activities'); focusOn('[data-do="hide"]'); }
     else if (act === 'hide') { go('painting'); focusOn('[data-do="show"]'); }
     else if (act === 'pullacts') toPieces();
+    else if (act === 'move') { if (!stopMoving()) { startMoving(S.act); focusOn('[data-do="move"]'); } }
     else if (act === 'known') { S.known = !S.known; render(); focusOn('[data-do="known"]'); }
     else if (act === 'closer') { S.closer = !S.closer; S.part = null; S.missPart = false; relight(); render(); mark(); focusOn('[data-do="closer"]'); }
     else if (act === 'prev') { choose(all[(S.act.n + n - 1) % n], true); focusOn('[data-do="prev"]'); bringUp(stage); }      // after reading the notes you are far down the page: the next place is shown, so the painting comes back into view
@@ -311,7 +321,7 @@
   function focusOn(sel) { var el = panel.querySelector(sel); if (el) el.focus({ preventScroll: true }); }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && S.act) { choose(null); focusOn('[data-do="tour"]'); } });
   function go(layer, sub) {                             // change what is shown: a layer, the sheets pulled apart, or the activities pulled apart again
-    var was = S.layer, wasSub = S.sub;
+    var was = S.layer, wasSub = S.sub; quiet();
     if (was !== 'apart' && layer === 'apart') { toBridge(true); kept = [(stage.scrollLeft + stage.clientWidth / 2) / (sheet.offsetWidth || 1), 0.5]; }
     S.layer = layer; S.sub = layer === 'apart' && sub === 'cards' ? 'cards' : 'sheets';
     if (layer === 'activities') fetchPieces();
@@ -319,6 +329,62 @@
     chrome(); standApart(was, wasSub); drawTiles(); relight(); render();
   }
   var kept = null;
+  // ---------- movement: one part of the painting set moving for a few seconds, the way such a thing moved, and brought to rest exactly as painted.
+  // While it moves, two things are laid over the painting and nothing else is touched: the piece, cut from the painting along its outline,
+  // and under it a patch of the silk's own tone where the piece stood. Nothing is drawn afresh. When it stops, both are taken away.
+  var mover = null, fading = null;
+  function away(m) { clearTimeout(m.timer); if (m.anim) { m.anim.onfinish = null; m.anim.cancel(); } if (m.el.parentNode) m.el.parentNode.removeChild(m.el); }
+  function quiet() {                                    // taken away at once, with anything still fading: for when the place is left
+    if (fading) { away(fading); fading = null; }
+    if (!mover) return false; var m = mover; mover = null; away(m); return true;
+  }
+  function stopMoving() {                               // it stops where it is and the painting comes back through it, in a quarter of a second
+    if (!mover) return false;
+    var m = mover; mover = null; if (m.anim) { m.anim.onfinish = null; m.anim.pause(); }
+    if (fading) away(fading); fading = m; m.el.classList.remove('on'); m.timer = setTimeout(function () { away(m); if (fading === m) fading = null; }, 280);
+    var b = panel.querySelector('[data-do="move"]'); if (b) { b.textContent = t('move'); b.setAttribute('aria-pressed', 'false'); }     // the button is put right where it stands, so it keeps the keyboard's place and a press on another button is not lost
+    return true;
+  }
+  function startMoving(a) {
+    var mv = a && a.moving; if (!mv || calm) return;
+    if (S.layer !== 'painting' && S.layer !== 'activities') go('painting');
+    bringUp(stage, true);
+    var w = sheet.offsetWidth, h = sheet.offsetHeight, l = mv.box[0] * w, r = mv.box[2] * w, top = mv.box[1] * h, bot = mv.box[3] * h;     // the whole of the moving part is brought into view
+    if (l < stage.scrollLeft || r > stage.scrollLeft + stage.clientWidth) stage.scrollLeft = (l + r) / 2 - stage.clientWidth / 2;
+    if (top < stage.scrollTop || bot > stage.scrollTop + stage.clientHeight) stage.scrollTop = (top + bot) / 2 - stage.clientHeight / 2;
+    // The piece and its patch are cut to the painting's tiles at the size now on the screen, and laid exactly as those tiles are laid.
+    var lv = pickLevel(T.levels.painting, h).level; while (!mv.tiles[lv] && lv > 0) lv--;
+    var dims = T.levels.painting[lv], el = document.createElement('div'), patches = document.createElement('div'), pieces = document.createElement('div'), me = { el: el, anim: null }, waiting = 0;
+    el.className = 'moving'; pieces.className = 'piece'; pieces.style.transformOrigin = mv.pivot[0] * 100 + '% ' + mv.pivot[1] * 100 + '%'; el.appendChild(patches); el.appendChild(pieces); mover = me; S.moved = true;
+    var loaded = function () { waiting--; begin(); }, failed = function () { if (mover === me) stopMoving(); };
+    mv.tiles[lv].forEach(function (tl) {
+      [[patches, 'patch'], [pieces, 'piece']].forEach(function (k) {
+        var im = new Image(); im.alt = ''; im.draggable = false; im.style.cssText = tilePlace(dims[0], dims[1], tl[0], tl[1]); im.onload = loaded; im.onerror = failed; waiting++; k[0].appendChild(im);
+        im.src = 'moving/' + a.tag + '/' + k[1] + '-' + lv + '-' + tl[0] + '_' + tl[1] + '.webp';
+      });
+    });
+    var begin = function () {
+      if (waiting || mover !== me || me.anim) return;
+      if (!pieces.animate) { stopMoving(); return; }
+      sheet.insertBefore(el, veilsBox); void el.offsetWidth; el.classList.add('on');      // they come in through a short fade, and go the same way
+      // It swings from side to side about the point where it rests, gently at first and at the last, and ends where it began: on the painted pose.
+      var T = mv.seconds * 1000, total = mv.sweeps * T, n = mv.sweeps * 40, frames = [], i, at, ease;
+      for (i = 0; i <= n; i++) { at = i / n * total; ease = Math.max(0, Math.min(1, at / (T / 2), (total - at) / (T / 2))); ease = ease * ease * (3 - 2 * ease); frames.push({ transform: 'rotate(' + (mv.swing * ease * Math.sin(2 * Math.PI * at / T)).toFixed(3) + 'deg)' }); }
+      me.anim = pieces.animate(frames, { duration: total, easing: 'linear' }); me.anim.onfinish = stopMoving;
+    };
+    render();
+  }
+  function haltMoving(e) {                              // a tap or a key ends the movement at once. A tap on the painting does only that.
+    if (!mover) return;
+    var onButton = e.target.closest && e.target.closest('[data-do="move"]');
+    if (e.type === 'keydown') { if (e.repeat || /^(Shift|Control|Alt|Meta|Tab)$/.test(e.key) || (onButton && (e.key === 'Enter' || e.key === ' '))) return; stopMoving(); return; }
+    if (onButton) return;                               // the button stops it itself
+    stopMoving();
+    if (!e.target.closest || !e.target.closest('#stage')) return;
+    var eat = function (c) { c.stopPropagation(); c.preventDefault(); done(); }, done = function () { document.removeEventListener('click', eat, true); };
+    document.addEventListener('click', eat, true); setTimeout(done, 500);
+  }
+  document.addEventListener('pointerdown', haltMoving, true); document.addEventListener('keydown', haltMoving, true);
   $('layers').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; go(b.getAttribute('data-layer')); var again = $('layers').querySelector('[data-layer="' + S.layer + '"]'); if (again) again.focus(); });
   $('zin').addEventListener('click', function () { step(1); }); $('zout').addEventListener('click', function () { step(-1); });
   $('lang').addEventListener('click', function () { lang = lang === 'en' ? 'zh' : 'en'; try { window.localStorage.setItem('river-atlas-lang', lang); } catch (e) { /* fine */ } chrome(); render(); });
