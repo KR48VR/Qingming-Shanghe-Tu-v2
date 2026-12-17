@@ -3,6 +3,7 @@
 // stretches meet without a line showing; and the walk visits every place in the order the scroll is read.
 const { chromium } = require('playwright'); const fs = require('fs');
 const url = process.argv[2].replace(/#.*$/, ''), shots = process.argv[3];
+const settled = p => p.waitForFunction(() => { const s = document.getElementById('stage').getBoundingClientRect(); return [...document.querySelectorAll('#tiles img')].every(i => { const r = i.getBoundingClientRect(); return r.right < s.left || r.left > s.right || (i.complete && i.naturalWidth > 0); }); }, null, { timeout: 8000 }).catch(() => {});   // a piece that failed to arrive is asked for again a little later: wait for the pieces in view, as a visitor would see them
 const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 (async () => {
   const b = await chromium.launch(); const out = {};
@@ -80,7 +81,7 @@ const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
       if (size === 'closer') for (let i = 0; i < 2; i++) await p.click('#zin');
       if (size === 'closest') for (let i = 0; i < 6; i++) { if (await p.evaluate(() => document.getElementById('zin').disabled)) break; await p.click('#zin'); }
       for (const r of ranges.slice(0, -1)) {
-        await bring(r.x0); await p.waitForLoadState('networkidle'); await p.waitForTimeout(350);
+        await bring(r.x0); await p.waitForLoadState('networkidle'); await settled(p); await p.waitForTimeout(350);
         const clip = await p.evaluate(gx => { const s = document.getElementById('stage').getBoundingClientRect(), sh = document.getElementById('sheet').getBoundingClientRect(), x = sh.left + gx * sh.width; return { x: Math.round(x - 30), y: Math.round(s.top + 4), width: 60, height: Math.round(s.height * 0.8) }; }, r.x0);
         const on = await p.screenshot({ clip }); await p.evaluate(() => { const v = document.getElementById('veils'); v.style.transition = 'none'; v.style.opacity = '0'; }); await p.waitForTimeout(60);
         const off = await p.screenshot({ clip }); await p.evaluate(() => { const v = document.getElementById('veils'); v.style.opacity = ''; v.style.transition = ''; });

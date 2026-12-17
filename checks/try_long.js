@@ -2,6 +2,7 @@
 // Since the whole scroll came to be written about, "Show me where to tap" lights the places where you already are, and the walk begins at the right-hand end.
 const { chromium } = require('playwright');
 const url = process.argv[2], shots = process.argv[3];
+const settled = p => p.waitForFunction(() => { const s = document.getElementById('stage').getBoundingClientRect(); return [...document.querySelectorAll('#tiles img')].every(i => { const r = i.getBoundingClientRect(); return r.right < s.left || r.left > s.right || (i.complete && i.naturalWidth > 0); }); }, null, { timeout: 8000 }).catch(() => {});   // a piece that failed to arrive is asked for again a little later: wait for the pieces in view, as a visitor would see them
 (async () => {
   const b = await chromium.launch(); const out = {};
   for (const [name, vp, touch] of [['phone', { width: 390, height: 844 }, true], ['computer', { width: 1440, height: 900 }, false]]) {
@@ -32,14 +33,14 @@ const url = process.argv[2], shots = process.argv[3];
     });
     o.travel = [];
     for (let i = 0; i <= 9; i++) {
-      await p.evaluate(f => { const s = document.getElementById('stage'); s.scrollLeft = (1 - f) * (s.scrollWidth - s.clientWidth); }, i / 9); await p.waitForLoadState('networkidle'); await p.waitForTimeout(350);
+      await p.evaluate(f => { const s = document.getElementById('stage'); s.scrollLeft = (1 - f) * (s.scrollWidth - s.clientWidth); }, i / 9); await p.waitForLoadState('networkidle'); await settled(p); await p.waitForTimeout(350);
       const v = await view(), q = await sharp(); o.travel.push({ place: i, holes: q.holes, sharp: q.least, stripOff: +Math.abs(v.frame - v.centre).toFixed(4) });
       if (i === 4 || i === 9) await p.screenshot({ path: `${shots}/${name}-long-2-place${i}.png` });
     }
     o.reachedLeftEnd = (await view()).atLeftEnd;
     // closest look: still no holes, still sharp
     await p.evaluate(() => { const s = document.getElementById('stage'); s.scrollLeft = 0.3 * s.scrollWidth; }); for (let i = 0; i < 6; i++) { if (await p.evaluate(() => document.getElementById('zin').disabled)) break; await p.click('#zin'); await p.waitForTimeout(250); }
-    await p.waitForLoadState('networkidle'); await p.waitForTimeout(400); o.closest = await sharp(); o.closest.stripOff = +Math.abs((await view()).frame - (await view()).centre).toFixed(4);
+    await p.waitForLoadState('networkidle'); await settled(p); await p.waitForTimeout(400); o.closest = await sharp(); o.closest.stripOff = +Math.abs((await view()).frame - (await view()).centre).toFixed(4);
     for (let i = 0; i < 6; i++) { if (await p.evaluate(() => document.getElementById('zout').disabled)) break; await p.click('#zout'); await p.waitForTimeout(200); }
     // 3. the strip: a tap takes you there; a drag follows; the keyboard works
     const st = await p.evaluate(() => { const r = document.getElementById('strip').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; });
@@ -67,7 +68,7 @@ const url = process.argv[2], shots = process.argv[3];
     for (const layer of ['ink', 'colour', 'silk']) {
       await p.click(`[data-layer="${layer}"]`); let holes = 0, least = 9;
       for (let i = 0; i <= 9; i++) {
-        await p.evaluate(f => { window.scrollTo(0, 0); const s = document.getElementById('stage'); s.scrollLeft = (1 - f) * (s.scrollWidth - s.clientWidth); }, i / 9); await p.waitForLoadState('networkidle'); await p.waitForTimeout(300);   // the page is brought to its top first: a spot that is off the screen cannot be measured
+        await p.evaluate(f => { window.scrollTo(0, 0); const s = document.getElementById('stage'); s.scrollLeft = (1 - f) * (s.scrollWidth - s.clientWidth); }, i / 9); await p.waitForLoadState('networkidle'); await settled(p); await p.waitForTimeout(300);   // the page is brought to its top first: a spot that is off the screen cannot be measured
         const q = await sharp(); holes += q.holes; least = Math.min(least, q.least);
         if (layer !== 'silk' && (i === 0 || i === 5)) await p.screenshot({ path: `${shots}/${name}-long-4-${layer}-place${i}.png` });
       }
