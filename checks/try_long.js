@@ -87,5 +87,13 @@ const url = process.argv[2], shots = process.argv[3];
   await p.goto(url, { waitUntil: 'networkidle' }); await p.evaluate(() => { document.getElementById('stage').scrollLeft = 0; }); await p.waitForTimeout(300); await p.click('[data-do="tour"]'); await p.waitForTimeout(4500);
   out.walkWithMovement = await p.evaluate(() => { const A = window.RIVER_ATLAS, st = A.order[0] === A.scene.tag ? A.scene : A.stretches[A.order[0]], a = st.activities[0], xs = a.areas[0].map(q => 1 - q[0]), gx = (Math.min(...xs) + Math.max(...xs)) / 2;
     const s = document.getElementById('stage'), w = document.getElementById('sheet').offsetWidth, x = gx * w; return { title: (document.querySelector('#panel .title') || {}).innerText, arrived: x > s.scrollLeft && x < s.scrollLeft + s.clientWidth }; });
-  await ctx.close(); await b.close(); console.log(JSON.stringify(out, null, 1));
+  await ctx.close();
+  // a piece of the painting that fails to arrive once is asked for again, and arrives
+  { const ctx2 = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }); const q = await ctx2.newPage(); let refused = 0;
+    await q.route(/tiles\/painting\/\d+\/\d+_0\.jpg$/, route => { if (refused < 2) { refused++; route.abort(); } else route.continue(); });
+    await q.goto(url, { waitUntil: 'networkidle' }); await q.waitForTimeout(2600);
+    out.askedAgain = await q.evaluate(refused => { const s = document.getElementById('stage').getBoundingClientRect(); let holes = 0; for (let i = 0; i < 12; i++) for (let k = 0; k < 6; k++) { const im = document.elementsFromPoint(s.left + (i + 0.5) / 12 * s.width, s.top + (k + 0.5) / 6 * s.height).find(e => e.tagName === 'IMG' && e.closest('#tiles')); if (!im || !im.complete || !im.naturalWidth) holes++; }
+      return { refused, holes, askedAgain: document.querySelectorAll('#tiles img[data-tries]').length }; }, refused);
+    await ctx2.close(); }
+  await b.close(); console.log(JSON.stringify(out, null, 1));
 })();

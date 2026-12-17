@@ -102,11 +102,15 @@
     var tw = Math.min(T.size, w - tcol * T.size), th = Math.min(T.size, h - ty * T.size);
     return 'left:' + (tcol * T.size / w * 100) + '%;top:' + (ty * T.size / h * 100) + '%;width:calc(' + (tw / w * 100) + '% + ' + LAP + 'px);height:calc(' + (th / h * 100) + '% + ' + LAP + 'px)';
   }
+  function again() {                                      // a tile that fails to arrive is asked for again, twice at most, a little later each time
+    var im = this, n = +im.getAttribute('data-tries') || 0, src = im.getAttribute('data-src'); if (n >= 2 || !src) return;
+    im.setAttribute('data-tries', n + 1); setTimeout(function () { if (im.parentNode) im.src = src + '?again=' + (n + 1); }, 700 * (n + 1));
+  }
   function fill(el, name, p) {                          // lay out one size of one picture as tiles; each is fetched only when it comes near the view
     el.textContent = ''; el.style.backgroundImage = 'url(tiles/' + name + '/' + p.smallest + '/0_0.jpg)';
     for (var ty = 0; ty * T.size < p.h; ty++) for (var tcol = 0; tcol * T.size < p.w; tcol++) {
       var im = document.createElement('img');
-      im.alt = ''; im.decoding = 'async'; im.draggable = false; im.style.cssText = tilePlace(p.w, p.h, tcol, ty);
+      im.alt = ''; im.decoding = 'async'; im.draggable = false; im.style.cssText = tilePlace(p.w, p.h, tcol, ty); im.onerror = again;
       im.setAttribute('data-src', 'tiles/' + name + '/' + p.level + '/' + tcol + '_' + ty + '.jpg');
       el.appendChild(im);
       if (watcher) watcher.observe(im); else im.src = im.getAttribute('data-src');

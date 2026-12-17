@@ -67,6 +67,7 @@ each(read('try_flight'), (dev, o) => {
   } }
 
 each(read('try_long'), (dev, o) => {
+  if (dev === 'askedAgain') { mark('the long scroll', 'computer, two pieces refused once', 'a piece of the painting that fails to arrive is asked for again, and arrives', o.refused === 2 && o.askedAgain >= 1 && o.holes === 0); return; }
   if (dev === 'walkWithMovement') { mark('the long scroll', 'phone, with movement', '"walk through it" from the far end of the scroll arrives at the first stop', o.arrived && !!o.title); return; }
   mark('the long scroll', dev, 'it opens at the right-hand end of the whole scroll, with nothing marked', o.opens.atRightEnd && o.opens.nothingMarked && o.opens.length > 15);
   mark('the long scroll', dev, 'you can travel the whole length: at ten places there are no gaps and the picture is sharp, and at the closest look too', o.travel.length === 10 && o.travel.every(t => t.holes === 0 && t.sharp >= 0.85) && o.reachedLeftEnd && o.closest.holes === 0 && o.closest.least >= 0.85);
