@@ -1,4 +1,5 @@
 // Tries the long scroll: the whole painting as one picture that travels, the strip that shows where you are, and the bridge inside it.
+// Since the whole scroll came to be written about, "Show me where to tap" lights the places where you already are, and the walk begins at the right-hand end.
 const { chromium } = require('playwright');
 const url = process.argv[2], shots = process.argv[3];
 (async () => {
@@ -40,7 +41,7 @@ const url = process.argv[2], shots = process.argv[3];
     await p.evaluate(() => { const s = document.getElementById('stage'); s.scrollLeft = 0.3 * s.scrollWidth; }); for (let i = 0; i < 6; i++) { if (await p.evaluate(() => document.getElementById('zin').disabled)) break; await p.click('#zin'); await p.waitForTimeout(250); }
     await p.waitForLoadState('networkidle'); await p.waitForTimeout(400); o.closest = await sharp(); o.closest.stripOff = +Math.abs((await view()).frame - (await view()).centre).toFixed(4);
     for (let i = 0; i < 6; i++) { if (await p.evaluate(() => document.getElementById('zout').disabled)) break; await p.click('#zout'); await p.waitForTimeout(200); }
-    // 3. the strip: a tap takes you there; a drag follows; the keyboard works; the bridge's mark is where the bridge is
+    // 3. the strip: a tap takes you there; a drag follows; the keyboard works
     const st = await p.evaluate(() => { const r = document.getElementById('strip').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; });
     await p.evaluate(() => window.scrollTo(0, 0)); const st2 = await p.evaluate(() => { const r = document.getElementById('strip').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; });
     o.stripTaps = [];
@@ -49,21 +50,24 @@ const url = process.argv[2], shots = process.argv[3];
     o.stripDrag = +Math.abs((await view()).centre - 0.7).toFixed(4);
     await p.focus('#strip'); await p.keyboard.press('Home'); await p.waitForTimeout(150); const kHome = (await view()).atRightEnd; await p.keyboard.press('ArrowLeft'); await p.waitForTimeout(150); const kLeft = (await view()).centre; await p.keyboard.press('End'); await p.waitForTimeout(150); const kEnd = (await view()).atLeftEnd;
     o.stripKeys = { saysAtTheEnds: [await p.evaluate(() => { const s = document.getElementById('stage'); s.scrollLeft = s.scrollWidth; return new Promise(r => setTimeout(() => r(document.getElementById('strip').getAttribute('aria-valuenow')), 120)); }), await p.evaluate(() => { const s = document.getElementById('stage'); s.scrollLeft = 0; return new Promise(r => setTimeout(() => r(document.getElementById('strip').getAttribute('aria-valuenow')), 120)); })].join(' and '), homeIsTheRightEnd: kHome, arrowLeftTravelsLeft: kLeft < 1 - (await view()).viewWidth / 2 - 0.001, endIsTheLeftEnd: kEnd, says: await p.evaluate(() => document.getElementById('strip').getAttribute('aria-valuetext')) };
-    o.bridgeMark = await p.evaluate(() => { const A = window.RIVER_ATLAS.scene, st = document.getElementById('strip').getBoundingClientRect(), w = document.getElementById('written').getBoundingClientRect(); return { off: +Math.max(Math.abs((w.left - st.left) / st.width - (1 - A.along[1])), Math.abs((w.right - st.left) / st.width - (1 - A.along[0]))).toFixed(4), label: document.getElementById('writtenlab').innerText }; });
     // 4. the bridge inside the scroll
     await p.keyboard.press('Home'); await p.waitForTimeout(150);
-    const far = await p.evaluate(() => { const r = document.getElementById('stage').getBoundingClientRect(); return [r.left + r.width * 0.5, r.top + r.height * 0.5]; }); if (touch) await p.touchscreen.tap(far[0], far[1]); else await p.mouse.click(far[0], far[1]); await p.waitForTimeout(200);
+    const veilAt = (gx, gy) => p.evaluate(([gx, gy]) => { const sh = document.getElementById('sheet').getBoundingClientRect(); if (!document.getElementById('veils').classList.contains('on')) return -1;
+      for (const c of document.querySelectorAll('#veils canvas')) { const r = c.getBoundingClientRect(), f = (sh.left + gx * sh.width - r.left) / r.width; if (f >= 0 && f < 1) return c.getContext('2d').getImageData(Math.min(c.width - 1, Math.floor(f * c.width)), Math.round(gy * (c.height - 1)), 1, 1).data[3]; } return -2; }, [gx, gy]);
+    const first = await p.evaluate(() => { const A = window.RIVER_ATLAS, st = A.order[0] === A.scene.tag ? A.scene : A.stretches[A.order[0]], a = st.activities[0], xs = a.areas[0].map(q => 1 - q[0]), ys = a.areas[0].map(q => q[1]); return { name: a.name.en, gx: (Math.min(...xs) + Math.max(...xs)) / 2, gy: (Math.min(...ys) + Math.max(...ys)) / 2 }; });
+    const far = await p.evaluate(() => { const r = document.getElementById('stage').getBoundingClientRect(); return [r.left + r.width * 0.5, r.top + r.height * 0.04]; }); if (touch) await p.touchscreen.tap(far[0], far[1]); else await p.mouse.click(far[0], far[1]); await p.waitForTimeout(200);   // the sky at the right-hand end: no place is written there
     o.tapElsewhere = (await view()).words.join(' | ');
-    await p.click('[data-do="show"]'); await p.waitForTimeout(400); let v = await view(); o.showMeWhere = { bridgeInView: +v.bridgeInView.toFixed(2), lit: v.lit, restStepsBack: v.dim, words: v.words[1] };
-    await p.screenshot({ path: `${shots}/${name}-long-3-show.png` });
-    await p.click('[data-do="hide"]'); await p.keyboard.press('Home').catch(() => {}); await p.evaluate(() => { const s = document.getElementById('stage'); s.scrollLeft = s.scrollWidth; }); await p.waitForTimeout(150);
-    await p.click('[data-do="tour"]'); await p.waitForTimeout(400); v = await view(); o.walk = { title: v.title, bridgeInView: +v.bridgeInView.toFixed(2) };
+    const before = (await view()).centre; await p.click('[data-do="show"]'); await p.waitForTimeout(400); let v = await view();
+    o.showMeWhere = { stayedPut: Math.abs(v.centre - before) < 0.001, lit: v.lit, firstPlaceClear: await veilAt(first.gx, first.gy), skyStepsBack: await veilAt(0.99, 0.03), farEndStepsBack: await veilAt(0.3, 0.02), words: v.words[1] };
+    await p.evaluate(() => window.scrollTo(0, 0)); await p.screenshot({ path: `${shots}/${name}-long-3-show.png` });
+    await p.click('[data-do="hide"]'); await p.evaluate(() => { const s = document.getElementById('stage'); s.scrollLeft = 0; }); await p.waitForTimeout(150);
+    await p.click('[data-do="tour"]'); await p.waitForTimeout(400); v = await view(); o.walk = { title: v.title, isTheFirstPlace: v.title === first.name, inView: Math.abs(v.centre - first.gx) <= v.viewWidth / 2 };
     // ink, colour and silk, each along the whole scroll: at ten places no gaps, and sharp enough for the size shown
     await p.click('[data-do="back"]').catch(() => {}); o.layers = {};
     for (const layer of ['ink', 'colour', 'silk']) {
       await p.click(`[data-layer="${layer}"]`); let holes = 0, least = 9;
       for (let i = 0; i <= 9; i++) {
-        await p.evaluate(f => { const s = document.getElementById('stage'); s.scrollLeft = (1 - f) * (s.scrollWidth - s.clientWidth); }, i / 9); await p.waitForLoadState('networkidle'); await p.waitForTimeout(300);
+        await p.evaluate(f => { window.scrollTo(0, 0); const s = document.getElementById('stage'); s.scrollLeft = (1 - f) * (s.scrollWidth - s.clientWidth); }, i / 9); await p.waitForLoadState('networkidle'); await p.waitForTimeout(300);   // the page is brought to its top first: a spot that is off the screen cannot be measured
         const q = await sharp(); holes += q.holes; least = Math.min(least, q.least);
         if (layer !== 'silk' && (i === 0 || i === 5)) await p.screenshot({ path: `${shots}/${name}-long-4-${layer}-place${i}.png` });
       }
@@ -74,13 +78,14 @@ const url = process.argv[2], shots = process.argv[3];
     v = await view(); o.backFromApart = { bridgeInView: +v.bridgeInView.toFixed(2), stripShown: await p.evaluate(() => !document.getElementById('strip').hidden) };
     // an address that names a thing opens with that thing in view
     await p.goto(url.replace(/#.*$/, '') + '#wineshop', { waitUntil: 'networkidle' }); await p.waitForTimeout(300); v = await view(); o.address = { title: v.title, bridgeInView: +v.bridgeInView.toFixed(2) };
-    await p.click('#lang'); await p.waitForTimeout(150); o.zh = await p.evaluate(() => ({ strip: document.getElementById('strip').getAttribute('aria-label'), mark: document.getElementById('writtenlab').innerText }));
+    await p.click('#lang'); await p.waitForTimeout(150); o.zh = await p.evaluate(() => ({ strip: document.getElementById('strip').getAttribute('aria-label') }));
     o.spill = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     o.errs = errs; out[name] = o; await ctx.close();
   }
-  // with movement: "walk through it" from the far end arrives at the first stop
+  // with movement: "walk through it" from the far, left-hand end arrives at the first stop, at the right-hand end
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true }); const p = await ctx.newPage();
-  await p.goto(url, { waitUntil: 'networkidle' }); await p.click('[data-do="tour"]'); await p.waitForTimeout(3500);
-  out.walkWithMovement = await p.evaluate(() => { const s = document.getElementById('stage'), box = document.getElementById('scenebox'); const l = s.scrollLeft, r = l + s.clientWidth; return { title: (document.querySelector('#panel .title') || {}).innerText, arrived: Math.min(r, box.offsetLeft + box.offsetWidth) - Math.max(l, box.offsetLeft) > s.clientWidth * 0.5 }; });
+  await p.goto(url, { waitUntil: 'networkidle' }); await p.evaluate(() => { document.getElementById('stage').scrollLeft = 0; }); await p.waitForTimeout(300); await p.click('[data-do="tour"]'); await p.waitForTimeout(4500);
+  out.walkWithMovement = await p.evaluate(() => { const A = window.RIVER_ATLAS, st = A.order[0] === A.scene.tag ? A.scene : A.stretches[A.order[0]], a = st.activities[0], xs = a.areas[0].map(q => 1 - q[0]), gx = (Math.min(...xs) + Math.max(...xs)) / 2;
+    const s = document.getElementById('stage'), w = document.getElementById('sheet').offsetWidth, x = gx * w; return { title: (document.querySelector('#panel .title') || {}).innerText, arrived: x > s.scrollLeft && x < s.scrollLeft + s.clientWidth }; });
   await ctx.close(); await b.close(); console.log(JSON.stringify(out, null, 1));
 })();

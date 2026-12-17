@@ -3,8 +3,9 @@
 An atlas of one painting: 清明上河图 (Along the River During the Qingming Festival) by Zhang Zeduan,
 Northern Song dynasty, kept at the Palace Museum, Beijing.
 
-Work in progress. The whole scroll can be travelled, from its right-hand end to its left. One stretch of it,
-the bridge, is written about so far.
+Work in progress. The whole scroll can be travelled, from its right-hand end to its left, and 59 places
+along it are written about so far, in six stretches. One stretch, the bridge, is worked out further: its
+activities open into their people and objects, and it can be pulled apart.
 
 It is published at https://kr48vr.github.io/Qingming-Shanghe-Tu-v2/
 
@@ -13,8 +14,8 @@ It is published at https://kr48vr.github.io/Qingming-Shanghe-Tu-v2/
 The painting comes first. Nothing is marked on it. It is one long picture, and it opens at its right-hand
 end, where a handscroll is begun. A strip of the whole scroll under it shows where you are and takes you
 anywhere. A visitor taps whatever catches the eye, and what is
-there lights up while the rest steps back. "What is known" opens the notes. "Look closer" opens the people
-and objects an activity is made of. Ink, colour and silk can each be seen alone, along the whole scroll. At the bridge the painting can also be pulled apart into four sheets (the
+there lights up while the rest steps back. "What is known" opens the notes. At the bridge, "Look closer" opens the people
+and objects an activity is made of. "Walk through it" visits every place in the order the scroll is read. Ink, colour and silk can each be seen alone, along the whole scroll. At the bridge the painting can also be pulled apart into four sheets (the
 activities, the colour, the ink, the silk), and the activities sheet pulled apart again into its pieces,
 each one a way in. Every note says where it comes from: seen in the picture, said about
 this painting, or known about the time.
@@ -25,13 +26,14 @@ this painting, or known about the time.
 |---|---|
 | `content/painting.json` | The painting, and the picture of it used here. |
 | `picture/` | The picture itself, at full size, in five parts, with where it came from and what has been checked. |
-| `content/bridge.json` | The bridge scene: its activities, the people and objects in each, and every note. English and simplified Chinese. |
+| `content/scroll.json` | The stretches of the scroll, in the order it is read. Together they cover its whole length. |
+| `content/opening.json`, `river.json`, `bridge.json`, `street.json`, `gate.json`, `city.json` | One list for each stretch: its places and every note about them, in English and simplified Chinese. The bridge's list also holds the people and objects in each activity. |
 | `content/sources.json` | The sources the notes rest on, with the date each was checked. |
 | `src/` | The viewer: one page, its styles and its script. |
 | `steps/layers.py` | Takes a painting on silk apart by how it was made: the silk, the ink, the colour. Works on one picture, sized by its height. |
 | `steps/join.py` | Joins the picture's five parts into the whole scroll, trimmed to the painted silk. |
 | `steps/layers_scroll.py` | Runs `layers.py` along the whole scroll a stretch at a time, so each stretch is judged by its own grain, and blends the overlaps. |
-| `steps/build_site.py` | Joins the picture's five parts, cuts the whole scroll into tiles, makes the strip, cuts the bridge's three sheets and its pieces, and puts the site together. |
+| `steps/build_site.py` | Holds the lists to their rules (every place inside its stretch, every note with its kind, its mark and both languages, every note that is not simply seen with its source). Then joins the picture's five parts, cuts the whole scroll into tiles, makes the strip, cuts the bridge's three sheets and its pieces, and puts the site together. |
 | `checks/judge_layers.py` | Measures the three sheets of one scene against pass marks set before the step is run. |
 | `checks/judge_scroll.py` | Measures the three sheets of the whole scroll: ten stretches, the four joins between the picture's parts, and the bridge against its own run. |
 | `checks/try_all.sh` | Tries the site as a visitor would, at a phone's size and a computer's, and prints every pass mark with its result. It runs the try-outs beside it (`try_*.js`) and `verdict.js` reads what they found. |
@@ -44,24 +46,32 @@ Every place in the lists is written as `[along, down]`. `along` is the share of 
 measured from its right-hand end, where reading begins. `down` is the share of its height, measured from
 the top. Both run from 0 to 1, so a better picture can be swapped in later and everything still lines up.
 
-Name-tags, such as `boat-in-trouble`, do not change once given.
+Name-tags, such as `boat-in-trouble`, do not change once published.
+
+Each note has a kind (seen in the picture, said about this painting, known about the time) and a mark
+(seen, a reading, documented, uncertain, scholars disagree). A note that is not simply seen names its
+source, and where in the source. `to_check` holds what is still to be confirmed.
 
 ## The picture
 
 The work so far uses the Wikimedia Commons file "Alongtheriver QingMing.jpg", a photograph of the
-original. Who took the photograph is not recorded there. It is marked public domain there. Only the part
-that shows the bridge is stored here, as tiles in `site/tiles/`.
+original. Who took the photograph is not recorded there. It is marked public domain there. Its five parts
+are kept in `picture/`, with what is known of where they came from.
 
 ## What is rough in this first version
 
-- The lit areas were placed by hand and are rough. Each says so in the lists (`outline_from`).
+- The lit areas were placed by hand and are rough. Each says so in the lists (`outline_from`). Away from the
+  bridge they are plain boxes, and two that lie close may overlap; a tap there means the smaller.
 - The ink, colour and silk sheets are made at half the picture's sharpness. The silk sheet is an estimate,
   carried across from the bare places.
 - At the scroll's right-hand end the silk is badly worn. There the ink sheet keeps the lines but loses some
   pale washes, and shows some stains as ink. That stretch missed two of the step's pass marks.
 - At the very left edge the colour sheet reads a strip of bare silk as pale paint.
 - The Chinese text has not yet been checked by a Chinese reader.
-- Only the bridge is written about, and pulling apart works only at the bridge; the page says so.
+- Pulling apart, and looking closer at the people and objects, work only at the bridge; the page says so.
+- The notes rest on two writers so far (Valerie Hansen 1996, Yu Hui 2012). Where they differ, both are given.
+  Some of what Yu Hui says about the time has no source named in his lecture; those notes say what is
+  still to be checked.
 
 ## Building it
 

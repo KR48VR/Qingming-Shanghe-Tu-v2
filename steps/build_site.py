@@ -1,12 +1,12 @@
 """Builds the site folder: the whole scroll as one long picture, cut into tiles; a thin strip of it for finding your way;
-the bridge's three sheets, its activities and their pieces; the lists as one data file; and the viewer.
+the bridge's three sheets, its activities and their pieces; the lists for every stretch of the scroll as one data file; and the viewer.
 usage: build_site.py <sheets folder from layers_scroll.py, for the whole scroll> <site folder>
 
 The picture is read from the five parts named in content/painting.json and trimmed to the painted silk.
 The painting is cut at its full size. The three sheets are cut at the size the layers step was run at (half size, for now).
 The bridge's own sheets and pieces, for pulling apart, are cut from the same sheets at the bridge's place.
 Each is cut into tiles 512 dots square at several sizes, so a phone loads only the part being looked at."""
-import sys, os, json, shutil
+import sys, os, json, shutil, re
 from PIL import Image, ImageDraw, ImageFilter
 Image.MAX_IMAGE_PIXELS = None
 sheets, site = sys.argv[1], sys.argv[2]
@@ -28,7 +28,25 @@ for old in ('tiles', 'sheets', 'pieces'):
     if os.path.isdir(os.path.join(site, old)): shutil.rmtree(os.path.join(site, old))
 os.makedirs(site, exist_ok=True)
 content = os.path.join(here, 'content')
-about = json.load(open(os.path.join(content, 'painting.json'), encoding='utf-8')); scene = json.load(open(os.path.join(content, 'bridge.json'), encoding='utf-8'))
+load = lambda name: json.load(open(os.path.join(content, name + '.json'), encoding='utf-8'))
+about = load('painting'); scene = load('bridge'); sources = load('sources'); order = load('scroll')['order']
+stretches = {tag: (scene if tag == scene['tag'] else load(tag)) for tag in order}
+# The lists are held to their own rules before anything is built from them.
+known = {s['id'] for s in sources}; seen_tags = set(); edge = 0.0
+for tag in order:
+    st = stretches[tag]; a0, a1 = st['along']
+    assert st['tag'] == tag and abs(a0 - edge) < 2e-5, f'{tag} does not begin where the stretch before it ends'; edge = a1
+    for act in st['activities']:
+        assert act['tag'] not in seen_tags and re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', act['tag']), f'{act["tag"]}: a name used twice, or not a plain name'; seen_tags.add(act['tag'])
+        assert act['name']['en'] and act['name']['zh'] and act['areas'] and any(n['kind'] == 'seen' for n in act['notes']), f'{act["tag"]}: a name, a place and something seen are all needed'
+        for area in act['areas']:
+            assert all(a0 - 1e-4 <= al <= a1 + 1e-4 and -0.01 <= dn <= 1.01 for al, dn in area), f'{act["tag"]} lies outside its stretch'
+        for holder in [act] + act['parts']:
+            for n in holder['notes']:
+                assert n['kind'] in ('seen', 'said', 'time') and n['mark'] in ('seen', 'reading', 'documented', 'uncertain', 'disagree') and n['en'].strip() and n['zh'].strip(), f'{act["tag"]}: a note without its kind, its mark or one of its languages'
+                assert all(s['id'] in known for s in n['sources']), f'{act["tag"]}: a source that is not in the list of sources'
+                assert (n['mark'] == 'seen') == (n['kind'] == 'seen') and (n['kind'] == 'seen' or n['sources']), f'{act["tag"]}: every note that is not simply seen in the picture must name its source'
+assert abs(edge - 1) < 2e-5, 'the stretches do not reach the left-hand end'
 parts = [Image.open(os.path.join(here, f)).convert('RGB') for f in about['picture']['parts']['files']]       # part 1 is the left-hand end
 row = Image.new('RGB', (sum(p.width for p in parts), parts[0].height)); x = 0
 for p in parts: row.paste(p, (x, 0)); x += p.width
@@ -70,10 +88,12 @@ for act in scene['activities']:
     if piece.width > 720: piece = piece.resize((720, round(720 * piece.height / piece.width)), Image.LANCZOS)
     piece.save(os.path.join(pieces, act['tag'] + '.jpg'), quality=84, optimize=True, progressive=True)
 data = {'painting': about,
-        'sources': json.load(open(os.path.join(content, 'sources.json'), encoding='utf-8')),
-        'scene': scene,
+        'sources': sources,
+        'scene': scene,                                 # the bridge: the one stretch that can be pulled apart so far
+        'order': order, 'stretches': {t: s for t, s in stretches.items() if s is not scene},
         'tiles': {'size': TILE, 'full': [whole.width, whole.height], 'levels': out, 'strip': list(strip.size), 'scene': {'full': [painting.width, painting.height]}}}
 open(os.path.join(site, 'data.js'), 'w', encoding='utf-8').write('window.RIVER_ATLAS = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
 for f in ('index.html', 'app.css', 'app.js'): shutil.copy(os.path.join(here, 'src', f), os.path.join(site, f))
 n = sum(len(files) for _, _, files in os.walk(os.path.join(site, 'tiles'))); print('sheets', {f: os.path.getsize(os.path.join(sh, f)) // 1024 for f in sorted(os.listdir(sh))}, 'KB'); size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(site) for f in fs)
+print(sum(len(s['activities']) for s in stretches.values()), 'places in', len(order), 'stretches;', sum(len(a['notes']) + sum(len(p['notes']) for p in a['parts']) for s in stretches.values() for a in s['activities']), 'notes')
 print(f'{n} tiles, site {size / 1e6:.1f} MB; the whole scroll', {k: len(v) for k, v in out.items()}, 'sizes each; painting', out['painting'])

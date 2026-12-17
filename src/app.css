@@ -26,22 +26,18 @@ a { color: var(--accent); }
 .stage { height: min(53vh, 580px); min-height: 240px; overflow: auto; background: var(--mount); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overscroll-behavior: contain; -webkit-overflow-scrolling: touch; cursor: pointer; }
 .stage[hidden], .zoom[hidden] { display: none; }
 .sheet { position: relative; margin: 0 auto; overflow: hidden; }
-/* The bridge has its own place on the scroll. The lighting works there, and the rest of the scroll steps back at its sides. */
+/* The bridge has its own place on the scroll: its sheets and pieces are measured from it. */
 .scenebox { position: absolute; pointer-events: none; }
-.side { position: absolute; top: 0; bottom: 0; background: rgba(var(--veil), 0.76); pointer-events: none; opacity: 0; transition: opacity 0.35s ease; }
-#sidel { left: 0; } #sider { right: 0; }
-.sheet.dim .side { opacity: 1; }
 /* The strip: the whole scroll, small. The frame is the part in view. */
-.strip { position: relative; margin: 10px 18px 0; padding: 6px 0 20px; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
+.strip { position: relative; margin: 10px 18px 0; padding: 6px 0 6px; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
 .strip[hidden] { display: none; }
 .strip img { display: block; width: 100%; height: auto; pointer-events: none; }
-.strip .here { position: absolute; top: 2px; height: calc(100% - 20px); min-width: 6px; border: 2px solid var(--seal); border-radius: 2px; box-sizing: border-box; pointer-events: none; }
-.strip .written { position: absolute; bottom: 14px; height: 3px; background: var(--ink); border-radius: 2px; pointer-events: none; }
-.strip .writtenlab { position: absolute; bottom: -2px; font-size: 13px; line-height: 1; color: var(--muted); white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
+.strip .here { position: absolute; top: 2px; height: calc(100% - 4px); min-width: 6px; border: 2px solid var(--seal); border-radius: 2px; box-sizing: border-box; pointer-events: none; }
 .tiles { position: absolute; inset: 0; background-size: 100% 100%; background-repeat: no-repeat; }
 .tiles img { position: absolute; display: block; user-select: none; -webkit-user-drag: none; }
-.veil { position: absolute; top: 0; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.35s ease; }
-.veil.on { opacity: 1; }
+.veils { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.35s ease; }
+.veils.on { opacity: 1; }
+.veil { position: absolute; top: 0; height: 100%; }
 
 /* Pulled apart: the three sheets lifted off one another, the silk lowest, then the ink, then the colour. Together they are the painting. */
 .apart { position: relative; height: min(88vh, 900px); min-height: 460px; overflow: hidden; background: var(--mount); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); perspective: 2400px; perspective-origin: 50% 46%; --open: 0; }
@@ -157,4 +153,4 @@ a { color: var(--accent); }
   .stage { height: min(54vh, 600px); }
   .tools, .top { padding-left: 28px; padding-right: 28px; }
 }
-@media (prefers-reduced-motion: reduce) { .veil, .side { transition: none; } .cards.flying .cap, .cards.flying .badge, .cards.flying .names { animation: none; } .apart .plane, .apart .lab, .apart .pull { transition: none; } .flight { display: none; } }
+@media (prefers-reduced-motion: reduce) { .veils { transition: none; } .cards.flying .cap, .cards.flying .badge, .cards.flying .names { animation: none; } .apart .plane, .apart .lab, .apart .pull { transition: none; } .flight { display: none; } }

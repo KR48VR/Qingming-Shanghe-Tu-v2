@@ -1,0 +1,501 @@
+{
+ "tag": "gate",
+ "name": {
+  "en": "The moat and the gate",
+  "zh": "护城河与城门"
+ },
+ "along": [
+  0.76863,
+  0.86313
+ ],
+ "down": [
+  0,
+  1
+ ],
+ "picture_box_dots": {
+  "left": 5840,
+  "right": 9320,
+  "top": 18,
+  "bottom": 1775,
+  "of": "the five parts of the Wikimedia picture, in a row"
+ },
+ "activities": [
+  {
+   "tag": "flat-bridge",
+   "name": {
+    "en": "People lean on the rails of a flat bridge",
+    "zh": "倚着平桥栏杆的人"
+   },
+   "areas": [
+    [
+     [
+      0.76863,
+      0.5578
+     ],
+     [
+      0.7909,
+      0.5578
+     ],
+     [
+      0.7909,
+      0.9676
+     ],
+     [
+      0.76863,
+      0.9676
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A flat wooden bridge with a rail on each side. People lean on both rails and look down. Between them riders on donkeys and men with loads cross over.",
+     "zh": "一座两侧有栏杆的平木桥。两边栏杆上都有人倚着往下看。桥中间，骑驴的和挑担的人来来往往。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: the street widens to straddle a body of water. The bridge shows a range of social groups: many of the robed men in kerchiefs are men of letters, while the labourers wear trousers so that they can pull their loads more easily.",
+     "zh": "韩森：街道在这里变宽，跨过一片水面。桥上可见各色人等：穿长袍、戴头巾的人当中，许多是文人；干活的人则穿裤子，便于拉拽货物。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "sections 20 and 21"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "barrow-under-written-cloth",
+   "name": {
+    "en": "A barrow under a cloth with writing on it",
+    "zh": "盖着写字苫布的独轮车"
+   },
+   "areas": [
+    [
+     [
+      0.7909,
+      0.5748
+     ],
+     [
+      0.79932,
+      0.5748
+     ],
+     [
+      0.79932,
+      0.7342
+     ],
+     [
+      0.7909,
+      0.7342
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A barrow with one large wheel, its load covered by a big cloth that carries lines of flowing writing. A man strains between the shafts at one end, another bends low at the other, and a donkey goes with them, a man at its side.",
+     "zh": "一辆大轮独轮车，货物上盖着一大块布，布上写着成行的草字。一头有人在车把之间用力，另一头有人弯着腰，还有一头驴同行，驴旁跟着一个人。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a donkey helps two men with their wheelbarrow, which is covered by a tarpaulin with writing on it that cannot be deciphered.",
+     "zh": "韩森：一头驴帮着两个人拉独轮车，车上盖的苫布写着字，但无法辨读。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 21"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui: the cloth is large cursive calligraphy, once a work of art mounted as a screen. He ties it to 1102, when the new emperor Huizong purged the old party and the minister Cai Jing ordered the writings of Su Shi, Huang Tingjian and others destroyed. The owners, he suggests, have torn the calligraphy down, wrapped their banned books in it, and hired men to take them out of the city to be burned. He counts this among his evidence that the scroll was painted between 1102 and 1110.",
+     "zh": "余辉：苫布上写的是大字草书，本来是一件书法作品，曾被裱成屏风。他把它与1102年的事联系起来：宋徽宗登基之初大肆贬黜旧党，蔡京下令销毁苏轼、黄山谷（黄庭坚）等人留下的书籍文字。他推测，主人把旧党的字幅扯下来当苫布，裹上旧党书籍，雇人拉到郊外焚毁。他以此作为该图绘于崇宁至大观年间（1102—1110年）的证据之一。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "round-red-seal",
+   "name": {
+    "en": "A round red seal",
+    "zh": "一方圆形朱印"
+   },
+   "areas": [
+    [
+     [
+      0.79253,
+      0.0319
+     ],
+     [
+      0.79861,
+      0.0319
+     ],
+     [
+      0.79861,
+      0.1594
+     ],
+     [
+      0.79253,
+      0.1594
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A large round seal in red is stamped on the silk above the trees.",
+     "zh": "树梢上方的绢面上钤着一方硕大的圆形朱印。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "time",
+     "mark": "documented",
+     "en": "Chinese owners often added written notes to their paintings and stamped them with their personal seals. This scroll carries just under one hundred seals and notes. Some of the seals mark it as belonging to an emperor's own collection.",
+     "zh": "中国的收藏者常在画上题跋，并钤盖私印。这幅长卷上的印章和题跋合计近百。其中一些印章表明它曾属于皇帝的私人收藏。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "page 3"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "uncertain",
+     "en": "Yu Hui says the Jiaqing emperor saw the scroll and stamped it with the seal 嘉庆御览之宝 (the characters as his lecture prints them). Whether this round seal is that one has not been checked.",
+     "zh": "余辉说，嘉庆皇帝看过这幅图，并钤上了“嘉庆御览之宝”。这方圆印是否就是那一方，尚未核对。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17",
+     "to_check": "Read the seal, or find a list of the scroll's seals with their places."
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "outside-the-gate",
+   "name": {
+    "en": "Outside the gate",
+    "zh": "城门外"
+   },
+   "areas": [
+    [
+     [
+      0.79932,
+      0.535
+     ],
+     [
+      0.81479,
+      0.535
+     ],
+     [
+      0.81479,
+      0.7456
+     ],
+     [
+      0.79932,
+      0.7456
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A knot of men stands at the foot of the wall. One sits on the ground in front of them. Nearby one man bends closely over another. A rider in a wide veiled hat passes on a donkey.",
+     "zh": "城墙根下站着一小群人，其中一人坐在他们面前的地上。近旁，一个人紧贴着俯身在另一个人上方。一个戴宽檐垂纱帽的人骑驴经过。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a barber shaves a customer at a stall that rests against the base of the wall.",
+     "zh": "韩森：靠着墙根的小摊上，一个剃头匠在给顾客刮脸。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 23"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui: in poorer reproductions the man on the ground looked like a crippled beggar, with a passer-by on a donkey looking on in pity. Enlarged, he says, the scene is an offering to the god of the road. The man is a butcher, sent by his master to see an honoured guest off. He has killed a huangyang (黄羊, literally “yellow sheep”) at the roadside, and two of its legs lie there, while the master recites a prayer for a safe journey.",
+     "zh": "余辉：过去的图印得不清楚，这里很像是一个残疾的乞丐跪在地上乞讨，一个骑驴的过客投来同情的目光。他说放大后可以看清，这是祭路神的场面：这个人是屠夫，奉主人之命到城门口送贵客上路，在路口杀了一头黄羊祭路神，两只羊腿还在这儿，主人正在念祷文，祈求客人一路平安。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": [],
+   "disagree": {
+    "en": "The man on the ground has been read as a beggar, and as a butcher making an offering.",
+    "zh": "地上的人，一说是乞丐，一说是祭路神的屠夫。"
+   }
+  },
+  {
+   "tag": "gate-tower",
+   "name": {
+    "en": "The gate tower",
+    "zh": "城门楼"
+   },
+   "areas": [
+    [
+     [
+      0.81479,
+      0.0
+     ],
+     [
+      0.84521,
+      0.0
+     ],
+     [
+      0.84521,
+      0.5919
+     ],
+     [
+      0.81479,
+      0.5919
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A timber tower with bracketed eaves, painted red, stands on a great sloping wall. One passage runs through the wall beneath it. One small figure stands in the tower’s open doorway. Trees and scrub grow along the foot of the wall.",
+     "zh": "一座红漆木构城楼，檐下有斗拱，矗立在高大倾斜的城墙上。墙下只有一个门洞。城楼敞开的门口站着一个小小的人影。墙根长着树木和灌丛。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: the gate is the high point of the last third of the scroll. The gate itself is faced with brick, but the earthen wall is surprisingly run down, with trees and brush growing at its base, and it is unguarded. Only one figure stands on top of the gate. She calls him a tourist: he gazes at the people inside the wall, not outside, where a guard would look.",
+     "zh": "韩森：城门是全卷后三分之一的高潮。城门本身包了砖，土城墙却出奇地破败，墙根长着树和灌木，而且无人把守。城门上只站着一个人。她说这是个游客：他望着城里的人，而不是卫兵应该注视的城外。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 22"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui: there is not one soldier at the gate; this is an undefended city. On the tower there is, for once, a man on duty, but he is watching the bustle below, and inside the tower are a mat and a pillow. On the name board the painter wrote only the character for “gate” and dotted in the other two, which shows he never meant to paint a particular, real gate.",
+     "zh": "余辉：城门口没有一个兵卒把守，这是一座不设防的城市。城头上难得有一个值班的，却在看城下的热闹；城楼里还放着席子和枕头。城门的牌匾上，画家只写了一个“门”字，前面两个字只点了几点，说明他根本不打算画一座具体真实的城门。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "time",
+     "mark": "documented",
+     "en": "From the early to the middle years of the Northern Song, officials repeatedly petitioned for the capital's walls to be repaired. The court did not take it seriously.",
+     "zh": "从北宋早期到中期，一直有人上书请求抢修城墙，但朝廷没有当回事。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17",
+     "to_check": "Yu Hui states this in a lecture without naming his source. Find the source."
+    }
+   ],
+   "parts": [],
+   "disagree": {
+    "en": "The one figure on the tower is a tourist looking in at the city, in one account. In the other he is the man on duty, idling.",
+    "zh": "城楼上唯一的那个人，一说是望着城里的游客，一说是值班却在看热闹的人。"
+   }
+  },
+  {
+   "tag": "camels",
+   "name": {
+    "en": "Camels go out through the gate",
+    "zh": "骆驼队出城"
+   },
+   "areas": [
+    [
+     [
+      0.81479,
+      0.5976
+     ],
+     [
+      0.8224,
+      0.5976
+     ],
+     [
+      0.8224,
+      0.7399
+     ],
+     [
+      0.81479,
+      0.7399
+     ]
+    ],
+    [
+     [
+      0.84657,
+      0.5748
+     ],
+     [
+      0.86259,
+      0.5748
+     ],
+     [
+      0.86259,
+      0.7342
+     ],
+     [
+      0.84657,
+      0.7342
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "One camel is half-way through the gateway, led by a man on foot. Three more follow inside the wall, with frames and loads on their backs.",
+     "zh": "一头骆驼已走到门洞中间，由一个步行的人牵着。城墙里面还跟着三头，背上架着驮架和货物。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: laden camels set out for distant points in the deserts of north-west China.",
+     "zh": "韩森：驮着货的骆驼正启程前往中国西北沙漠中的远方。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 22"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "bales-at-a-table",
+   "name": {
+    "en": "Bales are checked at a table",
+    "zh": "桌前查验货包"
+   },
+   "areas": [
+    [
+     [
+      0.84738,
+      0.3813
+     ],
+     [
+      0.85879,
+      0.3813
+     ],
+     [
+      0.85879,
+      0.5635
+     ],
+     [
+      0.84738,
+      0.5635
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Just inside the gate a man sits at a table with papers before him, and a second leans across the table towards him. In front, one man holds up a sheet while another points to bales bound with cord, and a third leans over them.",
+     "zh": "一进城门，一个人坐在摆着文书的桌后，另一个人隔着桌子向他探过身去。桌前，一人举着一张纸，另一人指着用绳子捆扎的货包，还有一人俯身在货包上。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: merchants stand with their goods before an official who writes at a table. They may be paying a tax on what they are bringing into the city.",
+     "zh": "韩森：商人们带着货物站在一位伏案书写的官员面前，可能是在为运进城的货物纳税。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 23"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui: the first building inside the gate is a tax office. He reads the scene as showing payment in paper money, then called jiaozi, and not in copper coins, and notes that the men in the office wear the same uniform.",
+     "zh": "余辉：进城后的第一家是税务所。他认为从画中可以看出当时结账已不用铜钱，而是用纸币，即“交子”；税务所里的人还穿着相同的制服。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "time",
+     "mark": "documented",
+     "en": "Merchants found coins, silver and gold too cumbersome and used personal notes. These circulated so widely that they became the world's first paper money, which the government took over at the beginning of the eleventh century.",
+     "zh": "商人们嫌铜钱和金银过于笨重，改用私人票据交易。这些票据流通日广，演变成世界上最早的纸币，十一世纪初由官府接管发行。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "page 2"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

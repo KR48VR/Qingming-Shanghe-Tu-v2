@@ -1,0 +1,760 @@
+{
+ "tag": "river",
+ "name": {
+  "en": "The river, from the landing to the bridge",
+  "zh": "从码头到虹桥的河段"
+ },
+ "along": [
+  0.22333,
+  0.46106
+ ],
+ "down": [
+  0,
+  1
+ ],
+ "picture_box_dots": {
+  "left": 20646,
+  "right": 29400,
+  "top": 18,
+  "bottom": 1775,
+  "of": "the five parts of the Wikimedia picture, in a row"
+ },
+ "activities": [
+  {
+   "tag": "sacks-come-ashore",
+   "name": {
+    "en": "Sacks come ashore",
+    "zh": "麻袋上岸"
+   },
+   "areas": [
+    [
+     [
+      0.24913,
+      0.3187
+     ],
+     [
+      0.26271,
+      0.3187
+     ],
+     [
+      0.26271,
+      0.5578
+     ],
+     [
+      0.24913,
+      0.5578
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A bearded man sits on a heap of sacks and points. One man hands something to another. Others bend to lift sacks and carry them off on their backs, and one stands by with folded arms.",
+     "zh": "一个留胡子的人坐在一堆麻袋上，伸手指点。一人把什么东西递给另一人。其余的人弯腰扛起麻袋背走，还有一人抱着胳膊站在旁边。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a long-distance grain boat is being unloaded. A seated merchant directs the labourers.",
+     "zh": "韩森：一条长途运粮的船正在卸货，坐着的商人指挥着搬运工。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "page 2 and section 7"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui, who does not say which landing he means: each man carrying rice holds a long tally stick, and an overseer is handing the tallies out. When the carrying is done, the men are paid by the stick. Szeto Yuen-kit (司徒元杰), director of the Hong Kong Museum of Art, told him he had seen the same system on the Hong Kong docks as a child. As far as Yu Hui knows, the custom lasted on the Shanghai docks until “before the Liberation”, that is, before 1949.",
+     "zh": "余辉（他没有说明指的是哪一处码头）：背米工每人手里拿着一根长签，一个监工在发签条，背完之后按竹签结账。香港艺术博物馆馆长司徒元杰告诉他，小时候在香港码头见过这种做法；据他所知，这个习俗在上海码头也一直保留到解放前。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "eating-houses-at-the-landing",
+   "name": {
+    "en": "Eating houses at the landing",
+    "zh": "码头边的饭铺"
+   },
+   "areas": [
+    [
+     [
+      0.25999,
+      0.0854
+     ],
+     [
+      0.27765,
+      0.0854
+     ],
+     [
+      0.27765,
+      0.4895
+     ],
+     [
+      0.25999,
+      0.4895
+     ]
+    ],
+    [
+     [
+      0.23202,
+      0.1707
+     ],
+     [
+      0.25375,
+      0.1707
+     ],
+     [
+      0.25375,
+      0.3927
+     ],
+     [
+      0.23202,
+      0.3927
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Open-fronted houses with rows of tables and benches, most of them empty. A pole carries strings of small flags. Under a thatched roof a few people sit at table, and a rider waits on a dark animal. Behind the roofs rises a pavilion on a tall base.",
+     "zh": "临街敞开的铺面里摆着一排排桌凳，大多空着。一根杆子上挂着成串的小旗。茅棚下有几个人围桌而坐，一个骑着深色牲口的人等在旁边。屋顶后面耸立着一座高台上的亭子。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: this is the edge of the city, and the scroll's first shops are just opening for business. A peddler puts on his shirt, with his display rack at his feet.",
+     "zh": "韩森：这里是城郊，画卷中最早的一批店铺刚刚开门。一个小贩正在穿衣，货架放在脚边。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "page 2 and section 7"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui: the pavilion is a fire-watch tower. Every ward of the capital had one, with a man on watch and firemen quartered in the rows of rooms below. Here nobody is on watch, the firemen are gone, and their quarters have been turned into eating houses.",
+     "zh": "余辉：这个亭子是望火亭。开封城每一坊都有，亭上有人值班瞭望，消防兵就住在亭下的两排平房里。可画中的望火亭无人看守，消防兵也不见了，两排房子开了饭馆。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "time",
+     "mark": "documented",
+     "en": "By the twelfth century markets had grown up outside city walls, where they stayed open all day and night without government interference. In earlier cities markets opened only at noon, closed at sunset, and kept to set quarters inside the wall.",
+     "zh": "到十二世纪，城墙之外已经兴起了市场，昼夜营业，官府不加干涉。而在更早的城市里，市场只在正午开市、日落闭市，并且限定在城内指定的区域。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "page 2"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "shop-with-a-tall-sign",
+   "name": {
+    "en": "A shop with a tall written sign",
+    "zh": "立着高招牌的铺子"
+   },
+   "areas": [
+    [
+     [
+      0.27357,
+      0.0
+     ],
+     [
+      0.29394,
+      0.0
+     ],
+     [
+      0.29394,
+      0.1935
+     ],
+     [
+      0.27357,
+      0.1935
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A shop front stands open on the street, with an upright sign of several characters beside it. At its corner a small tiered structure stands out into the road. Further along, two woven panels are propped on legs. A man passes with a carrying pole.",
+     "zh": "街边一家铺面敞开着，旁边立着一块写有几个字的竖招牌。铺子的拐角处，一个层层叠起的小架子伸到了路上。再过去，支着两块编织的屏板。一个挑担的人从前面走过。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a shop selling paper goods to be burned at funerals. Its sign reads 王家紙馬, “The Wang Family Paper Goods”, and a paper model of a house of several storeys stands out into the street. The shop has no customers. She takes that as one reason to doubt that the scroll shows a busy festival day.",
+     "zh": "韩森：这是一家卖丧葬纸扎的铺子，招牌写着“王家紙馬”，一座纸扎的多层楼阁伸到了街上。铺子里没有顾客。她认为这是怀疑此图画的并非热闹节日的理由之一。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 8 and page 4"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui: the paper-goods shop, open for business, is one of the few signs of the Qingming festival that the painter put in. He writes its name as 王家纸码店.",
+     "zh": "余辉：纸码铺开张，是画家象征性地画出的少数几处与清明节有关的景象之一。他把店名写作“王家纸码店”。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": [],
+   "disagree": {
+    "en": "One writer takes this shop as a sign of the festival. The other takes it as a sign against.",
+    "zh": "同一家铺子，一位学者视为清明节的标志，另一位却视为反证。"
+   }
+  },
+  {
+   "tag": "two-big-boats",
+   "name": {
+    "en": "Two big boats lie side by side",
+    "zh": "两条大船并排停泊"
+   },
+   "areas": [
+    [
+     [
+      0.29394,
+      0.2447
+     ],
+     [
+      0.3306,
+      0.2447
+     ],
+     [
+      0.3306,
+      0.5976
+     ],
+     [
+      0.29394,
+      0.5976
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Two large hulls lie side by side at the bank, their planks studded with rows of nail-heads. Each has a rudder hung at the stern. Mat roofs and bundles cover the decks, and hardly anyone is aboard.",
+     "zh": "两条大船并排靠在岸边，船板上钉头成行。船尾各挂着一副舵。甲板上盖着席篷和成捆的货物，船上几乎不见人。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: on the boat whose stern is visible a man dozes under a roof hung with round rain-hats and raincoats of bundled straw. On the other a man stands by the stove in the kitchen at the bow, and a boatman rests on the woven roof.",
+     "zh": "韩森：露出船尾的那条船上，一个人在篷下打盹，篷檐挂着几顶圆斗笠和成捆稻草做的蓑衣。另一条船上，船头的灶间里站着一个人，还有一名船工躺在编席的篷顶上歇息。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "sections 8 and 9"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "time",
+     "mark": "documented",
+     "en": "Both boats have a rudder mounted on a post outside the stern. It could be raised or lowered to suit the depth of the water, which made it possible to steer through crowded harbours, narrow channels and rapids.",
+     "zh": "两条船的舵都装在船尾外侧的舵柱上，可以随水深升降，因此能在拥挤的港口、狭窄的水道和急流中操纵船只。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 9"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "frame-above-a-roof",
+   "name": {
+    "en": "A frame of poles above a roof",
+    "zh": "屋顶上的杆架"
+   },
+   "areas": [
+    [
+     [
+      0.33576,
+      0.0
+     ],
+     [
+      0.35097,
+      0.0
+     ],
+     [
+      0.35097,
+      0.2163
+     ],
+     [
+      0.33576,
+      0.2163
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Lashed poles rise in a tall frame above a tiled roof, like the frame at the wineshop by the bridge. A striped cloth hangs beside it. A man passes with two baskets on a pole.",
+     "zh": "瓦屋顶上耸起一座用杆子绑扎成的高架，和虹桥边脚店门前的那座相似。旁边挂着一幅条纹布。一个人挑着两只筐走过。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: the roadside entrance of an inn, decorated with an ornate bamboo trellis decked with a hanging flag in three strips, a characteristic feature of wine shops at the time.",
+     "zh": "韩森：这是一家客店临街的门面，装饰着华丽的竹棚架，上面挂着一面三条幅的旗子，这是当时酒店特有的标志。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 10"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "boat-hauled-by-five-men",
+   "name": {
+    "en": "A boat hauled on a rope by five men",
+    "zh": "五个人拉纤的大船"
+   },
+   "areas": [
+    [
+     [
+      0.33413,
+      0.1878
+     ],
+     [
+      0.38247,
+      0.1878
+     ],
+     [
+      0.38247,
+      0.7171
+     ],
+     [
+      0.33413,
+      0.7171
+     ]
+    ],
+    [
+     [
+      0.41723,
+      0.0569
+     ],
+     [
+      0.43026,
+      0.0569
+     ],
+     [
+      0.43026,
+      0.2277
+     ],
+     [
+      0.41723,
+      0.2277
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A big boat with its mast up, held by many ropes. One rope runs from high on the mast across the water to five men on the bank, who lean into it. A man stands at the bow with a pole, and a face looks out of a cabin window.",
+     "zh": "一条大船竖着桅杆，桅上系着许多绳索。其中一根从桅杆高处一直拉过水面，连到岸上五个弓身用力的人身上。船头站着一个撑篙的人，舱窗里露出一张脸。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a man at the mast gestures to the crew, and a woman with a small child shows at an open window. The tow-line runs left from the mast through a whole section of the scroll to five trackers on the path, who are pulling the boat upstream against the current. The painter shows the ropes behind the mast pulled tight and those in front of it sagging.",
+     "zh": "韩森：桅杆旁有人向船工们打着手势，敞开的窗口里可见一个带着小孩的妇人。纤绳从桅杆向左延伸，贯穿了整整一段画面，另一头是岸边小路上的五名纤夫，他们正逆着水流把船往上游拉。画家连桅杆后面的绳索绷紧、前面的略微松垂都画了出来。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "sections 10 to 12"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui: there were already arched bridges in the near suburbs of Kaifeng, so a boat going into the city should lower its mast at the first bridge and go on by sculling, and the same on the way out. In the painting, he notes, some boats on the city’s river go with their masts down, sculling with the great oar, and some are hauled on a rope.",
+     "zh": "余辉：开封城的近郊就有拱桥了，船要进城，应该在进第一座桥的时候就把桅杆放下来，之后要靠摇橹前进，出城也是如此。他指出，画中有的船在城中河道里放下桅杆摇着大橹，也有拉纤的。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "men-carry-sacks",
+   "name": {
+    "en": "Men carry sacks up the bank",
+    "zh": "背麻袋上岸的人"
+   },
+   "areas": [
+    [
+     [
+      0.35368,
+      0.148
+     ],
+     [
+      0.36373,
+      0.148
+     ],
+     [
+      0.36373,
+      0.2675
+     ],
+     [
+      0.35368,
+      0.2675
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Three men walk bent under sacks, each with a thin stick in his hand. More follow below.",
+     "zh": "三个人背着麻袋弓身前行，每人手里拿着一根细棍。下面还有人跟上来。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui: the sticks are tallies. Each carrier holds one, and is paid by the stick when the work is done.",
+     "zh": "余辉：细棍是计件的签子。背工每人一根，背完之后按签结账。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "covered-barrow-and-two-donkeys",
+   "name": {
+    "en": "A covered barrow, and two donkeys at rest",
+    "zh": "带篷的独轮车和两头歇脚的驴"
+   },
+   "areas": [
+    [
+     [
+      0.35205,
+      0.0341
+     ],
+     [
+      0.36645,
+      0.0341
+     ],
+     [
+      0.36645,
+      0.1707
+     ],
+     [
+      0.35205,
+      0.1707
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A vehicle with a curved mat cover and one large spoked wheel stands in the road, propped on a leg. Two animals that look like donkeys stand in front of it with their heads down. A man in a long robe stands at its side with his hands on the load.",
+     "zh": "路上停着一辆带弧形席篷的车，只见一个大辐条轮子，用撑脚支着。前面站着两头像是驴的牲口，低着头。一个穿长袍的人站在车旁，双手扶着车上的货。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: across the street from the inn is a restaurant, where two donkeys rest while their owner adjusts the load on the wheelbarrow they pull. It has a single wheel in the centre.",
+     "zh": "韩森：客店对面是一家饭铺，两头驴在歇脚，主人正在整理它们所拉的独轮车上的货物。这种车只有中间一个轮子。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 10"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "house-over-the-water",
+   "name": {
+    "en": "Guests in a house over the water",
+    "zh": "临水屋里的客人"
+   },
+   "areas": [
+    [
+     [
+      0.38518,
+      0.1081
+     ],
+     [
+      0.39876,
+      0.1081
+     ],
+     [
+      0.39876,
+      0.2561
+     ],
+     [
+      0.38518,
+      0.2561
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A house is built out over the bank on posts. Four or five people sit at tables by its open side.",
+     "zh": "一座房子用木柱架在岸边水上。敞开的一侧有四五个人围桌而坐。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: several figures in gowns and kerchiefs, probably men of letters, lounge inside a restaurant. Low-ranking officials, clerks, students and examination candidates all wore such kerchiefs, tied over a stiff black form.",
+     "zh": "韩森：几个身穿长袍、头戴巾子的人在饭馆里闲坐，大概是文人。下级官吏、书吏、学生和应考的举子都戴这种裹在硬黑胎上的头巾。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 11"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "many-men-on-one-oar",
+   "name": {
+    "en": "Many men on one long oar",
+    "zh": "众人合摇一支大橹"
+   },
+   "areas": [
+    [
+     [
+      0.39768,
+      0.4326
+     ],
+     [
+      0.42429,
+      0.4326
+     ],
+     [
+      0.42429,
+      0.6431
+     ],
+     [
+      0.39768,
+      0.6431
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Seven or eight men push together on a single very long oar. Only the end of their boat shows: the rest is hidden behind a tree.",
+     "zh": "七八个人一起推着一支很长的大橹。他们的船只露出一头，其余的被树遮住了。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: eight men heave on a sculling oar to guide their boat downstream. The boat itself is hidden by trees.",
+     "zh": "韩森：八个人奋力摇着一支橹，操纵着船顺流而下，船身被树遮住了。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 12"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui counts the boatmen sculling the great oar among the hard labour of ordinary people that the painter chose to show.",
+     "zh": "余辉：在河道里摇大橹的船工，是画家着意表现的下层百姓艰苦劳作之一。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "small-boat-with-washing",
+   "name": {
+    "en": "A small boat with washing hung out",
+    "zh": "晾着衣服的小船"
+   },
+   "areas": [
+    [
+     [
+      0.3955,
+      0.7513
+     ],
+     [
+      0.42565,
+      0.7513
+     ],
+     [
+      0.42565,
+      0.9676
+     ],
+     [
+      0.3955,
+      0.9676
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Clothes hang over the mat roof of a small boat. A figure leans over the side and tips out a basin of water.",
+     "zh": "一条小船的席篷上搭着衣服。一个人探出船舷，把一盆水倒进河里。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a woman does her laundry and pours the water into the river. The clothes are drying on the roof of the sampan where she lives.",
+     "zh": "韩森：一个妇人在洗衣，把水倒进河里。晾着的衣服搭在舢板的篷顶上，她就住在这条船上。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 11"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "meeting-on-the-bank",
+   "name": {
+    "en": "People meet on the bank beside a moored boat",
+    "zh": "停船边，岸上有人相聚"
+   },
+   "areas": [
+    [
+     [
+      0.44275,
+      0.5748
+     ],
+     [
+      0.4528,
+      0.5748
+     ],
+     [
+      0.4528,
+      0.8139
+     ],
+     [
+      0.44275,
+      0.8139
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Three or four people stand talking under a willow. One holds something in both hands. A man sits at the stern of the boat moored beside them.",
+     "zh": "柳树下站着三四个人在说话，其中一人双手捧着什么。旁边泊着的船上，一个人坐在船尾。",
+     "sources": [],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

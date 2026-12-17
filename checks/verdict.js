@@ -72,13 +72,25 @@ each(read('try_long'), (dev, o) => {
   mark('the long scroll', dev, 'you can travel the whole length: at ten places there are no gaps and the picture is sharp, and at the closest look too', o.travel.length === 10 && o.travel.every(t => t.holes === 0 && t.sharp >= 0.85) && o.reachedLeftEnd && o.closest.holes === 0 && o.closest.least >= 0.85);
   mark('the long scroll', dev, 'the strip\'s frame matches what is in view, within 1 in 100 of the length', o.travel.every(t => t.stripOff <= 0.01) && o.closest.stripOff <= 0.01);
   mark('the long scroll', dev, 'a tap or a drag on the strip takes you there, within 1 in 100; the keyboard works it too', o.stripTaps.every(d => d <= 0.01) && o.stripDrag <= 0.01 && o.stripKeys.homeIsTheRightEnd && o.stripKeys.arrowLeftTravelsLeft && o.stripKeys.endIsTheLeftEnd && o.stripKeys.saysAtTheEnds === '0 and 100');
-  mark('the long scroll', dev, 'the strip marks the bridge where the bridge is', o.bridgeMark.off <= 0.005 && !!o.bridgeMark.label);
-  mark('the long scroll', dev, 'a tap elsewhere on the scroll says nothing is written there; "Show me where to tap" and "walk through it" bring you to the bridge', /Nothing is written/.test(o.tapElsewhere) && o.showMeWhere.bridgeInView >= 0.5 && o.showMeWhere.lit && o.showMeWhere.restStepsBack && o.walk.bridgeInView >= 0.5 && !!o.walk.title);
+  mark('the long scroll', dev, 'a tap on an empty spot says nothing is written there; "Show me where to tap" lights the places where you are, without moving you; "walk through it" begins at the first place, at the right-hand end', /Nothing is written/.test(o.tapElsewhere) && o.showMeWhere.stayedPut && o.showMeWhere.lit && o.showMeWhere.firstPlaceClear <= 30 && o.showMeWhere.skyStepsBack >= 150 && o.showMeWhere.farEndStepsBack >= 150 && o.walk.isTheFirstPlace && o.walk.inView);
   mark('the long scroll', dev, 'ink, colour and silk each show along the whole scroll: no gaps at ten places, and sharp for the size shown', ['ink', 'colour', 'silk'].every(l => o.layers[l].holes === 0 && o.layers[l].sharp >= 0.85 && o.layers[l].tiles && !o.layers[l].restStepsBack));
   mark('the long scroll', dev, 'the page says plainly where the ink and colour sheets are weak, and that pulling apart is the bridge\'s', /right-hand end/.test(o.layers.ink.says) && /left edge/.test(o.layers.colour.says) && /estimate/.test(o.layers.silk.says) && /bridge/i.test(o.apartTitle));
   mark('the long scroll', dev, 'coming back from pulling apart, you are at the bridge; an address that names a thing opens with it in view', o.backFromApart.bridgeInView >= 0.5 && o.backFromApart.stripShown && o.address.bridgeInView >= 0.5 && !!o.address.title);
   mark('the long scroll', dev, 'the first screen is under 800 KB, nothing spills, Chinese works, and the page raises no errors', o.firstScreenKB < 800 && o.spill === 0 && /长卷/.test(o.zh.strip) && o.errs.length === 0);
 }) || mark('the long scroll', '-', 'the try-out ran', false);
+
+each(read('try_places'), (dev, o) => {
+  const n = +o.tapped.split(' of ')[1];
+  mark('places along the whole scroll', dev, `a tap on each of the ${n} places opens that place`, o.tapped === `${n} of ${n}` && empty(o.wrong));
+  mark('places along the whole scroll', dev, 'the lighting follows the chosen place into every stretch: it is left clear, and the rest steps back near and far', o.lighting.length === 6 && o.lighting.every(l => l.opened && l.chosen <= 30 && (l.sameStretch === null || l.sameStretch >= 150) && l.farPlace >= 150));
+  mark('places along the whole scroll', dev, 'the Activities layer lights every place and nothing else', o.allLit.clear === `${n} of ${n}` && o.allLit.elsewhere.length >= 4 && o.allLit.elsewhere.every(v => v >= 150));
+  mark('places along the whole scroll', dev, 'no line shows where the veils of two stretches meet, at three sizes (no column is off by more than 3 in 255)', o.joins.length === 15 && o.joins.every(j => j.worstColumn <= 3 && j.veilEffect >= 15));
+  mark('places along the whole scroll', dev, 'the walk visits every place in the order the scroll is read, each in view, and comes round; after the notes, "Next" brings the painting back', o.walk.stops === n && o.walk.inOrder && o.walk.inView === `${n} of ${n}` && o.walk.comesRound && o.walk.paintingBackInView);
+  mark('places along the whole scroll', dev, 'every note shows; each one that is not simply seen names its source; "Look closer" only where there is something to open; no text too small', o.notes.shown === o.notes.expected && o.notes.shown > 0 && o.notes.unsourced === 0 && o.notes.tooSmall === 0 && empty(o.notes.lookCloserWrong) && empty(o.notes.kindsWrong));
+  mark('places along the whole scroll', dev, 'Chinese: every place has its name, and no source is left in English', o.zh.titles === `${n} of ${n}` && o.zh.sourcesLeftInEnglish === 0);
+  mark('places along the whole scroll', dev, 'an address that names a place far along the scroll opens with it lit and in view', o.address.right && o.address.inView && o.address.lit);
+  mark('places along the whole scroll', dev, 'the accessibility checker finds nothing, nothing spills, and the page raises no errors', Object.values(o.checker).length === 3 && Object.values(o.checker).every(empty) && o.spill === 0 && empty(o.errs));
+}) || mark('places along the whole scroll', '-', 'the try-out ran', false);
 
 let last = ''; marks.forEach(([t, w, what, ok]) => { if (t !== last) { console.log('\n' + t.toUpperCase()); last = t; } console.log(`  ${ok ? 'pass' : 'FAIL'}  ${w}: ${what}`); });
 const failed = marks.filter(m => !m[3]).length;

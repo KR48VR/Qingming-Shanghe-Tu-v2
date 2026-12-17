@@ -1,0 +1,11 @@
+{
+ "order": [
+  "opening",
+  "river",
+  "bridge",
+  "street",
+  "gate",
+  "city"
+ ],
+ "note": "The stretches of the scroll in the order it is read, from the right-hand end. Together they cover its whole length."
+}

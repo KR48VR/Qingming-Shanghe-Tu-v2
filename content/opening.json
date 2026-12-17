@@ -1,0 +1,469 @@
+{
+ "tag": "opening",
+ "name": {
+  "en": "The opening stretch",
+  "zh": "卷首"
+ },
+ "along": [
+  0.0,
+  0.22333
+ ],
+ "down": [
+  0,
+  1
+ ],
+ "picture_box_dots": {
+  "left": 29400,
+  "right": 37624,
+  "top": 18,
+  "bottom": 1775,
+  "of": "the five parts of the Wikimedia picture, in a row"
+ },
+ "activities": [
+  {
+   "tag": "laden-donkeys",
+   "name": {
+    "en": "Laden donkeys come along the stream",
+    "zh": "驮着货的驴队沿溪而来"
+   },
+   "areas": [
+    [
+     [
+      0.01966,
+      0.3643
+     ],
+     [
+      0.04274,
+      0.3643
+     ],
+     [
+      0.04274,
+      0.7171
+     ],
+     [
+      0.01966,
+      0.7171
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Five animals with loads on their backs come along a path among bare trees. A man walks in front with a stick, and another follows behind. Below them a plank bridge crosses the stream, and an empty boat lies at the bank.",
+     "zh": "五头牲口驮着货，沿着光秃秃的树间小路走来。前面一人拿着棍子领路，后面还跟着一人。下方有一座木板小桥跨过溪水，岸边泊着一条空船。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: it is early morning. The donkeys carry fuel in baskets, led by one woodsman and followed by another, and are about to turn and cross the bridge. The trees have not begun to bud, which suggests winter or early spring.",
+     "zh": "韩森：这是清晨。驴子用筐驮着燃料，前后各有一名樵夫，正要拐弯过桥。树还没有发芽，说明可能是冬天或早春。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 1"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui: a train of donkeys bringing charcoal. It gives the opening a bleak, cold air. Qingming in Kaifeng nine hundred years ago was much colder than now, and the city still needed charcoal for warmth.",
+     "zh": "余辉：这是一支送炭的驴队，开卷就让人感到荒疏、寒寂。九百年前开封的清明节比现在冷得多，城里还需要取暖的火炭。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "quiet-hamlet",
+   "name": {
+    "en": "A quiet hamlet",
+    "zh": "静悄悄的小村"
+   },
+   "areas": [
+    [
+     [
+      0.06365,
+      0.296
+     ],
+     [
+      0.10385,
+      0.296
+     ],
+     [
+      0.10385,
+      0.5122
+     ],
+     [
+      0.06365,
+      0.5122
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Thatched houses stand among bare trees. A round stone lies in its frame on a bare yard. Under an open shed there are benches and a table, and nobody sits at them. One small figure stands between two tree trunks, easy to miss.",
+     "zh": "茅屋掩在光秃的树间。空场上放着一个带木架的圆石。敞棚下摆着桌凳，却没有人坐。两根树干之间站着一个小小的人影，很容易漏看。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: the wooden benches of the open shed are still unoccupied in the early-morning stillness. At the next farm a millstone lies unused on the threshing ground, and a figure, barely visible between two trees, is going into the house.",
+     "zh": "韩森：清晨一片寂静，敞棚下的木凳还空着。旁边的农家，打谷场上的磨盘闲置着；两棵树之间隐约有一个人正走进屋去。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "sections 2 and 3"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "old-willows",
+   "name": {
+    "en": "Old willows, cut back hard",
+    "zh": "截过枝的老柳"
+   },
+   "areas": [
+    [
+     [
+      0.11335,
+      0.2163
+     ],
+     [
+      0.15952,
+      0.2163
+     ],
+     [
+      0.15952,
+      0.7114
+     ],
+     [
+      0.11335,
+      0.7114
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A row of old willows with thick, knotted trunks. Their big limbs have been cut away, and thin new shoots spray out from the stumps.",
+     "zh": "一排老柳树，树干粗壮，满是疙瘩。大枝都被截去了，细长的新条从截口处四散抽出。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: these willows are the high point of the first third of the painting. Their scarred trunks show that all their branches were cut off, so that only new limbs carry the growth of early spring. Pruning of this kind, called pollarding, made the roots grow longer and so strengthened the banks the trees stood on.",
+     "zh": "韩森：这些柳树是全卷前三分之一的精彩之处。树干上的疤痕说明枝条全被截去，只有新枝在早春抽条。这种修剪法叫“截头”，能让树根长得更长，从而加固栽树的河岸。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 4"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui: the city in the painting is well planted, with willows along both sides of its streets and on its river banks.",
+     "zh": "余辉：画中这座城市的绿化搞得很不错，街道两边、河边上都种了柳树。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "time",
+     "mark": "documented",
+     "en": "Under the emperor Shenzong many willows were planted in the capital.",
+     "zh": "神宗朝在汴京种植了许多柳树。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17",
+     "to_check": "Yu Hui states this in a lecture without naming his source. Find the source."
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "sedan-chair-with-branches",
+   "name": {
+    "en": "A sedan chair with branches in its roof",
+    "zh": "轿顶插着枝条的轿子"
+   },
+   "areas": [
+    [
+     [
+      0.17337,
+      0.0854
+     ],
+     [
+      0.18694,
+      0.0854
+     ],
+     [
+      0.18694,
+      0.3529
+     ],
+     [
+      0.17337,
+      0.3529
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A closed sedan chair comes down the road on the shoulders of two bearers, with branches stuck into its top. A man on horseback in a pointed hat follows, and men with carrying poles walk beside them.",
+     "zh": "一顶封闭的轿子由两名轿夫抬着走来，轿顶插着枝条。后面跟着一个戴尖顶帽的骑马人，旁边还有挑着担子的人。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a small procession with willow brooms wedged into a sedan chair, who may be coming back from sweeping graves in the countryside. The men in front are gesturing after a running figure.",
+     "zh": "韩森：一小队人，轿子上插着柳条扫帚，可能是从乡下扫墓回来。前面的人正朝一个奔跑的人影比划着。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "page 4 and section 5"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui: a well-off family coming back from a spring outing. It is the one cheerful note in an opening that is otherwise grey and melancholy.",
+     "zh": "余辉：这是踏青归来的富家队伍。卷首的基调灰暗、忧郁，只有这一队人喜庆一些。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "something-has-bolted",
+   "name": {
+    "en": "Something has bolted",
+    "zh": "有牲口受惊狂奔"
+   },
+   "areas": [
+    [
+     [
+      0.1864,
+      0.2732
+     ],
+     [
+      0.22333,
+      0.2732
+     ],
+     [
+      0.22333,
+      0.6602
+     ],
+     [
+      0.1864,
+      0.6602
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "An animal runs at full stretch, its shape worn almost away. Three men run after it with their arms thrown out. Further on a small child stands alone in the road, and a figure leans out towards it with one arm stretched. Two cattle are by a shed, and a barrow lies on the ground.",
+     "zh": "一头牲口放开四蹄狂奔，形体已磨损得几乎看不清。三个人张着手臂在后面追。再往前，一个小孩独自站在路中间，旁边有人探出身子，朝他伸出一只手。棚边有两头牛，地上放着一辆独轮车。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a horse, its body hidden by a tear in the scroll, gallops away. Just below the tear a woman plays with a small child. To the left a cow and a seated figure inside a farmhouse look on calmly.",
+     "zh": "韩森：一匹马飞奔而去，马身被画卷上的一处破损遮住了。破损处下方，一个妇人在逗弄小孩。左边，一头牛和农舍里坐着的人平静地看着。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 6"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui: a startled white horse is about to charge into the market at the edge of the city. Only half of it is left: the front half was lost to damage in the Ming dynasty. A donkey rears, one old man runs off, and another calls his grandson home. From its first scenes the painting gives a feeling of unease.",
+     "zh": "余辉：“惊马闯郊市”。这匹白马只剩下半匹，前半截在明代就破损了。惊马即将闯入郊区的集市，一头毛驴跳了起来，一个老人赶紧跑开，另一个老人招呼孙子快回家。画面一开始就给人不安定的气氛。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": [],
+   "disagree": {
+    "en": "The two accounts read the bystanders differently: calm in one, alarmed in the other.",
+    "zh": "两种说法对旁观者的解读不同：一说平静，一说惊慌。"
+   }
+  },
+  {
+   "tag": "travellers-on-donkeys",
+   "name": {
+    "en": "Travellers on donkeys",
+    "zh": "骑驴的行人"
+   },
+   "areas": [
+    [
+     [
+      0.1864,
+      0.683
+     ],
+     [
+      0.2103,
+      0.683
+     ],
+     [
+      0.2103,
+      0.9391
+     ],
+     [
+      0.1864,
+      0.9391
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Two riders on donkeys pass along the bank. One is wrapped in a hood and is led by a man on foot. A porter walks between them with a bundle on a stick, and two more people stand behind.",
+     "zh": "两个骑驴的人沿岸走过。其中一个裹着头巾，由一个步行的人牵着驴。两人之间有个脚夫，用棍子挑着包袱；后面还站着两个人。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: two women on donkeys cross the stream, helped by three men on foot. Their headdresses, and the fact that they ride donkeys and not sedan chairs, show that they are not well-off. Because they are not on foot, they are not poor either.",
+     "zh": "韩森：两名妇女骑着驴过溪，三个步行的男子在旁照应。从头饰看，再加上她们骑的是驴而不是坐轿，可知并不富裕；但既然不必步行，也算不上贫穷。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 6"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui: several old men hunched on donkeys, perhaps on their way to sweep graves.",
+     "zh": "余辉：几个缩瑟着骑驴的老者，可能是去扫墓。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": [],
+   "disagree": {
+    "en": "One account sees women, the other old men.",
+    "zh": "一说是妇女，一说是老者。"
+   }
+  },
+  {
+   "tag": "figure-by-a-basket",
+   "name": {
+    "en": "Someone sits by a wide basket",
+    "zh": "坐在大筐旁的人"
+   },
+   "areas": [
+    [
+     [
+      0.16468,
+      0.5009
+     ],
+     [
+      0.17717,
+      0.5009
+     ],
+     [
+      0.17717,
+      0.7171
+     ],
+     [
+      0.16468,
+      0.7171
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Under a thatched shed one person sits, seen from behind, beside a wide round basket on a stand.",
+     "zh": "茅棚下坐着一个人，只见背影，身旁的架子上放着一只宽大的圆筐。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: the stream passes a figure seated by a basket. The door of a shed lies open to show a saw.",
+     "zh": "韩森：溪流经过一个坐在筐边的人。棚屋的门开着，露出一把锯子。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 5"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

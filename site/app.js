@@ -1,6 +1,7 @@
-/* River Atlas: one scene. The painting comes first. Nothing is marked on it until a visitor taps.
-   Look, tap, reveal, go deeper: an activity lights up and the rest steps back; "What is known" opens its notes;
-   "Look closer" opens the people and objects it is made of. Everything shown comes from the lists in data.js. */
+/* River Atlas: one long scroll. The painting comes first. Nothing is marked on it until a visitor taps.
+   Look, tap, reveal, go deeper: a place lights up and the rest steps back; "What is known" opens its notes;
+   "Look closer" opens the people and objects it is made of, where those are written. Everything shown comes from the lists in data.js.
+   The scroll is held as stretches, in the order it is read. One of them, the bridge, can also be pulled apart. */
 (function () {
   'use strict';
   var A = window.RIVER_ATLAS, scene = A.scene, acts = scene.activities, T = A.tiles;
@@ -13,10 +14,10 @@
     invite: { en: 'Tap anything that catches your eye.', zh: '看到什么，就点哪里。' },
     miss: { en: 'Nothing is written about that spot yet.', zh: '这个地方还没有写下什么。' },
     show: { en: 'Show me where to tap', zh: '告诉我可以点哪里' }, hide: { en: 'Hide them again', zh: '收起来' },
-    activities: { en: 'Activities', zh: '活动' }, pullacts: { en: 'Pull the activities apart', zh: '把活动拆开看' }, backsheets: { en: 'Back to the sheets', zh: '回到分层' },
-    cards_title: { en: function (n) { return 'The ' + (n === 8 ? 'eight' : n) + ' activities'; }, zh: function (n) { return (n === 8 ? '八' : n) + '处活动'; } }, cards_lead: { en: 'Each is where it is in the painting, only larger and set apart. Tap one to see it there.', zh: '每一处都在画中原来的位置，只是放大、拉开了。点一处，回到画中看它。' }, names_label: { en: 'The same eight, by name', zh: '同样八处，按名称' },
-    s_acts: { en: ['The activities.', ' The places written about so far, left as painted. Tap this sheet to pull them apart again.'], zh: ['活动。', '目前写到的几处，保持画中的原样。点这一层，可以把它们再拆开。'] },
-    shown: { en: function (n) { return n + ' places are written about so far, all at the bridge. Tap any of them.'; }, zh: function (n) { return '目前写了' + n + '处，都在桥这一段，点哪一处都可以。'; } },
+    activities: { en: 'Activities', zh: '活动' }, pullacts: { en: 'Pull the activities apart', zh: '把活动拆开看' }, pullbridge: { en: 'Pull the bridge’s activities apart', zh: '把桥这一段的活动拆开看' }, backsheets: { en: 'Back to the sheets', zh: '回到分层' },
+    cards_title: { en: function (n) { return 'The ' + (n === 8 ? 'eight' : n) + ' activities at the bridge'; }, zh: function (n) { return '桥这一段的' + (n === 8 ? '八' : n) + '处活动'; } }, cards_lead: { en: 'Each is where it is in the painting, only larger and set apart. Tap one to see it there.', zh: '每一处都在画中原来的位置，只是放大、拉开了。点一处，回到画中看它。' }, names_label: { en: 'The same eight, by name', zh: '同样八处，按名称' },
+    s_acts: { en: ['The activities.', ' The places written about at the bridge, left as painted. Tap this sheet to pull them apart again.'], zh: ['活动。', '桥这一段写到的几处，保持画中的原样。点这一层，可以把它们再拆开。'] },
+    shown: { en: function (n) { return n + ' places are written about so far, from one end of the scroll to the other. Tap any of them.'; }, zh: function (n) { return '目前写了' + n + '处，从卷首到卷尾都有，点哪一处都可以。'; } },
     strip: { en: 'Where you are on the scroll. It is read from the right-hand end.', zh: '你在长卷上的位置。长卷从右端读起。' },
     strip_at: { en: function (n) { return n + ' in every 100 of the way from the right-hand end'; }, zh: function (n) { return '从右端起，走了百分之' + n; } },
     partshint: { en: 'The lit parts can be tapped. Or choose from this list.', zh: '点亮的部分都可以点，也可以从下面选。' },
@@ -40,17 +41,17 @@
     s_ink: { en: ['The ink.', ' Its lines and grey washes. Nearly all of the drawing is here.'], zh: ['墨。', '线条和淡墨。画面几乎都在这一层。'] },
     s_silk: { en: ['The silk.', ' Its tone, worked out from the bare places. Under the drawing it cannot be seen, so this is an estimate.'], zh: ['绢。', '色调是从画面的空白处推算出来的；画迹底下的绢看不见，所以这只是估计。'] },
     layers: { en: 'Layers', zh: '图层' }, zoom: { en: 'Size', zh: '大小' }, zin: { en: 'Closer', zh: '放大' }, zout: { en: 'Wider', zh: '缩小' },
-    stage: { en: 'The bridge, one scene of the painting. It opens at its right-hand end. Scroll sideways to travel left.', zh: '画中的一段：桥。画面从右端开始，向左展开。' },
-    title: { en: 'River Atlas · the bridge', zh: 'River Atlas · 清明上河图 · 桥' },
+    stage: { en: 'Along the River During the Qingming Festival, the whole scroll. It opens at its right-hand end. Scroll sideways to travel left.', zh: '《清明上河图》全卷。画面从右端开始，向左展开。' },
+    title: { en: 'River Atlas · Along the River During the Qingming Festival', zh: 'River Atlas · 清明上河图' },
     other: { en: '中文', zh: 'English' },
     sources: { en: 'Sources', zh: '资料来源' }, checked: { en: 'checked', zh: '核对于' },
     credit: {
       en: '<p><strong>The painting.</strong> Zhang Zeduan (<span lang="zh-Hans">张择端</span>), Along the River During the Qingming Festival (<span lang="zh-Hans">清明上河图</span>), Northern Song dynasty. The Palace Museum, Beijing.</p>' +
         '<p><strong>The picture.</strong> Wikimedia Commons, “Alongtheriver QingMing.jpg”. Who took the photograph is not recorded there. It is marked public domain there.</p>' +
-        '<p><strong>A first version of one scene.</strong> The lit areas are rough and were placed by hand. The ink, colour and silk layers are worked out from the picture by a step, at half its sharpness. The silk layer is an estimate, carried across from the bare places. The Chinese text has not yet been checked by a Chinese reader.</p>',
+        '<p><strong>A first version.</strong> The lit areas are rough and were placed by hand. Away from the bridge they are plain boxes, and two that lie close may overlap. So far only the bridge can be pulled apart, and only its activities open further into their people and objects. The ink, colour and silk layers are worked out from the picture by a step, at half its sharpness. The silk layer is an estimate, carried across from the bare places. The Chinese text has not yet been checked by a Chinese reader.</p>',
       zh: '<p><strong>原画。</strong>张择端《清明上河图》，北宋，故宫博物院藏。</p>' +
         '<p><strong>图片。</strong>维基共享资源，“Alongtheriver QingMing.jpg”。该处未记载拍摄者，标注为公有领域。</p>' +
-        '<p><strong>这是一个场景的初版。</strong>点亮的区域是手工粗略划定的。墨、色、绢三层由程序从图片推算而来，清晰度为原图的一半；绢层是根据画面空白处推算出的估计。中文尚未经中文读者校对。</p>'
+        '<p><strong>这是初版。</strong>点亮的区域是手工粗略划定的；桥以外的各处只是简单的方框，相邻的两处可能略有重叠。目前只有桥这一段可以拆开看，也只有桥上的活动可以再细分为人物和器物。墨、色、绢三层由程序从图片推算而来，清晰度为原图的一半；绢层是根据画面空白处推算出的估计。中文尚未经中文读者校对。</p>'
     }
   };
   var lang = 'en';
@@ -61,17 +62,24 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var SRC = {}; A.sources.forEach(function (s) { SRC[s.id] = s; });
 
-  // ---------- where things are. Lists hold [along, down] shares of the painting. The lighting, the sheets and the pieces work in shares of the bridge's own picture.
+  // ---------- where things are. Lists hold [along, down] shares of the painting: along from the right-hand end, where reading begins.
+  // Taps, lighting and travel work in shares of the whole scroll from its left-hand end and its top. The bridge's sheets and pieces work in shares of the bridge's own picture.
   var a0 = scene.along[0], a1 = scene.along[1], d0 = scene.down[0], d1 = scene.down[1];
-  var sx0 = 1 - a1, sx1 = 1 - a0, sy0 = d0, sy1 = d1;      // the same place as shares of the whole scroll, from its left-hand end and its top
-  var toSheet = function (x, y) { return [sx0 + x * (sx1 - sx0), sy0 + y * (sy1 - sy0)]; }, fromSheet = function (x, y) { return [(x - sx0) / (sx1 - sx0), (y - sy0) / (sy1 - sy0)]; };
+  var sx0 = 1 - a1, sx1 = 1 - a0, sy0 = d0, sy1 = d1;      // the bridge, as shares of the whole scroll
+  var toWhole = function (areas) { return areas.map(function (poly) { return poly.map(function (p) { return [1 - p[0], p[1]]; }); }); };
   var toScene = function (areas) { return areas.map(function (poly) { return poly.map(function (p) { return [(a1 - p[0]) / (a1 - a0), (p[1] - d0) / (d1 - d0)]; }); }); };
   var areaOf = function (polys) { var s = 0; polys.forEach(function (p) { var a = 0; for (var i = 0; i < p.length; i++) { var q = p[(i + 1) % p.length]; a += p[i][0] * q[1] - q[0] * p[i][1]; } s += Math.abs(a) / 2; }); return s; };
   var inside = function (polys, x, y) {
     return polys.some(function (p) { var hit = false; for (var i = 0, j = p.length - 1; i < p.length; j = i++) { if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) hit = !hit; } return hit; });
   };
   var boxOf = function (polys) { var b = [1, 1, 0, 0]; polys.forEach(function (p) { p.forEach(function (q) { b[0] = Math.min(b[0], q[0]); b[1] = Math.min(b[1], q[1]); b[2] = Math.max(b[2], q[0]); b[3] = Math.max(b[3], q[1]); }); }); return b; };
-  acts.forEach(function (a, i) { a.i = i; a.f = toScene(a.areas); a.size = areaOf(a.f); a.parts.forEach(function (p) { p.f = toScene(p.areas); p.size = areaOf(p.f); }); });
+  acts.forEach(function (a) { a.f = toScene(a.areas); a.parts.forEach(function (p) { p.f = toScene(p.areas); }); });
+  // every stretch of the scroll in the order it is read, and every place in them
+  var stretches = A.order.map(function (tag) { return tag === scene.tag ? scene : A.stretches[tag]; }), all = [];
+  stretches.forEach(function (st) {
+    st.x0 = 1 - st.along[1]; st.x1 = 1 - st.along[0];
+    st.activities.forEach(function (a) { a.n = all.length; a.stretch = st; a.g = toWhole(a.areas); a.size = areaOf(a.g); a.parts.forEach(function (p) { p.g = toWhole(p.areas); p.size = areaOf(p.g); }); all.push(a); });
+  });
   var bySize = function (x, y) { return x.size - y.size; };
 
   // ---------- what the visitor has chosen
@@ -80,9 +88,6 @@
   // ---------- the painting: tiles at several sizes, only the ones in view are fetched
   var LONG = T.full[0] / T.full[1], ASPECT = T.scene.full[0] / T.scene.full[1], shown = '', watcher = null, sceneBox = $('scenebox');
   sceneBox.style.cssText = 'left:' + sx0 * 100 + '%;width:' + (sx1 - sx0) * 100 + '%;top:' + sy0 * 100 + '%;height:' + (sy1 - sy0) * 100 + '%';
-  veil.style.left = sx0 * 100 + '%'; veil.style.width = (sx1 - sx0) * 100 + '%';
-  $('sidel').style.width = sx0 * 100 + '%'; $('sider').style.left = sx1 * 100 + '%';
-  $('written').style.left = sx0 * 100 + '%'; $('written').style.width = (sx1 - sx0) * 100 + '%'; $('writtenlab').style.left = (sx0 + sx1) / 2 * 100 + '%';   // on the strip: the stretch that is written about so far
   var zooms = function () { var max = Math.max(1, T.full[1] / stage.clientHeight), z = [1, 1.6, 2.5, 4, 6.3].filter(function (v) { return v < max * 0.97; }); if (max > 1.02) z.push(max); return z; };
   function tileLayer() { return S.layer === 'ink' || S.layer === 'colour' || S.layer === 'silk' ? S.layer : 'painting'; }     // the activities layer is the painting itself, with its activities lit
   function pickLevel(lv, height) {
@@ -112,7 +117,7 @@
     var oldW = sheet.offsetWidth || 1, oldH = sheet.offsetHeight || 1;
     var c = centre || [(stage.scrollLeft + stage.clientWidth / 2) / oldW, (stage.scrollTop + stage.clientHeight / 2) / oldH];
     var h = Math.round(stage.clientHeight * S.zoom), w = Math.round(h * LONG);
-    sheet.style.width = w + 'px'; sheet.style.height = h + 'px';
+    sheet.style.width = w + 'px'; sheet.style.height = h + 'px'; placeVeils(w);
     stage.scrollLeft = c[0] * w - stage.clientWidth / 2; stage.scrollTop = c[1] * h - stage.clientHeight / 2;
     drawTiles(); showHere();
     var z = zooms(); $('zin').disabled = S.zoom >= z[z.length - 1] - 0.001; $('zout').disabled = S.zoom <= 1.001;
@@ -123,7 +128,7 @@
     S.zoom = z[i]; resize(centre);
   }
   function travelTo(polys) {
-    var b = boxOf(polys), c = toSheet((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), x = c[0] * sheet.offsetWidth - stage.clientWidth / 2, y = c[1] * sheet.offsetHeight - stage.clientHeight / 2;
+    var b = boxOf(polys), x = (b[0] + b[2]) / 2 * sheet.offsetWidth - stage.clientWidth / 2, y = (b[1] + b[3]) / 2 * sheet.offsetHeight - stage.clientHeight / 2;
     if (stage.scrollTo && !calm) stage.scrollTo({ left: x, top: y, behavior: 'smooth' }); else { stage.scrollLeft = x; stage.scrollTop = y; }
   }
   function toBridge(now) {                              // bring the bridge into view, if little or none of it is: its right-hand end first, as it is read
@@ -150,33 +155,54 @@
     if (x === null) return; e.preventDefault(); stage.scrollLeft = x; showHere();
   });
 
-  // ---------- lighting: one thing is left as painted and the rest steps back under a pale veil with a soft edge
-  var VW = veil.width, VH = veil.height, vctx = veil.getContext('2d'), mask = document.createElement('canvas'); mask.width = VW; mask.height = VH;
-  var mctx = mask.getContext('2d', { willReadFrequently: true });
-  function soften(a, r) {                              // a soft edge: average each spot with its neighbours, across and then down
+  // ---------- lighting: what is chosen is left as painted and the rest steps back under a pale veil with a soft edge.
+  // Each stretch of the scroll has a veil of its own, so that only the stretches a change touches are drawn again.
+  var VH = veil.height, PAD = 8, veilsBox = $('veils'), mask = document.createElement('canvas'), mctx = mask.getContext('2d', { willReadFrequently: true });
+  var veils = stretches.map(function (st) {
+    var c = st === scene ? veil : document.createElement('canvas');
+    if (st !== scene) { c.className = 'veil'; c.height = VH; c.width = Math.round((st.x1 - st.x0) * LONG * VH); veilsBox.appendChild(c); }
+    return { st: st, c: c, ctx: c.getContext('2d'), drawn: '' };
+  });
+  function placeVeils(w) {                             // each veil is laid on whole dots of the screen, so that two neighbours never leave a hair of a gap or lie over one another
+    veils.forEach(function (v) { var l = Math.round(v.st.x0 * w), r = Math.round(v.st.x1 * w); v.c.style.left = l + 'px'; v.c.style.width = (r - l) + 'px'; });
+  }
+  function soften(a, r, w, h) {                        // a soft edge: average each spot with its neighbours, across and then down
     var out = new Float32Array(a.length), x, y, s, k, n = 2 * r + 1;
-    for (y = 0; y < VH; y++) { s = 0; for (k = -r; k <= r; k++) s += a[y * VW + Math.min(VW - 1, Math.max(0, k))]; for (x = 0; x < VW; x++) { out[y * VW + x] = s / n; s += a[y * VW + Math.min(VW - 1, x + r + 1)] - a[y * VW + Math.max(0, x - r)]; } }
+    for (y = 0; y < h; y++) { s = 0; for (k = -r; k <= r; k++) s += a[y * w + Math.min(w - 1, Math.max(0, k))]; for (x = 0; x < w; x++) { out[y * w + x] = s / n; s += a[y * w + Math.min(w - 1, x + r + 1)] - a[y * w + Math.max(0, x - r)]; } }
     var res = new Float32Array(a.length);
-    for (x = 0; x < VW; x++) { s = 0; for (k = -r; k <= r; k++) s += out[Math.min(VH - 1, Math.max(0, k)) * VW + x]; for (y = 0; y < VH; y++) { res[y * VW + x] = s / n; s += out[Math.min(VH - 1, y + r + 1) * VW + x] - out[Math.max(0, y - r) * VW + x]; } }
+    for (x = 0; x < w; x++) { s = 0; for (k = -r; k <= r; k++) s += out[Math.min(h - 1, Math.max(0, k)) * w + x]; for (y = 0; y < h; y++) { res[y * w + x] = s / n; s += out[Math.min(h - 1, y + r + 1) * w + x] - out[Math.max(0, y - r) * w + x]; } }
     return res;
   }
-  function light(polys) {
-    if (!polys) { veil.classList.remove('on'); return; }
-    mctx.fillStyle = '#000'; mctx.fillRect(0, 0, VW, VH); mctx.fillStyle = '#fff';
-    polys.forEach(function (p) { mctx.beginPath(); p.forEach(function (q, i) { if (i) mctx.lineTo(q[0] * VW, q[1] * VH); else mctx.moveTo(q[0] * VW, q[1] * VH); }); mctx.closePath(); mctx.fill(); });
-    var d = mctx.getImageData(0, 0, VW, VH).data, a = new Float32Array(VW * VH), i;
-    for (i = 0; i < a.length; i++) a[i] = d[i * 4] / 255;
-    a = soften(soften(a, 3), 3);
-    var rgb = getComputedStyle(document.documentElement).getPropertyValue('--veil').split(',').map(Number), out = vctx.createImageData(VW, VH);
-    for (i = 0; i < a.length; i++) { out.data[i * 4] = rgb[0]; out.data[i * 4 + 1] = rgb[1]; out.data[i * 4 + 2] = rgb[2]; out.data[i * 4 + 3] = Math.round((1 - a[i]) * 0.76 * 255); }
-    vctx.putImageData(out, 0, 0); veil.classList.add('on');
+  function light(polys) {                              // the areas to leave as painted, in shares of the whole scroll; nothing puts the veil away
+    var on = !!polys; veilsBox.classList.toggle('on', on); veil.classList.toggle('on', on);
+    if (!on) return;
+    var rgb = getComputedStyle(document.documentElement).getPropertyValue('--veil').split(',').map(Number), tone = 'rgba(' + rgb.join(',') + ',0.76)';
+    var boxes = polys.map(function (p) { return boxOf([p]); });
+    veils.forEach(function (v) {
+      var st = v.st, w = v.c.width, span = st.x1 - st.x0, reach = PAD / w * span;      // a soft edge may reach a little way into the next stretch
+      var mine = polys.filter(function (p, i) { return boxes[i][2] > st.x0 - reach && boxes[i][0] < st.x1 + reach; });
+      var key = tone + '|' + mine.map(function (p) { return p.join(';'); }).join('|');
+      if (key === v.drawn) return; v.drawn = key;
+      v.ctx.clearRect(0, 0, w, VH);
+      if (!mine.length) { v.ctx.fillStyle = tone; v.ctx.fillRect(0, 0, w, VH); return; }
+      var mw = w + 2 * PAD; mask.width = mw; mask.height = VH;
+      mctx.fillStyle = '#000'; mctx.fillRect(0, 0, mw, VH); mctx.fillStyle = '#fff';
+      mine.forEach(function (p) { mctx.beginPath(); p.forEach(function (q, i) { var x = (q[0] - st.x0) / span * w + PAD, y = q[1] * VH; if (i) mctx.lineTo(x, y); else mctx.moveTo(x, y); }); mctx.closePath(); mctx.fill(); });
+      var d = mctx.getImageData(0, 0, mw, VH).data, a = new Float32Array(mw * VH), i, x, y, k;
+      for (i = 0; i < a.length; i++) a[i] = d[i * 4] / 255;
+      a = soften(soften(a, 3, mw, VH), 3, mw, VH);
+      var out = v.ctx.createImageData(w, VH);
+      for (y = 0; y < VH; y++) for (x = 0; x < w; x++) { k = (y * w + x) * 4; out.data[k] = rgb[0]; out.data[k + 1] = rgb[1]; out.data[k + 2] = rgb[2]; out.data[k + 3] = Math.round((1 - a[y * mw + x + PAD]) * 0.76 * 255); }
+      v.ctx.putImageData(out, 0, 0);
+    });
   }
   function relight() {
+    var areas = function (list) { return [].concat.apply([], list.map(function (x) { return x.g; })); };
     if (S.layer === 'colour' || S.layer === 'silk' || S.layer === 'apart') light(null);            // lighting belongs to the drawing: the colour and the silk are shown evenly
-    else if (!S.act) light(S.layer === 'activities' ? [].concat.apply([], acts.map(function (a) { return a.f; })) : null);
-    else if (S.part) light(S.part.f);
-    else if (S.closer) light([].concat.apply([], S.act.parts.map(function (p) { return p.f; })));
-    else light(S.act.f);
+    else if (!S.act) light(S.layer === 'activities' ? areas(all) : null);
+    else if (S.part) light(S.part.g);
+    else if (S.closer && S.act.parts.length) light(areas(S.act.parts));
+    else light(S.act.g);
     sheet.classList.toggle('dim', veil.classList.contains('on'));
   }
 
@@ -184,13 +210,13 @@
   function where(s) {
     if (!s.where) return '';
     if (lang === 'en') return ', ' + s.where;
-    var m = /^(section|page) (\S+)$/.exec(s.where); return m ? '，第' + m[2] + (m[1] === 'section' ? '段' : '页') : '，' + s.where;
+    return '，' + s.where.replace(/,? and /g, '、').replace(/sections? (\d+) to (\d+)/g, '第$1至$2段').replace(/sections (\d+)、(\d+)/g, '第$1、$2段').replace(/section (\d+)/g, '第$1段').replace(/page (\d+)/g, '第$1页');
   }
   function notesHTML(list, clash, whole) {
     var h = '<div class="notes">';
     ['seen', 'said', 'time'].forEach(function (kind) {
       var mine = list.filter(function (n) { return n.kind === kind; });
-      if (!mine.length && !(whole && kind === 'time')) return;
+      if (!mine.length && !(whole && kind !== 'seen')) return;     // for a whole place, an empty kind is said to be empty
       h += '<h3 class="kind">' + t(kind) + '</h3>';
       if (kind === 'said' && clash) h += '<p class="clash"><span class="mark disagree">' + t('disagree') + '</span>' + esc(tx(clash)) + '</p>';
       if (!mine.length) h += '<p class="gap">' + t('gap') + '</p>';
@@ -222,17 +248,17 @@
       h = '<h2 class="title">' + t('apart_title') + '</h2><p class="minor">' + t('apart_lead') + '</p><div class="notes">' +
         ['s_acts', 's_colour', 's_ink', 's_silk'].map(function (k) { return '<div class="note"><p><strong>' + t(k)[0] + '</strong>' + t(k)[1] + '</p></div>'; }).join('') + '</div>';
     } else if (!a) {
-      var all = S.layer === 'activities';
-      h = '<p class="invite">' + t('invite') + '</p>' + (S.miss ? '<p class="minor">' + t('miss') + '</p>' : '') + (all ? '<p class="minor">' + t('shown')(acts.length) + '</p>' : '') +
-        '<div class="links">' + (all ? '<button type="button" class="textlink" data-do="pullacts">' + t('pullacts') + '</button><button type="button" class="textlink" data-do="hide">' + t('hide') + '</button>'
+      var lit = S.layer === 'activities';
+      h = '<p class="invite">' + t('invite') + '</p>' + (S.miss ? '<p class="minor">' + t('miss') + '</p>' : '') + (lit ? '<p class="minor">' + t('shown')(all.length) + '</p>' : '') +
+        '<div class="links">' + (lit ? '<button type="button" class="textlink" data-do="hide">' + t('hide') + '</button><button type="button" class="textlink" data-do="pullacts">' + t('pullbridge') + '</button>'
           : '<button type="button" class="textlink" data-do="show">' + t('show') + '</button>') +
-        '<button type="button" class="textlink" data-do="tour">' + t('tour')(acts.length) + '</button></div>';
+        '<button type="button" class="textlink" data-do="tour">' + t('tour')(all.length) + '</button></div>';
     } else {
-      h = '<p class="where">' + t('stop')(a.i + 1, acts.length) + '</p><h2 class="title">' + esc(tx(a.name)) + '</h2>' +
+      h = '<p class="where">' + esc(tx(a.stretch.name)) + '</p><h2 class="title">' + esc(tx(a.name)) + '</h2>' +
         '<div class="row"><button type="button" class="pill" data-do="known" aria-expanded="' + S.known + '">' + t('known') + '</button>' +
-        '<button type="button" class="pill" data-do="closer" aria-expanded="' + S.closer + '">' + t('closer') + '</button></div>' +
+        (a.parts.length ? '<button type="button" class="pill" data-do="closer" aria-expanded="' + S.closer + '">' + t('closer') + '</button>' : '') + '</div>' +     // looking closer is offered only where the people and objects have been written
         (S.known ? notesHTML(a.notes, a.disagree, true) : '') + (S.closer ? partsHTML(a) : '') +
-        '<div class="nav"><button type="button" class="textlink" data-do="prev">' + t('prev') + '</button><span class="count">' + t('stop')(a.i + 1, acts.length) + '</span>' +
+        '<div class="nav"><button type="button" class="textlink" data-do="prev">' + t('prev') + '</button><span class="count">' + t('stop')(a.n + 1, all.length) + '</span>' +
         '<button type="button" class="textlink" data-do="next">' + t('next') + '</button><button type="button" class="textlink" data-do="back">' + t('back') + '</button></div>';
     }
     panel.innerHTML = h;
@@ -245,7 +271,7 @@
     $('layers').innerHTML = ['painting', 'ink', 'colour', 'silk', 'activities', 'apart'].map(function (k) { return '<button type="button" data-layer="' + k + '" aria-pressed="' + (S.layer === k) + '">' + t(k) + '</button>'; }).join('');
     $('zin').setAttribute('aria-label', t('zin')); $('zout').setAttribute('aria-label', t('zout'));
     $('about').textContent = W['about_' + S.layer] ? t('about_' + S.layer) : '';
-    strip.setAttribute('aria-label', t('strip')); $('writtenlab').textContent = tx(scene.name);
+    strip.setAttribute('aria-label', t('strip'));
     $('pulltog').textContent = t('together'); $('pullapa').textContent = t('apartend'); $('pull').setAttribute('aria-label', t('pull'));
     [['acts', 'activities'], ['colour', 'colour'], ['ink', 'ink'], ['silk', 'silk']].forEach(function (k) { apartBox.querySelector('.l-' + k[0]).textContent = t(k[1]); });
     $('pullhere').textContent = t('pullacts');
@@ -256,12 +282,11 @@
   // ---------- choosing
   // the address is a plain name, such as #wineshop or #wineshop--shop-sign, so it can be passed on anywhere
   function mark() { var h = S.act ? '#' + S.act.tag + (S.part ? '--' + S.part.tag : '') : ' '; try { history.replaceState(null, '', h === ' ' ? location.pathname + location.search : h); } catch (e) { /* not allowed everywhere */ } }
-  function choose(a, travel) { S.act = a; S.part = null; S.known = false; S.closer = false; S.miss = false; S.missPart = false; relight(); render(); mark(); if (a && travel) travelTo(a.f); }
-  function tap(sx, sy) {
-    var at = fromSheet(sx, sy), x = at[0], y = at[1];   // the same spot as shares of the bridge's own picture; outside 0 to 1 it is elsewhere on the scroll
+  function choose(a, travel) { S.act = a; S.part = null; S.known = false; S.closer = false; S.miss = false; S.missPart = false; relight(); render(); mark(); if (a && travel) travelTo(a.g); }
+  function tap(x, y) {                                  // a spot on the scroll, in shares of its whole length and height. Where two places overlap, the smaller is meant.
     S.missPart = false;
-    if (S.act && S.closer) { var ps = S.act.parts.filter(function (p) { return inside(p.f, x, y); }).sort(bySize); if (ps[0]) { S.part = ps[0]; relight(); render(); mark(); return; } }
-    var hit = acts.filter(function (a) { return inside(a.f, x, y); }).sort(bySize)[0];
+    if (S.act && S.closer) { var ps = S.act.parts.filter(function (p) { return inside(p.g, x, y); }).sort(bySize); if (ps[0]) { S.part = ps[0]; relight(); render(); mark(); return; } }
+    var hit = all.filter(function (a) { return inside(a.g, x, y); }).sort(bySize)[0];
     if (!hit) { choose(null); S.miss = true; render(); }
     else if (hit !== S.act) choose(hit);
     else if (S.part) { S.part = null; relight(); render(); mark(); }
@@ -271,16 +296,16 @@
   sheet.addEventListener('dblclick', function (e) { var r = sheet.getBoundingClientRect(); step(1, [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]); });
   panel.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    var act = b.getAttribute('data-do'), part = b.getAttribute('data-part'), n = acts.length;
-    if (part) { var p = S.act.parts.filter(function (q) { return q.tag === part; })[0]; S.part = S.part === p ? null : p; relight(); render(); mark(); if (S.part) travelTo(S.part.f); focusOn('[data-part="' + part + '"]'); return; }
-    if (act === 'tour') { choose(acts[0], true); focusOn('[data-do="known"]'); }
+    var act = b.getAttribute('data-do'), part = b.getAttribute('data-part'), n = all.length;
+    if (part) { var p = S.act.parts.filter(function (q) { return q.tag === part; })[0]; S.part = S.part === p ? null : p; relight(); render(); mark(); if (S.part) travelTo(S.part.g); focusOn('[data-part="' + part + '"]'); return; }
+    if (act === 'tour') { choose(all[0], true); focusOn('[data-do="known"]'); bringUp(stage); }
     else if (act === 'show') { S.miss = false; go('activities'); focusOn('[data-do="hide"]'); }
     else if (act === 'hide') { go('painting'); focusOn('[data-do="show"]'); }
     else if (act === 'pullacts') toPieces();
     else if (act === 'known') { S.known = !S.known; render(); focusOn('[data-do="known"]'); }
     else if (act === 'closer') { S.closer = !S.closer; S.part = null; S.missPart = false; relight(); render(); mark(); focusOn('[data-do="closer"]'); }
-    else if (act === 'prev') { choose(acts[(S.act.i + n - 1) % n], true); focusOn('[data-do="prev"]'); }
-    else if (act === 'next') { choose(acts[(S.act.i + 1) % n], true); focusOn('[data-do="next"]'); }
+    else if (act === 'prev') { choose(all[(S.act.n + n - 1) % n], true); focusOn('[data-do="prev"]'); bringUp(stage); }      // after reading the notes you are far down the page: the next place is shown, so the painting comes back into view
+    else if (act === 'next') { choose(all[(S.act.n + 1) % n], true); focusOn('[data-do="next"]'); bringUp(stage); }
     else if (act === 'back') { choose(null); focusOn('[data-do="tour"]'); }
   });
   function focusOn(sel) { var el = panel.querySelector(sel); if (el) el.focus({ preventScroll: true }); }
@@ -292,7 +317,6 @@
     if (layer === 'activities') fetchPieces();
     if (!(layer === 'apart' && S.sub === 'cards')) { cardsBox.classList.remove('flying'); cardsBox.classList.remove('landed'); }
     chrome(); standApart(was, wasSub); drawTiles(); relight(); render();
-    if (layer === 'activities') toBridge();           // the lit places are all at the bridge so far: go and see them
   }
   var kept = null;
   $('layers').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; go(b.getAttribute('data-layer')); var again = $('layers').querySelector('[data-layer="' + S.layer + '"]'); if (again) again.focus(); });
@@ -499,13 +523,13 @@
   // ---------- begin: the untouched painting, at its right-hand end
   function fromAddress() {
     var m = /^#([a-z0-9]+(?:-[a-z0-9]+)*)(?:--([a-z0-9-]+))?$/.exec(location.hash || ''); if (!m) return false;
-    var a = acts.filter(function (x) { return x.tag === m[1]; })[0]; if (!a) return false;
+    var a = all.filter(function (x) { return x.tag === m[1]; })[0]; if (!a) return false;
     choose(a, false);
     if (m[2]) { var p = a.parts.filter(function (x) { return x.tag === m[2]; })[0]; if (p) { S.closer = true; S.part = p; relight(); render(); } }
     return true;
   }
   chrome(); render(); resize([1, 0.5]);
   stage.scrollLeft = stage.scrollWidth;
-  if (fromAddress()) { var b0 = boxOf((S.part || S.act).f); stage.scrollLeft = toSheet((b0[0] + b0[2]) / 2, 0)[0] * sheet.offsetWidth - stage.clientWidth / 2; showHere(); }
-  window.addEventListener('hashchange', function () { if (fromAddress()) travelTo((S.part || S.act).f); });
+  if (fromAddress()) { var b0 = boxOf((S.part || S.act).g); stage.scrollLeft = (b0[0] + b0[2]) / 2 * sheet.offsetWidth - stage.clientWidth / 2; showHere(); }
+  window.addEventListener('hashchange', function () { if (fromAddress()) travelTo((S.part || S.act).g); });
 })();

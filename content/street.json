@@ -1,0 +1,710 @@
+{
+ "tag": "street",
+ "name": {
+  "en": "From the bridge to the moat",
+  "zh": "从虹桥到护城河"
+ },
+ "along": [
+  0.56751,
+  0.76863
+ ],
+ "down": [
+  0,
+  1
+ ],
+ "picture_box_dots": {
+  "left": 9320,
+  "right": 16726,
+  "top": 18,
+  "bottom": 1775,
+  "of": "the five parts of the Wikimedia picture, in a row"
+ },
+ "activities": [
+  {
+   "tag": "second-boat-hauled",
+   "name": {
+    "en": "A second boat hauled from the far bank",
+    "zh": "对岸拉纤的另一条船"
+   },
+   "areas": [
+    [
+     [
+      0.57365,
+      0.0
+     ],
+     [
+      0.5894,
+      0.0
+     ],
+     [
+      0.5894,
+      0.1707
+     ],
+     [
+      0.57365,
+      0.1707
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A boat with its mast up moves along the far side of the river. A rope runs from the masthead to five small figures hauling on the bank.",
+     "zh": "一条竖着桅杆的船沿河的另一侧行进。一根绳子从桅顶连到岸上五个拉纤的小人影身上。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: two boats pass each other here, this time without incident. Trackers pull the one going upstream.",
+     "zh": "韩森：两条船在这里交会，这一次平安无事。上行的那条由纤夫拉着。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 16"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "boat-with-two-long-oars",
+   "name": {
+    "en": "A boat worked by long oars, fore and aft",
+    "zh": "首尾各摇一支长橹的船"
+   },
+   "areas": [
+    [
+     [
+      0.58342,
+      0.1024
+     ],
+     [
+      0.59972,
+      0.1024
+     ],
+     [
+      0.59972,
+      0.3187
+     ],
+     [
+      0.58342,
+      0.3187
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Six or so men push on a long oar at one end of the boat. Four more stand at the other end with another.",
+     "zh": "船的一头有六个左右的人推着一支长橹，另一头还有四个人守着另一支。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: the boat going downstream carries men who work long sculling oars at both ends.",
+     "zh": "韩森：下行的那条船上，船头船尾都有人摇着长橹。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 16"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "wheel-on-the-ground",
+   "name": {
+    "en": "A wheel on the ground: men at work",
+    "zh": "地上放着车轮，有人在干活"
+   },
+   "areas": [
+    [
+     [
+      0.64615,
+      0.2561
+     ],
+     [
+      0.65457,
+      0.2561
+     ],
+     [
+      0.65457,
+      0.4838
+     ],
+     [
+      0.64615,
+      0.4838
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A spoked wheel lies flat on the ground. A man bends over it with a tool in his hand. Another works beside him among cut timber, and a basket hangs in a carrying frame.",
+     "zh": "一只带辐条的车轮平放在地上，一个人手拿工具俯身在上面。旁边另一个人在一堆木料间干活，一只筐挂在挑架上。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a wheelwright and his apprentice at work in their small shop. The wheelwright taps the wooden sections of the rim onto the spokes with a mallet while the apprentice gets new sections ready. They are making a wheelbarrow, whose frame lies at their feet.",
+     "zh": "韩森：车匠和徒弟在小作坊里干活。车匠用木槌把轮辋的木段轻轻敲到辐条上，徒弟在准备新的木段。他们正在造一辆独轮车，车架就放在脚边。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 17"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui lists the craftsmen mending carts among the working people whose labour the painter shows.",
+     "zh": "余辉：修车的工匠，也是画家表现的下层百姓艰苦劳动的一例。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "horse-donkey-and-chair",
+   "name": {
+    "en": "Men ready a horse and a donkey; a sedan chair waits",
+    "zh": "备马备驴的人，轿子在旁等候"
+   },
+   "areas": [
+    [
+     [
+      0.65077,
+      0.4895
+     ],
+     [
+      0.66788,
+      0.4895
+     ],
+     [
+      0.66788,
+      0.6431
+     ],
+     [
+      0.65077,
+      0.6431
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A stout bearded man in a long robe stands beside a saddled horse. Next to him three men see to a small donkey: one seems to be getting onto it, and one bends to the ground with a sack. To the left a closed sedan chair stands on the ground, and a woman with her hair up in a bun stands at its side holding a small bowl.",
+     "zh": "一个身穿长袍、留着胡子的胖男子站在一匹备好鞍的马旁。他身边，三个人正照料着一头小驴：一人像是正要骑上去，一人弯腰提着袋子。左边地上停着一顶封闭的轿子，轿边站着一个梳着发髻的妇人，手里端着一只小碗。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: it must be lunchtime. A woman servant with her hair in a bun brings a bowl from the restaurant to her mistress, who sits in the sedan chair. The two plump men mounting their horse and donkey look well fed.",
+     "zh": "韩森：这应该是午饭时分。一个梳着发髻的女仆从饭馆端来一碗东西，送给坐在轿中的女主人。两个胖胖的男子正要上马、上驴，看样子已吃饱了。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 18"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "crowd-and-seated-man",
+   "name": {
+    "en": "A crowd looks down at a man seated by a mat",
+    "zh": "众人围看坐在席边的人"
+   },
+   "areas": [
+    [
+     [
+      0.65539,
+      0.2049
+     ],
+     [
+      0.66598,
+      0.2049
+     ],
+     [
+      0.66598,
+      0.3756
+     ],
+     [
+      0.65539,
+      0.3756
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A dozen men stand in a half-ring. In front of them a man sits on the ground, and before him lies a long flat sheet with marks on it.",
+     "zh": "十来个人围成半圈站着。他们面前的地上坐着一个人，他跟前摊着一张长长的、上面有些笔迹的东西。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a seated man tells a story while referring to the scroll rolled open in front of him.",
+     "zh": "韩森：一个坐着的人在说书，一边讲一边参照着摊开在面前的卷子。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 18"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "cattle-and-covered-cart",
+   "name": {
+    "en": "Cattle draw a heavy covered cart",
+    "zh": "牛拉着沉重的篷车"
+   },
+   "areas": [
+    [
+     [
+      0.6524,
+      0.6488
+     ],
+     [
+      0.67195,
+      0.6488
+     ],
+     [
+      0.67195,
+      0.9619
+     ],
+     [
+      0.6524,
+      0.9619
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A cart with a thick shaggy cover and a great spoked wheel is drawn by two horned cattle, one between the shafts and one ahead on a rope with its head turned. A man walks beside them.",
+     "zh": "一辆盖着厚厚毛糙篷顶、装着大辐条轮的车由两头长角的牛拉着：一头驾在辕中，一头用绳子牵在前面，扭着头。一个人走在旁边。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: two cows, complete with udders, pull a cart whose wheels look exactly like those the wheelwright is making. A woman with a braid hanging below her travelling hat follows on horseback. Married women put their hair up, so she is probably unmarried.",
+     "zh": "韩森：两头母牛（连乳房都画了出来）拉着一辆车，车轮和车匠正在做的一模一样。后面跟着一个骑马的女子，旅行帽下垂着一条辫子；已婚妇女要把头发盘起，所以她大概尚未出嫁。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 18"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "three-written-signs",
+   "name": {
+    "en": "A man under three written signs",
+    "zh": "三块招牌下的人"
+   },
+   "areas": [
+    [
+     [
+      0.68227,
+      0.296
+     ],
+     [
+      0.69585,
+      0.296
+     ],
+     [
+      0.69585,
+      0.5009
+     ],
+     [
+      0.68227,
+      0.5009
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Under a mat roof a man in a cap sits behind a table. Three small signs with writing hang beside him. Two of them can be made out as 看命 and 神課. One person sits facing him, and others stand round.",
+     "zh": "席棚下，一个戴帽的人坐在桌后，身旁挂着三块写着字的小牌子，其中两块可辨出是“看命”和“神課”。一人坐在他对面，其余的人围站着。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a client consults a fortune-teller. His stall advertises three services: determining auspicious days, fortune-telling (看命) and prognostication (神課).",
+     "zh": "韩森：一位顾客正在向算命先生问卜。摊上挂出三项营生：择吉日、“看命”和“神課”。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 18"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "men-rest-by-a-studded-door",
+   "name": {
+    "en": "Men rest by a studded door",
+    "zh": "钉门旁歇息的人"
+   },
+   "areas": [
+    [
+     [
+      0.69504,
+      0.2504
+     ],
+     [
+      0.71432,
+      0.2504
+     ],
+     [
+      0.71432,
+      0.4098
+     ],
+     [
+      0.69504,
+      0.4098
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Five or six men sit and sprawl on the ground beside a heavy studded door. One lies stretched out. A chest stands on the ground before them. Poles with pennants lean against the wall, with a furled umbrella.",
+     "zh": "五六个人在一扇钉满门钉的厚重大门旁席地或坐或躺，其中一人伸直了身子躺着。他们面前的地上放着一只箱子。墙边靠着几根带小旗的杆子，还有一把收拢的伞。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a military barracks, with spiked bamboo or wood set in its earthen walls. Having eaten their lunch, its guards doze lazily by the gate. She counts the idle garrison as part of the painter's picture of a peaceful, ideal city.",
+     "zh": "韩森：这是一处兵营，土墙上插着削尖的竹木。卫兵们吃过午饭，懒洋洋地在门口打盹。她认为，闲散的驻军正是画家笔下太平理想之城的一部分。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 19 and page 5"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui: the door of a government office, a relay station that carried official papers from post to post. Its runners are waiting for the officer to come out, and it is nearly noon. They have all but fallen asleep, with the document boxes set down on either side. He reads it as a sign of slack and corrupt government.",
+     "zh": "余辉：这是一个衙门口，是负责传递朝廷文书的递铺。快到晌午了，长官还没有出门，吏卒们等得快睡着了，公文箱放在两边。他认为这说明当时官府效率低下，出现了严重的腐败。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": [],
+   "disagree": {
+    "en": "A barracks or a relay station for official papers; a sign of peace or a sign of decay. The two accounts differ on both.",
+    "zh": "是兵营还是递铺，是太平的景象还是衰败的征兆，两种说法都不一致。"
+   }
+  },
+  {
+   "tag": "two-sedan-chairs-wait",
+   "name": {
+    "en": "Two sedan chairs wait",
+    "zh": "两顶等候的轿子"
+   },
+   "areas": [
+    [
+     [
+      0.72436,
+      0.3187
+     ],
+     [
+      0.74229,
+      0.3187
+     ],
+     [
+      0.74229,
+      0.4895
+     ],
+     [
+      0.72436,
+      0.4895
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Two closed sedan chairs stand on the ground. A figure in a long robe stands at the door of one. A horse waits with its groom.",
+     "zh": "两顶封闭的轿子停在地上，其中一顶的门边站着一个穿长袍的人。一匹马和马夫在旁等候。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a woman gets into a sedan chair.",
+     "zh": "韩森：一个妇人正要上轿。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 19"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "disagree",
+     "en": "The two writers count the scroll's people differently. Hansen: about five hundred, of whom only twenty or so are women, many of them seated inside sedan chairs or boats. Yu Hui: more than eight hundred, and a dozen or so women.",
+     "zh": "两位学者数出的人数不同。韩森：画中约有五百人，妇女只有二十人左右，不少还坐在轿中或船里。余辉：八百多人，妇女十几个。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "page 4"
+      },
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "pigs-in-the-street",
+   "name": {
+    "en": "Pigs, a porter and pack donkeys",
+    "zh": "猪群、挑夫和驮货的驴"
+   },
+   "areas": [
+    [
+     [
+      0.73115,
+      0.1707
+     ],
+     [
+      0.74582,
+      0.1707
+     ],
+     [
+      0.74582,
+      0.3643
+     ],
+     [
+      0.73115,
+      0.3643
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Five or six pigs trot along the street, with no herder in sight. A man carries two wide baskets on a pole. Donkeys stand loaded with brushwood.",
+     "zh": "五六头猪沿街小跑，不见有人驱赶。一个人用扁担挑着两只宽大的筐。几头驴驮着柴枝站着。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a group of five or six black pigs wanders under the willows. Above them stands a Buddhist monk with a shaved head, in front of the studded gate of a temple with statues of guardian gods on either side.",
+     "zh": "韩森：柳树下有五六头黑猪在游荡。上方站着一个剃了头的僧人，身后是一座佛寺钉着门钉的大门，两旁有护法神像。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 20"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "great-wagons",
+   "name": {
+    "en": "Great wagons and their teams",
+    "zh": "大车与拉车的牲口"
+   },
+   "areas": [
+    [
+     [
+      0.74283,
+      0.5919
+     ],
+     [
+      0.76863,
+      0.5919
+     ],
+     [
+      0.76863,
+      0.8196
+     ],
+     [
+      0.74283,
+      0.8196
+     ]
+    ],
+    [
+     [
+      0.72436,
+      0.4724
+     ],
+     [
+      0.74365,
+      0.4724
+     ],
+     [
+      0.74365,
+      0.7228
+     ],
+     [
+      0.72436,
+      0.7228
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Two wagons with woven covers and wheels as tall as a man. The first is drawn by four animals, and a man runs ahead of them with his arms out. The second follows with two.",
+     "zh": "两辆大车盖着编织的篷顶，车轮有一人高。前一辆由四头牲口拉着，一个人张着手臂跑在前面；后一辆由两头牲口拉着跟在后面。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: bullocks pull two large covered carts crammed with household goods. Going the other way, a woman in a travelling hat rides a horse with a fan in her hand, and her servants gesture to the men guiding the bullocks.",
+     "zh": "韩森：公牛拉着两辆大篷车，车里塞满了家什。迎面而来的是一个戴旅行帽、手持扇子的骑马女子，她的仆人向赶牛的人打着手势。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 20"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "stalls-under-umbrellas",
+   "name": {
+    "en": "Stalls under big umbrellas",
+    "zh": "大伞下的货摊"
+   },
+   "areas": [
+    [
+     [
+      0.7431,
+      0.4269
+     ],
+     [
+      0.76157,
+      0.4269
+     ],
+     [
+      0.76157,
+      0.5919
+     ],
+     [
+      0.7431,
+      0.5919
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Two wide umbrellas shade the stalls. Rows of small round things are laid out on a table, and a heaped basket stands in front. Buyers lean in.",
+     "zh": "两把大伞遮着货摊。桌上摆着一排排小圆东西，前面放着一只堆得冒尖的筐。买东西的人俯身凑近。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "time",
+     "mark": "documented",
+     "en": "Stalls and shop fronts pushing out into the roadway were a serious problem in the capital. Officials petitioned the throne to stop it, saying it blocked traffic and kept firefighters from reaching fires.",
+     "zh": "占道经营在当时的开封很严重。许多大臣上书要求消除这一痼疾，说它不但妨碍交通，连救火的人都无法及时赶到火场。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17",
+     "to_check": "Yu Hui states this in a lecture without naming his source. Find the source."
+    }
+   ],
+   "parts": []
+  }
+ ]
+}

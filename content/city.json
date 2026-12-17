@@ -1,0 +1,756 @@
+{
+ "tag": "city",
+ "name": {
+  "en": "Inside the gate, to the left-hand end",
+  "zh": "城内，直到卷尾"
+ },
+ "along": [
+  0.86313,
+  1.0
+ ],
+ "down": [
+  0,
+  1
+ ],
+ "picture_box_dots": {
+  "left": 800,
+  "right": 5840,
+  "top": 18,
+  "bottom": 1775,
+  "of": "the five parts of the Wikimedia picture, in a row"
+ },
+ "activities": [
+  {
+   "tag": "man-tries-a-bow",
+   "name": {
+    "en": "A man tries a bow",
+    "zh": "试弓的人"
+   },
+   "areas": [
+    [
+     [
+      0.86531,
+      0.3643
+     ],
+     [
+      0.87508,
+      0.3643
+     ],
+     [
+      0.87508,
+      0.5122
+     ],
+     [
+      0.86531,
+      0.5122
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "In an open shop front a man draws a bow. Another, stripped to the waist, sits beside him. A row of wooden tubs stands in front.",
+     "zh": "敞开的铺面里，一个人拉开一张弓。旁边坐着另一个打着赤膊的人。门前摆着一排木桶。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a man tests a bow in a barrel shop.",
+     "zh": "韩森：一个人在木桶铺里试弓。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 23"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui: these are men of the imperial guard at a wine shop beside the great tavern, getting ready to load barrels of wine onto a cart for the festival. One ties his jacket round his waist, one fastens a wrist guard, and one tries his bow, for fear of robbers on the road. He mentions another view, that this is a shop selling bows and arrows, and answers that the sale of weapons was forbidden.",
+     "zh": "余辉：这是御林军在“正店”旁的酒铺里，准备把酒桶运上车，要过清明节了。一个把衣服系在腰上，一个在系护腕，一个在试弓，是怕路上遇到劫车抢酒的人。他也提到另一种说法，认为这是卖弓箭的铺子，但他指出北宋禁止买卖武器。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": [],
+   "disagree": {
+    "en": "A barrel shop, a wine shop with guardsmen, or a shop selling bows: three views.",
+    "zh": "木桶铺、有御林军的酒铺，还是卖弓箭的铺子：三种说法。"
+   }
+  },
+  {
+   "tag": "great-house-zhengdian",
+   "name": {
+    "en": "A great house hung with decorations",
+    "zh": "装饰华丽的高楼"
+   },
+   "areas": [
+    [
+     [
+      0.87535,
+      0.0
+     ],
+     [
+      0.90414,
+      0.0
+     ],
+     [
+      0.90414,
+      0.5919
+     ],
+     [
+      0.87535,
+      0.5919
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A tall building of more than one storey rises over the street, its front covered by a frame hung with ornaments. People sit upstairs. At the door a sign reads 正店. Sellers with wide baskets stand in front.",
+     "zh": "一座多层高楼临街而立，正面搭着挂满饰物的棚架，楼上有人坐着。门口的招牌写着“正店”。门前站着守着大筐的卖东西的人。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: the most elaborate building in the scroll, an inn of three storeys with the trellis of a tavern. Its sign, 正店, names a class of first-rate wine house that supplied the lesser branch wineshops. It does not give the house's own name. Another sign marks a lamb shop of the Sun family, 孫羊店.",
+     "zh": "韩森：这是全卷最华丽的建筑，一座三层的酒楼，门前搭着酒店常见的棚架。招牌“正店”指的是头等酒店这一类别，它们向次一等的“脚店”供酒；招牌并没有写出店的本名。另一块招牌标明这是孙家的羊肉铺“孫羊店”。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "sections 23 and 24, and page 5"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "time",
+     "mark": "documented",
+     "en": "A 正店 was a wine house licensed by the government to brew its own wine. The capital had seventy-two of them. Brewing was controlled for fear that grain would run short and unsettle the peace.",
+     "zh": "“正店”是官府准许自行酿酒的酒店，开封城共有七十二家。北宋控制民间酿酒，是怕粮食不够吃，影响社会安定。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17",
+     "to_check": "Yu Hui states this in a lecture without naming his source. Find the source."
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "sedan-chairs-on-the-move",
+   "name": {
+    "en": "Two sedan chairs on the move",
+    "zh": "行进中的两顶轿子"
+   },
+   "areas": [
+    [
+     [
+      0.89029,
+      0.5976
+     ],
+     [
+      0.90658,
+      0.5976
+     ],
+     [
+      0.90658,
+      0.7684
+     ],
+     [
+      0.89029,
+      0.7684
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Two closed chairs are carried along, each by two bearers straining at the poles. A face looks out of the window of the first.",
+     "zh": "两顶封闭的轿子正被抬着走，每顶由两名轿夫吃力地抬着轿杆。前一顶的窗口露出一张脸。",
+     "sources": [],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "fan-before-face",
+   "name": {
+    "en": "A man holds a fan before his face",
+    "zh": "举扇遮面的人"
+   },
+   "areas": [
+    [
+     [
+      0.91038,
+      0.5578
+     ],
+     [
+      0.91853,
+      0.5578
+     ],
+     [
+      0.91853,
+      0.7285
+     ],
+     [
+      0.91038,
+      0.7285
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A man in a tall cap walks past a stall holding a round fan up in front of his face.",
+     "zh": "一个戴高帽的人从货摊前走过，举着一把圆扇挡在脸前。",
+     "sources": [],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "crowd-round-bearded-man",
+   "name": {
+    "en": "A crowd round a bearded man",
+    "zh": "围着大胡子的人群"
+   },
+   "areas": [
+    [
+     [
+      0.9093,
+      0.387
+     ],
+     [
+      0.92451,
+      0.387
+     ],
+     [
+      0.92451,
+      0.5578
+     ],
+     [
+      0.9093,
+      0.5578
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A close crowd of men, and a child, has gathered at a shop front round a bearded man who stands in the middle.",
+     "zh": "铺面前聚着一圈人，里面还有个孩子，围着站在当中的一个大胡子。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: at the corner of the great inn a storyteller entertains a small crowd of men of letters.",
+     "zh": "韩森：大酒楼的拐角处，一个说书人正给一小群文人讲故事。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 24"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui: a storyteller with a big beard. His listeners are of every age and kind, with children mixed in, as a storyteller's crowd would be. It is the only festival entertainment the painter shows.",
+     "zh": "余辉：这是一个大胡子在说书。听客年龄不一、身份各异，还混着小孩，正是说书场的样子。清明节的娱乐活动，画家只画了这一处。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "sign-wang-yuanwai",
+   "name": {
+    "en": "A sign reading 久住王員外家",
+    "zh": "“久住王員外家”的招牌"
+   },
+   "areas": [
+    [
+     [
+      0.92179,
+      0.6602
+     ],
+     [
+      0.94026,
+      0.6602
+     ],
+     [
+      0.94026,
+      0.8651
+     ],
+     [
+      0.92179,
+      0.8651
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "An upright sign stands at the door of a house: 久住王員外家. A boy points. Two donkeys stand under a tree beside it.",
+     "zh": "一户人家门口立着一块竖招牌，写着“久住王員外家”。一个男孩伸手指着。旁边树下站着两头驴。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a hotel. She translates the sign as “Lord Wang's Inn: Suitable for Long Stays”.",
+     "zh": "韩森：这是一家客店。她把招牌译作“王员外家客店，宜久住”。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 24"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "two-men-in-long-robes",
+   "name": {
+    "en": "Two men in long robes greet each other",
+    "zh": "两个穿长袍的人相见"
+   },
+   "areas": [
+    [
+     [
+      0.92695,
+      0.4269
+     ],
+     [
+      0.93645,
+      0.4269
+     ],
+     [
+      0.93645,
+      0.6488
+     ],
+     [
+      0.92695,
+      0.6488
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "Two men in long pale robes face each other, one with his hands raised. A rider passes behind them, and a man carries a wide tray on his head.",
+     "zh": "两个身穿浅色长袍的人相对而立，其中一人抬着双手。身后有人骑马经过，还有一个人头顶着一只宽大的托盘。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: two figures in long white robes, whose hairpins and hairstyle mark them as Daoists. Nearby a scholar talks with a Buddhist monk with a shaved head.",
+     "zh": "韩森：两个身穿白色长袍的人，从发簪和发式看是道士。附近还有一个书生在同一个剃了头的僧人说话。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 25"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "liu-family-sign",
+   "name": {
+    "en": "A shop under a long written sign",
+    "zh": "长招牌下的铺子"
+   },
+   "areas": [
+    [
+     [
+      0.93157,
+      0.1594
+     ],
+     [
+      0.94026,
+      0.1594
+     ],
+     [
+      0.94026,
+      0.3984
+     ],
+     [
+      0.93157,
+      0.3984
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "An upright sign of seven or eight characters, beginning 劉家上色沉檀. A man wheels a barrow of round dark jars past the door.",
+     "zh": "一块竖招牌上写着七八个字，开头是“劉家上色沉檀”。一个人推着一车深色的圆罐从门前经过。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "uncertain",
+     "en": "Valerie Hansen: a large shop with imposing tiled roofs. She translates its sign as “The Liu Family Shop for Fine Sandalwood Furniture”, and marks her reading of its last character as uncertain.",
+     "zh": "韩森：这是一家屋瓦气派的大铺子。她把招牌译作“刘家上等檀木家具铺”，并注明最后一个字的释读不确定。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 25"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "crowd-under-an-awning",
+   "name": {
+    "en": "A close crowd under an awning",
+    "zh": "席棚下挤着的人群"
+   },
+   "areas": [
+    [
+     [
+      0.95628,
+      0.7057
+     ],
+     [
+      0.96904,
+      0.7057
+     ],
+     [
+      0.96904,
+      0.905
+     ],
+     [
+      0.95628,
+      0.905
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A dozen men press round someone seated under a mat awning. A board beside them carries a single character, 解.",
+     "zh": "席棚下，十来个人紧紧围着一个坐着的人。旁边的一块牌子上只写着一个字：“解”。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a group of men of letters stands by a pawnshop, whose sign reads “release” (解).",
+     "zh": "韩森：一群文人站在一家当铺旁，当铺的招牌上写着“解”字。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 25"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui: this used to be taken for storytelling. He reads the board as marking a place where fortunes are told. The men round the seated figure are dressed alike, as students, and are all about thirty. He concludes that they share one worry, the examinations, which were held two or three weeks after Qingming, and have come to have their fortunes told.",
+     "zh": "余辉：过去认为这里画的是说书。他认为“解”字招牌表示这是解命、算命的地方：围着的人服装相近，都是儒生打扮，年纪也都在三十上下，可见他们关心的是同一件事，也就是清明过后两三个星期就要举行的科举考试，所以来请人算上一卦。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "time",
+     "mark": "documented",
+     "en": "In the Northern Song several thousand people made a living telling the fortunes of examination candidates.",
+     "zh": "北宋时专门给考生算命的人就有好几千。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17",
+     "to_check": "Yu Hui states this in a lecture without naming his source. Find the source."
+    }
+   ],
+   "parts": [],
+   "disagree": {
+    "en": "A pawnshop, storytelling, or fortune-telling for examination candidates: three readings of the one board.",
+    "zh": "当铺、说书，还是给考生算命：同一块招牌有三种解读。"
+   }
+  },
+  {
+   "tag": "man-under-tall-pack",
+   "name": {
+    "en": "A man under a tall pack of small wares",
+    "zh": "背着高高货架的人"
+   },
+   "areas": [
+    [
+     [
+      0.96307,
+      0.5407
+     ],
+     [
+      0.9685,
+      0.5407
+     ],
+     [
+      0.9685,
+      0.7001
+     ],
+     [
+      0.96307,
+      0.7001
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A bearded man walks under a pack taller than himself, hung with small things on strings. He is speaking to the man beside him.",
+     "zh": "一个留胡子的人背着比自己还高的货架走着，架上用细绳挂满了小物件。他正同身旁的人说话。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a peddler carrying a wooden back-frame laden with toys.",
+     "zh": "韩森：一个小贩背着木制的背架，上面挂满了玩具。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 25"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "well",
+   "name": {
+    "en": "Drawing water at the well",
+    "zh": "井边打水"
+   },
+   "areas": [
+    [
+     [
+      0.9609,
+      0.3927
+     ],
+     [
+      0.97203,
+      0.3927
+     ],
+     [
+      0.97203,
+      0.535
+     ],
+     [
+      0.9609,
+      0.535
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A square well with a frame over its mouth. Two men haul on ropes, and a third comes with buckets on a pole. Tall wooden buckets stand ready.",
+     "zh": "一口方井，井口架着木框。两个人正拉着绳子打水，第三个人挑着水桶走来。旁边放着几只高高的木桶。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: two men draw water from a well.",
+     "zh": "韩森：两个人在井边打水。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 25"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "zhao-taicheng",
+   "name": {
+    "en": "The shop with the board 趙太丞家",
+    "zh": "挂着“趙太丞家”匾额的铺子"
+   },
+   "areas": [
+    [
+     [
+      0.9723,
+      0.3187
+     ],
+     [
+      0.98371,
+      0.3187
+     ],
+     [
+      0.98371,
+      0.5293
+     ],
+     [
+      0.9723,
+      0.5293
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A shop front under a board of four characters, 趙太丞家, with tall signs of small writing on either side. Inside two women sit, one holding a child, and a man stands facing them.",
+     "zh": "一家铺面，门楣上的匾额写着“趙太丞家”四个字，两侧立着写满小字的高招牌。屋里坐着两个妇人，其中一个抱着孩子，一个男子面对她们站着。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: two women with their hair in buns consult a man, who may be the pharmacist named on the sign. He lives in an elaborate house with several courtyards. One holds an armchair in front of a screen of calligraphy, the other the bamboo and rocks of a garden.",
+     "zh": "韩森：两名梳着发髻的妇人在向一个男子求诊，他可能就是招牌上写着名字的药铺主人。他住的是一座讲究的宅院，有好几进院子：一处摆着一把扶手椅，背后是一架书法屏风；另一处是栽着竹子、叠着山石的花园。",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 26"
+      }
+     ],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Yu Hui: a clinic kept by a retired court physician. The signboards, as his lecture prints them, advertise a pill for harm done by drink (治酒所伤真方集香丸) and a pill for a cold stomach and bowels (大理中丸医肠胃冷). He takes them as a sign that heavy drinking was a social ill in the capital.",
+     "zh": "余辉：这是一个退了休的御医开的诊所。广告牌上写着“治酒所伤真方集香丸”“大理中丸医肠胃冷”，他认为这说明开封城酗酒成风，已成社会弊病。",
+     "sources": [
+      {
+       "id": "yuhui-2012"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  },
+  {
+   "tag": "rider-in-wide-hat",
+   "name": {
+    "en": "A rider in a wide hat, with his men",
+    "zh": "戴宽檐帽的骑马人和随从"
+   },
+   "areas": [
+    [
+     [
+      0.97284,
+      0.5407
+     ],
+     [
+      0.98968,
+      0.5407
+     ],
+     [
+      0.98968,
+      0.7057
+     ],
+     [
+      0.97284,
+      0.7057
+     ]
+    ]
+   ],
+   "outline_from": "placed by hand, rough: a plain box",
+   "notes": [
+    {
+     "kind": "seen",
+     "mark": "seen",
+     "en": "A man in a very wide-brimmed hat rides a horse. A groom walks at its head. One man carries something long over his shoulder, and another carries baskets on a pole.",
+     "zh": "一个头戴极宽檐帽的人骑在马上，马夫牵着马头走在前面。一个随从肩上扛着一件长长的东西，另一个挑着两只筐。",
+     "sources": [],
+     "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Valerie Hansen: a scholar in a traveller's hat like a sombrero, riding behind the toy-seller. He is about to set out on the journey the viewer has just finished, and here the scroll suddenly ends. She asks whether this figure could be the painter's portrait of himself.",
+     "zh": "韩森：一个头戴宽边旅行帽的书生，骑马跟在卖玩具的小贩后面。他正要踏上观画者刚刚走完的那段路程，画卷却在这里戛然而止。她问道：这个人会不会是画家的自画像？",
+     "sources": [
+      {
+       "id": "hansen-1996",
+       "where": "section 26 and page 2"
+      }
+     ],
+     "checked": "2026-12-17"
+    }
+   ],
+   "parts": []
+  }
+ ]
+}
