@@ -1,6 +1,9 @@
 // Tries the whole scroll unrolling by itself. The pass marks were set before it was built: it travels left at a steady pace; nothing is laid on the
 // painting but the parts that move; a tap, a key or the visitor's own hand stops it where it is; each moving part stirs once as it reaches the middle and
 // the travel waits for it; no gaps on the way; at the left-hand end it stops, says so and offers the way back; a device that asks for less movement never sees it.
+// Added on 18 December, before it was built: where a part is too small to be seen moving at the size of the travel, the travel comes to rest, the painting
+// glides closer until the movement can be seen with every moving part in view, the part stirs once, the painting glides back, and the travel goes on from
+// where it rested; a tap or a key meanwhile stops the unrolling, and the painting goes back to the size and the place where the travel rested.
 const { chromium } = require('playwright'); const fs = require('fs');
 const url = process.argv[2].replace(/#.*$/, ''), shots = process.argv[3], PACE = 30;
 const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
@@ -41,16 +44,34 @@ const settled = p => p.waitForFunction(() => { const s = document.getElementById
     o.strip = { stopped: !(await rolling()), wentThere: Math.abs(await p.evaluate(() => { const s = document.getElementById('stage'); return (s.scrollLeft + s.clientWidth / 2) / document.getElementById('sheet').offsetWidth; }) - 0.5) < 0.01 };
     if (!touch) { await begin(); await p.waitForTimeout(500); const m = await p.evaluate(() => { const r = document.getElementById('stage').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); await p.mouse.move(m[0], m[1]); await p.mouse.wheel(0, 40); await p.waitForTimeout(200); o.wheel = { stopped: !(await rolling()) }; }
     // 4. each part that can move stirs once as it reaches the middle of the view, and the travel waits for it; 5. no gaps on the way
-    const movers = await p.evaluate(() => { const A = window.RIVER_ATLAS, l = []; A.order.forEach(t => (t === A.scene.tag ? A.scene : A.stretches[t]).activities.forEach(a => { if (a.moving) l.push({ tag: a.tag, x: (a.moving.box[0] + a.moving.box[2]) / 2 }); })); return l; });
+    const movers = await p.evaluate(() => { const A = window.RIVER_ATLAS, l = []; A.order.forEach(t => (t === A.scene.tag ? A.scene : A.stretches[t]).activities.forEach(a => { if (a.moving) l.push({ tag: a.tag, x: (a.moving.box[0] + a.moving.box[2]) / 2, span: a.moving.span, least: Math.min.apply(null, a.moving.pieces.map(q => q.travel)) }); })); return l; });
+    const FULL = await p.evaluate(() => window.RIVER_ATLAS.tiles.full[1]);
+    const size = sp => p.evaluate(sp => { const sh = document.getElementById('sheet'), st = document.getElementById('stage'), r = sh.getBoundingClientRect(), v = st.getBoundingClientRect();
+      return { h: sh.offsetHeight, seen: r.height, inView: !sp || (r.left + sp[0] * r.width >= v.left - 1 && r.left + sp[2] * r.width <= v.right + 1 && r.top + sp[1] * r.height >= v.top - 1 && r.top + sp[3] * r.height <= v.bottom + 1) }; }, sp);
+    const toBefore = async m => { await p.evaluate(x => { const s = document.getElementById('stage'); s.scrollLeft = x * document.getElementById('sheet').offsetWidth - s.clientWidth / 2 + 75; }, m.x); await p.waitForLoadState('networkidle'); await settled(p); };
+    // from the start of the travel until the part's pieces are in: where the travel came to rest, at the size of the travel
+    const untilItStirs = async h0 => { let t = 0, restAt = await where(); while (!(await stirring()) && t < 90) { const z = await size(); if (Math.abs(z.seen - h0) < 0.5) restAt = await where(); await p.waitForTimeout(100); t++; } return { began: t < 90, restAt }; };
     o.stirs = []; let holes = 0;
     for (const m of movers) {
-      await p.evaluate(x => { const s = document.getElementById('stage'); s.scrollLeft = x * document.getElementById('sheet').offsetWidth - s.clientWidth / 2 + 75; }, m.x); await p.waitForLoadState('networkidle'); await settled(p);
-      await begin(); const r = { tag: m.tag }; let t = 0;
-      while (!(await stirring()) && t < 70) { await p.waitForTimeout(100); t++; } r.began = t < 70; holes += await p.evaluate(() => window.__holes());
+      await toBefore(m); const h0 = (await size()).h, w0 = await p.evaluate(() => document.getElementById('sheet').offsetWidth), cw = await p.evaluate(() => document.getElementById('stage').clientWidth);
+      await begin(); const r = { tag: m.tag, would: +(m.least * h0 / FULL).toFixed(2) }; const u = await untilItStirs(h0); r.began = u.began; holes += await p.evaluate(() => window.__holes());
+      r.restsNearTheMiddle = Math.abs(u.restAt + cw / 2 - m.x * w0) < 14;                                    // where the travel came to rest, before any coming closer
+      const z1 = await size(m.span); r.came = +(z1.h / h0).toFixed(3); r.seen = +(m.least * z1.h / FULL).toFixed(2); r.inView = z1.inView;
+      if (r.came > 1.01) await p.screenshot({ path: `${shots}/${name}-unroll-closer-${m.tag}.png` });
       await p.waitForTimeout(700); const p1 = await where(); await p.waitForTimeout(2000); r.waits = (await stirring()) && Math.abs((await where()) - p1) < 3;
-      r.restsNearTheMiddle = Math.abs(await p.evaluate(x => { const s = document.getElementById('stage'); return (window.__where() + s.clientWidth / 2) - x * document.getElementById('sheet').offsetWidth; }, m.x)) < 14;
-      t = 0; while ((await stirring()) && t < 90) { await p.waitForTimeout(100); t++; } r.ended = t < 90; await p.waitForTimeout(2000); r.goesOn = (await rolling()) && (await where()) < p1 - 30; holes += await p.evaluate(() => window.__holes());
+      let t = 0; while ((await stirring()) && t < 90) { await p.waitForTimeout(100); t++; } r.ended = t < 90; await p.waitForTimeout(r.came > 1.01 ? 3000 : 2000);
+      const z2 = await size(); r.sizeBack = z2.h === h0 && Math.abs(z2.seen - h0) < 0.5; r.goesOn = (await rolling()) && (await where()) < u.restAt - 30; holes += await p.evaluate(() => window.__holes());
       await p.waitForTimeout(1500); r.once = !(await stirring()); o.stirs.push(r); await tapStage(); await p.waitForTimeout(200);
+    }
+    // at a part brought closer: a tap stops the unrolling, and so does a key; the painting goes back to the size and the place where the travel rested, and nothing is chosen
+    o.closerStops = [];
+    for (const m of movers.filter((m, i) => o.stirs[i].came > 1.01)) {
+      for (const way of ['a tap', 'a key']) {
+        await toBefore(m); const h0 = (await size()).h; await begin(); const u = await untilItStirs(h0); await p.waitForTimeout(600);
+        if (way === 'a tap') await tapStage(); else await p.keyboard.press('a');
+        await p.waitForTimeout(80); const stoppedAtOnce = !(await rolling()) && !(await p.evaluate(() => !!document.querySelector('#sheet .moving.on'))); await p.waitForTimeout(1300); const z = await size();
+        o.closerStops.push({ tag: m.tag, way, began: u.began, stoppedAtOnce, sizeBack: z.h === h0 && Math.abs(z.seen - h0) < 0.5, whereItRested: Math.abs((await where()) - u.restAt) <= 3, stays: await stays(), choseNothing: (await title()) === '', linkBack: await p.evaluate(() => !!document.querySelector('[data-do="unroll"]')) });
+      }
     }
     o.holesOnTheWay = holes;
     // 6. at the left-hand end it stops, says so, and offers the way back

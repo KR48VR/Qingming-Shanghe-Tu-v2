@@ -364,7 +364,7 @@
   }
   function moveButton(on) { var b = panel.querySelector('[data-do="move"]'); if (b) { b.textContent = t(on ? 'halt' : 'move'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); } }     // the button is put right where it stands, so it keeps the keyboard's place and a press on another button is not lost
   function busy() { return !!(mover || (near && near.phase !== 'back')); }
-  function movingLevel(mv) { var lv = pickLevel(T.levels.painting, sheet.offsetHeight).level; while (!mv.patch[lv] && lv > 0) lv--; return lv; }
+  function movingLevel(mv, h) { var lv = pickLevel(T.levels.painting, h || sheet.offsetHeight).level; while (!mv.patch[lv] && lv > 0) lv--; return lv; }      // at the size now on the screen, or at a size the painting is about to come to
   function startMoving(a) {                               // from the place's own button
     var mv = a && a.moving; if (!mv || calm) return;
     settle();
@@ -378,20 +378,26 @@
       S.moved = true; stir(a, null); render(); return;
     }
     // it is too small to be seen moving at this size: the painting comes closer first, and goes back when the movement is over
-    var h1 = Math.round(ch * z), w1 = Math.round(h1 * LONG);
-    var x1 = Math.max(0, Math.min(w1 - cw, Math.round((mv.span[0] + mv.span[2]) / 2 * w1 - cw / 2))), y1 = Math.max(0, Math.min(h1 - ch, Math.round((mv.span[1] + mv.span[3]) / 2 * h1 - ch / 2)));
-    var n = near = { phase: 'in', z0: S.zoom, x0: stage.scrollLeft, y0: stage.scrollTop, z: z, x1: x1, y1: y1 };
-    ahead(z, x1, y1);
-    n.g = glide(z, x1, y1, function () {
-      if (near !== n) return; n.phase = 'there';
-      sharp(n, function () { if (near === n && n.phase === 'there' && !mover) stir(a, goBack); });
-    });
+    comeCloser(a, z, null, null);
     S.moved = true; render();
   }
   // ---------- a small part, brought closer. Where a moving piece would travel less than about two dots of the screen, the painting first comes closer by itself,
   // by the same steps as the Closer button, until the movement can be seen with all the moving parts still in view. It glides there; it does not jump.
   // When the movement is over the painting glides back to the size and the place it had. If the visitor's own hand has moved or sized it meanwhile, it stays where they put it.
   var SEEN = 1.8, GLIDE = 700, near = null, how = null;   // `how` says how the painting is to go back when a movement is stopped: by a glide (null), at once ('now'), or not at all ('stay')
+  function spot(mv, z) {                                  // where the view's corner lies on the sheet at the size z, with all that moves in the middle of the view
+    var cw = stage.clientWidth, ch = stage.clientHeight, h1 = Math.round(ch * z), w1 = Math.round(h1 * LONG);
+    return [Math.max(0, Math.min(w1 - cw, Math.round((mv.span[0] + mv.span[2]) / 2 * w1 - cw / 2))), Math.max(0, Math.min(h1 - ch, Math.round((mv.span[1] + mv.span[3]) / 2 * h1 - ch / 2)))];
+  }
+  function comeCloser(a, z, back, left) {                 // the painting comes closer for the part, the part moves once, and the painting goes back. `back` is called when it is back; `left`, if it was left where a visitor put it
+    var at = spot(a.moving, z), n = near = { phase: 'in', z0: S.zoom, x0: stage.scrollLeft, y0: stage.scrollTop, z: z, x1: at[0], y1: at[1], back: back, left: left };
+    ahead(z, at[0], at[1]);
+    n.g = glide(z, at[0], at[1], function () {
+      if (near !== n) return; n.phase = 'there';
+      sharp(n, function () { if (near === n && n.phase === 'there' && !mover) stir(a, goBack); });
+    });
+  }
+  function end(n, went) { if (near === n) near = null; var f = went ? n.back : n.left; if (f) f(); }
   function closerFor(mv) {                                // the size to come to, or 0 where none is needed
     var ch = stage.clientHeight, cw = stage.clientWidth, least = Math.min.apply(null, mv.pieces.map(function (pc) { return pc.travel; })), per = function (z) { return Math.round(ch * z) / T.full[1]; }, pick = 0;
     if (least * per(S.zoom) >= SEEN) return 0;
@@ -434,16 +440,16 @@
   function goBack() {                                     // the movement is over: back to the size and the place the painting had
     var n = near; if (!n || n.phase !== 'there') return;
     clearTimeout(n.wait);
-    if (how === 'stay' || byHand(n)) { near = null; return; }     // the visitor's own hand has moved or sized it: it stays where they put it
-    if (how === 'now') { near = null; S.zoom = n.z0; resize(); stage.scrollLeft = n.x0; stage.scrollTop = n.y0; showHere(); return; }
-    n.phase = 'back'; n.g = glide(n.z0, n.x0, n.y0, function () { if (near === n) near = null; });
+    if (how === 'stay' || byHand(n)) { end(n, false); return; }     // the visitor's own hand has moved or sized it: it stays where they put it
+    if (how === 'now') { S.zoom = n.z0; resize(); stage.scrollLeft = n.x0; stage.scrollTop = n.y0; showHere(); end(n, true); return; }
+    n.phase = 'back'; n.g = glide(n.z0, n.x0, n.y0, function () { end(n, true); });
   }
   function callOff() {                                    // asked to stop before the movement has begun: the painting goes back as it came
     var n = near; if (!n || mover || n.phase === 'back') return false;
     clearTimeout(n.wait); moveButton(false);
     if (n.phase === 'there') { goBack(); return true; }
-    if (how) { n.g.drop(); near = null; return true; }
-    n.phase = 'back'; n.g.undo(function () { if (near === n) near = null; });
+    if (how) { n.g.drop(); end(n, true); return true; }     // not yet closer: as it was
+    n.phase = 'back'; n.g.undo(function () { end(n, true); });
     return true;
   }
   function settle(stay) {                                 // whatever the closer view was doing is finished at once, before something else is asked of the page
@@ -494,7 +500,7 @@
     // where the painting has come closer by itself: a tap on the painting, or a key with nothing else in hand, lets it glide back. The size buttons keep it where it is,
     // for the visitor is sizing it themselves. Anything else puts it back at once, so that what was pressed acts on the page as it was.
     var at = key ? document.activeElement : e.target, on = function (sel) { return !!(at && at.closest && at.closest(sel)); };
-    how = on('#zin, #zout') ? 'stay' : on('#stage') || (key && (!at || at === document.body || on('[data-do="move"]'))) ? null : 'now';
+    how = on('#zin, #zout') ? 'stay' : on('#stage, [data-do="stopunroll"]') || (key && (!at || at === document.body || on('[data-do="move"]'))) ? null : 'now';
     if (!stopMoving()) callOff();
     how = null;
     if (!e.target.closest || !e.target.closest('#stage')) return;
@@ -506,11 +512,12 @@
   // ---------- the whole scroll, unrolling by itself: the view travels left at one slow, steady pace, as a handscroll is read from its right-hand end.
   // Nothing is laid on the painting. Where a part can move, the travel comes to rest as the part reaches the middle of the view, the part moves once, and the travel goes on.
   // A tap, a key, or the visitor's own hand on the painting stops it where it is.
+  // Where a part is too small to be seen moving at this size, the travel first comes to rest; then the painting comes closer, the part moves once, the painting goes back, and the travel goes on.
   var PACE = 30, roll = null;                             // screen dots a second: about five minutes from one end to the other at the size the page opens at
   var movers = all.filter(function (a) { return a.moving; }).map(function (a) { return { a: a, x: (a.moving.box[0] + a.moving.box[2]) / 2 }; }).sort(function (p, q) { return q.x - p.x; });   // in the order they are met
   function stretchAt(gx) { for (var i = 0; i < stretches.length; i++) if (gx >= stretches[i].x0 && gx <= stretches[i].x1) return stretches[i]; return gx < 0.5 ? stretches[stretches.length - 1] : stretches[0]; }
   function fetchMoving(a) {                               // a part's pieces are fetched a little before it is reached, so that it can move the moment it arrives
-    var mv = a.moving, lv = movingLevel(mv), get = function (name, tiles) { tiles.forEach(function (tl) { new Image().src = 'moving/' + a.tag + '/' + name + '-' + lv + '-' + tl[0] + '_' + tl[1] + '.webp'; }); };
+    var mv = a.moving, z = closerFor(mv), lv = movingLevel(mv, z ? Math.round(stage.clientHeight * z) : 0), get = function (name, tiles) { tiles.forEach(function (tl) { new Image().src = 'moving/' + a.tag + '/' + name + '-' + lv + '-' + tl[0] + '_' + tl[1] + '.webp'; }); };
     get('patch', mv.patch[lv]); mv.pieces.forEach(function (pc, k) { get('piece' + k, pc.tiles[lv]); });
   }
   function startUnroll() {
@@ -530,20 +537,29 @@
     if (Math.abs(stage.scrollLeft - Math.round(r.pos)) > 3) { stopUnroll(); return; }      // the visitor has moved the painting: it is theirs again
     var w = sheet.offsetWidth, mid = (r.pos + stage.clientWidth / 2) / w, next = r.due[0];
     if (next && !r.hold) {
-      var ahead = (mid - next.x) * w;                       // screen dots still to go before the part reaches the middle of the view
-      if (ahead < 700 && r.near !== next) { r.near = next; fetchMoving(next.a); }
-      if (ahead <= 0) { r.hold = true; r.due.shift(); stir(next.a, function () { if (roll === r) r.hold = false; }); }
+      var togo = (mid - next.x) * w;                       // screen dots still to go before the part reaches the middle of the view
+      if (togo < 700 && r.near !== next) { r.near = next; fetchMoving(next.a); }
+      if (togo <= 0) {
+        r.hold = true; r.due.shift(); var z = closerFor(next.a.moving);
+        if (z) { r.closer = { a: next.a, z: z }; var at = spot(next.a.moving, z); ahead(z, at[0], at[1]); }      // too small to be seen at this size: once the travel has come to rest, the painting comes closer for it
+        else stir(next.a, function () { if (roll === r) r.hold = false; });
+      }
     }
     r.v += ((r.hold ? 0 : PACE) - r.v) * Math.min(1, dt * 5);      // it comes to rest and sets off again gently
     r.pos = Math.max(0, r.pos - r.v * dt);
     var whole = Math.round(r.pos); stage.scrollLeft = whole; sheet.style.transform = 'translateX(' + (whole - r.pos).toFixed(3) + 'px)';      // a scroll goes in whole dots; the part of a dot left over is made up by sliding the sheet, so the travel is smooth
     var st = stretchAt(mid), line = panel.querySelector('.where'); if (line && r.st !== st) { r.st = st; line.textContent = tx(st.name); }
     if (r.pos <= 0) { stopUnroll(true); return; }
+    if (r.closer && r.v < 0.5) {                            // at rest: closer, the part moves once, back again, and the travel goes on from where it rested
+      var c = r.closer; r.closer = null; r.raf = 0; sheet.style.transform = '';
+      comeCloser(c.a, c.z, function () { if (roll === r) { r.last = 0; r.hold = false; r.raf = requestAnimationFrame(unrollOn); } }, function () { if (roll === r) stopUnroll(); });
+      return;
+    }
     r.raf = requestAnimationFrame(unrollOn);
   }
   function stopUnroll(atEnd) {
     if (!roll) return false;
-    cancelAnimationFrame(roll.raf); roll = null; sheet.style.transform = ''; sheet.style.willChange = ''; stopMoving(); S.atEnd = !!atEnd; render(); showHere();
+    cancelAnimationFrame(roll.raf); roll = null; sheet.style.transform = ''; sheet.style.willChange = ''; if (!stopMoving()) callOff(); S.atEnd = !!atEnd; render(); showHere();
     if (atEnd) focusOn('[data-do="tostart"]');
     return true;
   }
@@ -558,7 +574,7 @@
     document.addEventListener('click', eat, true); setTimeout(done, 500);
   }
   document.addEventListener('pointerdown', haltUnroll, true); document.addEventListener('keydown', haltUnroll, true);
-  stage.addEventListener('wheel', function () { stopUnroll(); }, { passive: true });
+  stage.addEventListener('wheel', function () { how = 'stay'; stopUnroll(); how = null; }, { passive: true });      // the visitor's own hand: where the painting had come closer, it stays as they have it
   $('layers').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; go(b.getAttribute('data-layer')); var again = $('layers').querySelector('[data-layer="' + S.layer + '"]'); if (again) again.focus(); });
   $('zin').addEventListener('click', function () { step(1); }); $('zout').addEventListener('click', function () { step(-1); });
   $('lang').addEventListener('click', function () { lang = lang === 'en' ? 'zh' : 'en'; try { window.localStorage.setItem('river-atlas-lang', lang); } catch (e) { /* fine */ } chrome(); render(); });

@@ -73,7 +73,8 @@ Where a moving piece would travel less than about two dots of the screen (1.8), 
 painting closer by itself: a glide of under a second, by the same steps as the Closer button, until the movement
 can be seen with every moving part still in view. When the movement is over the painting glides back to the size
 and the place it had. A visitor who moves or sizes the painting meanwhile is left where they are. The unrolling
-does not come closer: at the bridge it rests while arms move that can hardly be seen at that size.
+does the same: where it meets such a part, the travel comes to rest, the painting comes closer, the part moves
+once, the painting goes back, and the travel goes on from where it rested.
 
 In the lists, a place that can move has a `moving` entry: one or more pieces, each with its outline and the
 point it turns about, in dots of the painted silk; how far each turns; whether it sways from side to side or
