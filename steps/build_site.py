@@ -115,8 +115,9 @@ for st in stretches.values():
         if not mv: continue
         b = mv['box_dots']; mbox = (b['left'], b['top'], b['right'], b['bottom']); P = whole.crop(mbox); masks = []
         for pc in mv['pieces']:                      # a place may hold more than one moving piece, each turning about its own point
-            assert pc.get('stroke') in ('sway', 'tap') and 0 < pc['swing_degrees'] <= (5 if pc['stroke'] == 'sway' else 15), f'{act["tag"]}: a piece sways by no more than 5 degrees, or taps by no more than 15'
-            px, py = pc['turns_about_dots']
+            px, py = pc['turns_about_dots']; reach = max(math.hypot(x - px, y - py) for x, y in pc['outline_dots'])
+            most = 15 if pc.get('stroke') == 'tap' else 10 if reach <= 40 else 5      # a small thing, such as an arm, may turn further than a long one: its far end still travels only a few dots
+            assert pc.get('stroke') in ('sway', 'tap') and 0 < pc['swing_degrees'] <= most, f'{act["tag"]}: a long piece sways by no more than 5 degrees, a small one (no point more than 40 dots from where it turns) by no more than 10, and a tap is no more than 15'
             for sign in ((-1, 1) if pc['stroke'] == 'sway' else (1,)):      # swung to the end of its movement, it must stay inside its place
                 t = math.radians(sign * pc['swing_degrees'])
                 for x, y in pc['outline_dots']:

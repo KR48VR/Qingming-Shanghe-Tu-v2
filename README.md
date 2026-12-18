@@ -5,8 +5,9 @@ Northern Song dynasty, kept at the Palace Museum, Beijing.
 
 Work in progress. The whole scroll can be travelled, from its right-hand end to its left, and 59 places
 along it are written about so far, in six stretches. One stretch, the bridge, is worked out further: its
-activities open into their people and objects, and it can be pulled apart. Three places can be set moving for a few
-seconds: the long oar before the bridge, the boat with an oar at each end, and the wheel-maker's mallet.
+activities open into their people and objects, and it can be pulled apart. Four places can be set moving for a few
+seconds: the long oar before the bridge, two arms at the boat in trouble under the bridge, the boat with an oar
+at each end, and the wheel-maker's mallet.
 
 It is published at https://kr48vr.github.io/Qingming-Shanghe-Tu-v2/
 

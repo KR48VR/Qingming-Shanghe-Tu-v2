@@ -492,15 +492,15 @@
     {
      "kind": "said",
      "mark": "reading",
-     "en": "Valerie Hansen: a wheelwright and his apprentice at work in their small shop. The wheelwright taps the wooden sections of the rim onto the spokes with a mallet while the apprentice gets new sections ready. They are making a wheelbarrow, whose frame lies at their feet.",
-     "zh": "韩森：车匠和徒弟在小作坊里干活。车匠用木槌把轮辋的木段轻轻敲到辐条上，徒弟在准备新的木段。他们正在造一辆独轮车，车架就放在脚边。",
+     "en": "Valerie Hansen: a wheelwright and his apprentice at work in their small shop. The wheelwright gently taps the wooden sections of the wheel onto the spokes with a mallet while the apprentice gets new sections ready. They are making a wheelbarrow, whose frame lies at their feet.",
+     "zh": "韩森：车匠和徒弟在小作坊里干活。车匠用木槌把车轮的木段轻轻敲到辐条上，徒弟在准备新的木段。他们正在造一辆独轮车，车架就放在脚边。",
      "sources": [
       {
        "id": "hansen-1996",
        "where": "section 17"
       }
      ],
-     "checked": "2026-12-17"
+     "checked": "2026-12-18"
     },
     {
      "kind": "said",
@@ -615,8 +615,8 @@
      {
       "kind": "moves",
       "mark": "reading",
-      "en": "Valerie Hansen: the wheelwright taps the wooden sections of the rim onto the spokes with a mallet.",
-      "zh": "韩森：车匠用木槌把轮辋的木段敲到辐条上。",
+      "en": "Valerie Hansen: the wheelwright gently taps the wooden sections of the wheel onto the spokes with a mallet.",
+      "zh": "韩森：车匠用木槌把车轮的木段轻轻敲到辐条上。",
       "sources": [
        {
         "id": "hansen-1996",
@@ -972,8 +972,8 @@
     {
      "kind": "said",
      "mark": "disagree",
-     "en": "The two writers count the scroll's people differently. Hansen: about five hundred, of whom only twenty or so are women, many of them seated inside sedan chairs or boats. Yu Hui: more than eight hundred, and a dozen or so women.",
-     "zh": "两位学者数出的人数不同。韩森：画中约有五百人，妇女只有二十人左右，不少还坐在轿中或船里。余辉：八百多人，妇女十几个。",
+     "en": "The two writers count the scroll's people differently. Hansen: five hundred, of whom only twenty or so are women, many of them seated inside sedan chairs or boats. Yu Hui: more than eight hundred, and a dozen or so women.",
+     "zh": "两位学者数出的人数不同。韩森：画中有五百人，妇女只有二十人左右，不少还坐在轿中或船里。余辉：八百多人，妇女十几个。",
      "sources": [
       {
        "id": "hansen-1996",
@@ -983,7 +983,7 @@
        "id": "yuhui-2012"
       }
      ],
-     "checked": "2026-12-17"
+     "checked": "2026-12-18"
     }
    ],
    "parts": []
@@ -1149,14 +1149,14 @@
     {
      "kind": "time",
      "mark": "documented",
-     "en": "Stalls and shop fronts pushing out into the roadway were a serious problem in the capital. Officials petitioned the throne to stop it, saying it blocked traffic and kept firefighters from reaching fires.",
+     "en": "Stalls and shop fronts pushing out into the roadway were a serious problem at the time. Many officials petitioned to have it stopped, saying it not only got in the way of traffic but kept firefighters from reaching a fire in time.",
      "zh": "占道经营在当时的开封很严重。许多大臣上书要求消除这一痼疾，说它不但妨碍交通，连救火的人都无法及时赶到火场。",
      "sources": [
       {
        "id": "yuhui-2012"
       }
      ],
-     "checked": "2026-12-17",
+     "checked": "2026-12-18",
      "to_check": "Yu Hui states this in a lecture without naming his source. Find the source."
     }
    ],
