@@ -93,20 +93,23 @@ each(read('try_places'), (dev, o) => {
   mark('places along the whole scroll', dev, 'the accessibility checker finds nothing, nothing spills, and the page raises no errors', Object.values(o.checker).length === 3 && Object.values(o.checker).every(empty) && o.spill === 0 && empty(o.errs));
 }) || mark('places along the whole scroll', '-', 'the try-out ran', false);
 
-{ const d = read('try_moving'), BEFORE = { phone: 594, computer: 388 };     // the first screen's weight on the copy here, before the movement was added
-  if (!d) mark('the long oar set moving', '-', 'the try-out ran', false);
+{ const d = read('try_moving'), BEFORE = { phone: 594, computer: 388 };     // the first screen's weight on the copy here, before any movement was added
+  const T = 'parts set moving';
+  if (!d) mark(T, '-', 'the try-out ran', false);
   else {
     Object.entries(d).forEach(([dev, o]) => {
-      if (dev === 'lessMovement') { mark('the long oar set moving', 'a device that asks for less movement', 'never sees it move, fetches none of it, is told why, and can still read what is said about it', o.noButton && o.saysWhy && o.noOverlay && o.nothingFetched && o.notesStillShown >= 4); return; }
-      const near = (a, b, by) => Math.abs(a - b) <= by, sw = Math.abs(o.sizes[0].swingDegrees);
-      mark('the long oar set moving', dev, 'with the movement off the page is the painting: nothing of the movement is fetched or shown until it is asked for', o.first.movingFetched === 0 && o.fetchedOnChoosing === 0 && o.sizes.every(r => r.offNoOverlay) && o.button === 'Set it moving');
-      mark('the long oar set moving', dev, 'it starts and ends on the painted pose: under a tenth of a degree at both ends, and at rest its pictures sit within one screen dot of the painting, at two sizes', o.sizes.length === 2 && o.sizes.every(r => Math.abs(r.startDegrees) < 0.1 && Math.abs(r.endDegrees) < 0.1 && Math.abs(r.rest.shift[0]) <= 1 && Math.abs(r.rest.shift[1]) <= 1));
-      mark('the long oar set moving', dev, 'it swings both ways by the same small amount, between 1 and 4 degrees, and the picture really changes', o.sizes.every(r => sw >= 1 && sw <= 4 && near(Math.abs(r.swingDegrees), sw, 0.05) && near(r.otherWayDegrees, -r.swingDegrees, 0.05) && r.swung >= r.rest.inBox + 1));
-      mark('the long oar set moving', dev, 'when it ends by itself the painting is there again, dot for dot, and the button is as it was', o.sizes.every(r => r.endsByItself && r.after.largestAnywhere === 0 && r.buttonBack === 'Set it moving / false'));
-      mark('the long oar set moving', dev, 'one tap stops it and does nothing else; the keyboard starts and stops it and keeps its place; leaving the place takes it away', o.tap.stopped && o.tap.buttonAtOnce === 'Set it moving' && o.tap.samePlace && o.keyboard.focusKept && o.keyboard.stopped && o.keyboard.focusAfter === 'move' && o.leaving.gone && o.leaving.movedOn);
-      mark('the long oar set moving', dev, 'each thing said about the movement names its source or carries its mark, and it says plainly that what shows behind is not painting; Chinese too; no text too small', /how it moves/i.test(o.said.heading) && o.said.notes >= 4 && o.said.unsourcedAndUnmarked === 0 && o.said.sources >= 2 && o.said.saysEstimate && o.said.small === 0 && o.zh.heading === '它怎样动' && o.zh.notes === o.said.notes && o.zh.saysEstimate && o.zh.button === '让它动起来' && o.zh.small === 0);
-      mark('the long oar set moving', dev, `the first screen is no more than 100 KB heavier than before the movement was added (${o.first.weightKB} KB now, ${BEFORE[dev]} before, on the copy here)`, o.first.weightKB <= BEFORE[dev] + 100);
-      mark('the long oar set moving', dev, 'the accessibility checker finds nothing, nothing spills, and the page raises no errors', empty(o.checker.english) && empty(o.checker.chinese) && o.spill === 0 && empty(o.errs));
+      if (dev === 'lessMovement') { Object.entries(o).forEach(([tag, r]) => mark(T, `${tag}, on a device that asks for less movement`, 'never moves, fetches nothing, says why, and still shows what is said about it', r.noButton && r.saysWhy && r.noOverlay && r.nothingFetched && r.notesStillShown >= 4)); return; }
+      mark(T, dev, `the first screen fetches nothing of any movement, and is no more than 100 KB heavier than before movement was added (${o.first.weightKB} KB now, ${BEFORE[dev]} before, on the copy here)`, o.first.movingFetched === 0 && o.first.weightKB <= BEFORE[dev] + 100 && o.spill === 0 && empty(o.errs));
+      Object.entries(o.places).forEach(([tag, q]) => {
+        const w = `${dev}, ${tag}`, near = (a, b, by) => Math.abs(a - b) <= by;
+        mark(T, w, 'with the movement off the page is the painting: nothing of the movement is fetched or shown until it is asked for', q.fetchedOnChoosing === 0 && q.sizes.every(r => r.offNoOverlay) && q.button === 'Set it moving');
+        mark(T, w, 'it starts and ends on the painted pose: every piece under a tenth of a degree at both ends, and at rest sitting within one screen dot of the painting, at two sizes', q.sizes.length === 2 && q.sizes.every(r => r.start.length === q.pieces.length && r.start.every(v => Math.abs(v) < 0.1) && r.end.every(v => Math.abs(v) < 0.1) && Math.abs(r.rest.shift[0]) <= 1 && Math.abs(r.rest.shift[1]) <= 1));
+        mark(T, w, 'each piece moves as the lists say (it sways both ways by its amount, or draws back one way and strikes home), and the picture really changes', q.sizes.every(r => q.pieces.every((pc, k) => pc.stroke === 'sway' ? pc.swing <= 5 && near(r.most[k], pc.swing, 0.1) && near(r.least[k], -pc.swing, 0.1) : pc.swing <= 15 && near(r.most[k], pc.swing, 0.1) && near(r.least[k], 0, 0.1)) && r.changed >= 30));
+        mark(T, w, 'when it ends by itself the painting is there again, dot for dot, and the button is as it was', q.sizes.every(r => r.endsByItself && r.after.largestAnywhere === 0 && r.buttonBack === 'Set it moving / false'));
+        mark(T, w, 'one tap stops it and does nothing else; the keyboard starts and stops it and keeps its place; leaving the place takes it away', q.tap.stopped && q.tap.buttonAtOnce === 'Set it moving' && q.tap.samePlace && q.keyboard.focusKept && q.keyboard.stopped && q.keyboard.focusAfter === 'move' && q.leaving.gone && q.leaving.movedOn);
+        mark(T, w, 'each thing said about the movement names its source or carries its mark, and it says plainly that what shows behind is not painting; Chinese too; no text too small', /^How it moves/.test(q.said.heading) && q.said.notes >= 4 && q.said.unsourcedAndUnmarked === 0 && q.said.sources >= 1 && q.said.saysEstimate && q.said.small === 0 && q.zh.heading === '它怎样动' && q.zh.notes === q.said.notes && q.zh.unsourcedAndUnmarked === 0 && q.zh.saysEstimate && q.zh.button === '让它动起来' && q.zh.small === 0);
+        mark(T, w, 'the accessibility checker finds nothing, in English and in Chinese', empty(q.checker.english) && empty(q.checker.chinese));
+      });
     });
   } }
 

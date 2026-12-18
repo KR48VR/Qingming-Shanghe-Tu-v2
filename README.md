@@ -5,8 +5,8 @@ Northern Song dynasty, kept at the Palace Museum, Beijing.
 
 Work in progress. The whole scroll can be travelled, from its right-hand end to its left, and 59 places
 along it are written about so far, in six stretches. One stretch, the bridge, is worked out further: its
-activities open into their people and objects, and it can be pulled apart. One place, the long oar before
-the bridge, can be set moving for a few seconds: a first trial.
+activities open into their people and objects, and it can be pulled apart. Three places can be set moving for a few
+seconds: the long oar before the bridge, the boat with an oar at each end, and the wheel-maker's mallet.
 
 It is published at https://kr48vr.github.io/Qingming-Shanghe-Tu-v2/
 
@@ -64,8 +64,10 @@ source, and where in the source. `to_check` holds what is still to be confirmed.
    bare silk shows, estimated from the bare places near by, and the page says so.
 5. Quiet: small and slow, off until asked for, and never shown to a device that asks for less movement.
 
-In the lists, a place that can move has a `moving` entry: its outline and the point it turns about, in dots of
-the painted silk, how far it swings, and its notes.
+In the lists, a place that can move has a `moving` entry: one or more pieces, each with its outline and the
+point it turns about, in dots of the painted silk; how far each turns; whether it sways from side to side or
+taps (draws back one way and strikes home); and its notes. Only things that swing or tap in place can move
+this way. Things that walk cannot, because their legs would have to be drawn anew.
 
 ## The picture
 
@@ -84,8 +86,9 @@ are kept in `picture/`, with what is known of where they came from.
 - At the very left edge the colour sheet reads a strip of bare silk as pale paint.
 - The Chinese text has not yet been checked by a Chinese reader.
 - Pulling apart, and looking closer at the people and objects, work only at the bridge; the page says so.
-- The one movement is a first trial. Its outline was placed by hand. The swing is kept small, so that the men
-  need not be drawn stepping; the real sweep was very likely wider. What is known of how such an oar was
+- The three movements are first trials. Their outlines were placed by hand. Each swing is kept small, so that
+  the men need not be drawn stepping; the real sweep of an oar was very likely wider. The wheel-maker's hands
+  and arms stay still while his mallet swings. What is known of how such an oar was
   worked comes from Needham (1971), read in a machine-read scan and not yet checked against the printed pages,
   and second-hand from an account of Yangtze boats in the last century.
 - The notes rest on two writers so far (Valerie Hansen 1996, Yu Hui 2012). Where they differ, both are given.

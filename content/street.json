@@ -81,20 +81,20 @@
    "areas": [
     [
      [
-      0.58342,
-      0.1024
+      0.58179,
+      0.0854
      ],
      [
-      0.59972,
-      0.1024
+      0.6008,
+      0.0854
      ],
      [
-      0.59972,
-      0.3187
+      0.6008,
+      0.3529
      ],
      [
-      0.58342,
-      0.3187
+      0.58179,
+      0.3529
      ]
     ]
    ],
@@ -136,7 +136,322 @@
      "to_check": "The page does not name the scroll. Check his figure references (figures 826, 976 and 1034) against the printed book. Read from a machine-read scan of the book. Check the wording against the printed pages."
     }
    ],
-   "parts": []
+   "parts": [],
+   "moving": {
+    "what": "Each oar, with the men at it, swings a little from side to side about the point where it rests on the boat. The far one follows a little after the near one. Both come back to rest exactly as painted.",
+    "box_dots": {
+     "left": 14700,
+     "right": 15400,
+     "top": 150,
+     "bottom": 620,
+     "of": "the painted silk, from its left-hand end and its top"
+    },
+    "pieces": [
+     {
+      "name": "the near oar and its men",
+      "outline_dots": [
+       [
+        14998,
+        392
+       ],
+       [
+        15010,
+        376
+       ],
+       [
+        15040,
+        366
+       ],
+       [
+        15058,
+        354
+       ],
+       [
+        15084,
+        352
+       ],
+       [
+        15098,
+        362
+       ],
+       [
+        15118,
+        370
+       ],
+       [
+        15132,
+        384
+       ],
+       [
+        15136,
+        404
+       ],
+       [
+        15134,
+        430
+       ],
+       [
+        15142,
+        446
+       ],
+       [
+        15152,
+        462
+       ],
+       [
+        15166,
+        476
+       ],
+       [
+        15184,
+        492
+       ],
+       [
+        15220,
+        508
+       ],
+       [
+        15260,
+        523
+       ],
+       [
+        15296,
+        533
+       ],
+       [
+        15318,
+        531
+       ],
+       [
+        15340,
+        533
+       ],
+       [
+        15342,
+        548
+       ],
+       [
+        15332,
+        560
+       ],
+       [
+        15306,
+        560
+       ],
+       [
+        15280,
+        551
+       ],
+       [
+        15240,
+        536
+       ],
+       [
+        15200,
+        520
+       ],
+       [
+        15166,
+        504
+       ],
+       [
+        15150,
+        494
+       ],
+       [
+        15138,
+        480
+       ],
+       [
+        15120,
+        462
+       ],
+       [
+        15100,
+        458
+       ],
+       [
+        15070,
+        460
+       ],
+       [
+        15040,
+        458
+       ],
+       [
+        15015,
+        452
+       ],
+       [
+        15000,
+        440
+       ],
+       [
+        14996,
+        415
+       ]
+      ],
+      "outline_from": "placed by hand, rough",
+      "turns_about_dots": [
+       15160,
+       484
+      ],
+      "swing_degrees": 3,
+      "stroke": "sway"
+     },
+     {
+      "name": "the far oar and its men",
+      "outline_dots": [
+       [
+        14752,
+        250
+       ],
+       [
+        14766,
+        250
+       ],
+       [
+        14772,
+        258
+       ],
+       [
+        14800,
+        256
+       ],
+       [
+        14818,
+        250
+       ],
+       [
+        14822,
+        236
+       ],
+       [
+        14826,
+        216
+       ],
+       [
+        14834,
+        208
+       ],
+       [
+        14846,
+        212
+       ],
+       [
+        14852,
+        222
+       ],
+       [
+        14858,
+        208
+       ],
+       [
+        14874,
+        206
+       ],
+       [
+        14880,
+        218
+       ],
+       [
+        14892,
+        222
+       ],
+       [
+        14900,
+        240
+       ],
+       [
+        14902,
+        262
+       ],
+       [
+        14896,
+        270
+       ],
+       [
+        14870,
+        271
+       ],
+       [
+        14840,
+        271
+       ],
+       [
+        14818,
+        270
+       ],
+       [
+        14800,
+        272
+       ],
+       [
+        14772,
+        274
+       ],
+       [
+        14756,
+        273
+       ],
+       [
+        14750,
+        264
+       ]
+      ],
+      "outline_from": "placed by hand, rough",
+      "turns_about_dots": [
+       14808,
+       266
+      ],
+      "swing_degrees": 5,
+      "stroke": "sway",
+      "starts_late": 0.25
+     }
+    ],
+    "sweeps": 3,
+    "seconds_each": 2,
+    "notes": [
+     {
+      "kind": "moves",
+      "mark": "seen",
+      "en": "A boat with a long oar at each end. At the near end about six men lean on one, and its blade lies in the water. At the far end four or five men stand at another, of which only the upturned tip shows beyond the boat.",
+      "zh": "一条船的两头各有一支长橹。近的一头约有六个人压在橹上，橹叶没在水里。远的一头有四五个人守着另一支，只在船外露出上翘的橹梢。",
+      "sources": [],
+      "checked": "2026-12-18"
+     },
+     {
+      "kind": "moves",
+      "mark": "documented",
+      "en": "This is the same kind of oar as the one before the bridge, the 橹 (lǔ). Joseph Needham describes it: it rests on a pin on the boat, a short rope ties its handle to the deck, and the men push and pull it to and fro. Two or more could be mounted near the stern of a boat, or even near the bows, and for that he points to “the famous picture of +1125”.",
+      "zh": "这和虹桥前那支是同一种桨——橹。李约瑟讲过它的用法：橹架在船上的橹桩上，橹柄用短绳系在船板上，人把它来回推拉。他说，一条船的船尾附近可以装两支或更多，甚至船头附近也装，并举“公元1125年的那幅名画”为证。",
+      "sources": [
+       {
+        "id": "needham-1971",
+        "where": "pages 622 to 623"
+       }
+      ],
+      "checked": "2026-12-18",
+      "to_check": "Read from a machine-read scan of the book. Check the wording against the printed pages."
+     },
+     {
+      "kind": "moves",
+      "mark": "reading",
+      "en": "How far the two oars move here, and how fast, is River Atlas’s own reading. Each turns only a little, and the men at it go with it as one piece; the real sweep was very likely wider. Whether the two crews kept time with one another is not known: here the far one follows a little after the near one. The far oar is drawn very small, so its movement is slight.",
+      "zh": "两支橹在这里动的幅度和快慢，是 River Atlas 自己的推想。每一支只转动很小的角度，摇橹的人作为一个整体随它移动；真实的幅度很可能更大。两头的人是否合着同一个节拍，无从知道：这里让远的一支比近的一支稍慢一些。远处那支橹画得很小，所以动得很轻微。",
+      "sources": [],
+      "checked": "2026-12-18"
+     },
+     {
+      "kind": "moves",
+      "mark": "reading",
+      "en": "Where the pieces move aside, what shows is not painting. It is only the tone of the bare silk, estimated from the bare places near by.",
+      "zh": "这些部分移开的地方，露出来的不是画。那只是绢的底色，是根据附近空白处估算出来的。",
+      "sources": [],
+      "checked": "2026-12-18"
+     }
+    ]
+   }
   },
   {
    "tag": "wheel-on-the-ground",
@@ -151,11 +466,11 @@
       0.2561
      ],
      [
-      0.65457,
+      0.65525,
       0.2561
      ],
      [
-      0.65457,
+      0.65525,
       0.4838
      ],
      [
@@ -198,9 +513,136 @@
       }
      ],
      "checked": "2026-12-17"
+    },
+    {
+     "kind": "time",
+     "mark": "documented",
+     "en": "Long before the painter’s time, Joseph Needham writes, wheels in China were finely built of a hub, spokes and a rim made of curved sections. In the Han dynasty elm was used for the hub, rosewood for the spokes and oak for the rim. An old handbook of crafts, the Kaogongji (考工记), has much to say about wheel-makers and how a finished wheel was tested.",
+     "zh": "李约瑟写道，早在画家的时代之前很久，中国的车轮就已做得很精：有毂，有辐，轮辋由几段弯木拼成。汉代做毂用榆木，做辐用檀木，做辋用橡木。古代记述百工的《考工记》里，有不少讲“轮人”怎样造轮、怎样检验成品的话。",
+     "sources": [
+      {
+       "id": "needham-1965",
+       "where": "pages 74 to 76"
+      }
+     ],
+     "checked": "2026-12-18",
+     "to_check": "The names of the woods are Needham’s English; find the Chinese names he gives. Find the Kaogongji’s own words. Read from a machine-read scan of the book. Check the wording against the printed pages."
     }
    ],
-   "parts": []
+   "parts": [],
+   "moving": {
+    "what": "The mallet swings from his hands like a pendulum: back from the rim of the wheel, then against it, three times. It comes to rest exactly as painted. His hands and arms stay still.",
+    "box_dots": {
+     "left": 12700,
+     "right": 12900,
+     "top": 600,
+     "bottom": 800,
+     "of": "the painted silk, from its left-hand end and its top"
+    },
+    "pieces": [
+     {
+      "name": "the mallet: its handle and head",
+      "outline_dots": [
+       [
+        12779,
+        697
+       ],
+       [
+        12791,
+        697
+       ],
+       [
+        12792,
+        730
+       ],
+       [
+        12794,
+        734
+       ],
+       [
+        12793,
+        750
+       ],
+       [
+        12782,
+        755
+       ],
+       [
+        12768,
+        753
+       ],
+       [
+        12761,
+        744
+       ],
+       [
+        12764,
+        733
+       ],
+       [
+        12774,
+        729
+       ],
+       [
+        12778,
+        726
+       ],
+       [
+        12778,
+        700
+       ]
+      ],
+      "outline_from": "placed by hand, rough",
+      "turns_about_dots": [
+       12786,
+       694
+      ],
+      "swing_degrees": 12,
+      "stroke": "tap"
+     }
+    ],
+    "sweeps": 3,
+    "seconds_each": 2,
+    "notes": [
+     {
+      "kind": "moves",
+      "mark": "seen",
+      "en": "A man bends over a wheel that lies flat on the ground. From his hands a long handle hangs straight down to a rounded head, which rests against the outside of the wheel’s rim.",
+      "zh": "一个人俯身在一只平放在地上的车轮上方。他手里垂下一根长柄，柄端是一个圆头，正抵在轮辋的外侧。",
+      "sources": [],
+      "checked": "2026-12-18"
+     },
+     {
+      "kind": "moves",
+      "mark": "reading",
+      "en": "Valerie Hansen: the wheelwright taps the wooden sections of the rim onto the spokes with a mallet.",
+      "zh": "韩森：车匠用木槌把轮辋的木段敲到辐条上。",
+      "sources": [
+       {
+        "id": "hansen-1996",
+        "where": "section 17"
+       }
+      ],
+      "checked": "2026-12-18"
+     },
+     {
+      "kind": "moves",
+      "mark": "reading",
+      "en": "How it moves here is River Atlas’s own reading. The handle hangs from his hands, so the mallet is taken to swing from them like a pendulum: back from the rim, then against it, three times. His hands and arms are left still, because moving them would mean drawing them again. How hard and how fast he struck is a guess. Needham describes how such wheels were put together, but in the pages read he does not describe the blow of a mallet.",
+      "zh": "这里的动法是 River Atlas 自己的推想。长柄从他手中垂下，所以把木槌看作从手上像钟摆一样摆动：先从轮辋边荡开，再敲回去，一共三下。他的手和胳膊没有动，因为要动就得把它们重新画过。敲得多重、多快，只是猜测。李约瑟讲了这类车轮是怎样拼装起来的，但在已读的几页里，没有讲到木槌怎样敲。",
+      "sources": [],
+      "checked": "2026-12-18"
+     },
+     {
+      "kind": "moves",
+      "mark": "reading",
+      "en": "Where the pieces move aside, what shows is not painting. It is only the tone of the bare silk, estimated from the bare places near by.",
+      "zh": "这些部分移开的地方，露出来的不是画。那只是绢的底色，是根据附近空白处估算出来的。",
+      "sources": [],
+      "checked": "2026-12-18"
+     }
+    ]
+   }
   },
   {
    "tag": "horse-donkey-and-chair",

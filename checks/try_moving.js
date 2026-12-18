@@ -1,10 +1,12 @@
-// Tries the one part of the painting that can be set moving: the long oar and its men.
-// The pass marks were set before it was built: with the movement off the page is the painting, unchanged; the movement starts and ends on the
-// painted pose; one tap stops it; a device that asks for less movement never sees it; what is said about it names its source or is marked as a reading;
-// and the first screen fetches none of it.
+// Tries every place of the painting that can be set moving.
+// The pass marks were set before the first one was built: with the movement off the page is the painting, unchanged; the movement starts and ends on
+// the painted pose; one tap stops it; a device that asks for less movement never sees it; what is said about it names its source or is marked as a
+// reading; and the first screen fetches none of it.
 const { chromium } = require('playwright'); const fs = require('fs');
-const url = process.argv[2].replace(/#.*$/, ''), shots = process.argv[3], TAG = 'many-men-on-one-oar';
+const url = process.argv[2].replace(/#.*$/, ''), shots = process.argv[3];
 const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+const settled = p => p.waitForFunction(() => { const s = document.getElementById('stage').getBoundingClientRect(); return [...document.querySelectorAll('#tiles img')].every(i => { const r = i.getBoundingClientRect(); return r.right < s.left || r.left > s.right || (i.complete && i.naturalWidth > 0); }); }, null, { timeout: 8000 }).catch(() => {});
+const places = () => { const A = window.RIVER_ATLAS, list = []; A.order.forEach(t => (t === A.scene.tag ? A.scene : A.stretches[t]).activities.forEach(a => { if (a.moving) list.push(a); })); return list; };
 (async () => {
   const b = await chromium.launch(); const out = {};
   const helper = await (await b.newContext()).newPage();        // a blank page, used only to compare two screenshots
@@ -22,68 +24,80 @@ const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
   for (const [name, vp, touch] of [['phone', { width: 390, height: 844 }, true], ['computer', { width: 1280, height: 800 }, false]]) {
     const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: touch ? 3 : 1, hasTouch: touch, isMobile: touch });
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e))); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-    const o = {};
-    // the first screen: how heavy it is, and that nothing of the movement is fetched before it is asked for
+    const o = { places: {} }, scale = touch ? 3 : 1;
+    // the first screen: how heavy it is, and that nothing of any movement is fetched before it is asked for
     await p.goto(url, { waitUntil: 'networkidle' }); await p.waitForTimeout(300);
     o.first = await p.evaluate(() => { const r = performance.getEntriesByType('resource'); return { weightKB: Math.round(r.reduce((s, e) => s + (e.transferSize || e.encodedBodySize || 0), 0) / 1024), movingFetched: r.filter(e => /\/moving\//.test(e.name)).length }; });
-    await p.evaluate(t => { location.hash = t; }, TAG); await p.waitForTimeout(1800);
-    o.fetchedOnChoosing = await p.evaluate(() => performance.getEntriesByType('resource').filter(e => /\/moving\//.test(e.name)).length);
+    const list = await p.evaluate(`(${places})().map(a => ({ tag: a.tag, box: a.moving.box, pieces: a.moving.pieces.map(q => ({ swing: q.swing, stroke: q.stroke })) }))`);
     const title = () => p.evaluate(() => (document.querySelector('#panel .title') || {}).innerText || '');
-    const want = await title(); o.button = await p.evaluate(() => (document.querySelector('[data-do="move"]') || {}).innerText || '');
     const overlay = () => p.evaluate(() => !!document.querySelector('#sheet .moving'));
-    const anim = (what, at) => p.evaluate(([what, at]) => { const an = document.getAnimations().find(a => a.effect && a.effect.target && a.effect.target.classList.contains('piece')); if (!an) return null;
-      if (what === 'hold') { an.pause(); an.currentTime = at; } if (what === 'run') { an.currentTime = at; an.play(); }
-      const m = getComputedStyle(an.effect.target).transform.match(/matrix\(([^)]+)\)/), v = m ? m[1].split(',').map(Number) : [1, 0]; return { total: an.effect.getComputedTiming().duration, degrees: +(Math.atan2(v[1], v[0]) * 180 / Math.PI).toFixed(3) }; }, [what, at]);
+    const fetched = () => p.evaluate(() => performance.getEntriesByType('resource').filter(e => /\/moving\//.test(e.name)).length);
+    // hold every moving piece at one moment, and read how far each is turned
+    const hold = at => p.evaluate(at => { const ans = document.getAnimations().filter(a => a.effect && a.effect.target && a.effect.target.classList.contains('piece'));
+      const deg = a => { const m = getComputedStyle(a.effect.target).transform.match(/matrix\(([^)]+)\)/), v = m ? m[1].split(',').map(Number) : [1, 0]; return +(Math.atan2(v[1], v[0]) * 180 / Math.PI).toFixed(3); };
+      ans.forEach(a => { a.pause(); if (at !== null) a.currentTime = at; }); return { total: ans.length ? ans[0].effect.getComputedTiming().duration : 0, degrees: ans.map(deg) }; }, at);
+    // follow the whole movement in 240 steps: the most and the least each piece is turned, and when the first is turned most
+    const follow = () => p.evaluate(() => { const ans = document.getAnimations().filter(a => a.effect && a.effect.target && a.effect.target.classList.contains('piece')), total = ans[0].effect.getComputedTiming().duration;
+      const deg = a => { const m = getComputedStyle(a.effect.target).transform.match(/matrix\(([^)]+)\)/), v = m ? m[1].split(',').map(Number) : [1, 0]; return Math.atan2(v[1], v[0]) * 180 / Math.PI; };
+      const track = ans.map(() => []); for (let i = 0; i <= 240; i++) ans.forEach((a, k) => { a.pause(); a.currentTime = Math.min(total - 0.01, i / 240 * total); track[k].push(deg(a)); });
+      return { most: track.map(t => +Math.max(...t).toFixed(2)), least: track.map(t => +Math.min(...t).toFixed(2)), whenMost: track[0].indexOf(Math.max(...track[0])) / 240 * total }; });
+    const run = at => p.evaluate(at => document.getAnimations().filter(a => a.effect && a.effect.target && a.effect.target.classList.contains('piece')).forEach(a => { a.currentTime = at; a.play(); }), at);
     const stageShot = async () => { await p.evaluate(() => window.scrollTo(0, 0)); await p.waitForTimeout(120); const c = await p.evaluate(() => { const r = document.getElementById('stage').getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), width: Math.round(r.width), height: Math.round(r.height) - 16 }; }); return [await p.screenshot({ clip: c }), c]; };
-    const boxIn = (c, scale) => p.evaluate(([c, tag]) => { const A = window.RIVER_ATLAS, a = A.stretches.river.activities.find(x => x.tag === tag), bx = a.moving.box, s = document.getElementById('sheet').getBoundingClientRect(), w = (bx[2] - bx[0]) * s.width, h = (bx[3] - bx[1]) * s.height;
-      return [s.left + bx[0] * s.width + w * 0.08 - c.x, s.top + bx[1] * s.height + h * 0.08 - c.y, s.left + bx[2] * s.width - w * 0.08 - c.x, s.top + bx[3] * s.height - h * 0.08 - c.y]; }, [c, TAG]).then(v => v.map(n => n * scale));
-    const scale = touch ? 3 : 1, swing = await p.evaluate(tag => window.RIVER_ATLAS.stretches.river.activities.find(x => x.tag === tag).moving.swing, TAG);
+    const boxIn = (c, bx) => p.evaluate(([c, bx]) => { const s = document.getElementById('sheet').getBoundingClientRect(), w = (bx[2] - bx[0]) * s.width, h = (bx[3] - bx[1]) * s.height;
+      return [s.left + bx[0] * s.width + w * 0.08 - c.x, s.top + bx[1] * s.height + h * 0.08 - c.y, s.left + bx[2] * s.width - w * 0.08 - c.x, s.top + bx[3] * s.height - h * 0.08 - c.y]; }, [c, bx]).then(v => v.map(n => n * scale));
+    const centre = bx => p.evaluate(bx => { const s = document.getElementById('stage'), sh = document.getElementById('sheet'); s.scrollLeft = (bx[0] + bx[2]) / 2 * sh.offsetWidth - s.clientWidth / 2; s.scrollTop = (bx[1] + bx[3]) / 2 * sh.offsetHeight - s.clientHeight / 2; }, bx);
+    const start = async () => { await p.click('[data-do="move"]'); await p.waitForSelector('#sheet .moving.on', { timeout: 8000 }); };
 
-    o.sizes = [];
-    for (const size of ['as it opens', 'closer']) {
-      if (size === 'closer') { await p.click('#zin'); await p.click('#zin'); await p.waitForLoadState('networkidle'); await p.waitForTimeout(500); await p.evaluate(() => { const s = document.getElementById('stage'), A = window.RIVER_ATLAS.stretches.river.activities.find(x => x.tag === 'many-men-on-one-oar').moving.box, sh = document.getElementById('sheet'); s.scrollLeft = (A[0] + A[2]) / 2 * sh.offsetWidth - s.clientWidth / 2; s.scrollTop = (A[1] + A[3]) / 2 * sh.offsetHeight - s.clientHeight / 2; }); await p.waitForLoadState('networkidle'); await p.waitForTimeout(500); }
-      const r = { size };
-      // 1. with the movement off, the page is the painting
-      r.offNoOverlay = !(await overlay()); const [before, clip] = await stageShot(); const box = await boxIn(clip, scale);
-      // 2. it starts on the painted pose, swings, and ends on it
-      await p.click('[data-do="move"]'); await p.waitForSelector('#sheet .moving.on', { timeout: 8000 }); const a0 = await anim('hold', 0); await p.waitForTimeout(420);
-      r.total = a0.total; r.startDegrees = a0.degrees; const [rest] = await stageShot(); r.rest = await compare(before, rest, box);
-      const mid = await anim('hold', a0.total * 2.5 / 6); await p.waitForTimeout(120); const [swung] = await stageShot(); r.swingDegrees = mid.degrees; r.swung = (await compare(before, swung, box)).inBox;
-      r.otherWayDegrees = (await anim('hold', a0.total * 3.5 / 6)).degrees; r.endDegrees = (await anim('hold', a0.total - 1)).degrees;
-      if (name === 'phone' && size === 'as it opens') { await p.screenshot({ path: `${shots}/${name}-moving-swung.png` }); }
-      await anim('run', a0.total - 120); await p.waitForTimeout(800);
-      r.endsByItself = !(await overlay()); r.buttonBack = await p.evaluate(() => { const bt = document.querySelector('[data-do="move"]'); return bt.innerText + ' / ' + bt.getAttribute('aria-pressed'); });
-      const [after] = await stageShot(); r.after = await compare(before, after, box);
-      o.sizes.push(r);
+    for (const pl of list) {
+      const q = { pieces: pl.pieces }; const before0 = await fetched();
+      await p.evaluate(t => { location.hash = ''; location.hash = t; }, pl.tag); await p.waitForTimeout(1800); await settled(p);
+      const want = await title(); q.button = await p.evaluate(() => (document.querySelector('[data-do="move"]') || {}).innerText || ''); q.fetchedOnChoosing = (await fetched()) - before0;
+      q.sizes = [];
+      for (const size of ['as it opens', 'closer']) {
+        if (size === 'closer') { await p.click('#zin'); await p.click('#zin'); await p.waitForLoadState('networkidle'); await centre(pl.box); await p.waitForLoadState('networkidle'); await settled(p); await p.waitForTimeout(400); }
+        const r = { size };
+        // with the movement off, the page is the painting
+        r.offNoOverlay = !(await overlay()); const [before, clip] = await stageShot(); const box = await boxIn(clip, pl.box);
+        // it starts on the painted pose, moves as the lists say, and ends on it
+        await start(); const a0 = await hold(0); await p.waitForTimeout(420); r.total = a0.total; r.start = a0.degrees;
+        const [rest] = await stageShot(); r.rest = await compare(before, rest, box);
+        const f = await follow(); r.most = f.most; r.least = f.least; await hold(f.whenMost); await p.waitForTimeout(120); const [swung] = await stageShot(); r.changed = (await compare(rest, swung, box)).largestAnywhere;
+        if (size === 'closer') await p.screenshot({ path: `${shots}/${name}-moving-${pl.tag}.png` });
+        r.end = (await hold(a0.total - 1)).degrees;
+        await run(a0.total - 120); await p.waitForTimeout(800);
+        r.endsByItself = !(await overlay()); r.buttonBack = await p.evaluate(() => { const bt = document.querySelector('[data-do="move"]'); return bt.innerText + ' / ' + bt.getAttribute('aria-pressed'); });
+        const [after] = await stageShot(); r.after = await compare(before, after, box);
+        q.sizes.push(r);
+      }
+      for (let i = 0; i < 4; i++) { if (await p.evaluate(() => document.getElementById('zout').disabled)) break; await p.click('#zout'); await p.waitForTimeout(150); }
+      await p.evaluate(t => { location.hash = ''; location.hash = t; }, pl.tag); await p.waitForTimeout(700); await p.evaluate(() => window.scrollTo(0, 0));
+      // one tap stops it, and does nothing else
+      await start(); await p.waitForTimeout(700);
+      const mid = await p.evaluate(() => { const r = document.getElementById('stage').getBoundingClientRect(); return [r.left + r.width * 0.5, r.top + r.height * 0.06]; }); if (touch) await p.touchscreen.tap(mid[0], mid[1]); else await p.mouse.click(mid[0], mid[1]);
+      await p.waitForTimeout(60); const label = await p.evaluate(() => document.querySelector('[data-do="move"]').innerText); await p.waitForTimeout(450);
+      q.tap = { stopped: !(await overlay()), buttonAtOnce: label, samePlace: (await title()) === want };
+      // the keyboard alone: Enter starts it and Enter stops it, and the button keeps its place
+      await p.focus('[data-do="move"]'); await p.keyboard.press('Enter'); await p.waitForSelector('#sheet .moving.on', { timeout: 8000 }); const k1 = await p.evaluate(() => document.activeElement && document.activeElement.getAttribute('data-do'));
+      await p.keyboard.press('Enter'); await p.waitForTimeout(450); q.keyboard = { focusKept: k1 === 'move', stopped: !(await overlay()), focusAfter: await p.evaluate(() => document.activeElement && document.activeElement.getAttribute('data-do')) };
+      // choosing another place while it moves takes it away at once
+      await start(); await p.click('[data-do="next"]'); await p.waitForTimeout(100); q.leaving = { gone: !(await overlay()), movedOn: (await title()) !== want };
+      await p.click('[data-do="prev"]'); await p.waitForTimeout(1500);
+      // what is said about the movement
+      await start(); await p.click('[data-do="move"]'); await p.waitForTimeout(400);
+      const said = () => p.evaluate(() => { const h = [...document.querySelectorAll('#panel h3.kind')].map(x => x.textContent), notes = [...document.querySelectorAll('#panel .notes .note')];
+        return { heading: h[0], notes: notes.length, unsourcedAndUnmarked: notes.filter(n => !n.querySelector('.src a') && !n.querySelector('.mark')).length, sources: notes.reduce((s, n) => s + n.querySelectorAll('.src a').length, 0), saysEstimate: /not painting|不是画/.test(document.getElementById('panel').innerText), small: [...document.querySelectorAll('#panel *')].filter(e => e.children.length === 0 && e.innerText && parseFloat(getComputedStyle(e).fontSize) < 13).length, button: (document.querySelector('[data-do="move"]') || {}).innerText }; });
+      q.said = await said();
+      await p.addScriptTag({ content: axe }); const check = () => p.evaluate(async () => { const res = await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] }); return res.violations.map(v => v.impact + ': ' + v.id + ' (' + v.nodes.length + ') ' + v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | ')); });
+      q.checker = { english: await check() }; await p.click('#lang'); await p.waitForTimeout(200); q.zh = await said(); q.checker.chinese = await check(); await p.click('#lang'); await p.waitForTimeout(150);
+      o.places[pl.tag] = q;
     }
-    for (let i = 0; i < 4; i++) { if (await p.evaluate(() => document.getElementById('zout').disabled)) break; await p.click('#zout'); await p.waitForTimeout(150); }
-    await p.evaluate(t => { location.hash = ''; location.hash = t; }, TAG); await p.waitForTimeout(600);
-
-    // 4. one tap stops it, and does nothing else
-    await p.evaluate(() => window.scrollTo(0, 0)); await p.click('[data-do="move"]'); await p.waitForSelector('#sheet .moving.on', { timeout: 8000 }); await p.waitForTimeout(700);
-    const mid = await p.evaluate(() => { const r = document.getElementById('stage').getBoundingClientRect(); return [r.left + r.width * 0.5, r.top + r.height * 0.1]; }); if (touch) await p.touchscreen.tap(mid[0], mid[1]); else await p.mouse.click(mid[0], mid[1]);
-    await p.waitForTimeout(60); const label = await p.evaluate(() => document.querySelector('[data-do="move"]').innerText); await p.waitForTimeout(450);
-    o.tap = { stopped: !(await overlay()), buttonAtOnce: label, samePlace: (await title()) === want };
-    // the keyboard alone: Enter starts it and Enter stops it, and the button keeps its place
-    await p.focus('[data-do="move"]'); await p.keyboard.press('Enter'); await p.waitForSelector('#sheet .moving.on', { timeout: 8000 }); const k1 = await p.evaluate(() => document.activeElement && document.activeElement.getAttribute('data-do'));
-    await p.keyboard.press('Enter'); await p.waitForTimeout(450); o.keyboard = { started: true, focusKept: k1 === 'move', stopped: !(await overlay()), focusAfter: await p.evaluate(() => document.activeElement && document.activeElement.getAttribute('data-do')) };
-    // choosing another place while it moves takes it away at once
-    await p.click('[data-do="move"]'); await p.waitForSelector('#sheet .moving.on', { timeout: 8000 }); await p.click('[data-do="next"]'); await p.waitForTimeout(100); o.leaving = { gone: !(await overlay()), movedOn: (await title()) !== want };
-    await p.click('[data-do="prev"]'); await p.waitForTimeout(touch ? 1500 : 1200);
-
-    // 5. what is said about the movement
-    await p.click('[data-do="move"]'); await p.waitForSelector('#sheet .moving.on', { timeout: 8000 }); await p.click('[data-do="move"]'); await p.waitForTimeout(400);
-    const said = () => p.evaluate(() => { const h = [...document.querySelectorAll('#panel h3.kind')].map(x => x.innerText), notes = [...document.querySelectorAll('#panel .notes .note')];
-      return { heading: h[0], notes: notes.length, unsourcedAndUnmarked: notes.filter(n => !n.querySelector('.src a') && !n.querySelector('.mark')).length, sources: notes.reduce((s, n) => s + n.querySelectorAll('.src a').length, 0), saysEstimate: /not painting|不是画/.test(document.getElementById('panel').innerText), small: [...document.querySelectorAll('#panel *')].filter(e => e.children.length === 0 && e.innerText && parseFloat(getComputedStyle(e).fontSize) < 13).length }; });
-    o.said = await said();
-    await p.addScriptTag({ content: axe }); const check = () => p.evaluate(async () => { const res = await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] }); return res.violations.map(v => v.impact + ': ' + v.id + ' (' + v.nodes.length + ') ' + v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | ')); });
-    o.checker = { english: await check() }; await p.click('#lang'); await p.waitForTimeout(200); o.zh = await said(); o.zh.button = await p.evaluate(() => document.querySelector('[data-do="move"]').innerText); o.checker.chinese = await check(); await p.click('#lang');
     o.spill = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth); o.errs = errs; out[name] = o; await ctx.close();
   }
-  // a device that asks for less movement never sees it move
-  { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }); const p = await ctx.newPage();
-    await p.goto(url + '#' + TAG, { waitUntil: 'networkidle' }); await p.waitForTimeout(400);
-    out.lessMovement = await p.evaluate(() => ({ noButton: !document.querySelector('[data-do="move"]'), saysWhy: /less movement/.test(document.getElementById('panel').innerText), notesStillShown: document.querySelectorAll('#panel .notes .note').length, noOverlay: !document.querySelector('#sheet .moving'), nothingFetched: performance.getEntriesByType('resource').filter(e => /\/moving\//.test(e.name)).length === 0 }));
+  // a device that asks for less movement never sees any of them move
+  { const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }); const p = await ctx.newPage(); out.lessMovement = {};
+    await p.goto(url, { waitUntil: 'networkidle' }); const tags = await p.evaluate(`(${places})().map(a => a.tag)`);
+    for (const tag of tags) { await p.evaluate(t => { location.hash = ''; location.hash = t; }, tag); await p.waitForTimeout(500);
+      out.lessMovement[tag] = await p.evaluate(() => ({ noButton: !document.querySelector('[data-do="move"]'), saysWhy: /less movement/.test(document.getElementById('panel').innerText), notesStillShown: document.querySelectorAll('#panel .notes .note').length, noOverlay: !document.querySelector('#sheet .moving'), nothingFetched: performance.getEntriesByType('resource').filter(e => /\/moving\//.test(e.name)).length === 0 })); }
     await ctx.close(); }
   await b.close(); console.log(JSON.stringify(out, null, 1));
 })();

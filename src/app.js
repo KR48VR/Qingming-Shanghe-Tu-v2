@@ -334,17 +334,18 @@
   }
   var kept = null;
   // ---------- movement: one part of the painting set moving for a few seconds, the way such a thing moved, and brought to rest exactly as painted.
-  // While it moves, two things are laid over the painting and nothing else is touched: the piece, cut from the painting along its outline,
-  // and under it a patch of the silk's own tone where the piece stood. Nothing is drawn afresh. When it stops, both are taken away.
+  // While it moves, two things are laid over the painting and nothing else is touched: the moving pieces, each cut from the painting along its outline,
+  // and under them a patch of the silk's own tone where they stood. Nothing is drawn afresh. When it stops, all are taken away.
+  // A piece either sways from side to side about the point it turns on, or taps: it draws back one way and strikes home, to the painted pose.
   var mover = null, fading = null;
-  function away(m) { clearTimeout(m.timer); if (m.anim) { m.anim.onfinish = null; m.anim.cancel(); } if (m.el.parentNode) m.el.parentNode.removeChild(m.el); }
+  function away(m) { clearTimeout(m.timer); m.anims.forEach(function (an) { an.onfinish = null; an.cancel(); }); if (m.el.parentNode) m.el.parentNode.removeChild(m.el); }
   function quiet() {                                    // taken away at once, with anything still fading: for when the place is left
     if (fading) { away(fading); fading = null; }
     if (!mover) return false; var m = mover; mover = null; away(m); return true;
   }
   function stopMoving() {                               // it stops where it is and the painting comes back through it, in a quarter of a second
     if (!mover) return false;
-    var m = mover; mover = null; if (m.anim) { m.anim.onfinish = null; m.anim.pause(); }
+    var m = mover; mover = null; m.anims.forEach(function (an) { an.onfinish = null; an.pause(); });
     if (fading) away(fading); fading = m; m.el.classList.remove('on'); m.timer = setTimeout(function () { away(m); if (fading === m) fading = null; }, 280);
     var b = panel.querySelector('[data-do="move"]'); if (b) { b.textContent = t('move'); b.setAttribute('aria-pressed', 'false'); }     // the button is put right where it stands, so it keeps the keyboard's place and a press on another button is not lost
     return true;
@@ -357,24 +358,35 @@
     if (l < stage.scrollLeft || r > stage.scrollLeft + stage.clientWidth) stage.scrollLeft = (l + r) / 2 - stage.clientWidth / 2;
     if (top < stage.scrollTop || bot > stage.scrollTop + stage.clientHeight) stage.scrollTop = (top + bot) / 2 - stage.clientHeight / 2;
     // The piece and its patch are cut to the painting's tiles at the size now on the screen, and laid exactly as those tiles are laid.
-    var lv = pickLevel(T.levels.painting, h).level; while (!mv.tiles[lv] && lv > 0) lv--;
-    var dims = T.levels.painting[lv], el = document.createElement('div'), patches = document.createElement('div'), pieces = document.createElement('div'), me = { el: el, anim: null }, waiting = 0;
-    el.className = 'moving'; pieces.className = 'piece'; pieces.style.transformOrigin = mv.pivot[0] * 100 + '% ' + mv.pivot[1] * 100 + '%'; el.appendChild(patches); el.appendChild(pieces); mover = me; S.moved = true;
+    var lv = pickLevel(T.levels.painting, h).level; while (!mv.patch[lv] && lv > 0) lv--;
+    var dims = T.levels.painting[lv], el = document.createElement('div'), me = { el: el, anims: [] }, waiting = 0, boxes = [];
+    el.className = 'moving'; mover = me; S.moved = true;
     var loaded = function () { waiting--; begin(); }, failed = function () { if (mover === me) stopMoving(); };
-    mv.tiles[lv].forEach(function (tl) {
-      [[patches, 'patch'], [pieces, 'piece']].forEach(function (k) {
-        var im = new Image(); im.alt = ''; im.draggable = false; im.style.cssText = tilePlace(dims[0], dims[1], tl[0], tl[1]); im.onload = loaded; im.onerror = failed; waiting++; k[0].appendChild(im);
-        im.src = 'moving/' + a.tag + '/' + k[1] + '-' + lv + '-' + tl[0] + '_' + tl[1] + '.webp';
-      });
-    });
+    var lay = function (name, tiles, origin) {            // one layer of tiles, laid by the same words as the painting's own
+      var box = document.createElement('div'); if (origin) { box.className = 'piece'; box.style.transformOrigin = origin[0] * 100 + '% ' + origin[1] * 100 + '%'; }
+      tiles.forEach(function (tl) { var im = new Image(); im.alt = ''; im.draggable = false; im.style.cssText = tilePlace(dims[0], dims[1], tl[0], tl[1]); im.onload = loaded; im.onerror = failed; waiting++; box.appendChild(im); im.src = 'moving/' + a.tag + '/' + name + '-' + lv + '-' + tl[0] + '_' + tl[1] + '.webp'; });
+      el.appendChild(box); return box;
+    };
+    lay('patch', mv.patch[lv], null); mv.pieces.forEach(function (pc, k) { boxes.push(lay('piece' + k, pc.tiles[lv], pc.pivot)); });
     var begin = function () {
-      if (waiting || mover !== me || me.anim) return;
-      if (!pieces.animate) { stopMoving(); return; }
+      if (waiting || mover !== me || me.anims.length) return;
+      if (!el.animate) { stopMoving(); return; }
       sheet.insertBefore(el, veilsBox); void el.offsetWidth; el.classList.add('on');      // they come in through a short fade, and go the same way
-      // It swings from side to side about the point where it rests, gently at first and at the last, and ends where it began: on the painted pose.
-      var T = mv.seconds * 1000, total = mv.sweeps * T, n = mv.sweeps * 40, frames = [], i, at, ease;
-      for (i = 0; i <= n; i++) { at = i / n * total; ease = Math.max(0, Math.min(1, at / (T / 2), (total - at) / (T / 2))); ease = ease * ease * (3 - 2 * ease); frames.push({ transform: 'rotate(' + (mv.swing * ease * Math.sin(2 * Math.PI * at / T)).toFixed(3) + 'deg)' }); }
-      me.anim = pieces.animate(frames, { duration: total, easing: 'linear' }); me.anim.onfinish = stopMoving;
+      var T1 = mv.seconds * 1000, total = mv.sweeps * T1, n = mv.sweeps * 60;
+      mv.pieces.forEach(function (pc, k) {
+        var frames = [], i, at, u, ease, turn;
+        for (i = 0; i <= n; i++) {
+          at = i / n * total; u = at / T1 - pc.late;
+          if (pc.stroke === 'tap') {                      // it draws back over half the time, strikes home quickly, and rests on the painted pose
+            u = u < 0 || i === n ? 0.99 : u % 1; turn = u < 0.5 ? (u / 0.5) * (u / 0.5) * (3 - 2 * (u / 0.5)) : u < 0.62 ? 1 - Math.pow((u - 0.5) / 0.12, 2) : 0;
+          } else {                                        // it swings from side to side, gently at first and at the last, and ends where it began
+            ease = Math.max(0, Math.min(1, at / (T1 / 2), (total - at) / (T1 / 2))); ease = ease * ease * (3 - 2 * ease); turn = ease * Math.sin(2 * Math.PI * u);
+          }
+          frames.push({ transform: 'rotate(' + (pc.swing * turn).toFixed(3) + 'deg)' });
+        }
+        me.anims.push(boxes[k].animate(frames, { duration: total, easing: 'linear' }));
+      });
+      me.anims[0].onfinish = stopMoving;
     };
     render();
   }

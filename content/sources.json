@@ -102,5 +102,18 @@
    "en": "Needham 1971",
    "zh": "李约瑟 1971"
   }
+ },
+ {
+  "id": "needham-1965",
+  "cite": {
+   "en": "Joseph Needham, with Wang Ling, Science and Civilisation in China, volume 4, part 2: Mechanical Engineering. Cambridge University Press, 1965. Pages 73 to 81 on wheels, and pages 258 to 274 on the wheelbarrow. Read in a machine-read scan, not in the printed book.",
+   "zh": "李约瑟（Joseph Needham）著，王铃协助，《中国科学技术史》第四卷第二分册《机械工程》（英文），剑桥大学出版社，1965年。第73至81页论车轮，第258至274页论独轮车。所据为机器识别的扫描本，并非纸本原书。"
+  },
+  "link": "https://wellcomecollection.org/works/y8tkqmgz",
+  "checked": "2026-12-18",
+  "short": {
+   "en": "Needham 1965",
+   "zh": "李约瑟 1965"
+  }
  }
 ]

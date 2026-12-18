@@ -108,46 +108,59 @@ def near_silk(P, m):
         ok = (den > 0.2) & ~done; est[ok] = num[ok] / den[ok][:, None]; done |= ok
     assert done[np.asarray(m) > 0].all(), 'a spot inside the outline found no bare silk near enough'
     return Image.fromarray(np.clip(est, 0, 255).astype('uint8')).filter(ImageFilter.GaussianBlur(2))
-SIZES = 4                                            # the moving piece is cut at the painting's four largest sizes
+SIZES = 4                                            # the moving pieces are cut at the painting's four largest sizes
 for st in stretches.values():
     for act in st['activities']:
         mv = act.get('moving')
         if not mv: continue
-        b = mv['box_dots']; mbox = (b['left'], b['top'], b['right'], b['bottom']); P = whole.crop(mbox); outline = mv['piece']['outline_dots']; px, py = mv['piece']['turns_about_dots']
-        for sign in (-1, 1):                         # the piece, swung to either end, must stay inside its place
-            t = math.radians(sign * mv['swing_degrees'])
-            for x, y in outline:
-                X = px + (x - px) * math.cos(t) - (y - py) * math.sin(t); Y = py + (x - px) * math.sin(t) + (y - py) * math.cos(t)
-                assert mbox[0] + 4 < X < mbox[2] - 4 and mbox[1] + 4 < Y < mbox[3] - 4, f'{act["tag"]}: the moving piece swings out of its place'
-        m = Image.new('L', P.size, 0); ImageDraw.Draw(m).polygon([(x - mbox[0], y - mbox[1]) for x, y in outline], fill=255)
-        fill = near_silk(P, m)
+        b = mv['box_dots']; mbox = (b['left'], b['top'], b['right'], b['bottom']); P = whole.crop(mbox); masks = []
+        for pc in mv['pieces']:                      # a place may hold more than one moving piece, each turning about its own point
+            assert pc.get('stroke') in ('sway', 'tap') and 0 < pc['swing_degrees'] <= (5 if pc['stroke'] == 'sway' else 15), f'{act["tag"]}: a piece sways by no more than 5 degrees, or taps by no more than 15'
+            px, py = pc['turns_about_dots']
+            for sign in ((-1, 1) if pc['stroke'] == 'sway' else (1,)):      # swung to the end of its movement, it must stay inside its place
+                t = math.radians(sign * pc['swing_degrees'])
+                for x, y in pc['outline_dots']:
+                    X = px + (x - px) * math.cos(t) - (y - py) * math.sin(t); Y = py + (x - px) * math.sin(t) + (y - py) * math.cos(t)
+                    assert mbox[0] + 4 < X < mbox[2] - 4 and mbox[1] + 4 < Y < mbox[3] - 4, f'{act["tag"]}: a moving piece swings out of its place'
+            m = Image.new('L', P.size, 0); ImageDraw.Draw(m).polygon([(x - mbox[0], y - mbox[1]) for x, y in pc['outline_dots']], fill=255); masks.append(m)
+        union = masks[0]
+        for m in masks[1:]:
+            assert not (np.asarray(union.filter(ImageFilter.MaxFilter(13))) & np.asarray(m)).any(), f'{act["tag"]}: two moving pieces touch'
+            union = ImageChops.lighter(union, m)
+        fill = near_silk(P, union)
         # a strip of the scroll, its full height, that holds the place and begins and ends on a tile's edge at every size
         span = TILE << (SIZES - 1); sx0 = mbox[0] // span * span; sx1 = min(whole.width, -(-mbox[2] // span) * span)
         assert mbox[0] - sx0 > 40 and sx1 - mbox[2] > 40, 'the place lies too near the edge of its strip'
-        M = Image.new('L', (sx1 - sx0, whole.height), 0); M.paste(m, (mbox[0] - sx0, mbox[1])); F = Image.new('RGB', M.size, CARD); F.paste(fill, (mbox[0] - sx0, mbox[1]))
-        folder = os.path.join(site, 'moving', act['tag']); os.makedirs(folder, exist_ok=True); cut = {}; weight = 0
+        def on_strip(im, ground): big = Image.new(im.mode, (sx1 - sx0, whole.height), ground); big.paste(im, (mbox[0] - sx0, mbox[1])); return big
+        F = on_strip(fill, CARD); Ms = [on_strip(m, 0) for m in masks]
+        folder = os.path.join(site, 'moving', act['tag']); os.makedirs(folder, exist_ok=True); weight = 0
+        patch_tiles = {}; piece_tiles = [{} for _ in masks]
+        def save(name, rgb, al, lv, col, rowno):
+            near = np.asarray(Image.fromarray((al * 255).round().astype('uint8')).filter(ImageFilter.MaxFilter(13))) > 0        # far from the outline it is clear: one flat tone there keeps the file small
+            rgb = rgb.copy(); rgb[~near] = rgb[near].mean(0)
+            path = os.path.join(folder, f'{name}-{lv}-{col}_{rowno}.webp'); Image.fromarray(np.dstack([rgb, al * 255]).round().astype('uint8'), 'RGBA').save(path, quality=94, method=6, exact=True); return os.path.getsize(path)
         for lv in range(SIZES):
             if lv:                                   # each smaller size is half the one before, made the same way as the painting's own
-                size = (M.width // 2, out['painting'][lv][1]); M = M.resize(size, Image.LANCZOS); F = F.resize(size, Image.LANCZOS)
-            lx0 = sx0 >> lv; al_all = np.asarray(M).astype(np.float32) / 255; f_all = np.asarray(F).astype(np.float32); cut[lv] = []
-            for ty in range(0, M.height, TILE):
-                for tx in range(0, M.width, TILE):
-                    al = al_all[ty:ty + TILE, tx:tx + TILE]
-                    if al.max() < 0.004: continue
+                size = (F.width // 2, out['painting'][lv][1]); F = F.resize(size, Image.LANCZOS); Ms = [m.resize(size, Image.LANCZOS) for m in Ms]
+            lx0 = sx0 >> lv; f_all = np.asarray(F).astype(np.float32); als = [np.asarray(m).astype(np.float32) / 255 for m in Ms]; al_u = np.clip(sum(als), 0, 1)
+            patch_tiles[lv] = []
+            for pt in piece_tiles: pt[lv] = []
+            for ty in range(0, F.height, TILE):
+                for tx in range(0, F.width, TILE):
+                    if al_u[ty:ty + TILE, tx:tx + TILE].max() < 0.004: continue
                     col, rowno = (lx0 + tx) // TILE, ty // TILE
                     Tl = np.asarray(Image.open(os.path.join(site, 'tiles', 'painting', str(lv), f'{col}_{rowno}.jpg')).convert('RGB')).astype(np.float32)     # the painting's own tile, as a visitor is served it
-                    assert Tl.shape[:2] == al.shape, 'a tile of the moving piece is not the size of the painting\'s tile'
-                    A3 = al[..., None]; Fl = f_all[ty:ty + TILE, tx:tx + TILE]
-                    C = np.where(A3 > 0.02, Tl * (2 - A3) - Fl * (1 - A3), Tl)       # where the outline's edge is soft, the piece's colour is set so that piece over patch over painting is the painting again
-                    again = (Tl * (1 - A3) + Fl * A3) * (1 - A3) + np.clip(C, 0, 255) * A3; assert np.abs(again - Tl).max() < (1.5 if lv == 0 else 40) and np.abs(again - Tl).mean() < 0.05, 'piece over patch over painting must give the painting again'
-                    near = np.asarray(Image.fromarray((al * 255).round().astype('uint8')).filter(ImageFilter.MaxFilter(13))) > 0        # far from the outline both are clear: one flat tone there keeps the files small
-                    for name, rgb in (('piece', np.clip(C, 0, 255)), ('patch', Fl)):
-                        rgb = rgb.copy(); rgb[~near] = rgb[near].mean(0)
-                        path = os.path.join(folder, f'{name}-{lv}-{col}_{rowno}.webp'); Image.fromarray(np.dstack([rgb, al * 255]).round().astype('uint8'), 'RGBA').save(path, quality=94, method=6, exact=True); weight += os.path.getsize(path)
-                    cut[lv].append([col, rowno])
-        act['moving'] = {'box': [mbox[0] / L, mbox[1] / H, mbox[2] / L, mbox[3] / H], 'pivot': [px / L, py / H], 'tiles': cut,
-                         'swing': mv['swing_degrees'], 'sweeps': mv['sweeps'], 'seconds': mv['seconds_each'], 'notes': mv['notes']}    # what the page needs, in shares of the scroll
-        print('moving:', act['tag'], {lv: len(v) for lv, v in cut.items()}, 'tiles at each size,', weight // 1024, 'KB in all')
+                    Fl = f_all[ty:ty + TILE, tx:tx + TILE]; AU = al_u[ty:ty + TILE, tx:tx + TILE]; assert Tl.shape[:2] == AU.shape, 'a tile of a moving piece is not the size of the painting\'s tile'
+                    weight += save('patch', Fl, AU, lv, col, rowno); patch_tiles[lv].append([col, rowno]); again = Tl * (1 - AU[..., None]) + Fl * AU[..., None]
+                    for k, alk in enumerate(als):
+                        al = alk[ty:ty + TILE, tx:tx + TILE]
+                        if al.max() < 0.004: continue
+                        A3 = al[..., None]; C = np.clip(np.where(A3 > 0.02, Tl * (2 - A3) - Fl * (1 - A3), Tl), 0, 255)       # where the outline's edge is soft, the piece's colour is set so that piece over patch over painting is the painting again
+                        again = again * (1 - A3) + C * A3; weight += save(f'piece{k}', C, al, lv, col, rowno); piece_tiles[k][lv].append([col, rowno])
+                    assert np.abs(again - Tl).max() < (1.5 if lv == 0 else 40) and np.abs(again - Tl).mean() < 0.05, 'pieces over patch over painting must give the painting again'
+        act['moving'] = {'box': [mbox[0] / L, mbox[1] / H, mbox[2] / L, mbox[3] / H], 'patch': patch_tiles, 'sweeps': mv['sweeps'], 'seconds': mv['seconds_each'], 'notes': mv['notes'],
+                         'pieces': [{'pivot': [pc['turns_about_dots'][0] / L, pc['turns_about_dots'][1] / H], 'swing': pc['swing_degrees'], 'stroke': pc['stroke'], 'late': pc.get('starts_late', 0), 'tiles': piece_tiles[k]} for k, pc in enumerate(mv['pieces'])]}    # what the page needs, in shares of the scroll
+        print('moving:', act['tag'], len(masks), 'piece(s);', {lv: len(v) for lv, v in patch_tiles.items()}, 'tiles at each size,', weight // 1024, 'KB in all')
 data = {'painting': about,
         'sources': sources,
         'scene': scene,                                 # the bridge: the one stretch that can be pulled apart so far

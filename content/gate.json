@@ -132,6 +132,20 @@
       }
      ],
      "checked": "2026-12-17"
+    },
+    {
+     "kind": "said",
+     "mark": "reading",
+     "en": "Joseph Needham, writing of the wheelbarrows in this painting: all but one have the large wheel in the middle, and some are very heavily laden. A man goes in the shafts, and a mule or a donkey pulls in front, in a collar with traces.",
+     "zh": "李约瑟谈到这幅画里的独轮车：除一辆之外，都是大轮居中，有的装得很重。一人驾在车把之间，前面由一头骡或驴拉着，牲口套着颈圈和挽绳。",
+     "sources": [
+      {
+       "id": "needham-1965",
+       "where": "page 273"
+      }
+     ],
+     "checked": "2026-12-18",
+     "to_check": "Read from a machine-read scan of the book. Check the wording against the printed pages."
     }
    ],
    "parts": []
