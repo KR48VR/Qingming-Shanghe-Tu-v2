@@ -55,7 +55,8 @@ const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
     await p.screenshot({ path: `${shots}/${name}-7-closer-in.png` });
     // without a mouse: tab to the first stop and walk on with the keyboard
     await p.goto(url, { waitUntil: 'networkidle' });
-    let reached = false; for (let i = 0; i < 12 && !reached; i++) { await p.keyboard.press('Tab'); reached = await p.evaluate(() => document.activeElement && document.activeElement.getAttribute('data-do') === 'tour'); }
+    let reached = false; for (let i = 0; i < 16 && !reached; i++) {      // the walk is one link further on since "Let it unroll" was added before it
+      await p.keyboard.press('Tab'); reached = await p.evaluate(() => document.activeElement && document.activeElement.getAttribute('data-do') === 'tour'); }
     await p.keyboard.press('Enter'); await p.waitForTimeout(200);
     const k1 = await p.evaluate(() => ({ title: (document.querySelector('#panel .title') || {}).innerText, focus: document.activeElement.getAttribute('data-do') }));
     await p.keyboard.press('Enter'); await p.waitForTimeout(100);

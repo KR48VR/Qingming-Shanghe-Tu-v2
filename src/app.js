@@ -27,6 +27,8 @@
     tour: { en: function (n) { return 'Or walk through it: ' + n + ' stops'; }, zh: function (n) { return '或者，一处一处走过去：共' + n + '处'; } },
     stop: { en: function (i, n) { return i + ' of ' + n; }, zh: function (i, n) { return '第' + i + '处，共' + n + '处'; } },
     known: { en: 'What is known', zh: '已知的' }, closer: { en: 'Look closer', zh: '再看细些' },
+    unroll: { en: 'Let it unroll', zh: '让长卷自己展开' }, unrolling: { en: 'Unrolling, as a handscroll is read: from the right, a little at a time.', zh: '长卷正在展开，像看手卷那样：从右向左，一段一段地看。' },
+    tapstop: { en: 'Tap anywhere to stop.', zh: '点任何地方都可以停下。' }, stophere: { en: 'Stop here', zh: '停在这里' }, atend: { en: 'The scroll is at its end.', zh: '长卷已到卷尾。' }, tostart: { en: 'Back to the beginning', zh: '回到卷首' },
     move: { en: 'Set it moving', zh: '让它动起来' }, halt: { en: 'Stop', zh: '停下' }, moves: { en: 'How it moves', zh: '它怎样动' },
     still: { en: 'This place can be set moving. Your device asks for less movement, so it stays still.', zh: '这一处可以动起来。你的设备要求减少动态效果，所以它保持静止。' },
     prev: { en: 'Previous', zh: '上一处' }, next: { en: 'Next', zh: '下一处' }, back: { en: 'Back to the painting', zh: '回到画面' },
@@ -85,7 +87,7 @@
   var bySize = function (x, y) { return x.size - y.size; };
 
   // ---------- what the visitor has chosen
-  var S = { act: null, part: null, known: false, closer: false, moved: false, layer: 'painting', sub: 'sheets', zoom: 1, miss: false, missPart: false };
+  var S = { act: null, part: null, known: false, closer: false, moved: false, atEnd: false, layer: 'painting', sub: 'sheets', zoom: 1, miss: false, missPart: false };
 
   // ---------- the painting: tiles at several sizes, only the ones in view are fetched
   var LONG = T.full[0] / T.full[1], ASPECT = T.scene.full[0] / T.scene.full[1], shown = '', watcher = null, sceneBox = $('scenebox');
@@ -257,11 +259,16 @@
     } else if (S.layer === 'apart') {
       h = '<h2 class="title">' + t('apart_title') + '</h2><p class="minor">' + t('apart_lead') + '</p><div class="notes">' +
         ['s_acts', 's_colour', 's_ink', 's_silk'].map(function (k) { return '<div class="note"><p><strong>' + t(k)[0] + '</strong>' + t(k)[1] + '</p></div>'; }).join('') + '</div>';
+    } else if (roll) {                                    // the scroll is unrolling by itself: one quiet line, the stretch going by, and the way to stop
+      h = '<p class="where">' + esc(tx(stretchAt((stage.scrollLeft + stage.clientWidth / 2) / (sheet.offsetWidth || 1)).name)) + '</p><p class="invite">' + t('unrolling') + '</p><p class="minor">' + t('tapstop') + '</p>' +
+        '<div class="links"><button type="button" class="textlink" data-do="stopunroll">' + t('stophere') + '</button></div>';
     } else if (!a) {
       var lit = S.layer === 'activities';
-      h = '<p class="invite">' + t('invite') + '</p>' + (S.miss ? '<p class="minor">' + t('miss') + '</p>' : '') + (lit ? '<p class="minor">' + t('shown')(all.length) + '</p>' : '') +
-        '<div class="links">' + (lit ? '<button type="button" class="textlink" data-do="hide">' + t('hide') + '</button><button type="button" class="textlink" data-do="pullacts">' + t('pullbridge') + '</button>'
+      h = '<p class="invite">' + t('invite') + '</p>' + (S.miss ? '<p class="minor">' + t('miss') + '</p>' : '') + (lit ? '<p class="minor">' + t('shown')(all.length) + '</p>' : '') + (S.atEnd ? '<p class="minor">' + t('atend') + '</p>' : '') +
+        '<div class="links">' + (S.atEnd ? '<button type="button" class="textlink" data-do="tostart">' + t('tostart') + '</button>' : '') +
+        (lit ? '<button type="button" class="textlink" data-do="hide">' + t('hide') + '</button><button type="button" class="textlink" data-do="pullacts">' + t('pullbridge') + '</button>'
           : '<button type="button" class="textlink" data-do="show">' + t('show') + '</button>') +
+        (calm ? '' : '<button type="button" class="textlink" data-do="unroll">' + t('unroll') + '</button>') +      // a device that asks for less movement is not offered it
         '<button type="button" class="textlink" data-do="tour">' + t('tour')(all.length) + '</button></div>';
     } else {
       h = '<p class="where">' + esc(tx(a.stretch.name)) + '</p><h2 class="title">' + esc(tx(a.name)) + '</h2>' +
@@ -295,7 +302,7 @@
   // ---------- choosing
   // the address is a plain name, such as #wineshop or #wineshop--shop-sign, so it can be passed on anywhere
   function mark() { var h = S.act ? '#' + S.act.tag + (S.part ? '--' + S.part.tag : '') : ' '; try { history.replaceState(null, '', h === ' ' ? location.pathname + location.search : h); } catch (e) { /* not allowed everywhere */ } }
-  function choose(a, travel) { quiet(); S.act = a; S.part = null; S.known = false; S.closer = false; S.moved = false; S.miss = false; S.missPart = false; relight(); render(); mark(); if (a && travel) travelTo(a.g); }
+  function choose(a, travel) { stopUnroll(); quiet(); S.atEnd = false; S.act = a; S.part = null; S.known = false; S.closer = false; S.moved = false; S.miss = false; S.missPart = false; relight(); render(); mark(); if (a && travel) travelTo(a.g); }
   function tap(x, y) {                                  // a spot on the scroll, in shares of its whole length and height. Where two places overlap, the smaller is meant.
     S.missPart = false;
     if (S.act && S.closer) { var ps = S.act.parts.filter(function (p) { return inside(p.g, x, y); }).sort(bySize); if (ps[0]) { S.part = ps[0]; relight(); render(); mark(); return; } }
@@ -312,6 +319,9 @@
     var act = b.getAttribute('data-do'), part = b.getAttribute('data-part'), n = all.length;
     if (part) { var p = S.act.parts.filter(function (q) { return q.tag === part; })[0]; S.part = S.part === p ? null : p; relight(); render(); mark(); if (S.part) travelTo(S.part.g); focusOn('[data-part="' + part + '"]'); return; }
     if (act === 'tour') { choose(all[0], true); focusOn('[data-do="known"]'); bringUp(stage); }
+    else if (act === 'unroll') startUnroll();
+    else if (act === 'stopunroll') { stopUnroll(); focusOn('[data-do="unroll"]'); }
+    else if (act === 'tostart') { S.atEnd = false; stage.scrollLeft = stage.scrollWidth; showHere(); render(); focusOn('[data-do="unroll"]'); }
     else if (act === 'show') { S.miss = false; go('activities'); focusOn('[data-do="hide"]'); }
     else if (act === 'hide') { go('painting'); focusOn('[data-do="show"]'); }
     else if (act === 'pullacts') toPieces();
@@ -325,7 +335,7 @@
   function focusOn(sel) { var el = panel.querySelector(sel); if (el) el.focus({ preventScroll: true }); }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && S.act) { choose(null); focusOn('[data-do="tour"]'); } });
   function go(layer, sub) {                             // change what is shown: a layer, the sheets pulled apart, or the activities pulled apart again
-    var was = S.layer, wasSub = S.sub; quiet();
+    var was = S.layer, wasSub = S.sub; stopUnroll(); quiet(); S.atEnd = false;
     if (was !== 'apart' && layer === 'apart') { toBridge(true); kept = [(stage.scrollLeft + stage.clientWidth / 2) / (sheet.offsetWidth || 1), 0.5]; }
     S.layer = layer; S.sub = layer === 'apart' && sub === 'cards' ? 'cards' : 'sheets';
     if (layer === 'activities') fetchPieces();
@@ -348,19 +358,25 @@
     var m = mover; mover = null; m.anims.forEach(function (an) { an.onfinish = null; an.pause(); });
     if (fading) away(fading); fading = m; m.el.classList.remove('on'); m.timer = setTimeout(function () { away(m); if (fading === m) fading = null; }, 280);
     var b = panel.querySelector('[data-do="move"]'); if (b) { b.textContent = t('move'); b.setAttribute('aria-pressed', 'false'); }     // the button is put right where it stands, so it keeps the keyboard's place and a press on another button is not lost
+    if (m.done) m.done();
     return true;
   }
-  function startMoving(a) {
+  function movingLevel(mv) { var lv = pickLevel(T.levels.painting, sheet.offsetHeight).level; while (!mv.patch[lv] && lv > 0) lv--; return lv; }
+  function startMoving(a) {                               // from the place's own button
     var mv = a && a.moving; if (!mv || calm) return;
     if (S.layer !== 'painting' && S.layer !== 'activities') go('painting');
     bringUp(stage, true);
     var w = sheet.offsetWidth, h = sheet.offsetHeight, l = mv.box[0] * w, r = mv.box[2] * w, top = mv.box[1] * h, bot = mv.box[3] * h;     // the whole of the moving part is brought into view
     if (l < stage.scrollLeft || r > stage.scrollLeft + stage.clientWidth) stage.scrollLeft = (l + r) / 2 - stage.clientWidth / 2;
     if (top < stage.scrollTop || bot > stage.scrollTop + stage.clientHeight) stage.scrollTop = (top + bot) / 2 - stage.clientHeight / 2;
-    // The piece and its patch are cut to the painting's tiles at the size now on the screen, and laid exactly as those tiles are laid.
-    var lv = pickLevel(T.levels.painting, h).level; while (!mv.patch[lv] && lv > 0) lv--;
-    var dims = T.levels.painting[lv], el = document.createElement('div'), me = { el: el, anims: [] }, waiting = 0, boxes = [];
-    el.className = 'moving'; mover = me; S.moved = true;
+    S.moved = true; stir(a, null); render();
+  }
+  function stir(a, done) {                                // the part moves once. When its pieces have gone again, `done` is called.
+    var mv = a.moving;
+    // The pieces and their patch are cut to the painting's tiles at the size now on the screen, and laid exactly as those tiles are laid.
+    var lv = movingLevel(mv);
+    var dims = T.levels.painting[lv], el = document.createElement('div'), me = { el: el, anims: [], done: done }, waiting = 0, boxes = [];
+    el.className = 'moving'; mover = me;
     var loaded = function () { waiting--; begin(); }, failed = function () { if (mover === me) stopMoving(); };
     var lay = function (name, tiles, origin) {            // one layer of tiles, laid by the same words as the painting's own
       var box = document.createElement('div'); if (origin) { box.className = 'piece'; box.style.transformOrigin = origin[0] * 100 + '% ' + origin[1] * 100 + '%'; }
@@ -388,7 +404,6 @@
       });
       me.anims[0].onfinish = stopMoving;
     };
-    render();
   }
   function haltMoving(e) {                              // a tap or a key ends the movement at once. A tap on the painting does only that.
     if (!mover) return;
@@ -401,6 +416,62 @@
     document.addEventListener('click', eat, true); setTimeout(done, 500);
   }
   document.addEventListener('pointerdown', haltMoving, true); document.addEventListener('keydown', haltMoving, true);
+
+  // ---------- the whole scroll, unrolling by itself: the view travels left at one slow, steady pace, as a handscroll is read from its right-hand end.
+  // Nothing is laid on the painting. Where a part can move, the travel comes to rest as the part reaches the middle of the view, the part moves once, and the travel goes on.
+  // A tap, a key, or the visitor's own hand on the painting stops it where it is.
+  var PACE = 30, roll = null;                             // screen dots a second: about five minutes from one end to the other at the size the page opens at
+  var movers = all.filter(function (a) { return a.moving; }).map(function (a) { return { a: a, x: (a.moving.box[0] + a.moving.box[2]) / 2 }; }).sort(function (p, q) { return q.x - p.x; });   // in the order they are met
+  function stretchAt(gx) { for (var i = 0; i < stretches.length; i++) if (gx >= stretches[i].x0 && gx <= stretches[i].x1) return stretches[i]; return gx < 0.5 ? stretches[stretches.length - 1] : stretches[0]; }
+  function fetchMoving(a) {                               // a part's pieces are fetched a little before it is reached, so that it can move the moment it arrives
+    var mv = a.moving, lv = movingLevel(mv), get = function (name, tiles) { tiles.forEach(function (tl) { new Image().src = 'moving/' + a.tag + '/' + name + '-' + lv + '-' + tl[0] + '_' + tl[1] + '.webp'; }); };
+    get('patch', mv.patch[lv]); mv.pieces.forEach(function (pc, k) { get('piece' + k, pc.tiles[lv]); });
+  }
+  function startUnroll() {
+    if (calm || roll) return;
+    if (S.layer !== 'painting') go('painting');
+    bringUp(stage, true);
+    if (stage.scrollLeft <= 1) { S.atEnd = true; render(); focusOn('[data-do="tostart"]'); return; }
+    var mid = (stage.scrollLeft + stage.clientWidth / 2) / (sheet.offsetWidth || 1);
+    roll = { pos: stage.scrollLeft, v: 0, last: 0, raf: 0, hold: false, near: null, st: null, due: movers.filter(function (m) { return m.x < mid - 0.0005; }) };
+    S.atEnd = false; S.miss = false; render(); focusOn('[data-do="stopunroll"]');
+    sheet.style.willChange = 'transform'; roll.raf = requestAnimationFrame(unrollOn);
+  }
+  function unrollOn(now) {
+    var r = roll; if (!r) return;
+    var dt = r.last ? Math.min(0.05, (now - r.last) / 1000) : 0; r.last = now;
+    if (Math.abs(stage.scrollLeft - Math.round(r.pos)) > 3) { stopUnroll(); return; }      // the visitor has moved the painting: it is theirs again
+    var w = sheet.offsetWidth, mid = (r.pos + stage.clientWidth / 2) / w, next = r.due[0];
+    if (next && !r.hold) {
+      var ahead = (mid - next.x) * w;                       // screen dots still to go before the part reaches the middle of the view
+      if (ahead < 700 && r.near !== next) { r.near = next; fetchMoving(next.a); }
+      if (ahead <= 0) { r.hold = true; r.due.shift(); stir(next.a, function () { if (roll === r) r.hold = false; }); }
+    }
+    r.v += ((r.hold ? 0 : PACE) - r.v) * Math.min(1, dt * 5);      // it comes to rest and sets off again gently
+    r.pos = Math.max(0, r.pos - r.v * dt);
+    var whole = Math.round(r.pos); stage.scrollLeft = whole; sheet.style.transform = 'translateX(' + (whole - r.pos).toFixed(3) + 'px)';      // a scroll goes in whole dots; the part of a dot left over is made up by sliding the sheet, so the travel is smooth
+    var st = stretchAt(mid), line = panel.querySelector('.where'); if (line && r.st !== st) { r.st = st; line.textContent = tx(st.name); }
+    if (r.pos <= 0) { stopUnroll(true); return; }
+    r.raf = requestAnimationFrame(unrollOn);
+  }
+  function stopUnroll(atEnd) {
+    if (!roll) return false;
+    cancelAnimationFrame(roll.raf); roll = null; sheet.style.transform = ''; sheet.style.willChange = ''; stopMoving(); S.atEnd = !!atEnd; render(); showHere();
+    if (atEnd) focusOn('[data-do="tostart"]');
+    return true;
+  }
+  function haltUnroll(e) {
+    if (!roll) return;
+    var onStop = e.target.closest && e.target.closest('[data-do="stopunroll"]');
+    if (e.type === 'keydown') { if (e.repeat || /^(Shift|Control|Alt|Meta|Tab)$/.test(e.key) || (onStop && (e.key === 'Enter' || e.key === ' '))) return; stopUnroll(); return; }
+    if (onStop) return;                                   // its own press stops it
+    stopUnroll();
+    if (!e.target.closest || !e.target.closest('#stage')) return;      // a tap on the painting only stops the travel; it does not also choose a place
+    var eat = function (c) { c.stopPropagation(); c.preventDefault(); done(); }, done = function () { document.removeEventListener('click', eat, true); };
+    document.addEventListener('click', eat, true); setTimeout(done, 500);
+  }
+  document.addEventListener('pointerdown', haltUnroll, true); document.addEventListener('keydown', haltUnroll, true);
+  stage.addEventListener('wheel', function () { stopUnroll(); }, { passive: true });
   $('layers').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; go(b.getAttribute('data-layer')); var again = $('layers').querySelector('[data-layer="' + S.layer + '"]'); if (again) again.focus(); });
   $('zin').addEventListener('click', function () { step(1); }); $('zout').addEventListener('click', function () { step(-1); });
   $('lang').addEventListener('click', function () { lang = lang === 'en' ? 'zh' : 'en'; try { window.localStorage.setItem('river-atlas-lang', lang); } catch (e) { /* fine */ } chrome(); render(); });
@@ -599,7 +670,7 @@
   }
   pull.addEventListener('input', function () { cancelAnimationFrame(opening); apartBox.style.setProperty('--open', pull.value / 100); apartBox.classList.toggle('shut', pull.value < 62); });
 
-  var waiting; window.addEventListener('resize', function () { clearTimeout(waiting); waiting = setTimeout(function () { if (S.layer === 'apart') { if (S.sub === 'sheets') layApart(); else layCards(); return; } var z = zooms(); S.zoom = Math.min(S.zoom, z[z.length - 1]); resize(); }, 120); });
+  var waiting; window.addEventListener('resize', function () { stopUnroll(); clearTimeout(waiting); waiting = setTimeout(function () { if (S.layer === 'apart') { if (S.sub === 'sheets') layApart(); else layCards(); return; } var z = zooms(); S.zoom = Math.min(S.zoom, z[z.length - 1]); resize(); }, 120); });
   if (window.matchMedia) { var dark = window.matchMedia('(prefers-color-scheme: dark)'); if (dark.addEventListener) dark.addEventListener('change', relight); }
 
   // ---------- begin: the untouched painting, at its right-hand end

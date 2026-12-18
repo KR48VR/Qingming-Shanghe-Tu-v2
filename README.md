@@ -17,7 +17,9 @@ end, where a handscroll is begun. A strip of the whole scroll under it shows whe
 anywhere. A visitor taps whatever catches the eye, and what is
 there lights up while the rest steps back. "What is known" opens the notes. At the bridge, "Look closer" opens the people
 and objects an activity is made of. "Walk through it" visits every place in the order the scroll is read.
-Where a place can be set moving, "Set it moving" does so for a few seconds and brings it to rest exactly as painted. Ink, colour and silk can each be seen alone, along the whole scroll. At the bridge the painting can also be pulled apart into four sheets (the
+Where a place can be set moving, "Set it moving" does so for a few seconds and brings it to rest exactly as painted.
+"Let it unroll" sets the view travelling left by itself at one slow pace, about five minutes from end to end, as a
+handscroll is read; it rests while each moving part stirs once, and a tap stops it where it is. Ink, colour and silk can each be seen alone, along the whole scroll. At the bridge the painting can also be pulled apart into four sheets (the
 activities, the colour, the ink, the silk), and the activities sheet pulled apart again into its pieces,
 each one a way in. Every note says where it comes from: seen in the picture, said about
 this painting, or known about the time.
@@ -63,6 +65,8 @@ source, and where in the source. `to_check` holds what is still to be confirmed.
 4. Nothing new is drawn. The moving piece is cut from the painting. Where it moves aside, only the tone of the
    bare silk shows, estimated from the bare places near by, and the page says so.
 5. Quiet: small and slow, off until asked for, and never shown to a device that asks for less movement.
+
+The unrolling keeps the same rules. Nothing is laid on the painting while it travels but the parts that move.
 
 In the lists, a place that can move has a `moving` entry: one or more pieces, each with its outline and the
 point it turns about, in dots of the painted silk; how far each turns; whether it sways from side to side or

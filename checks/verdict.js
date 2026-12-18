@@ -113,6 +113,19 @@ each(read('try_places'), (dev, o) => {
     });
   } }
 
+{ const d = read('try_unroll'), T = 'the whole scroll, unrolling';
+  if (!d) mark(T, '-', 'the try-out ran', false);
+  else Object.entries(d).forEach(([dev, o]) => {
+    if (dev === 'lessMovement') { mark(T, 'a device that asks for less movement', 'is not offered it, and the painting stays where it is', o.noLink && o.stays); return; }
+    mark(T, dev, `it travels left at a steady pace: within a tenth of 30 screen dots a second (${o.pace.dotsASecond}), with no jump of more than 3 (${o.pace.largestStep})`, o.link === 'Let it unroll' && Math.abs(o.pace.dotsASecond - 30) <= 3 && o.pace.largestStep <= 3 && o.pace.frames > 100);
+    mark(T, dev, 'nothing is laid on the painting while it travels, one quiet line says what is happening, and stopped it is the painting again, dot for dot', !o.travelling.veil && !o.travelling.pieces && /Unrolling/.test(o.travelling.says.join(' ')) && /stop/i.test(o.travelling.says.join(' ')) && o.stoppedIsThePainting.same && o.stoppedIsThePainting.sheetSlid === 'none');
+    mark(T, dev, 'a tap stops it where it is and chooses nothing; a key stops it; the strip stops it and takes you where you point' + (o.wheel ? '; so does the wheel' : ''), all(o.tap) && all(o.key) && all(o.strip) && (!o.wheel || o.wheel.stopped));
+    mark(T, dev, 'each part that can move stirs once as it reaches the middle of the view, and the travel waits for it and then goes on', o.stirs.length >= 3 && o.stirs.every(r => r.began && r.waits && r.restsNearTheMiddle && r.ended && r.goesOn && r.once));
+    mark(T, dev, 'no gaps: every piece of the painting has arrived before it comes into view', o.travelling.holes === 0 && o.holesOnTheWay === 0);
+    mark(T, dev, 'at the left-hand end it stops, says so and offers the way back; asked there, it does not set off', o.end.atTheEnd && o.end.stopped && o.end.says && o.end.offersBack && o.end.backAtTheStart && !o.end.askedAtTheEnd.travels && o.end.askedAtTheEnd.says);
+    mark(T, dev, 'the keyboard alone starts and stops it and keeps its place; Chinese works; the accessibility checker finds nothing; nothing spills; no errors', all(o.keyboard) && o.zh.link === '让长卷自己展开' && /长卷/.test(o.zh.says) && empty(o.checker) && o.spill === 0 && empty(o.errs));
+  }); }
+
 let last = ''; marks.forEach(([t, w, what, ok]) => { if (t !== last) { console.log('\n' + t.toUpperCase()); last = t; } console.log(`  ${ok ? 'pass' : 'FAIL'}  ${w}: ${what}`); });
 const failed = marks.filter(m => !m[3]).length;
 console.log(`\n${marks.length - failed} of ${marks.length} marks pass.` + (failed ? ` ${failed} FAIL.` : ''));
