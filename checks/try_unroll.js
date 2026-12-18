@@ -50,7 +50,8 @@ const settled = p => p.waitForFunction(() => { const s = document.getElementById
       return { h: sh.offsetHeight, seen: r.height, inView: !sp || (r.left + sp[0] * r.width >= v.left - 1 && r.left + sp[2] * r.width <= v.right + 1 && r.top + sp[1] * r.height >= v.top - 1 && r.top + sp[3] * r.height <= v.bottom + 1) }; }, sp);
     const toBefore = async m => { await p.evaluate(x => { const s = document.getElementById('stage'); s.scrollLeft = x * document.getElementById('sheet').offsetWidth - s.clientWidth / 2 + 75; }, m.x); await p.waitForLoadState('networkidle'); await settled(p); };
     // from the start of the travel until the part's pieces are in: where the travel came to rest, at the size of the travel
-    const untilItStirs = async h0 => { let t = 0, restAt = await where(); while (!(await stirring()) && t < 90) { const z = await size(); if (Math.abs(z.seen - h0) < 0.5) restAt = await where(); await p.waitForTimeout(100); t++; } return { began: t < 90, restAt }; };
+    // The place is read only at the size of the travel and only while the sheet is not gliding, all in one look inside the page: a look that falls in the first instants of the glide would otherwise give a place some dots off.
+    const untilItStirs = async h0 => { let t = 0, restAt = await where(); while (!(await stirring()) && t < 90) { const z = await p.evaluate(h0 => { const sh = document.getElementById('sheet'), tf = getComputedStyle(sh).transform; return { still: sh.offsetHeight === h0 && (!tf || tf === 'none' || new DOMMatrix(tf).a === 1), x: window.__where() }; }, h0); if (z.still) restAt = z.x; await p.waitForTimeout(100); t++; } return { began: t < 90, restAt }; };
     o.stirs = []; let holes = 0;
     for (const m of movers) {
       await toBefore(m); const h0 = (await size()).h, w0 = await p.evaluate(() => document.getElementById('sheet').offsetWidth), cw = await p.evaluate(() => document.getElementById('stage').clientWidth);
