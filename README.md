@@ -86,7 +86,8 @@ are kept in `picture/`, with what is known of where they came from.
 - Pulling apart, and looking closer at the people and objects, work only at the bridge; the page says so.
 - The one movement is a first trial. Its outline was placed by hand. The swing is kept small, so that the men
   need not be drawn stepping; the real sweep was very likely wider. What is known of how such an oar was
-  worked comes second-hand from a twentieth-century account of Yangtze boats, not from the painter's time.
+  worked comes from Needham (1971), read in a machine-read scan and not yet checked against the printed pages,
+  and second-hand from an account of Yangtze boats in the last century.
 - The notes rest on two writers so far (Valerie Hansen 1996, Yu Hui 2012). Where they differ, both are given.
   Some of what Yu Hui says about the time has no source named in his lecture; those notes say what is
   still to be checked.

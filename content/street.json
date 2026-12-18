@@ -120,6 +120,20 @@
       }
      ],
      "checked": "2026-12-17"
+    },
+    {
+     "kind": "time",
+     "mark": "documented",
+     "en": "Needham writes that two or more such oars were mounted near the stern of a boat, or even near the bows, and points for it to “the famous picture of +1125”. Elsewhere in his book he gives that date to this scroll.",
+     "zh": "李约瑟写道，这种橹可以在船尾附近装上两支或更多，甚至装在船头附近，并举“公元1125年的那幅名画”为证。在同一部书的别处，他给这幅长卷标的正是这个年代。",
+     "sources": [
+      {
+       "id": "needham-1971",
+       "where": "page 622"
+      }
+     ],
+     "checked": "2026-12-18",
+     "to_check": "The page does not name the scroll. Check his figure references (figures 826, 976 and 1034) against the printed book. Read from a machine-read scan of the book. Check the wording against the printed pages."
     }
    ],
    "parts": []

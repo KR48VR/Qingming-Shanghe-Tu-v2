@@ -89,5 +89,18 @@
    "en": "Holtzman 2010",
    "zh": "霍尔茨曼 2010"
   }
+ },
+ {
+  "id": "needham-1971",
+  "cite": {
+   "en": "Joseph Needham, with Wang Ling and Lu Gwei-Djen, Science and Civilisation in China, volume 4, part 3: Civil Engineering and Nautics. Cambridge University Press, 1971. Pages 621 to 625, “Sculling and the self-feathering ‘propeller’”. Read in a machine-read scan, not in the printed book.",
+   "zh": "李约瑟（Joseph Needham）著，王铃、鲁桂珍协助，《中国科学技术史》第四卷第三分册《土木工程与航海技术》（英文），剑桥大学出版社，1971年。第621至625页，“摇橹与自动转叶的‘推进器’”一节。所据为机器识别的扫描本，并非纸本原书。小节名为 Claude 所译。"
+  },
+  "link": "https://www.cambridge.org/9780521070607",
+  "checked": "2026-12-18",
+  "short": {
+   "en": "Needham 1971",
+   "zh": "李约瑟 1971"
+  }
  }
 ]

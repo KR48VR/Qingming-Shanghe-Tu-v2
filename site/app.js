@@ -220,7 +220,7 @@
   function where(s) {
     if (!s.where) return '';
     if (lang === 'en') return ', ' + s.where;
-    return '，' + s.where.replace(/,? and /g, '、').replace(/sections? (\d+) to (\d+)/g, '第$1至$2段').replace(/sections (\d+)、(\d+)/g, '第$1、$2段').replace(/section (\d+)/g, '第$1段').replace(/page (\d+)/g, '第$1页');
+    return '，' + s.where.replace(/,? and /g, '、').replace(/sections? (\d+) to (\d+)/g, '第$1至$2段').replace(/sections (\d+)、(\d+)/g, '第$1、$2段').replace(/section (\d+)/g, '第$1段').replace(/pages (\d+) to (\d+)/g, '第$1至$2页').replace(/page (\d+)/g, '第$1页');
   }
   function notesHTML(list, clash, whole, kinds) {
     var h = '<div class="notes">';

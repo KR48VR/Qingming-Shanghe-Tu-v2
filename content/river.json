@@ -661,6 +661,20 @@
       }
      ],
      "checked": "2026-12-17"
+    },
+    {
+     "kind": "time",
+     "mark": "documented",
+     "en": "How old this kind of oar is cannot be said for certain. Needham thinks it goes back to the Han dynasty, a thousand years before the painter. A word-book of about the year 100 explains its name by the strength of men’s backs: when that strength is used, the boat moves. In the Song, Yuan and Ming, he writes, quite large ships were often classed by the number of oars they carried.",
+     "zh": "这种桨究竟有多古老，无法确定。李约瑟认为可以上溯到汉代，比画家早一千年。公元100年前后的一部解释词义的书说，它的名字来自人的脊背之力：用上这股力，船才前行。他还写道，宋、元、明时期，相当大的船常常按所载桨橹的数目来分类。",
+     "sources": [
+      {
+       "id": "needham-1971",
+       "where": "pages 621 to 623"
+      }
+     ],
+     "checked": "2026-12-18",
+     "to_check": "The word-book is the Shiming (释名) of Liu Xi. Find its own words and quote them in Chinese. Read from a machine-read scan of the book. Check the wording against the printed pages."
     }
    ],
    "parts": [],
@@ -957,18 +971,40 @@
      {
       "kind": "moves",
       "mark": "documented",
-      "en": "On Yangtze river boats of the last century, an oar of this kind, the 橹 (lǔ, in English often “yuloh”), was pushed and pulled from side to side, and its blade followed the same path through the water as a sculling oar. A rope from its handle to the deck took the thrust and kept the blade from diving too deep. With as many as eight men on a big one, at least two worked the rope. Many boats carried one at the bow as well as the stern.",
-      "zh": "在上个世纪的长江船上，这种桨叫“橹”，是左右来回推拉的，橹叶在水中划过的路线，与在船尾用单桨左右摇动（英文叫 sculling）时的桨一样。橹柄上有一根绳子连到船板，承受推力，也防止橹叶扎得太深。一支大橹上若有八个人，至少有两人专管这根绳子。许多船在船头和船尾各有一支。",
+      "en": "Joseph Needham describes how this oar, the 橹 (lǔ, in English often “yuloh”), is worked. It rests on a pin on the boat, which fits a hole in a block on the oar. Its handle is tied to the deck by a short rope. The men push and pull the handle to and fro, and at the turn of each stroke a jerk on the rope twists the blade. He likens its action to a ship’s screw that can be run either way. A later account of Yangtze boats adds that the rope takes the thrust and keeps the blade from diving too deep.",
+      "zh": "李约瑟讲过这种桨——橹——是怎样使用的。它架在船上的一根橹桩上，橹桩嵌进橹身一块木头的孔里；橹柄用一段短绳系在船板上。人把橹柄来回推拉，每一下到头时一拽绳子，橹叶就翻转过来。他把它的作用比作一个可以正转也可以反转的螺旋桨。后来一份关于长江船只的记述补充说，这根绳子承受推力，也防止橹叶扎得太深。",
       "sources": [
        {
-        "id": "taylor-mariners"
+        "id": "needham-1971",
+        "where": "pages 622 to 623"
        },
        {
-        "id": "holtzman-2010"
+        "id": "taylor-mariners"
        }
       ],
-      "checked": "2026-12-17",
-      "to_check": "Both pages quote G. R. G. Worcester, The Junks and Sampans of the Yangtze (1947), second-hand. Read the book itself. Find a source for boats of the Song period, such as Needham, Science and Civilisation in China, volume 4, part 3."
+      "checked": "2026-12-18",
+      "to_check": "Read from a machine-read scan of the book. Check the wording against the printed pages."
+     },
+     {
+      "kind": "moves",
+      "mark": "documented",
+      "en": "Needham writes of such an oar worked by a team of eight, two of them giving the jerk on the rope. Eight is also the number Hansen counts in this painting. An account of Yangtze boats in the last century says the same of a big one: with eight men, at least two work the rope.",
+      "zh": "李约瑟提到，这样一支橹由八个人合摇，其中两人专管拽绳。韩森在这幅画里数出的，也正是八个人。上个世纪一份关于长江船只的记述说法相同：大橹若有八人，至少两人管绳。",
+      "sources": [
+       {
+        "id": "needham-1971",
+        "where": "page 624"
+       },
+       {
+        "id": "hansen-1996",
+        "where": "section 12"
+       },
+       {
+        "id": "taylor-mariners"
+       }
+      ],
+      "checked": "2026-12-18",
+      "to_check": "Read from a machine-read scan of the book. Check the wording against the printed pages."
      },
      {
       "kind": "moves",
