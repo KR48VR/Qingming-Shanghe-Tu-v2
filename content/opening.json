@@ -343,6 +343,118 @@
    "disagree": {
     "en": "The two accounts read the bystanders differently: calm in one, alarmed in the other.",
     "zh": "两种说法对旁观者的解读不同：一说平静，一说惊慌。"
+   },
+   "moving": {
+    "what": "The arm stretched toward the child sways a little from the shoulder and comes back to rest exactly as painted. Nothing else here moves.",
+    "box_dots": {
+     "left": 28920,
+     "right": 29080,
+     "top": 920,
+     "bottom": 1060,
+     "of": "the painted silk, from its left-hand end and its top"
+    },
+    "pieces": [
+     {
+      "name": "the arm stretched toward the child",
+      "outline_dots": [
+       [
+        28971,
+        998
+       ],
+       [
+        28984,
+        989
+       ],
+       [
+        28996,
+        980
+       ],
+       [
+        29005,
+        969
+       ],
+       [
+        29015,
+        973
+       ],
+       [
+        29014,
+        986
+       ],
+       [
+        29006,
+        996
+       ],
+       [
+        29004,
+        1010
+       ],
+       [
+        28997,
+        1021
+       ],
+       [
+        28984,
+        1023
+       ],
+       [
+        28973,
+        1016
+       ]
+      ],
+      "outline_from": "placed by hand, rough",
+      "turns_about_dots": [
+       29011,
+       976
+      ],
+      "swing_degrees": 5,
+      "stroke": "sway"
+     }
+    ],
+    "sweeps": 3,
+    "seconds_each": 2,
+    "notes": [
+     {
+      "kind": "moves",
+      "mark": "seen",
+      "en": "A figure leans forward with one long arm stretched down toward a small child, the hand open and the fingers spread. The child stands a little way off, alone.",
+      "zh": "一个人向前探着身子，一只长长的手臂朝一个小孩伸下去，手掌张开，五指分开。小孩独自站在不远处。",
+      "sources": [],
+      "checked": "2026-12-18"
+     },
+     {
+      "kind": "moves",
+      "mark": "disagree",
+      "en": "Who this is, the two writers read differently. Valerie Hansen: “a woman plays with a small child.” Yu Hui: an old man calling his grandson to hurry home, as a startled horse is about to charge into the market. In both readings the arm is in the middle of a movement. Neither says how it moved.",
+      "zh": "这个人是谁，两位学者读法不同。韩森认为，这是一位妇人在逗一个小孩玩。余辉认为，这是一位老人在招呼孙子赶紧回家，因为一匹惊马就要闯进集市。两种读法里，这只手臂都正在动作当中。两位都没有说它是怎样动的。",
+      "sources": [
+       {
+        "id": "hansen-1996",
+        "where": "section 6"
+       },
+       {
+        "id": "yuhui-2012"
+       }
+      ],
+      "checked": "2026-12-18"
+     },
+     {
+      "kind": "moves",
+      "mark": "reading",
+      "en": "How the arm moves here is River Atlas’s own reading. Whether it beckons or plays, an arm held out to a child moves, so it sways a little from the shoulder and comes back to the painted pose. How far and how fast is a guess, and it is kept small. The running men and the bolting animal are left still: their legs would have to be drawn afresh. The picture is worn and faint here, so the arm’s outline is rougher than elsewhere.",
+      "zh": "这里手臂怎样动，是 River Atlas 自己的推想。不管是招呼还是逗弄，朝小孩伸出的手臂总是在动的，所以它从肩部轻轻摆动，再回到画中的姿态。摆多大、多快，只是猜测，有意放得很小。奔跑的人和受惊的牲口没有动：要动就得把腿重新画过。这一处画面磨损、模糊，所以手臂的轮廓比别处粗略。",
+      "sources": [],
+      "checked": "2026-12-18"
+     },
+     {
+      "kind": "moves",
+      "mark": "reading",
+      "en": "Where the arm moves aside, what shows is not painting. It is only the tone of the bare silk, estimated from the bare places near by.",
+      "zh": "手臂移开的地方，露出来的不是画。那只是绢的底色，是根据附近空白处估算出来的。",
+      "sources": [],
+      "checked": "2026-12-18"
+     }
+    ]
    }
   },
   {

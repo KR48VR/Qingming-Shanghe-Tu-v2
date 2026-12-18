@@ -82,7 +82,132 @@
      "checked": "2026-12-17"
     }
    ],
-   "parts": []
+   "parts": [],
+   "moving": {
+    "what": "The seated man’s pointing arm sways a little from the shoulder and comes back to rest exactly as painted. Nothing else here moves.",
+    "box_dots": {
+     "left": 27180,
+     "right": 27380,
+     "top": 740,
+     "bottom": 880,
+     "of": "the painted silk, from its left-hand end and its top"
+    },
+    "pieces": [
+     {
+      "name": "the seated man’s pointing arm, in its wide sleeve",
+      "outline_dots": [
+       [
+        27270,
+        790
+       ],
+       [
+        27282,
+        790
+       ],
+       [
+        27300,
+        796
+       ],
+       [
+        27312,
+        800
+       ],
+       [
+        27327,
+        791
+       ],
+       [
+        27334,
+        793
+       ],
+       [
+        27334,
+        799
+       ],
+       [
+        27319,
+        808
+       ],
+       [
+        27313,
+        819
+       ],
+       [
+        27295,
+        821
+       ],
+       [
+        27276,
+        819
+       ],
+       [
+        27270,
+        815
+       ]
+      ],
+      "outline_from": "placed by hand, rough",
+      "turns_about_dots": [
+       27271,
+       804
+      ],
+      "swing_degrees": 5,
+      "stroke": "sway"
+     }
+    ],
+    "sweeps": 3,
+    "seconds_each": 2,
+    "notes": [
+     {
+      "kind": "moves",
+      "mark": "seen",
+      "en": "A bearded man sits on a heap of sacks. One arm is stretched straight out in a wide sleeve, and a finger points. In front of him men bend to lift sacks.",
+      "zh": "一个留胡子的人坐在一堆麻袋上，一只手臂裹在宽袖里平平伸出，一根手指指着前方。他面前的人正弯腰扛起麻袋。",
+      "sources": [],
+      "checked": "2026-12-18"
+     },
+     {
+      "kind": "moves",
+      "mark": "reading",
+      "en": "Valerie Hansen: “On shore, a seated merchant orders laborers to unload grain from the boat.”",
+      "zh": "韩森认为，这是一位坐着的商人，在岸上指挥工人从船上卸粮。",
+      "sources": [
+       {
+        "id": "hansen-1996",
+        "where": "section 7"
+       }
+      ],
+      "checked": "2026-12-18"
+     },
+     {
+      "kind": "moves",
+      "mark": "reading",
+      "en": "Yu Hui writes of an overseer handing tally sticks to the men who carry sacks, each of whom holds one. He does not say at which landing. Neither writer says how the arm moved.",
+      "zh": "余辉写到，背米工每人手里拿着一根长签，一个监工在发签条。他没有说明指的是哪一处码头。两位都没有说手臂是怎样动的。",
+      "sources": [
+       {
+        "id": "yuhui-2012"
+       }
+      ],
+      "checked": "2026-12-18"
+     },
+     {
+      "kind": "moves",
+      "mark": "reading",
+      "en": "How the arm moves here is River Atlas’s own reading. A man who gives orders with an arm held out moves it, so the arm sways a little from the shoulder and comes back to the painted pose. How far and how fast is a guess, and it is kept small. The men lifting and carrying sacks are left still: they walk, and their legs would have to be drawn afresh.",
+      "zh": "这里手臂怎样动，是 River Atlas 自己的推想。一个人伸着手臂发号施令，手臂总是在动的，所以它从肩部轻轻摆动，再回到画中的姿态。摆多大、多快，只是猜测，有意放得很小。扛麻袋、背麻袋的人没有动：他们在走，要动就得把腿重新画过。",
+      "sources": [],
+      "checked": "2026-12-18"
+     },
+     {
+      "kind": "moves",
+      "mark": "reading",
+      "en": "Where the arm moves aside, what shows is not painting. It is only the tone of the bare silk, estimated from the bare places near by.",
+      "zh": "手臂移开的地方，露出来的不是画。那只是绢的底色，是根据附近空白处估算出来的。",
+      "sources": [],
+      "checked": "2026-12-18"
+     }
+    ]
+   }
   },
   {
    "tag": "eating-houses-at-the-landing",
