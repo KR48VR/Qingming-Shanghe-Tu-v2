@@ -541,7 +541,7 @@
     }
    ],
    "moving": {
-    "what": "Two arms sway a little, each from its shoulder: the raised arm of the man on the boat’s roof below the bridge, and the outflung arm of the front boatman at the end of the boat in trouble. Each comes back to rest exactly as painted. Nothing else here moves.",
+    "what": "Three arms sway a little, each from its shoulder: the raised arm of the man on the boat’s roof below the bridge, and the outflung arms of two boatmen at the end of the boat in trouble, the front man and the man just behind him. Each comes back to rest exactly as painted. Nothing else here moves.",
     "box_dots": {
      "left": 18640,
      "right": 19200,
@@ -662,6 +662,83 @@
       "swing_degrees": 4,
       "stroke": "sway",
       "starts_late": 0.35
+     },
+     {
+      "name": "the outflung arm of the boatman just behind him",
+      "outline_dots": [
+       [
+        18694,
+        598
+       ],
+       [
+        18702,
+        596
+       ],
+       [
+        18712,
+        596
+       ],
+       [
+        18722,
+        590
+       ],
+       [
+        18735,
+        587
+       ],
+       [
+        18746,
+        586
+       ],
+       [
+        18751,
+        590
+       ],
+       [
+        18752,
+        600
+       ],
+       [
+        18750,
+        608
+       ],
+       [
+        18742,
+        610
+       ],
+       [
+        18730,
+        609
+       ],
+       [
+        18720,
+        606
+       ],
+       [
+        18710,
+        608
+       ],
+       [
+        18708,
+        613
+       ],
+       [
+        18698,
+        613
+       ],
+       [
+        18694,
+        608
+       ]
+      ],
+      "outline_from": "placed by hand, rough",
+      "turns_about_dots": [
+       18750,
+       598
+      ],
+      "swing_degrees": 4,
+      "stroke": "sway",
+      "starts_late": 0.35
      }
     ],
     "sweeps": 3,
@@ -707,8 +784,8 @@
      {
       "kind": "moves",
       "mark": "reading",
-      "en": "How the arms move here is River Atlas’s own reading. A man who signals or urges with an arm held out moves it, so each arm sways a little from the shoulder and comes back to the painted pose. How far and how fast is a guess, and it is kept small. Only two arms move. The other arm of the man on the roof is left still. Two more boatmen’s arms rest on painted wood, and moving them would mean drawing the wood behind them afresh, so they are left still. The mast is left still too: it moves one way only, so to end as painted it would have to go back up.",
-      "zh": "这里手臂怎样动，是 River Atlas 自己的推想。一个人伸着手臂打信号或鼓劲，手臂总是在动的，所以每只手臂从肩部轻轻摆动，再回到画中的姿态。摆多大、多快，只是猜测，有意放得很小。这里只有两只手臂在动。船篷上那个人的另一只手臂没有动。另外两个船工的手臂压在画出来的木头上，要动就得把后面的木头重新画过，所以没有动。桅杆也没有动：它只朝一个方向放倒，要回到画中的样子就得再竖起来。",
+      "en": "How the arms move here is River Atlas’s own reading. A man who signals or urges with an arm held out moves it, so each arm sways a little from the shoulder and comes back to the painted pose. How far and how fast is a guess, and it is kept small. Only three arms move: the raised arm of the man on the boat’s roof, and the arms of the front boatman and the man just behind him. The other arm of the man on the roof is left still. Two more boatmen’s arms rest on painted wood, and moving them would mean drawing the wood behind them afresh, so they are left still. The mast is left still too: it moves one way only, so to end as painted it would have to go back up.",
+      "zh": "这里手臂怎样动，是 River Atlas 自己的推想。一个人伸着手臂打信号或鼓劲，手臂总是在动的，所以每只手臂从肩部轻轻摆动，再回到画中的姿态。摆多大、多快，只是猜测，有意放得很小。这里只有三只手臂在动：船篷上那个人举起的那只，以及最前面那个船工和紧挨在他身后那个船工的手臂。船篷上那个人的另一只手臂没有动。另外两个船工的手臂压在画出来的木头上，要动就得把后面的木头重新画过，所以没有动。桅杆也没有动：它只朝一个方向放倒，要回到画中的样子就得再竖起来。",
       "sources": [],
       "checked": "2026-12-18"
      },

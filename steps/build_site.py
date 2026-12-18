@@ -109,11 +109,14 @@ def near_silk(P, m):
     assert done[np.asarray(m) > 0].all(), 'a spot inside the outline found no bare silk near enough'
     return Image.fromarray(np.clip(est, 0, 255).astype('uint8')).filter(ImageFilter.GaussianBlur(2))
 SIZES = 4                                            # the moving pieces are cut at the painting's four largest sizes
+def far(pc):                                         # how far the point of a piece farthest from where it turns travels, each way, in dots
+    px, py = pc['turns_about_dots']; return 2 * max(math.hypot(x - px, y - py) for x, y in pc['outline_dots']) * math.sin(math.radians(pc['swing_degrees']) / 2)
 for st in stretches.values():
     for act in st['activities']:
         mv = act.get('moving')
         if not mv: continue
         b = mv['box_dots']; mbox = (b['left'], b['top'], b['right'], b['bottom']); P = whole.crop(mbox); masks = []
+        swept = []                                   # every outline, as painted and swung to the ends of its movement
         for pc in mv['pieces']:                      # a place may hold more than one moving piece, each turning about its own point
             px, py = pc['turns_about_dots']; reach = max(math.hypot(x - px, y - py) for x, y in pc['outline_dots'])
             most = 15 if pc.get('stroke') == 'tap' else 10 if reach <= 40 else 5      # a small thing, such as an arm, may turn further than a long one: its far end still travels only a few dots
@@ -121,7 +124,7 @@ for st in stretches.values():
             for sign in ((-1, 1) if pc['stroke'] == 'sway' else (1,)):      # swung to the end of its movement, it must stay inside its place
                 t = math.radians(sign * pc['swing_degrees'])
                 for x, y in pc['outline_dots']:
-                    X = px + (x - px) * math.cos(t) - (y - py) * math.sin(t); Y = py + (x - px) * math.sin(t) + (y - py) * math.cos(t)
+                    X = px + (x - px) * math.cos(t) - (y - py) * math.sin(t); Y = py + (x - px) * math.sin(t) + (y - py) * math.cos(t); swept += [(X, Y), (x, y)]
                     assert mbox[0] + 4 < X < mbox[2] - 4 and mbox[1] + 4 < Y < mbox[3] - 4, f'{act["tag"]}: a moving piece swings out of its place'
             m = Image.new('L', P.size, 0); ImageDraw.Draw(m).polygon([(x - mbox[0], y - mbox[1]) for x, y in pc['outline_dots']], fill=255); masks.append(m)
         union = masks[0]
@@ -159,9 +162,10 @@ for st in stretches.values():
                         A3 = al[..., None]; C = np.clip(np.where(A3 > 0.02, Tl * (2 - A3) - Fl * (1 - A3), Tl), 0, 255)       # where the outline's edge is soft, the piece's colour is set so that piece over patch over painting is the painting again
                         again = again * (1 - A3) + C * A3; weight += save(f'piece{k}', C, al, lv, col, rowno); piece_tiles[k][lv].append([col, rowno])
                     assert np.abs(again - Tl).max() < (1.5 if lv == 0 else 40) and np.abs(again - Tl).mean() < 0.05, 'pieces over patch over painting must give the painting again'
-        act['moving'] = {'box': [mbox[0] / L, mbox[1] / H, mbox[2] / L, mbox[3] / H], 'patch': patch_tiles, 'sweeps': mv['sweeps'], 'seconds': mv['seconds_each'], 'notes': mv['notes'],
-                         'pieces': [{'pivot': [pc['turns_about_dots'][0] / L, pc['turns_about_dots'][1] / H], 'swing': pc['swing_degrees'], 'stroke': pc['stroke'], 'late': pc.get('starts_late', 0), 'tiles': piece_tiles[k]} for k, pc in enumerate(mv['pieces'])]}    # what the page needs, in shares of the scroll
-        print('moving:', act['tag'], len(masks), 'piece(s);', {lv: len(v) for lv, v in patch_tiles.items()}, 'tiles at each size,', weight // 1024, 'KB in all')
+        span = [min(x for x, _ in swept) - 12, min(y for _, y in swept) - 12, max(x for x, _ in swept) + 12, max(y for _, y in swept) + 12]      # all that moves, with a little room: what must stay in view if the painting is brought closer
+        act['moving'] = {'box': [mbox[0] / L, mbox[1] / H, mbox[2] / L, mbox[3] / H], 'span': [round(span[0] / L, 6), round(span[1] / H, 6), round(span[2] / L, 6), round(span[3] / H, 6)], 'patch': patch_tiles, 'sweeps': mv['sweeps'], 'seconds': mv['seconds_each'], 'notes': mv['notes'],
+                         'pieces': [{'pivot': [pc['turns_about_dots'][0] / L, pc['turns_about_dots'][1] / H], 'swing': pc['swing_degrees'], 'stroke': pc['stroke'], 'late': pc.get('starts_late', 0), 'travel': round(far(pc), 2), 'tiles': piece_tiles[k]} for k, pc in enumerate(mv['pieces'])]}    # what the page needs, in shares of the scroll; `travel` is how far the piece's far end goes each way, in dots of the painting
+        print('moving:', act['tag'], len(masks), 'piece(s);', {lv: len(v) for lv, v in patch_tiles.items()}, 'tiles at each size,', weight // 1024, 'KB in all; far ends travel', [round(far(pc), 1) for pc in mv['pieces']], 'dots')
 data = {'painting': about,
         'sources': sources,
         'scene': scene,                                 # the bridge: the one stretch that can be pulled apart so far

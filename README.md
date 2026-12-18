@@ -6,7 +6,7 @@ Northern Song dynasty, kept at the Palace Museum, Beijing.
 Work in progress. The whole scroll can be travelled, from its right-hand end to its left, and 59 places
 along it are written about so far, in six stretches. One stretch, the bridge, is worked out further: its
 activities open into their people and objects, and it can be pulled apart. Four places can be set moving for a few
-seconds: the long oar before the bridge, two arms at the boat in trouble under the bridge, the boat with an oar
+seconds: the long oar before the bridge, three arms at the boat in trouble under the bridge, the boat with an oar
 at each end, and the wheel-maker's mallet.
 
 It is published at https://kr48vr.github.io/Qingming-Shanghe-Tu-v2/
@@ -69,6 +69,12 @@ source, and where in the source. `to_check` holds what is still to be confirmed.
 
 The unrolling keeps the same rules. Nothing is laid on the painting while it travels but the parts that move.
 
+Where a moving piece would travel less than about two dots of the screen (1.8), "Set it moving" first brings the
+painting closer by itself: a glide of under a second, by the same steps as the Closer button, until the movement
+can be seen with every moving part still in view. When the movement is over the painting glides back to the size
+and the place it had. A visitor who moves or sizes the painting meanwhile is left where they are. The unrolling
+does not come closer: at the bridge it rests while arms move that can hardly be seen at that size.
+
 In the lists, a place that can move has a `moving` entry: one or more pieces, each with its outline and the
 point it turns about, in dots of the painted silk; how far each turns; whether it sways from side to side or
 taps (draws back one way and strikes home); and its notes. Only things that swing or tap in place can move
@@ -91,7 +97,10 @@ are kept in `picture/`, with what is known of where they came from.
 - At the very left edge the colour sheet reads a strip of bare silk as pale paint.
 - The Chinese text has not yet been checked by a Chinese reader.
 - Pulling apart, and looking closer at the people and objects, work only at the bridge; the page says so.
-- The three movements are first trials. Their outlines were placed by hand. Each swing is kept small, so that
+- At the bridge three arms move and two more boatmen's arms do not: those rest on painted wood, and moving
+  them would mean drawing the wood behind them afresh. How far and how fast an arm sways is a guess.
+- The coming closer has been tried in a test browser only (Chromium), not yet by a person on a phone.
+- The first three movements are first trials. Their outlines were placed by hand. Each swing is kept small, so that
   the men need not be drawn stepping; the real sweep of an oar was very likely wider. The wheel-maker's hands
   and arms stay still while his mallet swings. What is known of how such an oar was
   worked comes from Needham (1971), read in a machine-read scan and not yet checked against the printed pages,
