@@ -6,8 +6,8 @@ const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
   const b = await chromium.launch(); const report = [];
   for (const [name, vp, touch] of [['phone', { width: 390, height: 844 }, true], ['computer', { width: 1280, height: 800 }, false]]) {
     const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: touch ? 3 : 1, hasTouch: touch, isMobile: touch });
-    const p = await ctx.newPage(); const errs = [];
-    p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); }); p.on('pageerror', e => errs.push(String(e)));
+    const p = await ctx.newPage(); const errs = [], refused = [];
+    p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); }); p.on('pageerror', e => errs.push(String(e))); p.on('response', r => { if (r.status() >= 400) refused.push(r.status() + ' ' + r.url().replace(/^https?:\/\/[^/]+/, '')); });      // which file the server refused, if any: a refusal otherwise shows only as a bare error
     await p.goto(url, { waitUntil: 'networkidle' });
     const first = await p.evaluate(() => { const s = document.getElementById('stage'); return {
       veil: document.getElementById('veil').classList.contains('on'), words: document.getElementById('panel').innerText.trim().split('\n'),
@@ -71,7 +71,7 @@ const axe = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
       const r = await p.evaluate(async () => { const res = await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] }); return res.violations.map(v => v.impact + ': ' + v.id + ' (' + v.nodes.length + ') ' + v.nodes.slice(0, 2).map(n => n.target.join(' ')).join(' | ')); });
       problems[state] = r;
     }
-    report.push({ name, first, weightKB: Math.round(weight / 1024), tapped: right + ' of ' + acts.length, wrong, notes, parts, part, zh, ink, zoom: [z0, z1], keyboard: { reached, k1, k2, k3 }, problems, errs });
+    report.push({ name, first, weightKB: Math.round(weight / 1024), tapped: right + ' of ' + acts.length, wrong, notes, parts, part, zh, ink, zoom: [z0, z1], keyboard: { reached, k1, k2, k3 }, problems, errs , refused });
     await ctx.close();
   }
   await b.close(); console.log(JSON.stringify(report, null, 1));
