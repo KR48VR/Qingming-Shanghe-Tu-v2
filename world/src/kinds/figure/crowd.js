@@ -116,7 +116,7 @@ export class Crowd {
       const b = f.r.on && /^(boat|roof):/.test(f.r.on) && this.world.moving?.bodies.get(f.r.on.split(':')[1]), away = b && (b.pose.x || b.pose.z || b.pose.up || b.pose.yaw); if (!f.changed && !away && !f.away) return; f.changed = false; f.away = !!away;
       if (!away) { this.batch.pose(i, f.now, f.f.rest, f, f.size); return; }
       /* the boat has moved: whoever is aboard goes with it, and keeps their own place on it */
-      const [X, Y, Z] = this.world.moving.carry(b, [f.X, f.Y, f.Z]), t = qYaw(b.pose.yaw * RAD); this.batch.pose(i, { P: f.now.P.map(p => qRot(t, p)), Q: f.now.Q.map(q => qMul(t, q)) }, f.f.rest, { X, Y, Z }, f.size);
+      const [X, Y, Z] = this.world.moving.carry(b.id, [f.X, f.Y, f.Z]), t = qYaw(b.pose.yaw * RAD); this.batch.pose(i, { P: f.now.P.map(p => qRot(t, p)), Q: f.now.Q.map(q => qMul(t, q)) }, f.f.rest, { X, Y, Z }, f.size);
     });
   }
 
