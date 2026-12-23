@@ -4,7 +4,7 @@
 import fs from 'node:fs'; import path from 'node:path';
 import { fitOne, fitBeast, carried, startView, readJson, ROOT, toRecord } from './fit_figures.mjs';
 import { person as F, beast as FB, qTurn } from '../src/kinds/figure/bones.js';
-import { WORDS } from '../src/kinds/figure/body.js'; import { THINGS } from '../src/kinds/figure/things.js'; import { BEASTS, GEAR } from '../src/kinds/figure/beast.js';
+import { WORDS } from '../src/kinds/figure/body.js'; import { THINGS, VEHICLES } from '../src/kinds/figure/things.js'; import { BEASTS, GEAR } from '../src/kinds/figure/beast.js';
 startView();
 const DIR = 'world/data/sections/bridge/', census = readJson(DIR + 'census.json'), marks = readJson(DIR + 'figure-marks.json').marks, sources = new Set(readJson('content/sources.json').map(s => s.id));
 const rules = Object.fromEntries(['dress', 'street', 'carts-and-animals', 'boats'].flatMap(b => readJson(`world/data/rules/${b}.json`).rules.map(r => [r.id, { book: b, ids: [...new Set(r.sources.map(s => s.id))].filter(i => sources.has(i)) }])));
@@ -47,6 +47,10 @@ for (const e of census.entries) {
   }
 }
 if (only.length) { console.log(JSON.stringify(figures, null, 1)); process.exit(); }
-const out = { about: 'Every person and animal of the bridge stretch at the painted moment. foot: the painting dot of the ground under the figure (a rider: the seat). dots: how many painting dots one body length covers there. facing: degrees, 0 toward the painter, 90 to the right of the picture, -90 left, 180 away. pose: joint angles, see world/src/kinds/figure/bones.js. parts: what is worn and carried; `seen` parts are marked seen where they face the painter inside the box of the count, and everything else of them carries `rest`.', seen: SEEN, made_by: 'world/checks/make_figures.mjs from figure-marks.json', left_out: left, figures };
+/* the chair and the barrows, which their people hold; size from those people */
+const size = ids => figures.filter(f => ids.includes(f.id)).reduce((s, f, _, a) => s + f.dots / a.length, 0), things = [['bridge-v-02', 'chair', 152, ['bridge-p-118', 'bridge-p-138']], ['bridge-v-01', 'barrow', -86, ['bridge-p-027']], ['bridge-v-03', 'barrow', -48, ['bridge-p-165']]].map(([id, type, facing, by]) => {
+  const e = census.entries.find(c => c.id === id), w = VEHICLES[type]; return { id, kind: 'thing', type, on: type === 'chair' ? 'bridge' : 'ground', foot: e.foot, dots: round(size(by)), facing, by, name: w, parts: [{ part: 'body', seen: true, en: w[0], zh: w[1], rest: rest(w[2]) }, ...(type === 'barrow' ? [{ part: 'wheel', seen: true, en: 'One big spoked wheel', zh: '一只大辐轮', rest: rest(w[2]) }, { part: 'load', seen: true, en: 'Load on both sides of the wheel', zh: '轮两侧的货物', rest: rest(w[2]) }] : [])] };
+});
+const out = { about: 'Every person and animal of the bridge stretch at the painted moment. foot: the painting dot of the ground under the figure (a rider: the seat). dots: how many painting dots one body length covers there. facing: degrees, 0 toward the painter, 90 to the right of the picture, -90 left, 180 away. pose: joint angles, see world/src/kinds/figure/bones.js. parts: what is worn and carried; `seen` parts are marked seen where they face the painter inside the box of the count, and everything else of them carries `rest`.', seen: SEEN, made_by: 'world/checks/make_figures.mjs from figure-marks.json', left_out: left, figures, things };
 fs.writeFileSync(path.join(ROOT, DIR, 'figures.json'), JSON.stringify(out).replace(/\{"id"/g, '\n{"id"') + '\n');
 const r = figures.filter(f => f.kind === 'person').map(f => f.fit.head_off).sort((a, b) => a - b); console.log(`${figures.length} figures, ${left.length} left out; head off by ${r[r.length >> 1]} dots in the middle, ${r.at(-1)} at worst`); void qTurn;
