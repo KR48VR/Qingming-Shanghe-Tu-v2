@@ -451,6 +451,11 @@
     "outside": 0.08
    },
    "notes": "Built at true size on world/data/sections/bridge/bridge-frame.json. It no longer lies on its painted places; each face keeps the place where the painter saw it.",
+   "true_size": {
+    "moved_m": 2.267,
+    "higher_by_m": 0.159,
+    "why": "one true size on bridge-frame.json; middle of the whole thing"
+   },
    "parts": [
     {
      "id": "outer-logs",
@@ -835,6 +840,11 @@
     "outside": 0.203
    },
    "notes": "Runs square to the bridge along its far foot. The painter lays it level along the scroll.",
+   "true_size": {
+    "moved_m": 3.704,
+    "higher_by_m": -0.277,
+    "why": "one true size on bridge-frame.json; middle of the whole thing"
+   },
    "parts": [
     {
      "id": "stone-face",
@@ -5347,6 +5357,11 @@
     "cover": 1,
     "outside": 0
    },
+   "true_size": {
+    "moved_m": 0.611,
+    "higher_by_m": -1,
+    "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
+   },
    "parts": [
     {
      "id": "cover",
@@ -5909,6 +5924,11 @@
     "cover": 0.967,
     "outside": 0.081
    },
+   "true_size": {
+    "moved_m": 1.589,
+    "higher_by_m": -0.262,
+    "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
+   },
    "parts": [
     {
      "id": "mat",
@@ -5962,6 +5982,11 @@
    "fit": {
     "cover": 0.976,
     "outside": 0.1
+   },
+   "true_size": {
+    "moved_m": 0.241,
+    "higher_by_m": -0.225,
+    "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
    },
    "parts": [
     {
@@ -9661,6 +9686,11 @@
     "cover": 0.867,
     "outside": 0
    },
+   "true_size": {
+    "moved_m": 1.987,
+    "higher_by_m": 1.065,
+    "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
+   },
    "parts": [
     {
      "id": "it",
@@ -9736,6 +9766,11 @@
     "cover": 0.774,
     "outside": 0
    },
+   "true_size": {
+    "moved_m": 3.116,
+    "higher_by_m": -0.064,
+    "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
+   },
    "parts": [
     {
      "id": "it",
@@ -9772,6 +9807,11 @@
    "fit": {
     "cover": 1,
     "outside": 0.026
+   },
+   "true_size": {
+    "moved_m": 2.103,
+    "higher_by_m": -0.427,
+    "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
    },
    "parts": [
     {
@@ -9811,6 +9851,11 @@
     "cover": 1,
     "outside": 0.004
    },
+   "true_size": {
+    "moved_m": 2.013,
+    "higher_by_m": -0.421,
+    "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
+   },
    "parts": [
     {
      "id": "it",
@@ -9848,6 +9893,11 @@
    "fit": {
     "cover": 1,
     "outside": 0
+   },
+   "true_size": {
+    "moved_m": 2.309,
+    "higher_by_m": -1.262,
+    "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
    },
    "parts": [
     {
@@ -9960,6 +10010,11 @@
     "cover": 1,
     "outside": 0
    },
+   "true_size": {
+    "moved_m": 1.114,
+    "higher_by_m": -1.234,
+    "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
+   },
    "parts": [
     {
      "id": "it",
@@ -9996,6 +10051,11 @@
    "fit": {
     "cover": 1,
     "outside": 0
+   },
+   "true_size": {
+    "moved_m": 0.415,
+    "higher_by_m": 0.94,
+    "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
    },
    "parts": [
     {
@@ -10034,6 +10094,11 @@
    "fit": {
     "cover": 1,
     "outside": 0.012
+   },
+   "true_size": {
+    "moved_m": 0.957,
+    "higher_by_m": -1.087,
+    "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
    },
    "parts": [
     {
@@ -10126,6 +10191,11 @@
     "cover": 0.983,
     "outside": 0
    },
+   "true_size": {
+    "moved_m": 0.554,
+    "higher_by_m": -0.418,
+    "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
+   },
    "parts": [
     {
      "id": "it",
@@ -10164,6 +10234,11 @@
     "cover": 1,
     "outside": 0
    },
+   "true_size": {
+    "moved_m": 0.303,
+    "higher_by_m": 0.045,
+    "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
+   },
    "parts": [
     {
      "id": "it",
@@ -10201,6 +10276,11 @@
     "cover": 0.933,
     "outside": 0
    },
+   "true_size": {
+    "moved_m": 0.034,
+    "higher_by_m": 0.537,
+    "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
+   },
    "parts": [
     {
      "id": "it",
@@ -10237,6 +10317,11 @@
    "fit": {
     "cover": 0.9,
     "outside": 0
+   },
+   "true_size": {
+    "moved_m": 0.279,
+    "higher_by_m": 0.347,
+    "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
    },
    "parts": [
     {
@@ -10313,6 +10398,11 @@
     "cover": 0.92,
     "outside": 0
    },
+   "true_size": {
+    "moved_m": 0.378,
+    "higher_by_m": 0.855,
+    "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
+   },
    "parts": [
     {
      "id": "it",
@@ -10350,6 +10440,11 @@
    "fit": {
     "cover": 0.9,
     "outside": 0
+   },
+   "true_size": {
+    "moved_m": 0.588,
+    "higher_by_m": 0.917,
+    "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
    },
    "parts": [
     {
@@ -10426,6 +10521,11 @@
    "fit": {
     "cover": 0.801,
     "outside": 0
+   },
+   "true_size": {
+    "moved_m": 0.781,
+    "higher_by_m": 0.58,
+    "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
    },
    "parts": [
     {
