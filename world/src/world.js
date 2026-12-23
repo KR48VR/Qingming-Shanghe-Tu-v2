@@ -10,7 +10,6 @@ import { kinds } from './kinds/index.js';
 import { make } from './kinds/built.js';
 import { Moving } from './kinds/moving.js';
 
-const PART = 2048;                                       // things are joined into parts of the scroll this many dots long
 const inside = (poly, x, z) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [a, b] = poly[i], [d, e] = poly[j]; if ((b > z) !== (e > z) && x < (d - a) * (z - b) / (e - b) + a) c = !c; } return c; };
 
 export class World {
@@ -20,7 +19,7 @@ export class World {
     this.look = look; this.scene = new THREE.Scene(); this.clock = new Clock();
     this.data = ground; this.made = make(P); this.entries = [...ground.entries, ...this.made.entries]; this.byId = new Map(this.entries.map(e => [e.id, e]));
     this.ground = new Ground({ entries: this.entries, look, tiles, onLoad }); this.scene.add(this.ground.group);
-    this.washes = look.washMaterial(); this.lines = look.inkMaterial(); this.cuts = look.cutMaterial(this.ground.silk); this.gone = []; this.parts = []; this.decks = []; this.blocks = [];
+    this.washes = look.washMaterial(); this.lines = look.inkMaterial(); this.cuts = look.cutMaterial(this.ground.silk); this.gone = []; this.pools = []; this.parts = []; this.decks = []; this.blocks = [];
     this.build(); this.hiders();
     if (renderer) this.paint = new look.Paint(this, renderer, look, tiles);
     // The water's drift: a slow breath whose strength wanders by numbered draws. At t = 0 the water lies as painted.
@@ -30,7 +29,7 @@ export class World {
   }
 
   build() {
-    const pens = new Map(), pen = x => { const c = Math.max(0, Math.min(17, Math.floor(x / PART))); if (!pens.has(c)) pens.set(c, new Pen(this.look)); return pens.get(c); };
+    const all = new Pen(this.look), pen = () => all;
     this.entries.forEach((e, i) => {
       e.number = i + 1; const k = kinds[e.kind]; if (!k || this.made.replaced.has(e.id)) return;
       const pts = e.footprint || e.shape || (e.at ? [e.at] : e.line || e.outline || [[0, 0]]), x = pts.reduce((s, p) => s + p[0], 0) / pts.length, p = pen(x);
@@ -44,15 +43,16 @@ export class World {
     // the great bridge keeps its place in ground.json
     this.floors = this.made.floors.filter(k => k.floor); this.decks.push(...this.made.floors.filter(k => !k.floor).map(k => ({ ...k, e: this.byId.get(k.e.thing.ground[0]) || k.e }))); this.moving = new Moving(this.made, this.entries, this.look, this.washes, this.lines, o => this.addObject(o));
     const W = P.waterLevel();
-    for (const [a, b, e] of this.ground.nearEdges) { const p = pen(a.x); p.begin(e ? e.number : 0, e ? 'reading' : 'uncertain'); p.face([[a.p.X, 0, a.p.Z], [b.p.X, 0, b.p.Z], [b.p.X, W - .03, b.p.Z], [a.p.X, W - .03, a.p.Z]], { tone: 'earthShade', shade: .1 }); }
-    for (const [a, b, e] of this.ground.edges) { const p = pen(a.x); p.begin(e ? e.number : 0, e ? e.mark : 'uncertain'); p.ink([[a.p.X, .015, a.p.Z], [b.p.X, .015, b.p.Z]], { width: .06, dark: .42 }); }
-    for (const p of pens.values()) for (const o of p.done(this.washes, this.lines, this.cuts)) this.addObject(o);
+    const bank = l => [...l].sort((p, q) => (p[2]?.number || 0) - (q[2]?.number || 0) || Math.floor(p[0].x / 256) - Math.floor(q[0].x / 256)); let at = null; const along = (p, a, e, mark) => { const k = (e ? e.number : 0) + '/' + Math.floor(a.x / 256) + mark; if (k !== at) p.begin(e ? e.number : 0, mark); at = k; };      // a bank is many short clusters, not one long one
+    for (const [a, b, e] of bank(this.ground.nearEdges)) { const p = all; along(p, a, e, e ? 'reading' : 'uncertain'); p.face([[a.p.X, 0, a.p.Z], [b.p.X, 0, b.p.Z], [b.p.X, W - .03, b.p.Z], [a.p.X, W - .03, a.p.Z]], { tone: 'earthShade', shade: .1 }); }
+    at = null; for (const [a, b, e] of bank(this.ground.edges)) { const p = all; along(p, a, e, e ? e.mark : 'uncertain'); p.ink([[a.p.X, .015, a.p.Z], [b.p.X, .015, b.p.Z]], { width: .06, dark: .42 }); }
+    for (const o of all.done(this.washes, this.lines, this.cuts, true)) this.addObject(o);
   }
 
   /** Add anything else to be drawn. It is left out of a picture when it is out of sight. */
   addObject(o) {
     const g = o.geometry, box = new THREE.Box3();
-    if (g && g.attributes.aA) { for (const k of ['aA', 'aB']) { const a = g.attributes[k]; for (let i = 0; i < a.count; i++) box.expandByPoint(new THREE.Vector3(a.getX(i), a.getY(i), a.getZ(i))); } } else box.setFromObject(o);
+    if (o.userData.pool) { this.pools.push(o.userData.pool); for (const c of o.userData.pool.list) box.union(c.box); } else box.setFromObject(o); void g;
     o.userData.box = box; this.parts.push(o); this.scene.add(o); this.rememberPlaces(o); return o;
   }
   /** Note where the painter put a thing: call it (addObject does) while the thing stands as at the painted moment. */
@@ -70,7 +70,7 @@ export class World {
     if (any) { o.userData.restDots = d; this.paint?.refresh(d); }
   }
   /** Take a thing out of the world, and out of the painter's map. */
-  removeObject(o) { this.scene.remove(o); this.parts = this.parts.filter(p => p !== o); if (o.userData.restDots) this.paint?.refresh(o.userData.restDots); }
+  removeObject(o) { this.scene.remove(o); this.parts = this.parts.filter(p => p !== o); this.pools = this.pools.filter(p => p !== o.userData.pool); if (o.userData.restDots) this.paint?.refresh(o.userData.restDots); }
 
   /** The hand-drawn outlines of boats, people and carts not built yet hide what stood behind them from the painter. */
   hiders() {
@@ -81,10 +81,12 @@ export class World {
       const up = e.shape.map(([a, b]) => { const p = P.toLevel(a, foot); return [p.X, f.Y + P.raised(a, foot, Math.min(b, foot)), f.Z]; });
       for (const t of THREE.ShapeUtils.triangulateShape(e.shape.map(p => new THREE.Vector2(...p)), [])) pen.face(t.map(i => up[i]));
     }
-    const [m] = pen.done(this.washes, this.lines); this.standIns = m || null; if (m) { m.visible = false; this.scene.add(m); }
+    const [m] = pen.done(this.washes); this.standIns = m || null; if (m) { m.visible = false; this.scene.add(m); }
   }
-  /** Real shapes now stand for these hand-drawn outlines (`of`: boat, people, person, animal, cart, ...): drop them. */
-  built(stretch, of) { this.gone.push({ stretch, of }); this.hiders(); this.ground.remask(this.entries.filter(e => !(e.kind === 'cover' && this.gone.some(g => e.stretch === g.stretch && g.of.includes(e.of))))); this.paint?.refresh(); }
+  /** Real shapes now stand for these hand-drawn outlines (`of`: boat, people, person, animal, cart, ...): they no longer
+      hide things from the painter. On the ground the outlines stay, beside the shapes' own: they hold the whole of what
+      is painted there, also where a shape is a little small, so that no ghost of it is left lying. */
+  built(stretch, of) { this.gone.push({ stretch, of }); this.hiders(); this.paint?.refresh(); }
 
   /** The points on a bridge's deck that painting dots show, for a thing whose middle is painted at (x, y) on that deck. */
   deckPoint(x, y, points) {
@@ -140,8 +142,9 @@ export class World {
     this.figures?.prepare(view);
     this.ground.update(view); this.look.shared.uTime.value = this.water.phase;
     for (const o of this.parts) o.visible = !o.userData.hidden && view.sees(o.userData.box, null);
+    for (const p of this.pools) if (p.mesh.visible) { p.update(view); p.mesh.visible = p.drawn > 0; }
     if (this.paint) {                                      // the painting, as sharp as each thing in sight needs it
-      const need = []; let x0 = 1e9, x1 = -1e9; for (const o of this.parts) { const d = o.userData.restDots || (o.userData.cut && view.dotsOf(o.userData.box)); if (!o.visible || !d) continue; x0 = Math.min(x0, d.x0); x1 = Math.max(x1, d.x1); need.push(...view.cells(d, o.userData.box)); }
+      const need = []; let x0 = 1e9, x1 = -1e9; for (const o of this.parts) { const d = o.userData.restDots || (o.userData.cut && view.dotsOf(o.userData.box)); if (!o.visible || !d) continue; for (const c of view.cells(d, o.userData.box)) { x0 = Math.min(x0, c[0].x0); x1 = Math.max(x1, c[0].x1); need.push(c); } }
       this.paint.want(need); if (x1 > x0) this.paint.see({ x0: Math.max(0, x0), x1: Math.min(P.PAINTING.w - 1, x1) }); else this.paint.unmapped = 0;
     }
   }

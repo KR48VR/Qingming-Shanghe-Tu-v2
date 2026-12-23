@@ -14,7 +14,7 @@ const KIND = {
 const back = z => z < -.18 ? [I.pelvis] : z < .16 ? [I.pelvis, I.chest, ease(-.18, .14, z)] : z < .36 ? [I.chest] : [I.chest, I.neck, ease(.34, .52, z)];
 
 export function beast(dress, { id = 'a', fine = true } = {}) {
-  const s = new Shape(id, fine), k = KIND[dress.kind] || KIND.donkey, [bw, bh] = k.barrel, dy = k.low || 0, R = (z, y, w, h, more) => ({ c: [0, y - dy, z], r: [w, h], u: [w, 0, 0], v: [0, h, 0], b: back(z), ...more });
+  const s = new Shape(id, fine); s.beast = true; const k = KIND[dress.kind] || KIND.donkey, [bw, bh] = k.barrel, dy = k.low || 0, R = (z, y, w, h, more) => ({ c: [0, y - dy, z], r: [w, h], u: [w, 0, 0], v: [0, h, 0], b: back(z), ...more });
   s.as('body', 'body');
   const body = s.loft([R(-.66, .84, bw * .30, bh * .35), R(-.62, .82, bw * .72, bh * .72), R(-.50, .815, bw * .98, bh * .95), R(-.32, .80, bw * .98, bh * .93), R(-.10, .775, bw * 1.04, bh * 1.03), R(.12, .775, bw * 1.0, bh * 1.02), R(.30, .795, bw * .90, bh * .98), R(.44, .82, bw * .66, bh * .78), R(.50, .84, bw * .36, bh * .42)], { n: 10, caps: 'tb' });
   s.ink(body, [[.18, .12], [.27, .20], [.33, .28]], { y: false, width: .012, dark: .55, taper: .7 }); s.ink(body, [[-.18, .12], [-.27, .20], [-.33, .28]], { y: false, width: .012, dark: .55, taper: .7 }); s.ink(body, [[.20, .80], [.28, .77], [.33, .72]], { y: false, width: .012, dark: .55, taper: .7 }); s.ink(body, [[-.20, .80], [-.28, .77], [-.33, .72]], { y: false, width: .012, dark: .55, taper: .7 });

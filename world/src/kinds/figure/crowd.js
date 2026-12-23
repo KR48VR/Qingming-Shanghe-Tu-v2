@@ -9,6 +9,7 @@ import { Figure, Thing } from './mover.js';
 import { vehicle } from './things.js';
 
 /* colours where the painting shows none of a part: the undyed cloth, ink and wood of its neighbours */
+const FINE = 8, PLAINS = 16;                              // at most so many figures at once in the fine shape, and in the plain one
 const PLAIN = { skin: '#a68a68', top: '#ab9069', legs: '#ab9069', hips: '#7a6551', head: '#544b40', body: '#8a7050', mane: '#55493c', load: '#937549', cloth: '#6e5c50', wood: '#8a6d47', shoe: '#5b5044' };
 const MARKS = ['none', 'seen', 'documented', 'reading', 'uncertain', 'disagree'], LIFT = 1.05;    // the silk's dark threads are drawn by the look, so the wash itself is a little lighter
 const soft = h => '#' + hexRgb(h).map((v, i) => Math.round(v * .4 + [180, 148, 107][i] * .6).toString(16).padStart(2, '0')).join('');   // a face is bare silk with a little warmth; one spot of it is a poor witness
@@ -21,7 +22,8 @@ export function coloursOf(r) {
   const c = Object.fromEntries(Object.entries({ skin: soft(of('face') || of('hands') || PLAIN.skin), top, sleeve: of('armR') || of('armL') || top, legs: of('legs') || PLAIN.legs, hips: of('hips') || PLAIN.hips, load: PLAIN.load, wood: PLAIN.wood, shoe: PLAIN.shoe }).map(([k, v]) => [k, lift(v)]));
   c.hat = hat === 'headcloth-pale' ? lift(head) : ['wide-hat', 'round-hat', 'pointed-hat'].includes(hat) ? hexRgb(head) : dark(head); c.hair = ['hair', 'hair-knot', 'tufts', 'bald'].includes(hat) ? dark(head) : hexRgb('#4a4238'); return c;
 }
-export const shapesOf = r => [true, false].map(fine => r.kind === 'thing' ? vehicle(r.type, { id: r.id, fine }) : r.kind === 'animal' ? beast({ kind: r.animal === 'unclear' ? 'donkey' : r.animal, loads: r.loads }, { id: r.id, fine }) : person({ ...r.dress, build: r.build, loads: r.loads }, { id: r.id, fine }));
+/** A figure's three shapes: fine (close by), plain, and far, for when it is no taller than a finger's breadth on the screen. */
+export const shapesOf = r => [true, false, 'far'].map(fine => r.kind === 'thing' ? vehicle(r.type, { id: r.id, fine }) : r.kind === 'animal' ? beast({ kind: r.animal === 'unclear' ? 'donkey' : r.animal, loads: r.loads }, { id: r.id, fine }) : person({ ...r.dress, build: r.build, loads: r.loads }, { id: r.id, fine }));
 
 /** Which record part a piece of the body belongs to. */
 const PART = { neck: 'top', chest: 'top', hair: 'head', beard: 'face', handR: 'hands', handL: 'hands', legR: 'legs', legL: 'legs', footR: 'feet', footL: 'feet' }, LEG = { fr: 'legs', fl: 'legs', hr: 'legs', hl: 'legs', mane: 'neck' };
@@ -128,9 +130,15 @@ export class Crowd {
 
   /** Before each picture: who is in sight, and who is near enough for the fine shape. */
   prepare(view) {
-    this.write(); const want = new Int8Array(this.list.length);
-    this.list.forEach((f, i) => { const b = f.box ||= new Box(), s = f.size; b.set(f.X, f.Y, f.Z, s); const seen = view.sees(b, b.dots()) || (f.down && Object.values(f.down.lie).some(l => { const c = f.box2 ||= new Box(); c.set(l.at[0], l.at[1] - s * .6, l.at[2], s * .6); return view.sees(c, c.dots()); })); want[i] = !seen ? -1 : f.r.dots / Math.max(.05, view.dotsPerPixel(b)) > 210 ? 0 : 1; });
-    if (this.detail !== undefined) want.fill(this.detail); this.batch.setDetail(want);
+    this.write(); const want = new Int8Array(this.list.length), tall = new Float32Array(this.list.length);
+    this.list.forEach((f, i) => { const b = f.box ||= new Box(), s = f.size; b.set(f.X, f.Y, f.Z, s); if (f.away) { const v = this.world.moving.bodies.get(f.r.on.split(':')[1]).pose; b.expandByVector(new Vector3(Math.abs(v.x || 0), Math.abs(v.up || 0), Math.abs(v.z || 0))); } const seen = view.sees(b, b.dots()) || (f.down && Object.values(f.down.lie).some(l => { const c = f.box2 ||= new Box(); c.set(l.at[0], l.at[1] - s * .6, l.at[2], s * .6); return view.sees(c, c.dots()); })); tall[i] = seen ? f.r.dots / Math.max(.05, view.dotsPerPixel(b)) : 0; });
+    /* how tall each stands on the screen chooses its shape; only the FINE tallest may have the fine one, and the next PLAIN the plain one */
+    const order = [...tall.keys()].sort((a, b) => tall[b] - tall[a]); let fine = 0, plain = 0;
+    for (const i of order) { const t = tall[i], was = this.batch.detail[i], keep = d => was === d ? .92 : 1; want[i] = !t ? -1 : t > 210 * keep(0) && fine < FINE ? (fine++, 0) : t > 84 * keep(1) && (plain < PLAINS || t > 150) ? (plain++, 1) : 2; }
+    /* far enough off and seen from the painter's side, a figure wears the painting itself (looks/figures-painted.js): then
+       neither our outline nor our strokes show on it, and they are not drawn */
+    const worn = new Uint8Array(this.list.length); this.list.forEach((f, i) => { const e = view.eye, far = !e || want[i] === 2 && f.r.dots / tall[i] > 1.85; if (!far) return; const x = e && e.x - f.X, y = e && e.y - f.Y, z = e && e.z - f.Z; worn[i] = Math.abs(f.heading - f.painted.heading) < .35 && (!e || z / Math.hypot(x, y, z) > .86) ? 1 : 0; });
+    if (this.detail !== undefined) { want.fill(this.detail); worn.fill(0); } this.batch.setDetail(want, order, worn);
   }
 }
 import { Box3, Vector3, BufferGeometry, Float32BufferAttribute, Mesh } from 'three';

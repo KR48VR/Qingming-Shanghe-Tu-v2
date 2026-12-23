@@ -1,8 +1,8 @@
 /* One batch of figures: many bodies, three draws. The skins of all of them lie in one mesh, the strokes in one texture,
    the joints in another (one row a figure). Moving a figure writes its joints, nothing else.
 
-   Each figure is held at two sizes of detail, fine and plain; `setDetail` chooses for each figure 0 fine, 1 plain or
-   -1 not drawn, and only the lists of what to draw are written again. */
+   Each figure is held at three sizes of detail, fine, plain and far; `setDetail` chooses for each figure 0 fine, 1
+   plain, 2 far or -1 not drawn, and only the lists of what to draw are written again. */
 import * as THREE from 'three';
 import { SLOTS, qRot, rows, add } from './bones.js';
 import { figureMaterials } from '../../looks/figures-painted.js';
@@ -53,10 +53,11 @@ export class Batch {
     const g = this.skin = new THREE.BufferGeometry(), f32 = (x, n) => new THREE.BufferAttribute(new Float32Array(x), n);
     g.setAttribute('position', f32(pos, 3)); g.setAttribute('normal', f32(nor, 3)); g.setAttribute('aBone', f32(bone, 4)); g.setAttribute('aColour', new THREE.BufferAttribute(new Uint8Array(col), 4, true)); g.setAttribute('aHang', f32(hang, 1)); g.setAttribute('aTag', f32(tag, 2)); g.setAttribute('aHome', f32(home, 3));
     const most = this.faces.reduce((s, F) => s + Math.max(...F.map(l => l.length)), 0); g.setIndex(new THREE.BufferAttribute(new Uint32Array(most), 1));
+    const edge = this.edge = new THREE.BufferGeometry(); for (const k in g.attributes) edge.setAttribute(k, g.attributes[k]); edge.setIndex(g.index);      // the same skins, for the outline: it may stop sooner
     const h = this.line = new THREE.InstancedBufferGeometry(); h.setAttribute('position', f32([0, -1, 0, 1, -1, 0, 1, 1, 0, 0, 1, 0], 3)); h.setIndex([0, 1, 2, 0, 2, 3]);
     h.setAttribute('aStroke', new THREE.InstancedBufferAttribute(new Float32Array(this.lines.reduce((s, L) => s + Math.max(...L.map(([a, b]) => b - a)), 0) || 1), 1));
     const m = figureMaterials({ bones: this.bones, strokes: this.strokes, strokesWide: WIDE });
-    this.meshes = [new THREE.Mesh(g, m.outline), new THREE.Mesh(g, m.wash), new THREE.Mesh(h, m.stroke)]; this.meshes.forEach((o, i) => { o.frustumCulled = false; o.renderOrder = i === 2 ? 6 : 1; });
+    this.meshes = [new THREE.Mesh(edge, m.outline), new THREE.Mesh(g, m.wash), new THREE.Mesh(h, m.stroke)]; this.meshes.forEach((o, i) => { o.frustumCulled = false; o.renderOrder = [-1, -1.5, 6][i]; });      // the skins first, near things before far ones: what they hide is then not worked out
     this.list();
   }
   /** Write one figure's joints. where: { X, Y, Z } the ground under it, `size` metres to a body length, `now` its placed joints already turned to its heading. */
@@ -68,12 +69,13 @@ export class Batch {
     }
     this.bones.needsUpdate = true;
   }
-  setDetail(want) { let same = true; for (let i = 0; i < this.n; i++) if (this.detail[i] !== want[i]) { this.detail[i] = want[i]; same = false; } if (!same) this.list(); }
+  /** order: the figures from the nearest on, if wanted. */
+  setDetail(want, order, worn) { let same = true; if (order) this.order = order; if (worn) { this.worn ||= new Uint8Array(this.n); for (let i = 0; i < this.n; i++) if (this.worn[i] !== worn[i]) { this.worn[i] = worn[i]; same = false; } } for (let i = 0; i < this.n; i++) if (this.detail[i] !== want[i]) { this.detail[i] = want[i]; same = false; } if (!same) this.list(); }
   list() {
     const ix = this.skin.index, st = this.line.attributes.aStroke; let a = 0, b = 0;
-    for (let i = 0; i < this.n; i++) { const d = this.detail[i]; if (d < 0) continue; ix.array.set(this.faces[i][d], a); a += this.faces[i][d].length; const [p, q] = this.lines[i][d]; for (let k = p; k < q; k++) st.array[b++] = k; }
-    ix.needsUpdate = st.needsUpdate = true; this.skin.setDrawRange(0, a); this.line.instanceCount = b; this.counts = { faces: a / 3, strokes: b, triangles: a / 3 * 2 + b * 2 };
+    const any = this.order || this.items.map((_, i) => i), all = this.worn ? [...any.filter(i => !this.worn[i]), ...any.filter(i => this.worn[i])] : any; let lined = 0; for (const i of all) { const d = Math.min(this.detail[i], this.faces[i].length - 1); if (d < 0) continue; ix.array.set(this.faces[i][d], a); a += this.faces[i][d].length; if (this.worn?.[i]) continue; lined = a; const [p, q] = this.lines[i][d]; for (let k = p; k < q; k++) st.array[b++] = k; }
+    for (const [x, n] of [[ix, a], [st, b]]) { x.clearUpdateRanges(); x.addUpdateRange(0, n); x.needsUpdate = true; } this.skin.setDrawRange(0, a); this.edge.setDrawRange(0, lined); this.line.instanceCount = b; this.counts = { faces: a / 3, strokes: b, triangles: (a + lined) / 3 + b * 2 };
     for (const m of this.meshes) m.visible = a > 0;
   }
-  dispose() { this.skin.dispose(); this.line.dispose(); this.bones.dispose(); this.strokes.dispose(); this.meshes.forEach(m => m.material.dispose()); }
+  dispose() { this.skin.dispose(); this.edge.dispose(); this.line.dispose(); this.bones.dispose(); this.strokes.dispose(); this.meshes.forEach(m => m.material.dispose()); }
 }

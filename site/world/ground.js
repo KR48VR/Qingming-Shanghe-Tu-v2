@@ -43,7 +43,7 @@ function fill(col, t, b, share) {
 export class Ground {
   constructor({ entries, look, tiles, onLoad }) {
     this.tiles = tiles; this.onLoad = onLoad || (() => {}); this.group = new THREE.Group(); this.cache = new Map(); this.waiting = 0; this.queue = []; this.patches = new Map(); this.wanted = 0;
-    this.maskData = makeMask(entries);
+    this.maskData = makeMask(entries); this.base = this.maskData.slice();
     const mask = this.mask = new THREE.DataTexture(this.maskData, BOX.nx, BOX.ny, THREE.RGFormat); mask.unpackAlignment = 1; mask.minFilter = mask.magFilter = THREE.LinearFilter; mask.needsUpdate = true;
     const box = new THREE.Vector4(BOX.x, BOX.y, BOX.nx * CELL, BOX.ny * CELL);
     this.silk = { value: flat() }; this.loadSilk();
@@ -63,7 +63,18 @@ export class Ground {
   }
 
   /** The hand-drawn outlines have changed. */
-  remask(entries) { this.maskData.set(makeMask(entries)); this.mask.needsUpdate = true; }
+  remask(entries) { this.base = makeMask(entries); this.maskData.set(this.base); this.mask.needsUpdate = true; }
+  /** The painter's map of one part of the scroll: wherever a built thing stood, and for 20 dots round it, the ground
+      shows quiet silk. there(x, y): whether something stood at that place of the map. */
+  stood(x0, cell, w, h, there) {
+    const a = Math.floor((x0 - BOX.x) / CELL), n = Math.ceil(w * cell / CELL) + 1, near = new Uint8Array((n + 4) * BOX.ny); const R = 2;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (there(x, y)) near[Math.floor(((y + .5) * cell - BOX.y) / CELL) * (n + 4) + Math.floor((x + .5) * cell / CELL) + R] = 1;
+    for (let j = 0; j < BOX.ny; j++) for (let i = 0; i < n; i++) {
+      let v = 0; for (let q = -R; q <= R && v < 255; q++) for (let p = -R; p <= R; p++) { const J = j + q; if (J < 0 || J >= BOX.ny || !near[J * (n + 4) + i + R + p]) continue; const d = Math.hypot(p, q); v = Math.max(v, d < 1.9 ? 255 : 130); if (v === 255) break; }
+      const k = 2 * (j * BOX.nx + a + i) + 1; if (a + i >= 0 && a + i < BOX.nx) this.maskData[k] = Math.max(this.base[k], v);
+    }
+    this.mask.needsUpdate = true;
+  }
 
   loadSilk() {                                     // the silk's own tone, from the atlas's silk sheet at its smallest useful size
     const c = document.createElement('canvas'); c.width = 1151; c.height = 55; const g = c.getContext('2d'); let n = 0;
