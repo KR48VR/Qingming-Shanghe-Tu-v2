@@ -60,7 +60,7 @@ async function start() {
   renderer.info.autoReset = false; renderer.setClearColor(mist, 1);
   world = new World({ painter, ground, place, look: painted, tiles: TILES, onLoad: redraw, renderer });
   const people = await fetch('data/figures-bridge.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); addFigures(world, people, people.count);
-  addLife(world, ...await Promise.all(['behaviour-bridge', 'walk-bridge'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })))); addDoubtful(world, people.doubtful); world.built('bridge', ['people', 'person', 'animal']);
+  addLife(world, ...await Promise.all(['behaviour-bridge', 'walk-bridge'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })))); addDoubtful(world, people.doubtful); world.clearGround([...people.count.entries, ...people.doubtful].map(e => e.box).filter(Boolean)); world.setEdge(); world.built('bridge', ['people', 'person', 'animal']);
   mover = new Mover(world); camera = new THREE.PerspectiveCamera(60, 1, .12, 400);
   if (P.ORDER.includes(asked.get('at'))) here = asked.get('at');
   goTo(here, 'walk'); world.clock.running = !still; resize(); state(); $('stretch').value = here;
@@ -126,6 +126,10 @@ $('strength').oninput = () => { over.style.transition = 'none'; over.style.opaci
 function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); over.width = w * ratio; over.height = h * ratio; if (paint) keepPaint(); redraw(); }
 addEventListener('resize', () => renderer && resize());
 
+/* THE LENS. 60 degrees from corner to corner, on any screen: a little wider than the 53 of a normal lens (so that a phone
+   held upright is not a keyhole), and far from the wide lens this page had before, which pulled things apart at the edges
+   and made every slope look steeper than it is. Given as the angle from top to bottom, which is what three.js wants. */
+const lensFor = (w, h) => 2 * Math.atan(Math.tan(30 * Math.PI / 180) * h / Math.hypot(w, h)) * 180 / Math.PI;
 const cell = new THREE.Box3(), level = each => Math.floor(Math.log2(Math.max(1, each * 1.25)));
 const frustum = new THREE.Frustum(), M = new THREE.Matrix4(), eye = new THREE.Vector3(), corner = new THREE.Vector3();
 function boxDots(b) { if (!b.dots) { const d = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 }; for (let i = 0; i < 8; i++) { const [x, y] = Q.seenAt(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z); d.x0 = Math.min(d.x0, x); d.x1 = Math.max(d.x1, x); d.y0 = Math.min(d.y0, y); d.y1 = Math.max(d.y1, y); } b.dots = d; } return b.dots; }
@@ -136,7 +140,7 @@ function look() {                                         // what this picture c
     const hit = d => d.x1 > b.x0 - 30 && d.x0 < b.x1 + 30 && d.y1 > b.y0 - 30 && d.y0 < b.y1 + 30;
     return { sees: (box, d) => hit(d || boxDots(box)), dotsPerPixel: () => paint.h / (h * ratio), dotsOf: boxDots, cells: d => { const q = { x0: Math.max(d.x0, b.x0), x1: Math.min(d.x1, b.x1), y0: Math.max(d.y0, b.y0), y1: Math.min(d.y1, b.y1) }; return q.x1 > q.x0 && q.y1 > q.y0 ? [[q, level(paint.h / (h * ratio))]] : []; } };
   }
-  lens.uLensOn.value = 0; s.uGrain.value = mover.mode === 'walk' ? mover.size : 0; camera.aspect = w / h; mover.aim(camera, w < h ? 68 : 56); eye.copy(camera.position); s.uEye.value.copy(eye); s.uMistFar.value.set(...MISTS[mover.mode]);
+  lens.uLensOn.value = 0; s.uGrain.value = mover.mode === 'walk' ? mover.size : 0; camera.aspect = w / h; mover.aim(camera, lensFor(w, h)); eye.copy(camera.position); s.uEye.value.copy(eye); s.uMistFar.value.set(...MISTS[mover.mode]);
   frustum.setFromProjectionMatrix(M.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)); const far = MISTS[mover.mode][1], per = 2 * Math.tan(camera.fov * Math.PI / 360) / (h * ratio);
   const cells = (d, box) => {                              // a thing standing where it was painted, or one that has moved: judged by where it is now
     const out = [], still = d.x1 - d.x0 > 600; if (!still) return [[d, level(Math.max(.4, box.distanceToPoint(eye)) * per * 82)]];
