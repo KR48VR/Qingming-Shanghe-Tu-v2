@@ -28,10 +28,10 @@ export function draw(e, { P, pen }) {
   const d = deck(e, P), at = (p, Y) => [p[0], Y, p[1]], big = Math.max(...d.map(s => s.Y)) > 2, th = big ? .55 : .22, mid = d[d.length >> 1], rail = (big ? 1.0 : e.rails === false ? 0 : .8) * P.sizeAt(mid.n[0], mid.Y, mid.n[1]);
   for (let i = 0; i < d.length - 1; i++) {
     const a = d[i], b = d[i + 1];
-    pen.face([at(a.n, a.Y), at(b.n, b.Y), at(b.f, b.Y), at(a.f, a.Y)], { tone: 'wood', shade: .03 });
-    pen.face([at(a.n, a.Y - th), at(b.n, b.Y - th), at(b.f, b.Y - th), at(a.f, a.Y - th)], { tone: 'woodShade', shade: .4 });
+    pen.face([at(a.n, a.Y), at(b.n, b.Y), at(b.f, b.Y), at(a.f, a.Y)], { mark: 'seen', tone: 'wood', shade: .03 });
+    pen.face([at(a.n, a.Y - th), at(b.n, b.Y - th), at(b.f, b.Y - th), at(a.f, a.Y - th)], { mark: 'seen', part: 1, tone: 'woodShade', shade: .4 });
     for (const k of ['n', 'f']) {
-      pen.face([at(a[k], a.Y), at(b[k], b.Y), at(b[k], b.Y - th), at(a[k], a.Y - th)], { tone: 'woodShade', shade: k === 'n' ? .05 : .25 });
+      pen.face([at(a[k], a.Y), at(b[k], b.Y), at(b[k], b.Y - th), at(a[k], a.Y - th)], { mark: 'seen', part: 1, tone: 'woodShade', shade: k === 'n' ? .05 : .25 });
       pen.ink([at(a[k], a.Y), at(b[k], b.Y)], { width: .06 }); pen.ink([at(a[k], a.Y - th), at(b[k], b.Y - th)], { width: .06 });
       if (rail) { pen.ink([at(a[k], a.Y + rail), at(b[k], b.Y + rail)], { width: .07 }); pen.ink([at(a[k], a.Y + rail * .5), at(b[k], b.Y + rail * .5)], { width: .04, dark: .7 }); if (i % 2 === 0) pen.ink([at(a[k], a.Y), at(a[k], a.Y + rail)], { width: .07 }); }
     }
