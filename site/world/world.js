@@ -26,6 +26,7 @@ export class World {
     // The water's drift: a slow breath whose strength wanders by numbered draws. At t = 0 the water lies as painted.
     const w = this.water = { phase: 0, pace: 1, reset() { this.phase = 0; this.pace = 1; }, step(dt, t, draw) { this.pace = Math.min(1.5, Math.max(.6, this.pace + (draw() - .5) * .04)); this.phase += dt * this.pace; }, state() { return [this.phase, this.pace]; } };
     this.clock.add('water', w); this.clock.add('moving parts', this.moving);
+    this.built('bridge', ['boat', 'stall', 'umbrella', 'goods', 'other']);      // the bridge stretch's builder has real shapes for these
   }
 
   build() {

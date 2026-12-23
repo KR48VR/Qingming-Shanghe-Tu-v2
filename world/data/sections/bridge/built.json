@@ -208,6 +208,12 @@
    "where": "printed page 43, with figure 2-14; against it hansen-1996, section 13",
    "rule": "bridge-bound"
   },
+  "seen-deck": {
+   "mark": "seen",
+   "source": "yang-2018",
+   "where": "printed page 44",
+   "rule": "bridge-deck"
+  },
   "deck": {
    "mark": "reading",
    "source": "yang-2018",
@@ -555,13 +561,15 @@
       "en": "The walking surface, in planks",
       "zh": "桥面木板"
      },
-     "shown": "deck",
+     "shown": "seen-deck",
      "not_shown": "deck",
-     "mark": "reading",
+     "mark": "seen",
      "source": "yang-2018",
      "where": "printed page 44",
      "faces": {
-      "deck": 208
+      "seen-deck": 65,
+      "deck": 108,
+      "hidden": 35
      }
     },
     {
