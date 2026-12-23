@@ -142,11 +142,12 @@ export class World {
     this.figures?.prepare(view);
     this.ground.update(view); this.look.shared.uTime.value = this.water.phase;
     for (const o of this.parts) o.visible = !o.userData.hidden && view.sees(o.userData.box, null);
-    for (const p of this.pools) if (p.mesh.visible) { p.update(view); p.mesh.visible = p.drawn > 0; }
     if (this.paint) {                                      // the painting, as sharp as each thing in sight needs it
       const need = []; let x0 = 1e9, x1 = -1e9; for (const o of this.parts) { const d = o.userData.restDots || (o.userData.cut && view.dotsOf(o.userData.box)); if (!o.visible || !d) continue; for (const c of view.cells(d, o.userData.box)) { x0 = Math.min(x0, c[0].x0); x1 = Math.max(x1, c[0].x1); need.push(c); } }
       this.paint.want(need); if (x1 > x0) this.paint.see({ x0: Math.max(0, x0), x1: Math.min(P.PAINTING.w - 1, x1) }); else this.paint.unmapped = 0;
     }
+    // last, for drawing the painter's map borrows the pools: this may be the only picture for a while
+    for (const p of this.pools) if (p.mesh.visible) { p.update(view); p.mesh.visible = p.drawn > 0; }
   }
 
   /** Whether anything is still on its way: tiles, or the painter's map. */

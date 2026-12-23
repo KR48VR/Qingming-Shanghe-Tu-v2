@@ -204,7 +204,7 @@ $('time').onclick = () => { world.clock.running = !world.clock.running; state();
 $('pace').onchange = () => { pace = +$('pace').value; };
 $('moment').onclick = () => { world.clock.running = false; world.clock.paintedMoment(); redraw(); state(); };
 $('evidence').onclick = () => { evidence = !evidence; $('shares').hidden = !evidence; dirty = 3; sharesDue = 0; if (evidence) showShares(); state(); };
-function small() { const w = stage.clientWidth, h = stage.clientHeight, k = Math.min(1, 480 / Math.max(w, h)); return [Math.round(w * k), Math.round(h * k)]; }
+function small(most = 480) { const w = stage.clientWidth, h = stage.clientHeight, k = Math.min(1, most / Math.max(w, h)); return [Math.round(w * k), Math.round(h * k)]; }
 function showShares() {
   world.prepare(look()); const s = world.shares(renderer, camera, ...small()); redraw(); if (!s) return;
   const ul = document.createElement('ul'); for (const m of painted.MARKS.slice(1)) { const li = document.createElement('li'), i = document.createElement('i'), n = document.createElement('span'), b = document.createElement('b'); i.style.background = painted.MARK_COLOURS[m]; n.textContent = t(m); b.textContent = s[m] + '%'; b.dataset.mark = m; li.append(i, n, b); ul.append(li); }
@@ -218,8 +218,10 @@ $('help').onclick = () => { if ($('helpbox').hidden) { showHelp(); $('helpbox').
 /* ---------- asking what a thing is ---------- */
 const area = o => { let s = 0; for (let i = 0; i < o.length; i++) { const p = o[i], q = o[(i + 1) % o.length]; s += p[0] * q[1] - q[0] * p[1]; } return Math.abs(s); };
 function what(sx, sy) {                                   // read the counting picture under the finger
-  const v = look(); world.prepare(v); const [w, h] = small(), px = world.count(renderer, camera, w, h); redraw();
-  const x = Math.min(w - 1, Math.floor(sx / stage.clientWidth * w)), y = Math.min(h - 1, Math.floor((1 - sy / stage.clientHeight) * h)); const i = 4 * (y * w + x), mark = painted.MARKS[px[i]], number = px[i + 1] + 256 * px[i + 2];
+  const v = look(); world.prepare(v); const [w, h] = small(1600), px = world.count(renderer, camera, w, h); redraw();
+  const x = Math.min(w - 1, Math.floor(sx / stage.clientWidth * w)), y = Math.min(h - 1, Math.floor((1 - sy / stage.clientHeight) * h)); let i = 4 * (y * w + x);
+  if (!px[i + 1] && !px[i + 2]) { let best = 17; for (let b = -4; b <= 4; b++) for (let a = -4; a <= 4; a++) { const X = x + a, Y = y + b, d = a * a + b * b, k = 4 * (Y * w + X); if (d < best && X >= 0 && Y >= 0 && X < w && Y < h && (px[k + 1] || px[k + 2])) { best = d; i = k; } } }      // a finger just beside a thin thing means the thing
+  const mark = painted.MARKS[px[i]], number = px[i + 1] + 256 * px[i + 2];
   if (number) { const e = world.entries[number - 1]; const s = e.shape || e.footprint || e.line || e.outline, m = s ? s.reduce((a, p) => [a[0] + p[0] / s.length, a[1] + p[1] / s.length], [0, 0]) : e.at; return { e, mark, dot: m }; }
   let dot;
   if (paint) { const b = paintBox(); dot = [b.x0 + (b.x1 - b.x0) * sx / stage.clientWidth, b.y0 + (b.y1 - b.y0) * sy / stage.clientHeight]; }
