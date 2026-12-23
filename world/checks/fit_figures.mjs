@@ -37,7 +37,7 @@ export function fitOne(m, e, { child = false } = {}) {
   const sole = [(j.anR[0] + j.anL[0]) / 2, Math.max(...['anR', 'anL'].map(k => j[k][1])) + .042 * H0];
   const g0 = seat ? e.foot : [sole[0], sole[1]], V = view(g0[0], Math.max(4, g0[1]));
   const brim = /round-hat|wide-hat|pointed-hat/.test(m.dress.head); if (brim) m = { ...m, head: { ...m.head, nod: Math.min(18, m.head.nod) } };
-  const bulk = m.bulk || 1, headH = m.head.height, nod = (m.head.nod - Math.atan(V.deep) / RAD) * RAD /* the painter looks down on them by this much */, faceF = [Math.sin(m.head.yaw * RAD) * Math.cos(nod), -Math.sin(nod), Math.cos(m.head.yaw * RAD) * Math.cos(nod)], chestF = [Math.sin(m.chest_yaw * RAD), 0, Math.cos(m.chest_yaw * RAD)];
+  const bulk = m.bulk || 1, headH = m.head.height, nod = (m.head.nod - .5 * Math.atan(V.deep) / RAD) * RAD /* the painter looks down on them by this angle; half of it, or they would all gaze at the sky */, faceF = [Math.sin(m.head.yaw * RAD) * Math.cos(nod), -Math.sin(nod), Math.cos(m.head.yaw * RAD) * Math.cos(nod)], chestF = [Math.sin(m.chest_yaw * RAD), 0, Math.cos(m.chest_yaw * RAD)];
   const sit = /sitting|squatting/.test(e.posture), prior = PARAM.map(p => p[1]), lean = { leaning: [10, 16, 19, 6], bending: [20, 24, 22, 4], squatting: [16, 18, 16, 0], pushing: [12, 14, 14, 0], pulling: [8, 10, 10, 0], 'carrying-pole': [3, 7, 9, 8], 'carrying-back': [6, 12, 12, 6] }[e.posture];
   if (lean) ['pelvis.0', 'spine.0', 'chest.0', 'neck.0'].forEach((n, i) => { prior[NAMES.indexOf(n)] = lean[i]; });
   const start = prior.slice(); start[3] = m.hips_yaw; if (seat) { start[1] = .06; }
