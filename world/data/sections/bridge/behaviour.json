@@ -547,79 +547,112 @@
 },
 "places":{
 "near-left":{
-"X":173,
+"X":173.5,
 "Z":14,
-"about":4,
+"about":[
+6,
+4
+],
 "en":"the road into the city, along the near bank",
 "zh":"近岸往城里去的路"
 },
 "near-right":{
 "X":240,
 "Z":25.5,
-"about":3,
+"about":[
+4,
+3
+],
 "en":"the road along the near bank, away from the city",
 "zh":"近岸出城方向的路"
 },
 "far-right":{
-"X":239.5,
-"Z":-12.6,
-"about":2.6,
+"X":229.8,
+"Z":-14.4,
+"about":[
+4.4,
+1.3
+],
 "en":"the road along the far bank, away from the city",
 "zh":"对岸出城方向的路"
 },
 "far-left":{
-"X":178,
+"X":179.5,
 "Z":-11.6,
-"about":1.8,
+"about":[
+2.6,
+1.6
+],
 "en":"the path along the far bank, toward the city",
 "zh":"对岸往城里去的小路"
 },
 "wineshop":{
 "X":191,
 "Z":28.2,
-"about":0.5,
+"about":[
+1.5,
+1
+],
 "en":"the wineshop door",
 "zh":"脚店门前"
 },
 "far-sheds":{
-"X":212,
-"Z":-8.4,
-"about":0.6,
+"X":212.5,
+"Z":-8.2,
+"about":[
+2.5,
+1.2
+],
 "en":"the far end of the bridge",
 "zh":"桥的对岸一头"
 },
 "by-the-shed":{
 "X":196.4,
 "Z":19.3,
-"about":0.5,
+"about":[
+0.6,
+0.4
+],
 "en":"the mat shed by the river",
 "zh":"河边的席棚"
 },
 "food-stall":{
 "X":204.2,
 "Z":9.7,
-"about":0.5,
+"about":[
+0.5,
+0.5
+],
 "en":"the food stall on the bridge",
 "zh":"桥上的食摊"
 },
 "drinks":{
-"X":203,
+"X":202.8,
 "Z":25,
-"about":0.5,
+"about":[
+1,
+0.8
+],
 "en":"the drinks stand",
 "zh":"饮子摊"
 },
 "umbrella":{
 "X":205.2,
 "Z":12.4,
-"about":0.4,
+"about":[
+0.4,
+0.4
+],
 "en":"the big umbrella at the bridge foot",
 "zh":"桥头的大伞下"
 },
 "tools":{
 "X":200.6,
 "Z":16.6,
-"about":0.4,
+"about":[
+0.4,
+0.4
+],
 "en":"the tools laid out for sale",
 "zh":"卖工具的地摊"
 }
@@ -6881,39 +6914,18 @@
 {
 "do":"watch",
 "drift":[
-3,
-95
+5,
+30
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
 "because":"onlook"
 },
 {
-"do":"leave",
-"by":"near-left",
-"away":[
-70,
-200
-],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"onlook"
-},
-{
-"do":"home",
-"en":"Comes back to the place where the painter saw them.",
-"zh":"回到画家看见他的地方。",
-"because":"back"
-},
-{
 "do":"keep",
-"en":"Looks at the river for a while.",
-"zh":"看一会儿河水。",
-"because":"quiet",
-"for":[
-60,
-200
-]
+"en":"Goes on leaning at the rail, looking at the water.",
+"zh":"仍倚着栏杆看水。",
+"because":"quiet"
 }
 ],
 "again":1,

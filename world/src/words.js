@@ -16,6 +16,8 @@ export const words = {
   time: ['Let time run', '让时间流动'], pause: ['Hold still', '让时间停住'],
   moment: ['Back to the painted moment', '回到画中的一刻'],
   atMoment: ['The painted moment', '画中的一刻'], after: ['{n} s after the painted moment', '画中一刻之后 {n} 秒'],
+  afterLong: ['{m} min {n} s after the painted moment', '画中一刻之后 {m} 分 {n} 秒'],
+  pace: ['How fast time runs', '时间流动的快慢'], pace1: ['As it was', '原来的快慢'], pace3: ['3 times', '3 倍'], pace10: ['10 times', '10 倍'],
   help: ['How to move', '怎样移动'], close: ['Close', '关闭'],
   helpText: [
     'Touch: slide the round pad to move, drag the picture to look about, tap anything to ask what it is. Keyboard: W A S D or the arrow keys to move and turn, Q and E to sidestep, R and F to go up and down (or tilt your head when walking), T and G to tilt, Shift to hurry. 1, 2, 3 change how you move, P is the painter’s view, V the evidence, Enter asks about what is in the middle.',

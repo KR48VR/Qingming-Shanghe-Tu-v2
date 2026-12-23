@@ -20,15 +20,24 @@ import { WalkMap } from './walkmap.js';
 import { Passage } from './boat.js';
 import { People } from './people.js';
 
-const CALM = new Set(['rest', 'stand', 'sit', 'squat', 'lean']);
-/** Someone who only breathes: nothing of theirs moves fast enough to need every step of the clock. */
-const calm = f => f.kind !== 'thing' && CALM.has(f.doing) && f.b >= 1 && f.faceTo === null && !f.goal && f.v < 1e-6 && !(f.mount && (f.mount.v > 1e-6 || f.mount.goal || f.mount.doing.startsWith('walk'))) && (f.mount || f.feet.every(q => !q.swing));
+const CALM = { rest: 5, stand: 5, sit: 5, squat: 5, lean: 5, 'stand-pole': 5, pull: 2, push: 2, bend: 2, call: 2, point: 2, lead: 2 };
+/** Someone who only breathes, or works slowly on the spot: nothing of theirs moves fast enough to need every step of the clock. */
+const calm = f => f.kind !== 'thing' && CALM[f.doing] && f.b >= 1 && !f.job.length && !f.lag && f.sink - f.need < 1e-4 && f.faceTo === null && !f.goal && f.v < 1e-6 && !(f.mount && (f.mount.v > 1e-6 || f.mount.goal || f.mount.doing.startsWith('walk'))) && (f.mount || f.feet.every(q => !q.swing)) ? CALM[f.doing] : 1;
+
+/* No joint turns faster than a body can. The figures' walk straightens a knee by up to 27 degrees in one step of the clock; what is
+   over the limit is made up in the next step or two. Nor does a body drop at once: on a slope an animal's back comes down as its legs do. (LIMIT is a little under the 12 degrees of the pass mark.) */
+const LIMIT = Math.cos(11.4 * Math.PI / 360);
+function gently(f, { at, q: was }, k) {
+  const q = f.pose.q = f.exact ? f.pose.q.slice() : f.pose.q; let over = false; const y = f.pose.at[1] - at[1], most = .022 * k; if (Math.abs(y) > most && !f.mount) { over = true; f.pose.at = [f.pose.at[0], at[1] + Math.sign(y) * most, f.pose.at[2]]; } for (let i = 0; i < q.length; i++) { const a = was[i], b = q[i]; let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3], s = 1; if (d < 0) { d = -d; s = -1; } if (d >= LIMIT) continue; over = true; const all = Math.acos(d), k = 11.4 * Math.PI / 360 / all, S = Math.sin(all), u = Math.sin((1 - k) * all) / S, v = s * Math.sin(k * all) / S; q[i] = [a[0] * u + b[0] * v, a[1] * u + b[1] * v, a[2] * u + b[2] * v, a[3] * u + b[3] * v]; }
+  if (!over) return; if (f.exact) { f.exact = false; const l = f.painted.load; if (l) f.now.carried = Object.fromEntries(Object.keys(l).map(n => [n, { at: f.now.P[f.f.index[n]], q: f.now.Q[f.f.index[n]] }])); }      // not quite home yet: the last bit comes with the next step
+  f.now = f.redo(f.pose, f.now);
+}
 
 export function addLife(world, data, walk) {
-  const crowd = world.figures, boat = new Passage(world), people = new People(world, data, new WalkMap(world, walk), boat), EVERY = 5; let n = 0;
-  /* those who stand still take their steps five at a time, in turn, so that one step of the clock stays short */
+  const crowd = world.figures, boat = new Passage(world), people = new People(world, data, new WalkMap(world, walk), boat); let n = 0;
+  /* those who stand still take their steps a few at a time, in turn, so that one step of the clock stays short */
   const list = crowd.list.map(f => ({ f, left: 0 }));
-  crowd.step = (dt, t, draw) => { n++; for (let i = 0; i < list.length; i++) { const q = list[i], f = q.f; if (f.exact && f.doing === 'painted' && !f.mount?.moved) { q.left = 0; continue; } q.left++; if (calm(f) && (n + i) % EVERY) continue; const k = calm(f) ? q.left : 1; q.left = 0; f.step(dt * k, t, draw); } for (const h of crowd.after || []) h(dt, t); };
+  crowd.step = (dt, t, draw) => { n++; for (let i = 0; i < list.length; i++) { const q = list[i], f = q.f; if (f.exact && f.doing === 'painted' && !f.mount?.moved) { q.left = 0; continue; } q.left++; const every = f.mount ? (f.mount.stepped === n ? 1 : calm(f)) : calm(f); if (every > 1 && (n + i) % every) continue; const k = every > 1 ? q.left : 1; q.left = 0; f.stepped = n; if (f.kind === 'thing' || f.exact) { f.step(dt * k, t, draw); continue; } const was = f.pose; f.step(dt * k, t, draw); gently(f, was, k); } for (const h of crowd.after || []) h(dt, t); };
   const life = {
     boat, people, speed: 1,
     reset(draw) { n = 0; for (const q of list) q.left = 0; for (const a of people.list) a.f.size = a.size0; people.reset(draw); for (const { t } of people.things) { t.reset(); t.heldBy(...t.by); } crowd.reset(); boat.reset(); },
