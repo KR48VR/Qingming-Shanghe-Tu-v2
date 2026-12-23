@@ -27,7 +27,7 @@
                                  do it while nobody looks, or at the start. Back at t = 0 it is gone
      f.follow(other, { behind, side, move })   go along with another figure: a led donkey, the second bearer. With no `side` the follower
                                  comes along like a trailer, facing the one ahead. Two who carry a chair must turn in a curve, not on the
-                                 spot: give the front one { radius: 1.6 } (metres) in walkTo
+                                 spot: give the front one { radius: 3 } (metres) in walkTo
      f.ride(animal, { then })    get up on an animal from beside it, and go where it goes; f.dismount({ side, then }) gets down. The
                                  painted riders sit from the start. Drive the ANIMAL: animal.walkTo(...)
      f.backToPainted({ now, then })   walk home if away, and take up the painted pose exactly, every joint as in figures.json. It then
