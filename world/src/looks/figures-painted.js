@@ -58,6 +58,7 @@ export function figureMaterials({ bones, strokes, strokesWide }) {
     fragmentShader: SHOW + NOISE + PAINT_GLSL + `
       uniform float uClothed; varying vec3 vColour, vHome; varying float vShade, vDist; varying vec3 vRest; flat varying vec2 vTag; varying vec2 vDot;
       void main(){
+        if (uShow > 2) { gl_FragColor = vec4(0.); return; }                                                 // pictures 3 and 4 are about the painting laid on shapes: these wear washes
         vec2 q = vec2(vRest.x + vRest.z * .8, vRest.y - vRest.z * .3); float near = 1. - smoothstep(4., 22., vDist * (1. - uLensOn));
         vec3 c = vColour * (1.05 - .62 * vShade);
         c *= .93 + .13 * noise(q * 9.) + .06 * (noise(q * 31.) - .5);                                   // the wash pools unevenly
@@ -83,7 +84,7 @@ export function figureMaterials({ bones, strokes, strokesWide }) {
         vTag = aTag; vColour = aColour.rgb; vDist = distance(w, uEye); gl_Position = seeWorld(w); }`,
     fragmentShader: SHOW + `
       varying float vDist, vThin; flat varying vec2 vTag; varying vec3 vColour;
-      void main(){ gl_FragColor = finish(mix(vColour * .8, vec3(${INK}), .25 + .75 * vThin), vTag.y, vTag.x, vDist, true); }`,
+      void main(){ if (uShow > 2) { gl_FragColor = vec4(0.); return; } gl_FragColor = finish(mix(vColour * .8, vec3(${INK}), .25 + .75 * vThin), vTag.y, vTag.x, vDist, true); }`,
   });
   const stroke = new THREE.ShaderMaterial({
     name: 'figure strokes', uniforms: u({ uStrokes: { value: strokes } }), side: THREE.DoubleSide, transparent: true, depthWrite: false,
@@ -105,7 +106,7 @@ export function figureMaterials({ bones, strokes, strokesWide }) {
       varying vec2 vAt; varying float vLong, vDist, vThin; flat varying vec4 vW; flat varying vec2 vTag;
       void main(){
         float dry = noise(vec2(vAt.x * vLong * .16 + vW.y * 91., vAt.y * 1.3 + vW.y * 37.)), edge = 1. - smoothstep(.5, 1., abs(vAt.y) + (dry - .5) * .4), a = edge * vW.z * mix(.7, 1., dry) * vThin;
-        if (uShow == 2) discard;
+        if (uShow >= 2) discard;
         vec4 f = finish(vec3(${INK}), vTag.y, vTag.x, vDist, true); f.a = a * (1. - .92 * smoothstep(uMistFar.x, uMistFar.y, vDist) * (1. - uLensOn)); gl_FragColor = f;
       }`,
   });

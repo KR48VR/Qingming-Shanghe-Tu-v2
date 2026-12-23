@@ -40,7 +40,7 @@ function show(set) {
   world = { scene, parts: [], entries: [], byId: new Map(), clock: new Clock(), addObject(o) { this.parts.push(o); scene.add(o); return o; }, standAt: () => ({ Y: 0 }), deckHeight: () => null };
   const figures = [], things = []; list.forEach(o => { o.r.dots = (o.r.kind === 'animal' ? TALL.animals(o.r) : o.r.dress && o.r.build.age === 'child' ? 1.0 : SIZE) * P.scaleAt(o.r.foot[0]); (o.thing ? things : figures).push(o.r); });
   const boxes = { entries: list.map(o => ({ id: o.r.id, box: [0, -1e5, 1e6, 1e5] })) }; crowd = world.figures = new Crowd(world, { figures, things, place: r => { const o = at.get(r); return { X: o.X, Y: 0, Z: o.Z }; } }, boxes); crowd.still = true; world.clock.add('figures', crowd);
-  for (const o of list) o.f = crowd.byId.get(o.r.id); begin(); view = { yaw: .25, pitch: .14, ...{ dress: { far: 15, x: .3, y: .7, z: -2, yaw: .06, pitch: .27 }, moves: { far: 15, x: .5, y: .7, z: 0, yaw: .1 }, going: { far: 18, x: 0, y: .6, z: -5, pitch: .42, yaw: .12 }, animals: { far: 16.5, x: .7, y: .6, z: -2, pitch: .33, yaw: .08 } }[set] };
+  for (const o of list) o.f = crowd.byId.get(o.r.id); begin(); view = { yaw: .25, pitch: .14, ...{ dress: { far: 15, x: .3, y: .7, z: -2, yaw: .06, pitch: .27 }, moves: { far: 15, x: .5, y: .7, z: 0, yaw: .1 }, going: { far: 14, x: 0, y: .6, z: -5, pitch: .42, yaw: .12 }, animals: { far: 16.5, x: .7, y: .6, z: -2, pitch: .33, yaw: .08 } }[set] };
   $('tags').replaceChildren(...list.filter(o => o.name).map(o => { const t = o.tag = document.createElement('span'); t.className = 'tag'; t.textContent = w2(o.name); return t; })); dirty = 3;
 }
 /* everyone starts their own movement; those who go along walk up and down */
