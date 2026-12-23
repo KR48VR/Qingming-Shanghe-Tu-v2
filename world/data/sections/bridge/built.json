@@ -320,6 +320,11 @@
    "where": "section 12, PDF page 33 of the booklet on the journal’s site",
    "rule": "boats-long-oar"
   },
+  "oar-seen": {
+   "mark": "seen",
+   "source": null,
+   "where": null
+  },
   "oar-odd": {
    "mark": "reading",
    "source": null,
@@ -1621,7 +1626,7 @@
    ],
    "census_box": [17070, 0, 17432, 198],
    "fitted_dots": {
-    "shows": [17066, 0, 17506, 198],
+    "shows": [17066, 0, 17506, 200],
     "whole": [17066, -123, 17516, 198]
    },
    "fit": {
@@ -5671,11 +5676,11 @@
    ],
    "census_box": [18758, 1236, 18992, 1440],
    "fitted_dots": {
-    "shows": [18782, 1246, 18970, 1584],
+    "shows": [18782, 1248, 18970, 1584],
     "whole": [18757, 1244, 18992, 1591]
    },
    "fit": {
-    "cover": 0.764,
+    "cover": 0.756,
     "outside": 0.102
    },
    "parts": [
@@ -5731,7 +5736,7 @@
    },
    "fit": {
     "cover": 1,
-    "outside": 0.222
+    "outside": 0.223
    },
    "parts": [
     {
@@ -5868,11 +5873,11 @@
    "census_box": [17504, 488, 17804, 606],
    "fitted_dots": {
     "shows": [17506, 490, 17804, 750],
-    "whole": [17506, 487, 17803, 751]
+    "whole": [17506, 488, 17803, 751]
    },
    "fit": {
     "cover": 0.976,
-    "outside": 0.099
+    "outside": 0.1
    },
    "parts": [
     {
@@ -5937,8 +5942,8 @@
    ],
    "census_box": [17044, 908, 17362, 1092],
    "fitted_dots": {
-    "shows": [17050, 906, 17364, 1236],
-    "whole": [17044, 907, 17362, 1237]
+    "shows": [17050, 908, 17364, 1236],
+    "whole": [17044, 908, 17362, 1237]
    },
    "fit": {
     "cover": 0.981,
@@ -7629,12 +7634,12 @@
    "ground": [],
    "census_box": [16562, 182, 17545, 366],
    "fitted_dots": {
-    "shows": [16546, 150, 17546, 364],
-    "whole": [16548, 150, 17544, 379]
+    "shows": [16546, 160, 17546, 364],
+    "whole": [16548, 160, 17544, 379]
    },
    "fit": {
     "cover": 0.989,
-    "outside": 0.003
+    "outside": 0.001
    },
    "parts": [
     {
@@ -7745,9 +7750,9 @@
      "source": "chang-2010",
      "where": "printed pages 36 and 37",
      "faces": {
-      "boat-roof": 13,
+      "boat-roof": 11,
       "boat-roof-back": 16,
-      "hidden": 3
+      "hidden": 5
      }
     },
     {
@@ -7921,8 +7926,8 @@
      "where": "printed pages 36 and 37",
      "faces": {
       "boat-roof": 24,
-      "boat-roof-back": 35,
-      "hidden": 5
+      "boat-roof-back": 32,
+      "hidden": 8
      }
     },
     {
@@ -8121,7 +8126,7 @@
     {
      "part": "bridge-b-05/gangplank",
      "kind": "turn",
-     "pivot": [16900, 318, 202.5],
+     "pivot": [16900, 318, 212.7],
      "axis": [1, 0, 0.024],
      "range": [-20, 20],
      "rest": 0,
@@ -9343,13 +9348,14 @@
       "en": "Long curved timber bound with rope",
       "zh": "缠绳的弯长木"
      },
-     "shown": "oar-odd",
+     "shown": "oar-seen",
      "not_shown": "oar-odd",
-     "mark": "reading",
+     "mark": "seen",
      "source": null,
-     "where": "Only a long curved timber bound with rope is seen, reaching out from behind the bridge foot. It is taken for the long oar of a boat that is out of sight.",
+     "where": "painting dots 18112 922 18462 982",
      "faces": {
-      "oar-odd": 20
+      "oar-seen": 10,
+      "oar-odd": 10
      }
     }
    ],

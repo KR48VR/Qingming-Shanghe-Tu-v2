@@ -120,6 +120,7 @@ export class Craft {
     line(t => p(0, t), .045, .8); line(t => p(1, t), .045, .8); this.ink([low[0], low[1]], { width: .05 * s, dark: .85, back: !front, b: o.b }); this.ink([p(0, 0), p(1, 0)], { width: .04 * s, dark: .75, back: !front, b: o.b });
     const L = len(sub(e1, e0)) / s, D = len(sub(mix(r0, r1, .5), mix(e0, e1, .5))) / s;
     const lift = v => [v[0], v[1] + .012 * s, v[2]];
+    if (front && !o.back && RULES[this.part.r].mark === 'seen') return p;      // the painter's own tiles and mats lie on this slope: no need to draw them again
     if (kind === 'tile') {
       const cols = Math.max(4, Math.round(L / (o.tile || .24))), rows = Math.max(4, Math.round(D / (o.course || .22)));
       for (let i = 1; i < cols; i++) line(t => lift(p(i / cols, t)), .02, .3);
