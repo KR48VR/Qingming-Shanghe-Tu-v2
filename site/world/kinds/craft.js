@@ -25,16 +25,16 @@ export class Craft {
   constructor(P) { this.P = P; this.things = []; this.thing = null; this.part = null; const a = P.atHeight(17900, 900, 0), b = P.atHeight(17900, 900, 1); this.eye = unit([0, 1, b.Z - a.Z]); }   // the way from a thing to the painter: two places at different heights that he paints on the same dot
 
   /* ---- things and parts ---- */
-  begin(id, kind, o) { this.thing = { id, kind, name: { en: o.name[0], zh: o.name[1] }, box: o.box, ground: o.ground || [], parts: [], walls: [], floors: [], notes: o.notes || null }; this.things.push(this.thing); this.part = null; return this.thing; }
+  begin(id, kind, o) { this.plant = null; this.thing = { id, kind, name: { en: o.name[0], zh: o.name[1] }, box: o.box, ground: o.ground || [], parts: [], walls: [], floors: [], notes: o.notes || null }; this.things.push(this.thing); this.part = null; return this.thing; }
   /** Start (or go back to) a part. o: r, b (rule names), mark notes; move (see moving.js) makes it a part of its own that can move. */
   as(key, name, r = 'seen', b = 'back', o = {}) {
     let p = this.thing.parts.find(q => q.key === key);
-    if (!p) { for (const k of [r, b]) if (!RULES[k]) throw new Error('no such rule: ' + k); p = { id: this.thing.id + '/' + key, key, name: { en: name[0], zh: name[1] }, r, b, faces: [], inks: [], move: o.move || null, covered: sets(covered[this.thing.id + '/' + key]) }; this.thing.parts.push(p); }
+    if (!p) { for (const k of [r, b]) if (!RULES[k]) throw new Error('no such rule: ' + k); p = { id: this.thing.id + '/' + key, key, name: { en: name[0], zh: name[1] }, r, b, faces: [], inks: [], move: o.move ? (this.plant ? { ...o.move, at: this.plant(o.move.at) } : o.move) : null, covered: sets(covered[this.thing.id + '/' + key]) }; this.thing.parts.push(p); }
     this.part = p; return this;
   }
-  wall(...points) { this.thing.walls.push(points.map(p => [p[0], p.length > 2 ? p[2] : p[1]])); }
+  wall(...points) { this.thing.walls.push(points.map(p => (this.plant && p.length > 2 ? this.plant(p) : p)).map(p => [p[0], p.length > 2 ? p[2] : p[1]])); }
   /** A wall for the walker's feet between two places, a little thick so that nobody slips through it. */
-  bar(a, b, w = .28) { const d = unit([b[0] - a[0], 0, b[2] - a[2]]), n = [-d[2] * w / 2, d[0] * w / 2], e = [d[0] * .06, d[2] * .06]; this.thing.walls.push([[a[0] - e[0] + n[0], a[2] - e[1] + n[1]], [b[0] + e[0] + n[0], b[2] + e[1] + n[1]], [b[0] + e[0] - n[0], b[2] + e[1] - n[1]], [a[0] - e[0] - n[0], a[2] - e[1] - n[1]]]); }
+  bar(a, b, w = .28) { if (this.plant) { a = this.plant(a); b = this.plant(b); } const d = unit([b[0] - a[0], 0, b[2] - a[2]]), n = [-d[2] * w / 2, d[0] * w / 2], e = [d[0] * .06, d[2] * .06]; this.thing.walls.push([[a[0] - e[0] + n[0], a[2] - e[1] + n[1]], [b[0] + e[0] + n[0], b[2] + e[1] + n[1]], [b[0] + e[0] - n[0], b[2] + e[1] - n[1]], [a[0] - e[0] - n[0], a[2] - e[1] - n[1]]]); }
   /** A floor above the ground to stand on: near-left, near-right, far-right, far-left. */
   floor(a, b, c, d) { this.thing.floors.push([{ n: [a[0], a[2]], f: [d[0], d[2]], Y: a[1] }, { n: [b[0], b[2]], f: [c[0], c[2]], Y: b[1] }]); }
 
@@ -44,11 +44,14 @@ export class Craft {
   high(x, y, Y) { const p = this.P.atHeight(x, y, Y); return [p.X, Y, p.Z]; }
   water(x, y) { return this.high(x, y, this.P.waterLevel()); }
   /** One local metre here, in world metres. */
-  m(x, g) { return this.P.localSize ? this.P.localSize(x, g) : 1; }
-  size(p) { const [x, g] = this.P.toPainting(p[0], 0, p[2]); return this.m(x, g); }
+  m(x, g) { return this.metres ? 1 : this.P.localSize(x, g); }      // metres: set while a thing is built at its true size
+  size(p) { if (this.metres) return 1; const [x, g] = this.P.toPainting(p[0], 0, p[2]); return this.m(x, g); }
   dots(p) { return this.P.toPainting(...p); }
 
-  /* ---- faces and lines ---- */
+  /* ---- faces and lines ----
+     plant: set (see shades.js, foot) while something is built that the painter stood on the great bridge. It is shaped at its
+     painted place, then set down on the true bridge at its true size; its painted place is kept as `rest`.
+     restOf: the same for what is built at its true place at once, as the bridge is: gives the painted place of a point. */
   faces(n) { return dot(n, this.eye) > .02; }
   /** One face, corners in order. o.out: a point INSIDE the solid, so that the face is turned outward. o.r names another rule for it. */
   face(p, o = {}) {
@@ -56,10 +59,10 @@ export class Craft {
     const part = this.part, i = part.faces.length, front = this.faces(n), k = part.covered;
     let r = o.r || part.r; if (RULES[r].mark === 'seen') { if (!front || o.back) r = o.b || part.b; else if (k && k.f.has(i)) r = 'hidden'; else if (k && k.o.has(i)) r = 'off-picture'; }
     if (o.back && !o.r) r = o.b || part.b;
-    part.faces.push({ p, n, r, front, tone: o.tone || 'plank', shade: o.shade ?? (n[1] > .7 ? .03 : n[1] < -.3 ? .42 : front ? .1 + .14 * Math.abs(n[0]) : .28) });
+    part.faces.push({ p: this.plant ? p.map(this.plant) : p, n, r, front, rest: this.plant ? p : this.restOf ? p.map(this.restOf) : undefined, tone: o.tone || 'plank', shade: o.shade ?? (n[1] > .7 ? .03 : n[1] < -.3 ? .42 : front ? .1 + .14 * Math.abs(n[0]) : .28) });
     return this;
   }
-  ink(p, o = {}) { let r = o.r || this.part.r; const k = this.part.covered, i = this.part.inks.length; if (RULES[r].mark === 'seen') { if (o.back) r = o.b || this.part.b; else if (k && k.i.has(i)) r = 'hidden'; else if (k && k.p.has(i)) r = 'off-picture'; } this.part.inks.push({ p, r, width: o.width || .03, dark: o.dark ?? .75, taper: o.taper || 0, back: !!o.back }); return this; }
+  ink(p, o = {}) { let r = o.r || this.part.r; const k = this.part.covered, i = this.part.inks.length; if (RULES[r].mark === 'seen') { if (o.back) r = o.b || this.part.b; else if (k && k.i.has(i)) r = 'hidden'; else if (k && k.p.has(i)) r = 'off-picture'; } this.part.inks.push({ p: this.plant ? p.map(this.plant) : p, r, rest: this.plant ? p : this.restOf ? p.map(this.restOf) : undefined, width: (o.width || .03) * (this.plant ? this.plant.k : 1), dark: o.dark ?? .75, taper: o.taper || 0, back: !!o.back }); return this; }
   /** A thin thing seen from both sides. The far side is a second face a finger's breadth behind. */
   sheet(p, o = {}) {
     let n = normal(p), q = p; if (dot(n, this.eye) < 0) { q = [...p].reverse(); n = mul(n, -1); }
