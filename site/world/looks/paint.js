@@ -12,15 +12,15 @@ import * as P from '../painter.js';
 import { lens } from './lens.js';
 
 const { w: W, h: H } = P.PAINTING, WIDE = 2048, CELL = 4, CW = WIDE / CELL, CH = 440, COLS = 4, CHUNKS = Math.ceil(W / WIDE), ROWS = Math.ceil(CHUNKS / COLS);
-const LAYERS = 40, TONES = 512;
+const LAYERS = 40, TONES = 512, BLOCK = 16, BW = CHUNKS * WIDE / BLOCK, BH = CH * CELL / BLOCK;
 export const STAND_IN = 65535;                      // the number of a stand-in: an outline that hides, but is not drawn
 
-export const paint = { uTiles: { value: null }, uTileAt: { value: null }, uMap: { value: null }, uThingTone: { value: null }, uPaint: { value: 1 } };
+export const paint = { uTiles: { value: null }, uTileAt: { value: null }, uMap: { value: null }, uThingTone: { value: null }, uBeside: { value: null }, uPaint: { value: 1 } };
 
 /** For fragment shaders. uLensP is the painter's (depth, upright, reference height). */
 export const PAINT_GLSL = `
 precision highp sampler2DArray;
-uniform sampler2DArray uTiles; uniform sampler2D uTileAt, uMap, uThingTone; uniform float uPaint;
+uniform sampler2DArray uTiles; uniform sampler2D uTileAt, uMap, uThingTone, uBeside; uniform float uPaint;
 vec4 tileColour(vec2 at){                                    // the painting at a dot; alpha 0 if no tile has come yet
   at = clamp(at, vec2(1.), vec2(${W - 26}., ${H - 9}.));
   vec4 e = texelFetch(uTileAt, ivec2(at / 512.), 0) * 255.; if (e.r < .5) return vec4(0.);
@@ -40,6 +40,12 @@ float painterSaw(vec2 at, vec3 rest, float entry, float slack){      // 0 to 1: 
   for (int i = 0; i < 4; i++) { vec4 m = mapAt(at, ivec2(i & 1, i >> 1)); vec2 k = vec2((i & 1) == 1 ? f.x : 1. - f.x, i > 1 ? f.y : 1. - f.y); if (abs(m.z - entry) < .5 && m.x - d < slack) sum += k.x * k.y; }
   return smoothstep(.3, .7, sum);
 }
+/* The tone of the painting round about a dot, taken from this same entry only; alpha 0 where the entry does not show there. */
+vec4 besideTone(vec2 at, float entry){
+  vec2 q = at / ${BLOCK}. - .5, f = fract(q); vec4 s = vec4(0.); float key = (mod(entry, 251.) + 1.) / 255.;
+  for (int i = 0; i < 4; i++) { ivec2 o = ivec2(i & 1, i >> 1), c = clamp(ivec2(floor(q)) + o, ivec2(0), ivec2(${BW - 1}, ${BH - 1})); vec4 t = texelFetch(uBeside, c, 0); float k = (o.x == 1 ? f.x : 1. - f.x) * (o.y == 1 ? f.y : 1. - f.y); if (abs(t.a - key) < .5 / 255.) s += vec4(t.rgb, 1.) * k; }
+  return s.a > .02 ? vec4(s.rgb / s.a, 1.) : vec4(0.);
+}
 vec4 thingTone(float entry, float part){ float n = entry * 4. + part; return texelFetch(uThingTone, ivec2(int(mod(n, ${TONES}.)), int(n / ${TONES}.)), 0); }
 `;
 /** For vertex shaders, after LENS_GLSL: the painting dot at which the painter saw a world place. */
@@ -55,6 +61,7 @@ export class Paint {
     this.atData = new Uint8Array(72 * 4 * 4); this.at = new THREE.DataTexture(this.atData, 72, 4); this.at.needsUpdate = true;
     this.map = new THREE.WebGLRenderTarget(CW * COLS, CH * ROWS, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
     this.toneData = new Uint8Array(TONES * TONES * 4); this.tones = new THREE.DataTexture(this.toneData, TONES, TONES); this.tones.needsUpdate = true;
+    this.besideData = new Uint8Array(BW * BH * 4); this.beside = new THREE.DataTexture(this.besideData, BW, BH); this.beside.needsUpdate = true; paint.uBeside.value = this.beside;
     paint.uTiles.value = t; paint.uTileAt.value = this.at; paint.uMap.value = this.map.texture; paint.uThingTone.value = this.tones;
     const col = new THREE.Color(), a = renderer.getClearAlpha(); renderer.getClearColor(col); renderer.setClearColor(0, 0); renderer.setRenderTarget(this.map); renderer.clear(); renderer.setRenderTarget(null); renderer.setClearColor(col, a);
   }
@@ -116,6 +123,25 @@ export class Paint {
     this.pixels = this.pixels || new Uint8Array(CW * CH * 4); r.readRenderTargetPixels(t, x, y, CW, CH, this.pixels);
     r.setRenderTarget(null); t.scissorTest = false; r.setClearColor(col, a); w.scene.children.forEach((o, i) => { o.visible = seen[i]; }); [s.uShow.value, lens.uLensOn.value] = was; lens.uLensV.value.copy(was[2]);
   }
+  /** For added faces that lie in the middle of a painted surface: block by block, the middle tone the painting has within
+      80 to 160 dots, taken only where the same entry shows. q: the painting of this chunk an eighth of its size. */
+  near(c, q) {
+    const px = this.pixels, n = WIDE / BLOCK, own = new Uint16Array(n * BH), rgb = new Uint8Array(n * BH * 3), by = BLOCK / CELL, out = this.besideData;
+    for (let v = 0; v < BH; v++) for (let u = 0; u < n; u++) {      // who shows most in the block, and the block's lighter half there: the surface between the lines
+      let a = 0, most = 0; for (const f of [0, 5, 10, 15, 6, 9]) { const g = 4 * ((CH - 1 - (v * by + (f >> 2))) * CW + u * by + (f & 3)), e = px[g + 2] * 256 + px[g + 3]; if (e === a) most++; else if (!most) { a = e; most = 1; } else most--; }
+      if (!a || !most || a === STAND_IN) continue; const got = [];
+      for (let e = 0; e < 4; e++) { const j = 4 * (Math.min(219, v * 2 + (e >> 1)) * 256 + u * 2 + (e & 1)); got.push([q[j] + 2 * q[j + 1] + q[j + 2], j]); } got.sort((s, t) => t[0] - s[0]); const [s, t] = got; own[v * n + u] = a; for (let e = 0; e < 3; e++) rgb[3 * (v * n + u) + e] = (q[s[1] + e] + q[t[1] + e]) / 2;
+    }
+    /* the tone is taken where the surface lies clear of whatever stands on it, if it does so anywhere near: beside our shapes a rim of the painted people is left */
+    const kin = this.world.kin || new Map(), like = a => kin.get(a) || a, clear = new Uint8Array(n * BH); for (let v = 1; v < BH - 1; v++) for (let u = 1; u < n - 1; u++) { const a = like(own[v * n + u]); if (!a) continue; let ok = 1; for (let k = 0; k < 9 && ok; k++) if (like(own[(v + Math.floor(k / 3) - 1) * n + u + k % 3 - 1]) !== a) ok = 0; clear[v * n + u] = ok; }
+    const at = [], l = k => rgb[3 * k] + 2 * rgb[3 * k + 1] + rgb[3 * k + 2], all = new Map(); for (let k = 0; k < clear.length; k++) if (clear[k]) { const a = like(own[k]); if (!all.has(a)) all.set(a, []); all.get(a).push(k); } for (const [a, q] of all) all.set(a, q.length > 3 && q.sort((s, t) => l(s) - l(t))[q.length >> 1]);
+    for (let v = 0; v < BH; v++) for (let u = 0; u < n; u++) {
+      const a = like(own[v * n + u]), o = 4 * (v * BW + c * n + u); if (!a) { out[o + 3] = 0; continue; }
+      for (const [r, need] of [[4, 1], [10, 1], [4, 0]]) { if (!need && all.get(a)) { at.length = 0; at.push(all.get(a)); break; }      // nowhere near: the clear places farther off, before a tone mixed with other things' ink
+        at.length = 0; const st = r > 4 ? 3 : 2; for (let y = v - r; y <= v + r; y += st) if (y >= 0 && y < BH) for (let x = u - r; x <= u + r; x += st) if (x >= 0 && x < n && like(own[y * n + x]) === a && clear[y * n + x] >= need) at.push(y * n + x); if (at.length > 3) break; }
+      if (!at.length) at.push(v * n + u); at.sort((s, t) => l(s) - l(t)); const m = at[at.length >> 1]; out[o] = rgb[3 * m]; out[o + 1] = rgb[3 * m + 1]; out[o + 2] = rgb[3 * m + 2]; out[o + 3] = own[v * n + u] % 251 + 1;
+    } this.beside.needsUpdate = true;
+  }
   tone(c, im) {
     const k = document.createElement('canvas'); k.width = 256; k.height = 220; const g = k.getContext('2d', { willReadFrequently: true }); g.drawImage(im, -(c & 1) * 256, 0); const q = g.getImageData(0, 0, 256, 220).data, px = this.pixels, mine = new Map();
     for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) { const i = 4 * ((CH - 1 - y) * CW + x), n = px[i + 2] * 256 + px[i + 3]; if (!n || n === STAND_IN) continue; const slot = n * 4 + (px[i + 1] & 3), j = 4 * (Math.min(219, y >> 1) * 256 + (x >> 1)); let s = mine.get(slot); if (!s) mine.set(slot, s = [0, 0, 0, 0]); s[0] += q[j]; s[1] += q[j + 1]; s[2] += q[j + 2]; s[3]++; }
@@ -123,9 +149,11 @@ export class Paint {
     const drew = (x, y, d, n) => { const X = Math.floor((x - c * WIDE) / CELL - .5), Y = Math.floor(y / CELL - .5); for (let k = 0; k < 9; k++) { const u = X + (k % 3) * 3 - 3, v = Y + Math.floor(k / 3) * 3 - 3; if (u < 0 || v < 0 || u >= CW || v >= CH) continue; const [m, e] = upright(u, v); if (m === n && e - d < .5) return true; } return false; };
     for (const p of this.world.pools) p.heed?.(c, drew);
     this.world.ground.stood(c * WIDE, CELL, CW, CH, (x, y) => { const i = 4 * ((CH - 1 - y) * CW + x), n = px[i + 2] * 256 + px[i + 3]; return n > 0 && n < STAND_IN; });
+    this.near(c, q);
     this.sums.set(c, mine); const all = new Map();
     for (const slot of mine.keys()) { const t = [0, 0, 0, 0]; for (const m of this.sums.values()) { const s = m.get(slot); if (s) for (let i = 0; i < 4; i++) t[i] += s[i]; } all.set(slot, t); }
     for (const [slot, s] of all) if (s[3] >= 3) this.toneData.set([s[0] / s[3], s[1] / s[3], s[2] / s[3], 255], 4 * slot);
+    for (const [a, b] of this.world.kin || []) if (this.toneData[16 * b + 3]) this.toneData.copyWithin(16 * a, 16 * b, 16 * b + 4);
     this.tones.needsUpdate = true;
   }
 }

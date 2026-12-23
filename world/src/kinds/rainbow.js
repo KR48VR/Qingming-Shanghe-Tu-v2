@@ -99,11 +99,11 @@ export function build(c) {
 
   /* the walking surface, in planks that follow the curve */
   const rows = 104, tA = EASE - .03, tB = 1;
-  const strip = (a, b, u0, u1) => { const p = [at(a, u0, Y(a)), at(b, u0, Y(b)), at(b, u1, Y(b)), at(a, u1, Y(a))], th = .09 * s; c.face(p, { tone: 'plank', shade: .02 + .05 * (Math.abs(Math.round(a * 997)) % 3) / 2, out: [p[0][0], p[0][1] - 9, p[0][2]] }); c.face(p.map(v => [v[0], v[1] - th, v[2]]), { tone: 'plank', shade: .42, out: [p[0][0], p[0][1] + 9, p[0][2]] }); c.ink([p[0], p[3]], { width: .02 * s, dark: .5 }); };
+  const strip = (a, b, u0, u1) => { const p = [at(a, u0, Y(a)), at(b, u0, Y(b)), at(b, u1, Y(b)), at(a, u1, Y(a))], th = .09 * s; c.face(p, { tone: 'plank', shade: .02 + .05 * (Math.abs(Math.round(a * 997)) % 3) / 2, out: [p[0][0], p[0][1] - 9, p[0][2]] }); c.face(p.map(v => [v[0], v[1] - th, v[2]]), { tone: 'plank', shade: .42, out: [p[0][0], p[0][1] + 9, p[0][2]] }); c.ink([p[0], p[3]], { width: .018 * s, dark: .38 }); };
   c.as('deck-seen', ['Planks between the fence and the edge', '栏杆与边梁之间的桥板'], 'seen-bridge', 'deck'); for (let i = 0; i < rows; i++) { const a = tA + (tB - tA) * i / rows, b = tA + (tB - tA) * (i + 1) / rows; strip(a, b, .015, .06); }
   c.as('deck', ['The walking surface, in planks', '桥面木板'], 'seen-deck', 'deck'); for (let i = 0; i < rows; i++) { const a = tA + (tB - tA) * i / rows, b = tA + (tB - tA) * (i + 1) / rows; strip(a, b, .06, .985); }
   c.as('ramp', ['Eased ramp at the near bank', '近岸桥头的缓坡'], 'ramp', 'ramp'); for (let i = 0; i < 26; i++) { const a = FROM + (tA - FROM) * i / 26, b = FROM + (tA - FROM) * (i + 1) / 26; strip(a, b, .06, .985); }
-  for (const u of [.06, .3, .55, .8, .985]) { const n = 9; for (let i = 0; i < n; i++) { const a = FROM + (tA + .03 - FROM) * i / n, b = FROM + (tA + .03 - FROM) * (i + 1) / n, h = .24 * s, p = at(a, u, Y(a) - .09 * s), q = at(b, u, Y(b) - .09 * s), lo = v => [v[0], Math.max(0, v[1] - h), v[2]]; c.sheet([lo(p), lo(q), q, p], { tone: 'timber', shade: .16, edge: .02 }); } }
+  for (const u of [.06, .3, .55, .8, .985]) { const n = 9; for (let i = 0; i < n; i++) { const a = FROM + (tA + .03 - FROM) * i / n, b = FROM + (tA + .03 - FROM) * (i + 1) / n, h = .24 * s, d = u > .06 && u < .985 ? .22 * s : .09 * s; if (Y(b) < .5 * s) continue; const p = at(a, u, Y(a) - d), q = at(b, u, Y(b) - d), lo = v => [v[0], Math.max(0, v[1] - h), v[2]]; c.sheet([lo(p), lo(q), q, p], { tone: 'timber', shade: .16, edge: .02 }); } }
   c.as('far-ramp', ['Eased end at the far bank', '对岸桥头的缓坡'], 'ramp', 'ramp'); strip(1, 1.03, .015, .985);
 
   /* fences */

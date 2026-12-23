@@ -51,7 +51,8 @@ export class FacePool {
 export class LinePool {
   constructor(pen, material) {
     const n = this.n = pen.a.length / 3, tall = Math.max(1, Math.ceil(n * 4 / WIDE)), d = this.data = new Float32Array(WIDE * tall * 4);
-    this.a = pen.a; this.b = pen.b; this.back = Uint8Array.from(pen.backs); this.saw = new Uint8Array(n);
+    this.a = pen.a; this.b = pen.b; this.back = Uint8Array.from(pen.backs); this.over = Uint8Array.from(pen.over);      // over: it runs across faces the painter did not show, so his own line cannot be there
+    this.saw = new Uint8Array(n);
     for (let i = 0; i < n; i++) { const o = i * 16; d[o + 3] = pen.w[4 * i]; d[o + 7] = pen.w[4 * i + 1]; d[o + 8] = pen.w[4 * i + 2]; d[o + 9] = pen.w[4 * i + 3]; d[o + 10] = pen.itag[2 * i]; d[o + 11] = pen.itag[2 * i + 1]; }
     this.places(pen.a, pen.b);
     this.table = new THREE.DataTexture(d, WIDE, tall, THREE.RGBAFormat, THREE.FloatType); this.table.needsUpdate = true;
@@ -77,7 +78,7 @@ export class LinePool {
   /** The painter's map of one part of the scroll is ready: note which ends of which lines he drew himself. drew(x, y, nearness, entry) */
   heed(chunk, drew) {
     const mine = this.byChunk.get(chunk); if (!mine) return; let changed = false;
-    for (const k of mine) { const i = k >> 1, e = k & 1, o = 6 * i + 3 * e, bit = 1 << e, was = this.saw[i]; if (drew(this.rest[o], this.rest[o + 1], this.rest[o + 2], this.data[16 * i + 10])) this.saw[i] |= bit; else this.saw[i] &= ~bit; if (this.saw[i] !== was) { this.data[16 * i + 12] = this.saw[i] & 1; this.data[16 * i + 13] = this.saw[i] >> 1; changed = true; } }
+    for (const k of mine) { const i = k >> 1, e = k & 1, o = 6 * i + 3 * e, bit = 1 << e, was = this.saw[i]; if (!this.over[i] && drew(this.rest[o], this.rest[o + 1], this.rest[o + 2], this.data[16 * i + 10])) this.saw[i] |= bit; else this.saw[i] &= ~bit; if (this.saw[i] !== was) { this.data[16 * i + 12] = this.saw[i] & 1; this.data[16 * i + 13] = this.saw[i] >> 1; changed = true; } }
     if (changed) { this.table.needsUpdate = true; this.sort(this.list); }
   }
   update(view) {

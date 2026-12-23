@@ -75,10 +75,15 @@ vec4 finish(vec3 c, float mark, float entry, float dist){
 
 const ADDED = `
 /* The one rule for added faces: the thing's own painted colour, a little paler, on silk that pools unevenly. */
-vec3 addedColour(float entry, float part, int tone, float shade, vec3 where){
+vec3 addedColour(float entry, float part, int tone, float shade, vec3 where, vec4 beside, vec2 dot, bool front){
   bool fixedTone = tone >= 64; vec4 t = thingTone(entry, part); if (t.a < .5) t = thingTone(entry, 0.);
   vec3 c = fixedTone || t.a < .5 ? uTones[fixedTone ? tone - 64 : tone] : mix(t.rgb, vec3(.86, .79, .64), .24);
   vec2 q = where.xz + where.y * vec2(.7, .9);
+  if (front && beside.a < .5) beside = t;                        // a scrap too small to have a tone round about it: the thing's own
+  if (!fixedTone && beside.a > .5) {                          // an added patch in the middle of a painted surface: the tone round about it, a little paler, and the silk's threads
+    float fine = 1. - smoothstep(.6, 2.4, max(fwidth(dot.x), fwidth(dot.y)));
+    c = mix(beside.rgb, vec3(.86, .79, .64), .10) * (1.04 - .3 * shade); return c * (1. + .05 * (noise(q * .9) - .5) + fine * .11 * (noise(dot * vec2(.09, .55)) + noise(dot * vec2(.55, .09)) - 1.));
+  }
   return c * (1.05 - .42 * shade) * (.955 + .09 * noise(q * .9) + .05 * (noise(q * 7.) - .5));
 }
 `;
@@ -107,7 +112,9 @@ export function washMaterial({ pars = '', pose = '', rest = '' } = {}) {
         float open = abs(dx.x * dy.y - dx.y * dy.x) / max(length(cross(rx, ry)) * 7000., 1e-9);          // how squarely the face met the painter's eye
         vec4 t = vec4(0.); float much = wears && uPaint > .5 && open > .07 ? always ? 1. : painterSaw(vDot, vRest, entry, .22) : 0.; bool saw = much > .5; if (much > 0.) t = tileColour(vDot);
         if (uShow == 4) { vec2 g = floor(clamp(vDot, 0., 65535.) + .5); float x = mod(g.x, 4096.); gl_FragColor = vec4(floor(x / 16.), mod(x, 16.) * 16. + floor(g.y / 256.), mod(g.y, 256.), saw ? 255. : 0.) / 255.; return; }
-        vec3 c = much >= 1. && t.a > .5 ? t.rgb : mix(addedColour(entry, part, vTone, vShade, vWorld), t.rgb, much * t.a);
+        vec3 c = t.rgb; if (much < 1. || t.a < .5) {
+          bool front = open > .07 && uPaint > .5; if (front) { vec4 m = mapAt(vDot, ivec2(0)); front = abs(m.x - nearness(vRest)) < .6; }      // on the side the painter faced, and nothing much before it
+          c = mix(addedColour(entry, part, vTone, vShade, vWorld, front ? besideTone(vDot, entry) : vec4(0.), vDot, front), t.rgb, much * t.a); }
         gl_FragColor = finish(c, mark == 1 && !saw ? 3. : vTag.y, entry, vDist);
       }`,
   });
