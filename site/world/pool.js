@@ -84,8 +84,8 @@ export class LinePool {
   update(view) {
     const s = this.mesh.geometry.attributes.aStroke, what = []; let sign = 0;
     this.list.forEach((c, i) => {
-      const k = near(c, view); if (!k) return; let side = 1, square = true; if (view.eye) { c.box.getCenter(mid); toEye.copy(view.eye).sub(mid); side = toEye.z / Math.max(.01, Math.hypot(toEye.x, toEye.z)); square = side > .8 && toEye.y < .42 * toEye.length() && c.box.distanceToPoint(view.eye) > 3; if (c.box.distanceToPoint(view.eye) < 3) side = 0; }
-      c.groups.forEach((g, j) => { if (!g.size.length || (j === 1 && side > .4) || (j === 2 && square) || (j === 3 && side > .88)) return; let a = 0, b = g.size.length; while (a < b) { const q = (a + b) >> 1; if (g.size[q] * k >= 1) a = q + 1; else b = q; } if (a) { what.push([g.order, a]); sign = (Math.imul(sign, 31) + i * 7919 + j * 104729 + a) | 0; } });
+      const k = near(c, view); if (!k) return; let side = 1, square = true, his = true; if (view.eye) { c.box.getCenter(mid); toEye.copy(view.eye).sub(mid); side = toEye.z / Math.max(.01, Math.hypot(toEye.x, toEye.z)); square = side > .8 && toEye.y < .42 * toEye.length() && c.box.distanceToPoint(view.eye) > 3; const l = toEye.length(), d = c.box.distanceToPoint(view.eye); his = d > 6 && (toEye.y * .4104 + toEye.z * .9119) / l > .96 && toEye.y / l < .7; if (d < 3) side = 0; }
+      c.groups.forEach((g, j) => { if (!g.size.length || (j === 1 && his) || (j === 2 && square) || (j === 3 && side > .88)) return; let a = 0, b = g.size.length; while (a < b) { const q = (a + b) >> 1; if (g.size[q] * k >= 1) a = q + 1; else b = q; } if (a) { what.push([g.order, a]); sign = (Math.imul(sign, 31) + i * 7919 + j * 104729 + a) | 0; } });
     });
     if (sign === this.sign) return; let n = 0; for (const [o, m] of what) for (let i = 0; i < m; i++) s.array[n++] = o[i];
     s.clearUpdateRanges(); s.addUpdateRange(0, n); s.needsUpdate = true; this.mesh.geometry.instanceCount = this.drawn = n; this.sign = sign;

@@ -21,7 +21,7 @@ export class World {
     this.data = ground; this.made = make(P); this.entries = [...ground.entries, ...this.made.entries]; this.byId = new Map(this.entries.map(e => [e.id, e]));
     this.ground = new Ground({ entries: this.entries, look, tiles, onLoad }); this.scene.add(this.ground.group);
     this.washes = look.washMaterial(); this.lines = look.inkMaterial(); this.cuts = look.cutMaterial(this.ground.silk); this.gone = []; this.pools = []; this.parts = []; this.decks = []; this.blocks = [];
-    this.build(); this.hiders(); this.kin = new Map(['ramp', 'far-ramp'].map(k => [this.byId.get('bridge-bridge/' + k)?.number, this.byId.get('bridge-bridge/deck')?.number]).filter(q => q[0] && q[1]));      // one painted surface under two names: they share their tone (looks/paint.js)
+    this.build(); this.hiders(); this.clearGround([]); this.setEdge(); this.kin = new Map(['ramp', 'far-ramp'].map(k => [this.byId.get('bridge-bridge/' + k)?.number, this.byId.get('bridge-bridge/deck')?.number]).filter(q => q[0] && q[1]));      // one painted surface under two names: they share their tone (looks/paint.js)
     if (renderer) this.paint = new look.Paint(this, renderer, look, tiles);
     // The water's drift: a slow breath whose strength wanders by numbered draws. At t = 0 the water lies as painted.
     const w = this.water = { phase: 0, pace: 1, reset() { this.phase = 0; this.pace = 1; }, step(dt, t, draw) { this.pace = Math.min(1.5, Math.max(.6, this.pace + (draw() - .5) * .04)); this.phase += dt * this.pace; }, state() { return [this.phase, this.pace]; } };
@@ -67,7 +67,7 @@ export class World {
         for (let k = 0; k < 4; k++) { const a = new Float32Array(c.instanceMatrix.count * 4); for (let i = 0; i < c.instanceMatrix.count; i++) for (let j = 0; j < 4; j++) a[4 * i + j] = c.instanceMatrix.array[16 * i + 4 * k + j]; g.setAttribute('aRest' + k, new THREE.InstancedBufferAttribute(a, 4)); }
         for (let i = 0; i < c.count; i++) { c.getMatrixAt(i, m); take(g, m.premultiply(rest)); }
       } else if (g.attributes.aRest) { const a = g.attributes.aRest; for (let i = 0; i < a.count; i++) { if (a.itemSize > 3 && a.getW(i) >= 4) continue; const [x, y] = P.toPainting(a.getX(i), a.getY(i), a.getZ(i)); d.x0 = Math.min(d.x0, x); d.x1 = Math.max(d.x1, x); d.y0 = Math.min(d.y0, y); d.y1 = Math.max(d.y1, y); } } else take(g, rest);
-      const before = c.onBeforeRender; c.onBeforeRender = function (r, s, cam, geo, material, group) { if (before) before.call(this, r, s, cam, geo, material, group); material.uniforms.uRest.value.copy(c.userData.rest); material.uniformsNeedUpdate = true; };
+      const before = c.onBeforeRender; c.onBeforeRender = function (r, s, cam, geo, material, group) { if (before) before.call(this, r, s, cam, geo, material, group); material.uniforms.uRest.value.copy(c.userData.rest); if (material.uniforms.uTurn) material.uniforms.uTurn.value = c.userData.yaw || 0; material.uniformsNeedUpdate = true; };
     });
     if (any) { o.userData.restDots = d; this.paint?.refresh(d); }
   }
@@ -95,6 +95,21 @@ export class World {
     let best = null;                                      // of all heights, the one where the line of sight meets the deck
     for (let Y = 0; Y < 8; Y += .02) { const p = P.atHeight(x, y, Y), h = this.deckHeight(p.X, p.Z); if (h && (!best || Math.abs(h.Y - Y) < best.off)) best = { off: Math.abs(h.Y - Y), Y: h.Y }; }
     return points.map(([a, b]) => { const p = P.atHeight(a, b, best ? best.Y : 0), h = this.deckHeight(p.X, p.Z); return { X: p.X, Y: h ? h.Y : p.Y, Z: p.Z }; });
+  }
+
+  /** Nothing the painter drew ON the ground is left lying on it: these boxes of the painting, and a margin, become bare ground or water. */
+  clearGround(boxes) {
+    const m = 16, own = this.made.things.map(t => t.box).filter(Boolean), all = [...own, ...boxes]; this.cleared = all.map(([a, b, c, d]) => ({ shape: [[a - m, b - m], [c + m, b - m], [c + m, d + m], [a - m, d + m]] }));
+    this.ground.remask([...this.data.entries, ...this.cleared]); this.paint?.refresh();
+  }
+  /** Where the world ends, on the far side and on the near side, all along: the outermost thing within nine metres either way, never beyond the painting itself. */
+  setEdge() {
+    const n = 540, far = new Float32Array(n).fill(1e9), near = new Float32Array(n).fill(-1e9), put = (X, Z) => { for (let i = Math.max(0, Math.round(X + 31)); i <= Math.min(n - 1, X + 49); i++) { far[i] = Math.min(far[i], Z); near[i] = Math.max(near[i], Z); } };
+    for (const e of this.entries) { const t = e.thing; if (t && !t.boat) { const l = this.places.built(t); for (const f of e.part.faces) { const q = l ? l.point(f.p[0]) : f.p[0]; put(q[0], q[2]); } } else if (['building', 'tree', 'wall', 'cover', 'bridge'].includes(e.kind) && e.of !== 'seal' && !this.made.replaced.has(e.id)) for (const q of e.footprint || (e.at ? [e.at] : e.line || (e.shape ? [[e.shape.reduce((s, p) => s + p[0] / e.shape.length, 0), Math.max(...e.shape.map(p => p[1]))]] : []))) { const p = Q.spot(...q); if (e.stretch !== 'bridge' || e.kind !== 'cover') put(p.X, p.Z); } }
+    for (const f of this.figures?.list || []) put(f.X, f.Z); const d = new Float32Array(n * 4), at = i => { const x = Q.dotsOf(Math.min(440, Math.max(1, i - 40)), -10)[0], y = Q.dotsOf(Math.min(440, Math.max(1, i - 40)), 20)[0]; return [Q.spot(x, 0).Z, Q.spot(y, 1757).Z]; };
+    for (let i = 0; i < n; i++) { const [a, b] = at(i); far[i] = Math.max(a, far[i] > 1e8 ? a + 6 : far[i]); near[i] = Math.min(b, near[i] < -1e8 ? b : near[i]); }
+    for (let i = 0; i < n; i++) { let a = 0, b = 0, w = 0; for (let k = -8; k <= 8; k++) { const j = Math.min(n - 1, Math.max(0, i + k)), q = 9 - Math.abs(k); a += far[j] * q; b += near[j] * q; w += q; } d[4 * i] = a / w; d[4 * i + 1] = b / w; }
+    this.edgeAt = X => { const i = Math.min(n - 1, Math.max(0, Math.round(X + 40))); return [d[4 * i], d[4 * i + 1]]; }; const t = new THREE.DataTexture(d, n, 1, THREE.RGBAFormat, THREE.FloatType); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; this.look.shared.uEdge.value = t;
   }
 
   /* ---- standing and walking ---- */
