@@ -25,11 +25,11 @@ export class Pen {
     for (let i = 1; i + 1 < p.length; i++) this.out.push(...(o.out || [0, 0, 0]));
   }
   ink(p, o = {}) {
-    const g = this.tagOf(o), l = this.placing, k = l ? l.k : 1, fit = l ? q => l.point(q) : q => q;
+    const g = this.tagOf(o), l = this.placing, size = l ? l.k : 1, fit = l ? q => l.point(q) : q => q;
     for (let i = 0; i + 1 < p.length; i++) {
       const a = p[i], b = p[i + 1], n = o.tree ? 1 : Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 1.6));      // a long line is several short ones, so that part of it can give way to the painter's
       this.seed = (this.seed * 0.754877 + 0.569840) % 1;
-      for (let k = 0; k < n; k++) { const u = k / n, v = (k + 1) / n; const A = a.map((q, m) => q + (b[m] - q) * u), B = a.map((q, m) => q + (b[m] - q) * v); this.ra.push(...A); this.rb.push(...B); this.a.push(...fit(A)); this.b.push(...fit(B)); this.w.push((o.width || 0.05) * k, this.seed + (o.tree ? 10 : 0), o.dark ?? 0.85, k === n - 1 ? o.taper || 0 : 0); this.itag.push(...g); this.backs.push(o.back ? 1 : 0); this.over.push(o.over || this.placed ? 1 : 0); }
+      for (let k = 0; k < n; k++) { const u = k / n, v = (k + 1) / n; const A = a.map((q, m) => q + (b[m] - q) * u), B = a.map((q, m) => q + (b[m] - q) * v); this.ra.push(...A); this.rb.push(...B); this.a.push(...fit(A)); this.b.push(...fit(B)); this.w.push((o.width || 0.05) * size, this.seed + (o.tree ? 10 : 0), o.dark ?? 0.85, k === n - 1 ? o.taper || 0 : 0); this.itag.push(...g); this.backs.push(o.back ? 1 : 0); this.over.push(o.over || this.placed ? 1 : 0); }
     }
   }
   /** A painted outline stood up where it is painted: points in world metres, triangles in threes; foot [X, Z]. */
