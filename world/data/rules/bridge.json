@@ -84,7 +84,7 @@
      "words": "shows its cantilevered wooden beams, held together by iron bands."
     }
    ],
-   "to_check": "The director has not yet looked at the painting's underside at full size to see which it shows. The 1999 builders used bamboo rope in some places and iron nails in others; that was their choice and is not evidence for the original."
+   "to_check": "The director looked at the bridge's side and underside in this picture at five times its size (23 December 2026). What can be seen: square plates with a pattern on the side of the bridge, at intervals, where the cross logs end. Whether the logs beneath are tied with rope or held by iron cannot be made out at this picture's sharpness. So: build the plates as seen; for the joining itself use rope bindings, marked uncertain, and say on the tap-note that sources differ. The 1999 builders used bamboo rope in some places and iron nails in others; that was their choice and is not evidence for the original."
   },
   {
    "id": "bridge-size",
@@ -166,6 +166,34 @@
      "words": "The good thing about the scroll is it gave us an underside of the bridge"
     }
    ]
+  },
+  {
+   "id": "bridge-side-plates-seen",
+   "mark": "seen",
+   "en": "On the side of the bridge that faces the boat, square plates with a pattern sit at intervals along the outermost log, where the cross logs end. Three can be seen on the half nearest the far bank, around painting dots [18313, 577], [18543, 393] and [18815, 295]. Build one at the end of each cross log.",
+   "zh": "在桥朝向那条船的一侧，最外一根拱木上每隔一段有一块带纹饰的方形饰板，位置正在横木的端头。靠近对岸的半边可见三块，约在画面坐标 [18313, 577]、[18543, 393]、[18815, 295]。每根横木端头各建一块。",
+   "sources": [],
+   "seen_at": "painting dots, read from views enlarged 1.5 and 5 times; the places are good to about 15 dots"
+  },
+  {
+   "id": "bridge-far-foot-seen",
+   "mark": "seen",
+   "en": "At the far bank the bridge's foot meets a wall of squared stone blocks laid in level rows. A narrow walkway with a post-and-rail fence runs along that wall under the bridge, just above the water, and people stand on it. Long logs running the length of the bridge can be seen from below, side by side. Build all of this as seen, around painting dots x 18480 to 18850, y 330 to 560.",
+   "zh": "在对岸，桥脚抵在一道砌成水平层的方石墙上。墙边、桥下紧贴水面处有一条带栏杆的窄走道，上面站着人。从下方可以看到沿桥长方向并排的长木。以上均照画中所见建造，约在画面坐标 x 18480 至 18850、y 330 至 560。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 13, read as a page picture",
+     "words": "Under it is a walkway at water level where a few trackers stand"
+    }
+   ]
+  },
+  {
+   "id": "bridge-rails-seen",
+   "mark": "seen",
+   "en": "A fence of posts and rails with slanting braces runs along both edges of the walking surface, and the crowd leans on it. Build it as seen.",
+   "zh": "桥面两侧各有一道立柱横杆、带斜撑的栏杆，人群倚在上面。照画中所见建造。",
+   "sources": []
   },
   {
    "id": "bridge-carries-a-crowd",
