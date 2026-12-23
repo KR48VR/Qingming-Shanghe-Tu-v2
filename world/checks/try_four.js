@@ -44,12 +44,29 @@ const pick = process.argv.slice(2).filter(a => /^P\d/.test(a)), out = (process.a
       document.getElementById('painter').click(); await new Promise(q => setTimeout(q, 900)); A.clock.paintedMoment(); for (let i = 0; i < 600; i++) A.clock.step ? A.clock.step(.1) : 0; const still = pos.array.every((v, i) => v === was[i]) && !A.clock.movers?.some?.(q => /doubt/.test(q.name)); void cam; void L; void S;
       return { out, still, t: A.clock.t };
     });
-    // the tap: from in front of each, two metres off, alone in the picture
-    const cards = await p.evaluate(async () => { const { kinds } = await import('./kinds/index.js'), r = {}; for (const e of atlas.world.entries.filter(e => e.kind === 'doubtful')) r[e.id] = kinds.doubtful.says(e); return r; });
-    for (const o of list.out) { const c = cards[o.id] || [], ok = o.flat && o.tris > 0 && o.foot < 3 && o.box < 3 && o.mark.every(m => m === 4) && (!o.mark.length || o.painted >= .9) && c.length > 1 && c.every(s => s.mark === 'uncertain' && s.en && s.zh) && /could not tell/.test(c[0].en); o.ok = ok; console.log(`      ${ok ? 'pass' : 'FAIL'}  ${o.id}  upright and flat: ${o.flat}; foot off by ${o.foot.toFixed(1)} dots, outline by ${o.box.toFixed(1)}; from the painter's side ${(o.shows * 100).toFixed(0)} in 100 of its box shows, ${(o.painted * 100).toFixed(0)} in 100 of that in paint; marks ${o.mark.join()}`); }
-    say('P3', list.out.length === 22 && list.out.every(o => o.ok) && list.still, `${list.out.length} of 22 doubtful entries stand as flat cut-outs on their foot points, ${list.out.filter(o => o.ok).length} as they should; each has a note that the count could not tell; none moves in ${list.t.toFixed(0)} s on the clock: ${list.still}`); await p.context().close();
+    // the taps: real ones, from the painter's view, on a dot where the cut-out shows
+    const cards = {}; await p.click('#painter'); await p.waitForFunction('!!atlas.paint'); await p.waitForTimeout(900);
+    for (const o of list.out) {
+      const at = await p.evaluate(async id => {
+        const A = atlas, w = A.world, e = w.byId.get(id), [x0, y0, x1, y1] = e.doubt.box, st = document.getElementById('stage'), r = st.getBoundingClientRect(); document.getElementById('card').hidden = true; A.setPaint({ cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, h: 300 }); await settle(); const W = 600, H = Math.round(W * r.height / r.width), px = w.count(A.renderer, A.camera, W, H, 2), is = (i, j) => { const o = 4 * (j * W + i); return px[o + 1] + 256 * px[o + 2] === e.number; }; let best = null;
+        for (let j = 2; j < H - 2; j++) for (let i = 2; i < W - 2; i++) if (is(i, j)) { let n = 0; for (let a = -2; a < 3; a++) for (let b = -2; b < 3; b++) n += is(i + a, j + b); const x = r.left + (i + .5) / W * r.width, y = r.top + (1 - (j + .5) / H) * r.height, top = document.elementFromPoint(x, y) === st; if (top && (!best || n > best[2])) best = [x, y, n]; } return best; }, o.id);
+      if (at) { await p.mouse.click(at[0], at[1]); await p.waitForTimeout(60); cards[o.id] = await p.evaluate(() => { const c = document.getElementById('card'); return c.hidden ? null : { entry: c.dataset.entry, text: c.innerText, marks: [...c.querySelectorAll('.mark')].map(m => m.textContent) }; }); }
+    }
+    for (const o of list.out) { const c = cards[o.id], ok = o.flat && o.tris > 0 && o.foot < 3 && o.box < 3 && o.mark.every(m => m === 4) && o.mark.length > 0 && o.painted >= .9 && !!c && c.entry === o.id && /could not tell (whether this is a person|what animal)/.test(c.text); o.ok = ok; console.log(`      ${ok ? 'pass' : 'FAIL'}  ${o.id}  upright and flat: ${o.flat}; foot off by ${o.foot.toFixed(1)} dots, outline by ${o.box.toFixed(1)}; from the painter's side ${(o.shows * 100).toFixed(0)} in 100 of its box shows, ${(o.painted * 100).toFixed(0)} in 100 of that in paint; marked ${o.mark.map(m => m === 4 ? 'uncertain' : m)}; its tap says: ${c ? c.text.split('\n').filter(t => /could not/.test(t))[0]?.slice(0, 90) : 'nothing'}`); }
+    say('P3', list.out.length === 22 && list.out.every(o => o.ok) && list.still, `${list.out.length} of 22 doubtful entries stand as flat cut-outs on their foot points, ${list.out.filter(o => o.ok).length} as they should; each was tapped and says that the count could not tell; none moves in ${list.t.toFixed(0)} s on the clock: ${list.still}`); await p.context().close();
+  };
+
+  const P4 = async () => {
+    const p = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
+    for (const [mode, held] of [['walk', true], ['fly', false], ['soar', false]]) {
+      await p.evaluate(m => { atlas.goTo('bridge', m); atlas.clock.running = false; }, mode); await p.waitForTimeout(1200); await p.waitForFunction('atlas.ready', null, { timeout: 60000 });
+      const o = await p.evaluate(() => new Promise(r => { let n = 0; const t0 = performance.now(), f = () => { atlas.redraw(); n++; const t = performance.now() - t0; if (t > 5000) r({ fps: n / t * 1000, ...atlas.last }); else requestAnimationFrame(f); }; f(); }));
+      say(held ? 'P4' : 'P4 (told, no mark)', !held || o.fps >= 15 && o.triangles < 150000 && o.calls < 60, `${mode}, bridge stretch, 390 by 844, time held: ${o.fps.toFixed(1)} pictures a second${held ? ' (needs 15)' : ''}, ${o.triangles.toLocaleString('en')} triangles${held ? ' (under 150,000)' : ''}, ${o.calls} draw calls${held ? ' (under 60)' : ''}`);
+    }
+    console.log('      a test browser without a graphics chip; no real phone has been tried'); await p.context().close();
   };
 
   await Promise.all([asked('P2') && P2(), asked('P3') && P3()].filter(Boolean).map(j => j.catch(e => say('try-out', false, 'did not finish: ' + String(e.message).slice(0, 600)))));
+  if (asked('P4')) await P4().catch(e => say('P4', false, 'did not finish: ' + String(e.message).slice(0, 300)));
   await b.close(); sv.close(); process.exit(bad ? 1 : 0);
 })();

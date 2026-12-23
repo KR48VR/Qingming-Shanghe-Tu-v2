@@ -59,7 +59,7 @@ export function figureMaterials({ bones, strokes, strokesWide }) {
     fragmentShader: SHOW + NOISE + PAINT_GLSL + `
       uniform float uClothed; varying vec3 vColour, vHome; varying float vShade, vDist; varying vec3 vRest; flat varying vec2 vTag; varying vec2 vDot;
       void main(){
-        if (uShow > 2) { gl_FragColor = vec4(0.); return; }                                                 // pictures 3 and 4 are about the painting laid on shapes: these wear washes
+        if (uShow == 3) { gl_FragColor = vec4(0.); return; } bool saw = false; float mark = vTag.y;                              // picture 3, the painter's map, has a still copy of them all: see crowd.js
         vec2 q = vec2(vRest.x + vRest.z * .8, vRest.y - vRest.z * .3); float near = 1. - smoothstep(4., 22., vDist * (1. - uLensOn));
         vec3 c = vColour * (1.05 - .62 * vShade);
         c *= .93 + .13 * noise(q * 9.) + .06 * (noise(q * 31.) - .5);                                   // the wash pools unevenly
@@ -69,9 +69,11 @@ export function figureMaterials({ bones, strokes, strokesWide }) {
         if (afar > 0. && uPaint > .5) { vec4 k = thingTone(vTag.x, 0.); if (k.a > .5) c = mix(c, k.rgb * (1.04 - .5 * vShade), .6 * afar); }      // what the painter does not show of a figure leans to the tone of what he does, ink and all, so that it does not stand out beside the painted parts
         if (uClothed > 0. && uPaint > .5 && vTag.y < 1.5 && gl_FrontFacing) {                              // the painter saw this face: his own strokes
           vec3 rx = dFdx(vHome), ry = dFdy(vHome); vec2 dx = dFdx(vDot), dy = dFdy(vDot); float open = abs(dx.x * dy.y - dx.y * dy.x) / max(length(cross(rx, ry)) * 7000., 1e-9);
-          float coarse = uLensOn >= 1. ? 2. : max(length(dx), length(dy)), much = smoothstep(.95, 1.9, coarse) * smoothstep(.10, .34, open); if (much > 0.) much *= painterSaw(vDot, vHome, vTag.x, .30); if (much > 0.) { vec4 t = tileColour(vDot); c = mix(c, t.rgb, much * t.a * uClothed); }
+          float coarse = uLensOn >= 1. ? 2. : max(length(dx), length(dy)), much = smoothstep(.95, 1.9, coarse) * smoothstep(.10, .34, open); if (much > 0. || uShow > 0) { float k = open > .07 ? painterSaw(vDot, vHome, vTag.x, .30) : 0.; much *= k; if (k <= .5) mark = 3.; }      // marked seen, but something stood before it: a reading, as in painted.js
+           saw = much * uClothed > .5; if (much > 0.) { vec4 t = tileColour(vDot); c = mix(c, t.rgb, much * t.a * uClothed); }
         }
-        gl_FragColor = finish(c, vTag.y, vTag.x, vDist, false);
+        if (uShow == 4) { vec2 g = floor(clamp(vDot, 0., 65535.) + .5); float x = mod(g.x, 4096.); gl_FragColor = vec4(floor(x / 16.), mod(x, 16.) * 16. + floor(g.y / 256.), mod(g.y, 256.), saw ? 255. : 0.) / 255.; return; }
+        gl_FragColor = finish(c, mark, vTag.x, vDist, false);
       }`,
   });
   /* the outline: the same skin a little fatter, only its far side drawn, in ink */
