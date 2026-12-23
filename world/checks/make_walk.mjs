@@ -1,4 +1,4 @@
-/* Makes world/data/sections/bridge/walk.json: where a person can walk in the bridge stretch and sixteen metres beyond.
+/* Makes world/data/sections/bridge/walk.json: where a person can walk in the bridge stretch and some way beyond, along the roads.
      node --import ./world/checks/three_in_node.mjs world/checks/make_walk.mjs [picture.ppm]
    Run it again whenever a building, a stall, the bridge or the ground changes; try_life.mjs B2 says so if it is out of date.
 
@@ -7,9 +7,9 @@
    up to a hand higher than the surface that world.standAt gives.) */
 import fs from 'node:fs'; import path from 'node:path'; import { createHash } from 'node:crypto';
 import { load, ROOT } from './life_world.mjs';
-const { isCarried } = await import('../src/kinds/figure/carried.js'), { world, P } = await load({ people: false }), CELL = .2, X0 = 166, X1 = 246, Z0 = -16.2, Z1 = 31.2, W = Math.round((X1 - X0) / CELL), H = Math.round((Z1 - Z0) / CELL), LOW = [.22, .42], HIGH = 1.25;
+const { isCarried } = await import('../src/kinds/figure/carried.js'), { world, P } = await load({ people: false }), CELL = .2, X0 = 124, X1 = 290, Z0 = -16.2, Z1 = 31.2, W = Math.round((X1 - X0) / CELL), H = Math.round((Z1 - Z0) / CELL), LOW = [.22, .42], HIGH = 1.25;
 const open = [new Uint8Array(W * H), new Uint8Array(W * H)], Y = [new Float32Array(W * H).fill(NaN), new Float32Array(W * H).fill(NaN)], deckOf = k => k.e.id === 'bridge-bridge-1', bridge = world.decks.filter(deckOf);
-const whole = (X, Z, Y) => [[0, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]].every(([a, b]) => world.canStand(X + a * CELL * .49, Z + b * CELL * .49, Y));      // the whole square, not its middle only
+const whole = (X, Z, Y) => [[0, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]].every(([a, b]) => world.canStand(X + a * CELL * .55, Z + b * CELL * .55, Y));      // the whole square, not its middle only
 for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
   const X = X0 + (i + .5) * CELL, Z = Z0 + (j + .5) * CELL, n = j * W + i, d = world.onDeck(bridge, X, Z);
   if (d) { Y[1][n] = d.Y; if (whole(X, Z, d.Y)) open[1][n] = 1; }

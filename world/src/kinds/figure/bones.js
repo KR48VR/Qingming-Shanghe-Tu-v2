@@ -54,7 +54,7 @@ export function qMix(a, b, t) {                           // the short way round
   if (t <= 0) return a.slice(); if (t >= 1) return b.slice();
   let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3], s = 1; if (d < 0) { d = -d; s = -1; }
   let p = 1 - t, q = t * s; if (d < .9995) { const o = Math.acos(d), n = Math.sin(o); p = Math.sin((1 - t) * o) / n; q = s * Math.sin(t * o) / n; }
-  const r = [a[0] * p + b[0] * q, a[1] * p + b[1] * q, a[2] * p + b[2] * q, a[3] * p + b[3] * q], n = Math.hypot(...r); return r.map(v => v / n);
+  const r = [a[0] * p + b[0] * q, a[1] * p + b[1] * q, a[2] * p + b[2] * q, a[3] * p + b[3] * q], n = Math.sqrt(r[0] * r[0] + r[1] * r[1] + r[2] * r[2] + r[3] * r[3]); r[0] /= n; r[1] /= n; r[2] /= n; r[3] /= n; return r;
 }
 export const qYaw = a => [0, Math.sin(a / 2), 0, Math.cos(a / 2)];
 /** Back to degrees, in the same order as qTurn. */
@@ -64,10 +64,10 @@ export function qAngles([x, y, z, w]) {
   return [p / RAD, Math.atan2(2 * (x * z + w * y), 1 - 2 * (x * x + y * y)) / RAD, Math.atan2(2 * (x * y + w * z), 1 - 2 * (x * x + z * z)) / RAD];
 }
 export const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
-export const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], len = a => Math.hypot(a[0], a[1], a[2]);
+export const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], len = a => Math.sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]);
 export const unit = a => { const n = len(a) || 1; return [a[0] / n, a[1] / n, a[2] / n]; }, mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 /** The turn that takes direction a to direction b the short way. */
-export function qBetween(a, b) { const c = cross(a, b), w = 1 + dot(a, b); if (w < 1e-6) { const p = Math.abs(a[0]) < .9 ? cross(a, [1, 0, 0]) : cross(a, [0, 1, 0]), u = unit(p); return [...u, 0]; } const n = Math.hypot(...c, w); return [c[0] / n, c[1] / n, c[2] / n, w / n]; }
+export function qBetween(a, b) { const c = cross(a, b), w = 1 + dot(a, b); if (w < 1e-6) { const p = Math.abs(a[0]) < .9 ? cross(a, [1, 0, 0]) : cross(a, [0, 1, 0]), u = unit(p); return [...u, 0]; } const n = Math.sqrt(c[0] * c[0] + c[1] * c[1] + c[2] * c[2] + w * w); return [c[0] / n, c[1] / n, c[2] / n, w / n]; }
 
 /* ---- a pose worked out ---- */
 

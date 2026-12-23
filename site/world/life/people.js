@@ -1,7 +1,8 @@
 /* Everyone as an agent: a card (what they are about), a place in it, and the few rules of life.js for getting along with the
    rest. Nothing here knows a story; the scenes come from the cards and from who is in whose way. */
 import * as P from '../painter.js';
-const { sin, cos, hypot, atan2, abs, min, max, PI } = Math, wrap = a => atan2(sin(a), cos(a)), RAD = PI / 180;
+import { qMul, qInv, qRot, qYaw } from '../kinds/figure/bones.js';
+const { sin, cos, atan2, abs, min, max, PI } = Math, hypot = (a, b) => Math.sqrt(a * a + b * b), wrap = a => atan2(sin(a), cos(a)), RAD = PI / 180;
 const OFF = [0, 10, -10, 22, -22, 36, -36, 54, -54, 75, -75, 100, -100].map(v => v * RAD), WIDE = { person: .165, beast: .20 }, ROOM = { rider: .42, chair: .5, barrow: .48, pack: .34 }, PACE = .62;
 const FIRM = /leaning|sitting|squatting|climbing/;
 
@@ -16,14 +17,14 @@ export class People {
     for (const a of this.list) { a.ratio = a.size0 / P.sizeAt(a.f.X, a.f.Y, a.f.Z); const s = a.c.then[0]; if (s.do === 'with') { a.lead = this.byId.get(s.who); a.how = s; } }
     for (const a of this.list) { let r = a; while (r.lead) r = r.lead; a.party = r.id; a.head = r; a.rank = a.lead ? this.list.filter(b => b.lead === a.lead && !b.f.mount && !b.how.trail).indexOf(a) + this.list.filter(b => b.lead === a.lead && b.how.trail).length : 0; }
     this.things = this.crowd.list.filter(f => f.kind === 'thing').map(t => ({ t, a: this.byId.get(t.by[0].id), size0: t.size }));
-    this.seats = data.seats.flatMap(s => [-.36, .36].map(d => ({ ...s, X: s.X + d }))); this.rail = this.railPlaces(); this.reset(() => .5);
+    this.seats = data.seats.flatMap(s => [-.36, .36].map(d => ({ ...s, X: s.X + d }))); this.rail = this.railPlaces(0); this.farRail = this.railPlaces(1); this.reset(() => .5);
   }
-  /** places to stand along the near rail, looking down at the water */
-  railPlaces() { const out = [], d = this.world.decks.find(k => k.e.id === 'bridge-bridge-1').d; for (let i = 14; i < 44; i++) { const n = d[i].n, f = d[i].f, L = hypot(f[0] - n[0], f[1] - n[1]); for (const inn of [.55, 1.05]) { const X = n[0] + (f[0] - n[0]) / L * inn, Z = n[1] + (f[1] - n[1]) / L * inn, c = this.map.square(X, Z, d[i].Y); if (this.map.open[c]) out.push({ X, Z, Y: d[i].Y, inn }); } } return out.sort((a, b) => a.inn - b.inn); }
+  /** places to stand along a rail, looking down at the water: 0 the near one, 1 the far one */
+  railPlaces(side) { const out = [], d = this.world.decks.find(k => k.e.id === 'bridge-bridge-1').d; for (let i = 14; i < 44; i++) { const n = side ? d[i].f : d[i].n, f = side ? d[i].n : d[i].f, L = hypot(f[0] - n[0], f[1] - n[1]); for (const inn of [.55, 1.05]) { const X = n[0] + (f[0] - n[0]) / L * inn, Z = n[1] + (f[1] - n[1]) / L * inn, c = this.map.square(X, Z, d[i].Y); if (this.map.open[c]) out.push({ X, Z, Y: d[i].Y, inn }); } } return out.sort((a, b) => a.inn - b.inn); }
 
   reset(draw) {
     this.n = 0; this.t = 0; this.meetings = []; this.map.reset(); this.lost = 0; for (const s of this.seats) s.by = null;
-    for (const a of this.list) Object.assign(a, { i: 0, s: {}, trip: null, over: null, meet: null, note: null, stuck: 0, path: null, k: .9 + .2 * draw(), side: 0, vx: 0, vz: 0, px: a.f.X, pz: a.f.Z, sitting: false, trail: null, on: false, from: null, gap0: 0, behind: 0, gone: 0, near: 0, speak: null, v: 0, by: null, inside: false, file: 0, at: 0, went: false, lag: draw() });
+    for (const a of this.list) Object.assign(a, { i: 0, s: {}, trip: null, over: null, meet: null, note: null, stuck: 0, path: null, k: .9 + .2 * draw(), side: 0, vx: 0, vz: 0, px: a.f.X, pz: a.f.Z, sitting: false, say: null, eye: null, turned: 0, wants: 0, trail: null, on: false, from: null, gap0: 0, behind: 0, gone: 0, near: 0, speak: null, seek: 0, py: a.f.Y, v: 0, by: null, inside: false, file: 0, at: 0, went: false, lag: draw() });
     for (const { t, size0 } of this.things) { t.size = size0; } this.look();
   }
   /* ---- what is where ---- */
@@ -42,7 +43,7 @@ export class People {
   plan(a, t) { const f = a.f; if (t.ask) this.map.drop(t.ask); const crowd = []; for (const b of this.list) if (b !== a && b.party !== a.party && !b.aboard && !b.f.mount && !b.trip && (b.firm || hypot(b.f.X - f.X, b.f.Z - f.Z) < 14)) crowd.push([b.f.X, b.f.Z, b.f.Y, b.wide * b.f.size + this.radius(a) * .5]); t.ask = this.map.ask({ X: f.X, Z: f.Z, Y: f.Y }, { X: t.to.X, Z: t.to.Z, Y: t.to.Y || 0 }, this.radius(a), crowd); }
   /** Rule 2 and 3: of a few headings, take the one that leads nearest to where one is going before anything is in the way, and go no faster than one can stop. */
   steer(a, tx, tz, want) {
-    const f = a.f, z = f.size, dx = tx - f.X, dz = tz - f.Z, D = hypot(dx, dz), base = atan2(dx, dz), H = min(1.7 * z, max(D, .5 * z)), heavy = !!a.c.heavy, ease = max(.5, 1 - .11 * a.stuck), mine = (f.kind === 'beast' ? .27 : a.wide) * z, near = this.about(f.X, f.Z, f.Y, H + .6 * z).filter(q => q.a !== a && (q.a.party !== a.party || (a.lead ? !a.how.trail : q.a.how?.trail))), here = this.map.free(f.X, f.Z, f.Y), wall = min(.10 * z, here), v0 = max(want, .1); let best = 1e9, off = 0, room = 0, who = null;
+    const f = a.f, z = f.size, dx = tx - f.X, dz = tz - f.Z, D = hypot(dx, dz), base = atan2(dx, dz), H = min(1.7 * z, max(D, .5 * z)), heavy = !!a.c.heavy, ease = max(.5, 1 - .11 * a.stuck), mine = (f.kind === 'beast' ? .27 : a.wide) * z, near = this.about(f.X, f.Z, f.Y, H + .6 * z).filter(q => q.a !== a && (q.a.party !== a.party || (a.lead ? !a.how.trail : q.a.how?.trail))), here = this.map.free(f.X, f.Z, f.Y), wall = a.inside ? max(.05, min(.10 * z, here)) : min(.10 * z, here), v0 = max(want, .1); let best = 1e9, off = 0, room = 0, who = null;
     for (const o of OFF) {
       const s = sin(base + o), c = cos(base + o); let go = H, by = null;
       for (const q of near) { const give = q.a.party === a.party ? .8 : q.a.c.heavy && !heavy ? 1.2 : heavy && !q.a.c.heavy ? .85 : 1, R = (mine + q.r) * ease * give, x = q.X - f.X, y = q.Z - f.Z, wx = s * v0 - q.vx, wz = c * v0 - q.vz, g = x * x + y * y - R * R, b = x * wx + y * wz; if (g <= 0) { if (b > 0) { go = 0; by = q.a; } continue; } const w = wx * wx + wz * wz, d = b * b - w * g; if (b <= 0 || d <= 0 || w < 1e-6) continue; const e = (b - Math.sqrt(d)) / w * v0; if (e < go) { go = e; by = q.a; } }
@@ -79,19 +80,22 @@ export class People {
   trailOf(l, b) { const f = l.f; if (!l.trail) { l.trail = [{ X: f.X, Z: f.Z, s: 0 }]; l.gone = 0; } const e = l.trail.at(-1), d = hypot(f.X - e.X, f.Z - e.Z); if (d > .08) { l.gone = e.s + d; l.trail.push({ X: f.X, Z: f.Z, s: l.gone }); if (l.trail.length > 260) l.trail.splice(0, 60); } else l.near = d; if (b && b.at === 0 && !b.on) { b.on = true; b.gap0 = hypot(b.f.X - f.X, b.f.Z - f.Z); } return l.trail; }
   onTrail(l, b, s) { const T = l.trail; if (s <= T[0].s) { const d = T[0].s - s, w = b.from ||= { X: b.f.X, Z: b.f.Z }, L = hypot(w.X - T[0].X, w.Z - T[0].Z) || 1, k = min(1, d / L); return { X: T[0].X + (w.X - T[0].X) * k, Z: T[0].Z + (w.Z - T[0].Z) * k }; } let i = T.length - 1; while (i > 0 && T[i - 1].s > s) i--; const p = T[i], q = T[max(0, i - 1)], u = p.s > q.s ? max(0, min(1, (s - q.s) / (p.s - q.s))) : 1; return { X: q.X + (p.X - q.X) * u, Z: q.Z + (p.Z - q.Z) * u }; }
   goWith(a) {
-    const f = a.f, l = a.lead, L = l.f, h = a.how, z = f.size; if (f.mount) return; this.trailOf(l, a); const moving = l.v > .02 && L.doing.startsWith('walk') && L.v > .01 * L.size; let to, err, top = PACE * z * 1.5;
+    const f = a.f, l = a.lead, L = l.f, h = a.how, z = f.size; if (f.mount) return; this.trailOf(l, a); 
+    /* left behind, with a wall or a rail between: look for the way like anyone else, until near again */
+    const away = hypot(L.X - f.X, L.Z - f.Z); if (a.trip) { if (away < 1.7 * z) { if (a.trip.ask) this.map.drop(a.trip.ask); a.trip = null; } else { if (this.t > a.seek && !a.trip.ask) { a.seek = this.t + 5; a.trip.to = { X: L.X, Z: L.Z, Y: L.Y }; this.plan(a, a.trip); a.trip.last = false; } return; } } else if (!h.trail && away > 2.6 * z && this.t > a.seek) { a.seek = this.t + 5; this.go(a, { X: L.X, Z: L.Z, Y: L.Y }, { pace: 1.5 }); return; }
+    const moving = l.v > .02 && L.doing.startsWith('walk') && L.v > .01 * L.size; let to, err, top = PACE * z * 1.5;
     if (!h.trail) { const d = hypot(L.X - f.X, L.Z - f.Z); if (a.stuck > 1.5 || d > 3 * z) a.file = this.t + 4; else if (a.file < this.t) a.file = 0; }
     if (h.trail || a.file) { const gap = (!h.trail ? (.95 + .6 * a.rank) * L.size : h.gap ? h.gap * L.size : a.gap0 * z / a.size0), s = l.gone + (l.near || 0) - gap; to = this.onTrail(l, a, s + .5 * z); const at = this.onTrail(l, a, s); const e = (at.X - f.X) * sin(L.heading) + (at.Z - f.Z) * cos(L.heading), d = hypot(at.X - f.X, at.Z - f.Z); err = abs(e) < d * .4 && d < .4 * z ? 0 : e < 0 && d < .8 * z ? -d : d; a.behind = max(0, err); if (!moving && d < .14 * z) err = 0; if (!moving && err > 0) to = at; }
     else { const s = sin(L.heading), c = cos(L.heading), x = L.X + s * h.ahead * L.size + c * h.side * L.size, y = L.Z + c * h.ahead * L.size - s * h.side * L.size; if (!moving && !l.trip) { if (f.doing.startsWith('walk')) { this.drive(a, f.heading, 0); if (f.v < .02) this.halt(a); } return; } const d = hypot(x - f.X, y - f.Z); err = d < .12 * z ? 0 : (x - f.X) * s + (y - f.Z) * c < -.1 * z ? -d : d; to = { X: x + s * .8 * z, Z: y + c * .8 * z }; if (!moving && d < .3 * z) err = 0; a.behind = 0; }
     if (!moving && err <= 0) { if (f.doing.startsWith('walk')) { if (h.trail && l.f.doing.startsWith('walk')) this.drive(a, f.heading, 0); else { this.drive(a, f.heading, 0); if (f.v < .01) { this.halt(a); if (!h.trail) f.face(L.heading / RAD); } } } return; }
     const want = max(0, min(top, (moving ? L.v : 0) + 1.3 * err)); if (want < .02) { if (f.doing.startsWith('walk')) this.drive(a, f.heading, 0); return; }
-    if (h.trail || a.file) { a.stuck = max(0, a.stuck - .1); this.drive(a, atan2(to.X - f.X, to.Z - f.Z), want); return; } const s = this.steer(a, to.X, to.Z, want); this.drive(a, s.a, s.v); this.patience(a, s.v, want);
+    if (h.trail || a.file) { const g = atan2(to.X - f.X, to.Z - f.Z), front = this.about(f.X + sin(g) * .34 * z, f.Z + cos(g) * .34 * z, f.Y, .10 * z).some(q => q.a !== a && q.a.party !== a.party); if (front && a.stuck < 4) { a.stuck += .1; this.drive(a, g, 0); return; } a.stuck = max(0, a.stuck - .05); this.drive(a, atan2(to.X - f.X, to.Z - f.Z), want); return; } const s = this.steer(a, to.X, to.Z, want); this.drive(a, s.a, s.v); this.patience(a, s.v, want);
   }
 
   /* ---- two great parties meet ---- */
-  /** Rule 6: a chair and a rider who come head to head both stop; their people speak for them; a numbered draw says who waits. */
+  /** Rule 6: on the bridge, a chair and a rider who come head to head both stop; their people speak for them; a numbered draw says who waits. */
   meeting(a) {
-    if (a.meet || a.head !== a || !['chair', 'rider'].includes(a.c.heavy)) return; const f = a.f;
+    if (a.meet || a.head !== a || !['chair', 'rider'].includes(a.c.heavy) || a.f.Y < .9) return; const f = a.f;
     for (const b of this.list) { if (b === a || b.head !== b || !b.trip || b.meet || !['chair', 'rider'].includes(b.c.heavy)) continue; const g = b.f, dx = g.X - f.X, dz = g.Z - f.Z, d = hypot(dx, dz), z = (f.size + g.size) / 2; if (d > 3 * z || abs(g.Y - f.Y) > 1.2) continue; if (dx * sin(f.heading) + dz * cos(f.heading) < .3 * d || -(dx * sin(g.heading) + dz * cos(g.heading)) < .3 * d) continue; if (this.meetings.some(m => (m.a === a && m.b === b || m.a === b && m.b === a) && this.t - m.t < 90)) continue;
       const m = { a, b, t: this.t, till: this.t + 13 + 7 * this.draw(), wait: null, first: this.meetings.length === 0 }; this.meetings.push(m); a.meet = b.meet = m; for (const p of this.list) if ((p.head === a || p.head === b) && !p.f.mount && p.f.kind === 'person' && !p.how?.trail && p.lead) p.speak = { m, other: p.head === a ? b : a, next: this.t + .4 + 2 * this.draw() }; return; }
   }
@@ -104,6 +108,26 @@ export class People {
   /** Rule 2 for those who stand: if someone has come to stand on top of them, one of the two moves off a little */
   apart() { for (const a of this.list) { if (a.aboard || a.f.mount || a.trip || a.over || a.lead || a.firm || a.sitting || a.c.heavy || a.f.down || a.f.job.length || a.f.home || hypot(a.f.X - a.f.painted.X, a.f.Z - a.f.painted.Z) < .5 || !['stand', 'stand-pole', 'rest'].includes(a.f.doing)) continue; const q = this.about(a.f.X, a.f.Z, a.f.Y, .1 * a.f.size).find(q => q.a !== a && !q.a.trip && !q.a.over); if (q) a.over = { do: 'aside', for: q.a, s: {} }; } }
 
+  /* ---- small life ---- */
+  /** at rest, and free to turn the head */
+  idle(a) { const f = a.f; return f.kind === 'person' && !a.trip && !a.over && !a.speak && ['rest', 'stand', 'sit', 'squat', 'lean', 'stand-pole'].includes(f.doing) && f.b >= 1; }
+  /** how far the head would have to turn, from where the body holds it */
+  round(a, X, Z) { const q = qRot(a.f.now.Q[a.f.f.index.chest], [0, 0, 1]); return wrap(atan2(X - a.f.X, Z - a.f.Z) - atan2(q[0], q[2])); }
+  /** Rule 11: now and then two who stand or sit together turn to each other for a word. Once a second one person, drawn by number, may begin. */
+  chatter() {
+    for (const a of this.list) if (a.say && (this.t > a.say.till || !this.idle(a))) a.say = null; if (this.draw() > .6 || this.list.filter(a => a.say).length > 14) return; const l = this.list.filter(a => !a.say && this.idle(a) && this.t > (a.quiet || 0)); if (!l.length) return; const a = l[Math.floor(this.draw() * l.length)], f = a.f;
+    let best = null, d0 = 1.15; for (const b of l) { if (b === a || b.f.r.on.split(':')[1] !== f.r.on.split(':')[1] || abs(b.f.Y - f.Y) > .9) continue; const d = hypot(b.f.X - f.X, b.f.Z - f.Z) / f.size; if (d < d0 && abs(this.round(a, b.f.X, b.f.Z)) < 1.9 && abs(this.round(b, f.X, f.Z)) < 1.9) { d0 = d; best = b; } } if (!best) return;
+    const till = this.t + 3 + 6 * this.draw(); a.say = { to: best, till }; best.say = { to: a, till: till - .5 }; a.quiet = till + 12; best.quiet = till + 12;
+  }
+  /** Rule 7: heads follow the boat while it is in trouble, and the chair and the rider while they are stopped. */
+  eyes() { const met = this.meetings.find(m => !m.wait), B = this.boat.spot; for (const a of this.list) { a.eye = null; if (!this.idle(a) || a.f.r.on.endsWith('b-03')) continue; const f = a.f; if (met && hypot(met.a.f.X - f.X, met.a.f.Z - f.Z) < 6.5 && a.party !== met.a.id && a.party !== met.b.id && a.lag > .3 && abs(this.round(a, met.a.f.X, met.a.f.Z)) < 1.7) a.eye = 'meet'; else if ((this.boat.phase < 2 || a.there && this.t < this.boat.through + 40) && hypot(B[0] - f.X, B[1] - f.Z) < 26 && a.lag * 8 < this.t && a.lag > .15 && abs(this.round(a, B[0], B[1])) < 1.7) a.eye = 'boat'; } }
+  /** After a figure has taken its step: turn head and neck toward what it looks at, a little at a time. Gives true while the head is on its way. */
+  head(a, dt) {
+    const f = a.f; let want = 0; if (this.idle(a) && (a.say || a.eye)) { const m = a.eye === 'meet' && this.meetings.find(m => !m.wait), t = a.say ? [a.say.to.f.X, a.say.to.f.Z] : m ? [(m.a.f.X + m.b.f.X) / 2, (m.a.f.Z + m.b.f.Z) / 2] : this.boat.spot; const h = qRot(f.now.Q[f.f.index.head], [0, 0, 1]), c = this.round(a, ...t), was = wrap(atan2(h[0], h[2]) - atan2(t[0] - f.X, t[1] - f.Z)); want = abs(c) < 2 ? max(-1.05, min(1.05, -was)) : 0; }
+    a.wants = want; if (!want && !a.turned) return; const step = 1.5 * dt; a.turned += max(-step, min(step, (want - a.turned) * min(1, 5 * dt) + Math.sign(want - a.turned) * min(abs(want - a.turned), .15 * dt))); if (!want && abs(a.turned) < .004) { a.turned = 0; return; } if (f.exact) return;
+    const I = f.f.index, Q = f.now.Q, n = qMul(qYaw(.35 * a.turned), Q[I.neck]), h = qMul(qYaw(a.turned), Q[I.head]); f.pose.q[I.neck] = qMul(qInv(Q[I.chest]), n); f.pose.q[I.head] = qMul(qInv(n), h); f.now = f.redo(f.pose, f.now);
+  }
+
   /* ---- the steps of a card ---- */
   secs(r) { return Array.isArray(r) ? r[0] + (r[1] - r[0]) * this.draw() : r; }
   /** at home and at rest, or on the way to being so */
@@ -111,18 +135,18 @@ export class People {
   target(s, a) { if (s.face === 'boat') return this.boat.bow(); const o = this.byId.get(s.face); return o ? { X: o.f.X, Z: o.f.Z } : null; }
   step(dt, t, draw) {
     this.draw = draw; this.t = t; this.n++; const beat = this.n % 3; this.map.work(450);
-    for (const a of this.list) { a.vx = (a.f.X - a.px) / dt; a.vz = (a.f.Z - a.pz) / dt; if (a.went && !a.sitting ) this.keepIn(a); a.px = a.f.X; a.pz = a.f.Z; if (a.went || a.f.mount) this.sizeOf(a); }
-    if (this.n % 30 === 0) this.apart(); if (beat === 0) this.look(); this.settle(); for (const h of this.things) this.thing(h);
+    for (const a of this.list) { a.vx = (a.f.X - a.px) / dt; a.vz = (a.f.Z - a.pz) / dt; if (a.went && !a.sitting ) this.keepIn(a); a.px = a.f.X; a.pz = a.f.Z; a.py = a.f.Y; if (a.went || a.f.mount) this.sizeOf(a); }
+    if (this.n % 30 === 0) { this.apart(); this.chatter(); this.eyes(); } if (beat === 0) this.look(); this.settle(); for (const h of this.things) this.thing(h);
     this.list.forEach((a, i) => { if ((i + this.n) % 3) return; if (a.trip) this.walk(a); if (a.speak) { this.speak(a); return; } if (a.over) { if (this.asideStep(a)) a.over = null; return; } const s = a.c.then[a.i]; if (DO[s.do].call(this, a, s, a.s)) { a.i = a.i + 1 < a.c.then.length ? a.i + 1 : a.c.again; a.s = {}; } });
   }
   /** a walker does not go through a wall: a step that would is taken along it instead */
-  keepIn(a) { const f = a.f, m = this.map, open = (X, Z) => { const c = m.square(X, Z, f.Y); return c >= 0 && m.open[c]; }; if (open(f.X, f.Z)) { a.inside = true; return; } if (!a.inside || !open(a.px, a.pz) || a.trip?.last || a.f.home) return; if (open(f.X, a.pz)) f.Z = a.pz; else if (open(a.px, f.Z)) f.X = a.px; else { f.X = a.px; f.Z = a.pz; } }
+  keepIn(a) { const f = a.f, m = this.map, open = (X, Z) => { const c = m.square(X, Z, f.Y); return c >= 0 && m.open[c] && abs(m.Y[c] - f.Y) < .9; }; if (open(f.X, f.Z)) { a.inside = true; return; } if (!a.inside || !open(a.px, a.pz) || a.trip?.last || a.f.home) return; f.Y = a.py; if (open(f.X, a.pz)) f.Z = a.pz; else if (open(a.px, f.Z)) f.X = a.px; else { f.X = a.px; f.Z = a.pz; } }
   /** Rule 8: the painter draws far people smaller, so whoever walks takes the size of the place, keeping their own share of it. */
   sizeOf(a) { const f = a.f, p = f.painted; if (f.mount) { f.size = a.size0 * f.mount.size / this.byId.get(f.mount.id).size0; return; } if (f.exact || hypot(f.X - p.X, f.Z - p.Z) < .06) { f.size = a.size0; return; } const want = a.ratio * P.sizeAt(f.X, f.Y, f.Z); f.size += max(-.006, min(.006, want - f.size)); }
   thing({ t, a, size0 }) { t.size = size0 * a.f.size / a.size0; const r = t.rel; if (a.f.v > .05) { r.h *= .985; const k = t.r.type === 'chair' ? .985 : 1; r.at = [r.at[0] * .985, r.at[1], r.at[2] * k]; } }
 
   keep(a, s, m) { if (!this.rest(a)) return false; a.went = false; if (!s.for) return false; m.till ??= this.t + this.secs(s.for); return this.t >= m.till; }
-  watch(a, s, m) { this.rest(a); if (!this.boat.over) return false; m.till ??= this.t + this.secs(s.drift); return this.t >= m.till; }
+  watch(a, s, m) { this.rest(a); if (s.until === 'under') return this.boat.phase >= 1 && this.boat.spot[0] < 215 - 3 * a.lag; if (!this.boat.over) return false; m.till ??= this.t + this.secs(s.drift); return this.t >= m.till; }
   act(a, s, m) { if (m.till === undefined) { m.till = this.t + this.secs(s.for); a.f.play(s.move === 'talk' ? 'lead' : s.move, { over: 1 }); const to = this.target(s, a); if (to) a.f.face(to); } return this.t >= m.till; }
   home(a, s, m) {
     const f = a.f, p = f.painted; if (f.exact && f.doing === 'painted') { a.went = false; f.play('rest'); return true; } if (a.trip) return false; if (f.home || f.doing === 'painted') return false;
@@ -137,7 +161,10 @@ export class People {
   leave(a, s, m) { if (!this.reach(a, s.by, m)) return false; if (m.till === undefined) { m.till = this.t + this.secs(s.away); m.since = this.t; } return this.unload(a, m); }
   goto(a, s, m) { if (!this.reach(a, s.to, m)) return false; if (m.till === undefined) { m.since = this.t; m.till = this.t + this.secs(s.wait); if (!a.c.heavy) a.f.face({ X: this.places[s.to].X, Z: this.places[s.to].Z }); } return this.unload(a, m); }
   buy(a, s, m) { const was = m.till; if (this.goto(a, s, m)) { a.note = null; return true; } if (was !== undefined && !m.paid && m.till - this.t < 4) { m.paid = true; a.f.play('lead', { over: .8 }); a.note = 'pay'; } return false; }
-  lookStep(a, m) { if (!m.to) { if (this.boat.over) return true; let best = null, b = 1e9; for (const p of this.rail) { const d = hypot(p.X - a.f.X, p.Z - a.f.Z) + 3 * p.inn; if (d < b && this.room(p.X, p.Z, p.Y, .3 * a.f.size, a) && !this.list.some(q => q !== a && q.trip && hypot(q.trip.to.X - p.X, q.trip.to.Z - p.Z) < .5)) { b = d; best = p; } } if (!best) return true; m.to = best; this.go(a, best); return false; } if (a.trip) return false; if (!m.there) { m.there = true; a.f.face(this.boat.bow()); m.next = this.t + 4 + 5 * this.draw(); } if (!this.boat.over) { if (this.t > m.next) { m.next = this.t + 6 + 6 * this.draw(); const d = this.draw(); a.f.play(d < .3 ? 'point' : d < .45 ? 'call' : 'stand', { over: .9 }); a.f.face(this.boat.bow()); } return false; } m.till ??= this.t + 3 + 40 * this.draw(); return this.t >= m.till; }
+  /** Rule 7: across the deck to the far rail, to see the boat come out */
+  cross(a, s, m) { if (!m.to) { let best = null, b = 1e9; for (const p of this.farRail) { const d = hypot(p.X - 207.8, p.Z - 1.6) + 2 * p.inn; if (d < b && this.room(p.X, p.Z, p.Y, .3 * a.f.size, a) && !this.list.some(q => q !== a && q.trip && hypot(q.trip.to.X - p.X, q.trip.to.Z - p.Z) < .5)) { b = d; best = p; } } if (!best) return true; m.to = best; m.trip = this.go(a, best, { pace: 1.25 }); return false; } if (a.trip) return false; if (m.trip.lost) return true; if (m.till === undefined) { m.till = this.t + 14 + 22 * this.draw(); a.f.face(this.boat.bow()); a.there = true; } return this.boat.over && this.t >= m.till; }
+  haul(a, s, m) { const f = a.f; if (!m.go) { m.go = this.t + 4; return false; } if (this.t < m.go) return false; if (!m.on) { m.on = true; f.play('pull', { over: 1 }); const r = this.boat.ropes[0].move.at; f.face({ X: r[0], Z: r[2] }); } const h = f.heading; return this.boat.hauling(.1, [f.X + sin(h) * .22 * f.size, f.Y + .56 * f.size, f.Z + cos(h) * .22 * f.size]); }
+  lookStep(a, m, s) { if (s.until === 'under' && this.boat.phase >= 1 && this.boat.spot[0] < 215 - 3 * a.lag) return true; if (!m.to) { if (this.boat.over) return true; let best = null, b = 1e9; for (const p of this.rail) { const d = hypot(p.X - a.f.X, p.Z - a.f.Z) + 3 * p.inn; if (d < b && this.room(p.X, p.Z, p.Y, .3 * a.f.size, a) && !this.list.some(q => q !== a && q.trip && hypot(q.trip.to.X - p.X, q.trip.to.Z - p.Z) < .5)) { b = d; best = p; } } if (!best) return true; m.to = best; this.go(a, best); return false; } if (a.trip) return false; if (!m.there) { m.there = true; a.f.face(this.boat.bow()); m.next = this.t + 4 + 5 * this.draw(); } if (!this.boat.over) { if (this.t > m.next) { m.next = this.t + 6 + 6 * this.draw(); const d = this.draw(); a.f.play(d < .3 ? 'point' : d < .45 ? 'call' : 'stand', { over: .9 }); a.f.face(this.boat.bow()); } return false; } m.till ??= this.t + 3 + 40 * this.draw(); return this.t >= m.till; }
   eat(a, s, m) {
     const f = a.f; if (!m.seat) { const q = this.seats.filter(q => q.at === s.at && !q.by); if (!q.length) return true; m.seat = q[Math.floor(this.draw() * q.length)]; m.seat.by = a.id; const c = this.map.near(m.seat.X, m.seat.Z - .5 * cos(m.seat.face * RAD), 0, .1, 1.3); if (c < 0) { m.seat.by = null; return true; } const [X, Z] = this.map.place(c); m.by = { X, Z, Y: 0 }; this.go(a, m.by); m.k = 0; return false; }
     if (a.trip) return false; const q = m.seat;
@@ -160,11 +187,14 @@ export class People {
     if (m && !m.done) return m.wait ? { en: 'Waits while the other party goes by.', zh: '等对方一行先过去。', because: 'way' } : { en: a.speak ? 'Waves and calls to the other party to make way.' : 'Has stopped, face to face with the other party. Neither gives way yet.', zh: a.speak ? '挥手喊话，要对方让路。' : '停了下来，与对方迎面相持，谁也没让。', because: 'way' };
     if (a.note === 'pay') return { en: 'Counts out the coins to pay.', zh: '点数铜钱付账。', because: 'pay' };
     if (s.do === 'crew') return s.parts[a.s.k ?? this.boat.phase]; if (a.trip && a.stuck > 2) return { en: `${s.en} Waits for a gap in the crowd.`, zh: `${s.zh}在等人群让出空来。`, because: 'pressed' };
-    if (s.do === 'leave' && !a.trip && a.s.to) return { en: 'Has gone on along the road, and rests there a while before the next errand.', zh: '已沿路走远，在那里歇一会儿，再办下一件事。', because: s.because };
+    if (s.do === 'leave' && !a.trip && a.s.to && this.places[s.by].within) return { en: 'Has come to the shops on the far bank, and rests there a little before going back.', zh: '已到对岸店铺前，歇一会儿再回去。', because: s.because };
+    if (s.do === 'leave' && !a.trip && a.s.to) return { en: 'Has gone on along the road into the next stretch, and will soon turn back.', zh: '已沿路走进下一段，过一会儿就往回走。', because: s.because };
+    if (['keep', 'watch'].includes(s.do) && a.say) return { en: 'Says a word to a neighbour.', zh: '和身旁的人说句话。', because: 'neighbour' };
+    if (s.do === 'keep' && a.eye === 'boat') return { en: `Looks round at the boat in trouble. ${s.en}`, zh: `转头看那条遇险的船。${s.zh}`, because: 'help' }; if (s.do === 'keep' && a.eye === 'meet') return { en: `Looks round at the two parties who have stopped. ${s.en}`, zh: `转头看那两拨停下来相持的人。${s.zh}`, because: 'help' };
     if (s.do === 'keep' && s.because === 'quiet') return { en: `${s.en} (As painted: ${a.c.now.en})`, zh: `${s.zh}（如画中所见：${a.c.now.zh}）`, because: 'quiet' }; return s;
   }
-  after(a) { const s = a.c.then[a.i]; if (this.t === 0) return s.do === 'crew' ? s.parts[0] : s; if (s.do === 'crew') return s.parts[min(3, (a.s.k ?? 0) + 1)]; const n = a.c.then[a.i + 1 < a.c.then.length ? a.i + 1 : a.c.again]; return n === s ? null : n; }
+  after(a) { const s = a.c.then[a.i]; if (this.t === 0) return s.do === 'crew' ? s.parts[0] : s; if (s.do === 'crew') return (a.s.k ?? 0) < 4 ? s.parts[(a.s.k ?? 0) + 1] : null; const n = a.c.then[a.i + 1 < a.c.then.length ? a.i + 1 : a.c.again]; return n === s ? null : n; }
   state() { return this.list.map(a => [a.i, a.f.X, a.f.Z, a.f.size, a.stuck, a.s.till || 0, a.s.k || 0]); }
 }
 /** what each word of a card does; each gives true when that step is over */
-const DO = { keep: People.prototype.keep, watch: People.prototype.watch, look(a, s, m) { return this.lookStep(a, m); }, act: People.prototype.act, home: People.prototype.home, leave: People.prototype.leave, go: People.prototype.goto, buy: People.prototype.buy, eat: People.prototype.eat, abreast: People.prototype.abreast, crew: People.prototype.crew, with(a) { this.goWith(a); return false; } };
+const DO = { keep: People.prototype.keep, watch: People.prototype.watch, look(a, s, m) { return this.lookStep(a, m, s); }, cross: People.prototype.cross, haul: People.prototype.haul, act: People.prototype.act, home: People.prototype.home, leave: People.prototype.leave, go: People.prototype.goto, buy: People.prototype.buy, eat: People.prototype.eat, abreast: People.prototype.abreast, crew: People.prototype.crew, with(a) { this.goWith(a); return false; } };

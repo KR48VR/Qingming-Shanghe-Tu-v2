@@ -524,6 +524,28 @@
 "en":"Nothing tells it. People who pass here one way often come back the other way.",
 "zh":"没有依据。从这里走过的人，常常还会走回来。"
 },
+"on":{
+"mark":"uncertain",
+"en":"Nothing tells where the boat went. We let it go on upstream by its poles and make fast at the near bank, where there is room.",
+"zh":"没有资料说船去了哪里。我们让它撑篙往上游走，在近岸有空处系好。"
+},
+"haul":{
+"mark":"reading",
+"en":"A reading of ours: the painting shows the rope in the air; that the man who threw it hauled it back is our guess.",
+"zh":"我们的解读：画中绳在空中；抛绳的人把它收回来，是我们的推想。"
+},
+"cross":{
+"mark":"reading",
+"rule":"street-onlookers",
+"sources":[
+{
+"id":"yuhui-2012",
+"where":"the part on the boat at the bridge"
+}
+],
+"en":"People crowd the rail to look at the boat. That some cross over to see it come out is our reading.",
+"zh":"人们挤在栏杆边看船。有人到另一侧看船出来，是我们的解读。"
+},
 "outside":{
 "mark":"uncertain",
 "en":"The painter puts this person on the outer side of the rail, holding on. We have no movement for climbing back over, so they stay.",
@@ -547,31 +569,31 @@
 },
 "places":{
 "near-left":{
-"X":173.5,
-"Z":14,
+"X":148,
+"Z":11,
 "about":[
-6,
-4
+17,
+9
 ],
 "en":"the road into the city, along the near bank",
 "zh":"近岸往城里去的路"
 },
 "near-right":{
-"X":240,
-"Z":25.5,
+"X":248.6,
+"Z":28.8,
 "about":[
-4,
-3
+2.6,
+1.9
 ],
 "en":"the road along the near bank, away from the city",
 "zh":"近岸出城方向的路"
 },
 "far-right":{
-"X":229.8,
-"Z":-14.4,
+"X":256,
+"Z":-10.5,
 "about":[
-4.4,
-1.3
+9,
+4.5
 ],
 "en":"the road along the far bank, away from the city",
 "zh":"对岸出城方向的路"
@@ -585,6 +607,17 @@
 ],
 "en":"the path along the far bank, toward the city",
 "zh":"对岸往城里去的小路"
+},
+"far-street":{
+"X":219.5,
+"Z":-12,
+"about":[
+7.5,
+2.8
+],
+"en":"the shops on the far bank",
+"zh":"对岸的店铺",
+"within":true
 },
 "wineshop":{
 "X":191,
@@ -764,13 +797,13 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
-90,
-160
+6,
+30
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
 "because":"barrow"
 }
 ],
@@ -869,8 +902,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-90,
-140
+6,
+30
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -878,13 +911,13 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
-90,
-140
+6,
+30
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
 "because":"groom"
 }
 ],
@@ -915,8 +948,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-60,
-110
+6,
+30
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -924,13 +957,13 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
-60,
-110
+6,
+30
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
 "because":"groom"
 }
 ],
@@ -995,8 +1028,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-120
+6,
+30
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -1004,13 +1037,13 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
-70,
-120
+6,
+30
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
 "because":"donkey"
 }
 ],
@@ -1072,21 +1105,21 @@
 "then":[
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
-60,
-120
+6,
+30
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
 "because":"ridden"
 },
 {
 "do":"leave",
 "by":"near-left",
 "away":[
-60,
-120
+6,
+30
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -1118,21 +1151,21 @@
 "then":[
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
-70,
-120
+6,
+30
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
 "because":"flour"
 },
 {
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-120
+6,
+30
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -1166,8 +1199,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-80,
-150
+6,
+30
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -1177,8 +1210,8 @@
 "do":"leave",
 "by":"near-right",
 "away":[
-80,
-150
+6,
+30
 ],
 "en":"Walks off by the road along the near bank, away from the city.",
 "zh":"沿近岸出城方向的路走去。",
@@ -1223,8 +1256,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-90,
-150
+6,
+30
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -1234,8 +1267,8 @@
 "do":"leave",
 "by":"near-right",
 "away":[
-90,
-150
+6,
+30
 ],
 "en":"Walks off by the road along the near bank, away from the city.",
 "zh":"沿近岸出城方向的路走去。",
@@ -1327,8 +1360,8 @@
 "do":"leave",
 "by":"near-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the near bank, away from the city.",
 "zh":"沿近岸出城方向的路走去。",
@@ -1338,8 +1371,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -1440,8 +1473,8 @@
 "do":"leave",
 "by":"near-right",
 "away":[
-60,
-120
+6,
+30
 ],
 "en":"Goes on along the near road with his bag.",
 "zh":"带着口袋沿近岸的路走去。",
@@ -1509,9 +1542,15 @@
 },
 {
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"crew"
+"en":"Stands and gets their breath back as the boat goes on upstream.",
+"zh":"船继续往上游走，站着喘口气。",
+"because":"on"
+},
+{
+"move":"stand",
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -1561,9 +1600,15 @@
 },
 {
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"crew"
+"en":"Stands and gets their breath back as the boat goes on upstream.",
+"zh":"船继续往上游走，站着喘口气。",
+"because":"on"
+},
+{
+"move":"stand",
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -1613,9 +1658,15 @@
 },
 {
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"crew"
+"en":"Stands and gets their breath back as the boat goes on upstream.",
+"zh":"船继续往上游走，站着喘口气。",
+"because":"on"
+},
+{
+"move":"stand",
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -1665,9 +1716,15 @@
 },
 {
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"crew"
+"en":"Stands and gets their breath back as the boat goes on upstream.",
+"zh":"船继续往上游走，站着喘口气。",
+"because":"on"
+},
+{
+"move":"stand",
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -1746,9 +1803,15 @@
 },
 {
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"crew"
+"en":"Stands and gets their breath back as the boat goes on upstream.",
+"zh":"船继续往上游走，站着喘口气。",
+"because":"on"
+},
+{
+"move":"stand",
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -1798,9 +1861,15 @@
 },
 {
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"crew"
+"en":"Stands and gets their breath back as the boat goes on upstream.",
+"zh":"船继续往上游走，站着喘口气。",
+"because":"on"
+},
+{
+"move":"stand",
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -1908,9 +1977,15 @@
 },
 {
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"crew"
+"en":"Stands and gets their breath back as the boat goes on upstream.",
+"zh":"船继续往上游走，站着喘口气。",
+"because":"on"
+},
+{
+"move":"stand",
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -2028,9 +2103,15 @@
 },
 {
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"crew"
+"en":"Stands and gets their breath back as the boat goes on upstream.",
+"zh":"船继续往上游走，站着喘口气。",
+"because":"on"
+},
+{
+"move":"stand",
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -2080,9 +2161,15 @@
 },
 {
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"crew"
+"en":"Stands and gets their breath back as the boat goes on upstream.",
+"zh":"船继续往上游走，站着喘口气。",
+"because":"on"
+},
+{
+"move":"stand",
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -2183,9 +2270,15 @@
 },
 {
 "move":"keep",
-"en":"Stays in their place aboard now that the boat is through.",
-"zh":"船已过桥，待在船上原处。",
-"because":"passenger"
+"en":"Stays in their place aboard as the boat goes on upstream.",
+"zh":"船继续往上游走，待在船上原处。",
+"because":"on"
+},
+{
+"move":"stand",
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -2235,9 +2328,15 @@
 },
 {
 "move":"keep",
-"en":"Stays in their place aboard now that the boat is through.",
-"zh":"船已过桥，待在船上原处。",
-"because":"passenger"
+"en":"Stays in their place aboard as the boat goes on upstream.",
+"zh":"船继续往上游走，待在船上原处。",
+"because":"on"
+},
+{
+"move":"stand",
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -2449,9 +2548,15 @@
 },
 {
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"crew"
+"en":"Stands and gets their breath back as the boat goes on upstream.",
+"zh":"船继续往上游走，站着喘口气。",
+"because":"on"
+},
+{
+"move":"stand",
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -2540,9 +2645,15 @@
 },
 {
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"crew"
+"en":"Stands and gets their breath back as the boat goes on upstream.",
+"zh":"船继续往上游走，站着喘口气。",
+"because":"on"
+},
+{
+"move":"stand",
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -2592,9 +2703,15 @@
 },
 {
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"crew"
+"en":"Stands and gets their breath back as the boat goes on upstream.",
+"zh":"船继续往上游走，站着喘口气。",
+"because":"on"
+},
+{
+"move":"stand",
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -2623,10 +2740,10 @@
 "then":[
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
-40,
-80
+6,
+30
 ],
 "en":"Carries the load on along the far bank.",
 "zh":"挑着货沿对岸走去。",
@@ -2741,8 +2858,8 @@
 "do":"leave",
 "by":"far-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the far bank, away from the city.",
 "zh":"沿对岸出城方向的路走去。",
@@ -2809,10 +2926,16 @@
 "because":"poles"
 },
 {
+"move":"push",
+"en":"Bears down on the pole as the boat goes on upstream.",
+"zh":"船继续往上游走，用力撑篙。",
+"because":"on"
+},
+{
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"crew"
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -2862,9 +2985,15 @@
 },
 {
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"passenger"
+"en":"Stands and gets their breath back as the boat goes on upstream.",
+"zh":"船继续往上游走，站着喘口气。",
+"because":"on"
+},
+{
+"move":"stand",
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -2914,9 +3043,15 @@
 },
 {
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"crew"
+"en":"Stands and gets their breath back as the boat goes on upstream.",
+"zh":"船继续往上游走，站着喘口气。",
+"because":"on"
+},
+{
+"move":"stand",
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -2966,9 +3101,15 @@
 },
 {
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"passenger"
+"en":"Stands and gets their breath back as the boat goes on upstream.",
+"zh":"船继续往上游走，站着喘口气。",
+"because":"on"
+},
+{
+"move":"stand",
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -3017,10 +3158,16 @@
 "because":"poles"
 },
 {
+"move":"push",
+"en":"Bears down on the pole as the boat goes on upstream.",
+"zh":"船继续往上游走，用力撑篙。",
+"because":"on"
+},
+{
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"crew"
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -3062,8 +3209,8 @@
 "do":"leave",
 "by":"far-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the far bank, away from the city.",
 "zh":"沿对岸出城方向的路走去。",
@@ -3123,10 +3270,10 @@
 "then":[
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
-40,
-80
+6,
+30
 ],
 "en":"Carries the load on along the far bank.",
 "zh":"挑着货沿对岸走去。",
@@ -3180,8 +3327,8 @@
 "do":"leave",
 "by":"far-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the far bank, away from the city.",
 "zh":"沿对岸出城方向的路走去。",
@@ -3249,9 +3396,15 @@
 },
 {
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"crew"
+"en":"Stands and gets their breath back as the boat goes on upstream.",
+"zh":"船继续往上游走，站着喘口气。",
+"because":"on"
+},
+{
+"move":"stand",
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -3292,8 +3445,8 @@
 "do":"leave",
 "by":"near-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the near bank, away from the city.",
 "zh":"沿近岸出城方向的路走去。",
@@ -3352,8 +3505,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -3450,9 +3603,15 @@
 },
 {
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"crew"
+"en":"Stands and gets their breath back as the boat goes on upstream.",
+"zh":"船继续往上游走，站着喘口气。",
+"because":"on"
+},
+{
+"move":"bend",
+"en":"Bends to the ropes and gear now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，弯腰收拾绳索和用具。",
+"because":"on"
 }
 ]
 }
@@ -3501,10 +3660,16 @@
 "because":"poles"
 },
 {
+"move":"push",
+"en":"Bears down on the pole as the boat goes on upstream.",
+"zh":"船继续往上游走，用力撑篙。",
+"because":"on"
+},
+{
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"crew"
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -3631,8 +3796,8 @@
 "do":"leave",
 "by":"far-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the far bank, away from the city.",
 "zh":"沿对岸出城方向的路走去。",
@@ -3768,9 +3933,15 @@
 },
 {
 "move":"stand",
-"en":"Stands and gets their breath back now that the boat is through.",
-"zh":"船已过桥，站着喘口气。",
-"because":"crew"
+"en":"Stands and gets their breath back as the boat goes on upstream.",
+"zh":"船继续往上游走，站着喘口气。",
+"because":"on"
+},
+{
+"move":"stand",
+"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，站着喘口气。",
+"because":"on"
 }
 ]
 }
@@ -3850,8 +4021,8 @@
 "do":"leave",
 "by":"near-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the near bank, away from the city.",
 "zh":"沿近岸出城方向的路走去。",
@@ -4000,13 +4171,13 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
+"en":"Walks off by the road into the city, along the near bank.",
+"zh":"沿近岸往城里去的路走去。",
 "because":"onlook"
 },
 {
@@ -4051,21 +4222,33 @@
 {
 "do":"watch",
 "drift":[
-1,
-2
+2,
+4
 ],
-"en":"Holds the rope that hangs from the bridge toward the boat.",
-"zh":"拿着从桥上垂向船的绳索。",
+"en":"Holds the rope thrown from the bridge toward the boat.",
+"zh":"拿着从桥上抛向船的绳索。",
 "because":"rope"
 },
 {
+"do":"haul",
+"en":"Hauls the rope back up, hand over hand, and coils it.",
+"zh":"一把一把地把绳收上来，盘好。",
+"because":"haul"
+},
+{
+"do":"home",
+"en":"Holds the coiled rope at the rail again.",
+"zh":"又站在栏杆边，拿着盘好的绳。",
+"because":"haul"
+},
+{
 "do":"keep",
-"en":"Keeps hold of the rail; the boat has gone through.",
-"zh":"船已过去，仍扶着栏杆。",
+"en":"Keeps hold of the rail with the rope coiled in his hands.",
+"zh":"扶着栏杆，手里是盘好的绳。",
 "because":"outside"
 }
 ],
-"again":1,
+"again":3,
 "pace":1.0
 },
 {
@@ -4218,8 +4401,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -4307,19 +4490,19 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-40,
-80
+6,
+30
 ],
-"en":"Carries the load on by the road into the city, along the near bank.",
-"zh":"带着货沿近岸往城里去的路走去。",
+"en":"Carries the load on, by way of the road into the city, along the near bank.",
+"zh":"带着货往近岸往城里去的路走去。",
 "because":"load"
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
-40,
-90
+6,
+30
 ],
 "en":"Comes back over the bridge for the next load.",
 "zh":"过桥回来取下一担。",
@@ -4373,8 +4556,8 @@
 "do":"leave",
 "by":"near-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the near bank, away from the city.",
 "zh":"沿近岸出城方向的路走去。",
@@ -4532,8 +4715,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -4592,8 +4775,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -4679,13 +4862,13 @@
 },
 {
 "do":"leave",
-"by":"near-right",
+"by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
-"en":"Walks off by the road along the near bank, away from the city.",
-"zh":"沿近岸出城方向的路走去。",
+"en":"Walks off by the road into the city, along the near bank.",
+"zh":"沿近岸往城里去的路走去。",
 "because":"onlook"
 },
 {
@@ -4778,21 +4961,21 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
-40,
-80
+6,
+30
 ],
-"en":"Carries the load on by the road along the far bank, away from the city.",
-"zh":"带着货沿对岸出城方向的路走去。",
+"en":"Carries the load on, by way of the shops on the far bank.",
+"zh":"带着货往对岸的店铺走去。",
 "because":"load"
 },
 {
 "do":"leave",
 "by":"near-left",
 "away":[
-40,
-90
+6,
+30
 ],
 "en":"Comes back over the bridge for the next load.",
 "zh":"过桥回来取下一担。",
@@ -4858,14 +5041,21 @@
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
-"because":"onlook"
+"because":"onlook",
+"until":"under"
+},
+{
+"do":"cross",
+"en":"Crosses the deck to the far rail to see the boat come out.",
+"zh":"穿过桥面到另一侧栏杆，看船从桥下出来。",
+"because":"cross"
 },
 {
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -4888,7 +5078,7 @@
 ]
 }
 ],
-"again":1,
+"again":2,
 "pace":1.0
 },
 {
@@ -4924,8 +5114,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -5026,8 +5216,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -5190,8 +5380,8 @@
 "do":"leave",
 "by":"near-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the near bank, away from the city.",
 "zh":"沿近岸出城方向的路走去。",
@@ -5219,7 +5409,7 @@
 },
 {
 "id":"bridge-p-091",
-"group":"in the crowd",
+"group":"come to look",
 "role":{
 "en":"passer-by",
 "zh":"过路人",
@@ -5238,20 +5428,26 @@
 "then":[
 {
 "do":"keep",
-"en":"Waits in the press at the back of the crowd.",
-"zh":"在人群后面等着。",
-"because":"quiet",
+"en":"Turns to see what the shouting is about.",
+"zh":"转身看大家在喊什么。",
+"because":"neighbour",
 "for":[
-25,
-110
+3,
+14
 ]
+},
+{
+"do":"look",
+"en":"Goes to the rail to see what is happening to the boat.",
+"zh":"走到栏杆边，看船出了什么事。",
+"because":"help"
 },
 {
 "do":"leave",
 "by":"far-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the far bank, away from the city.",
 "zh":"沿对岸出城方向的路走去。",
@@ -5274,7 +5470,7 @@
 ]
 }
 ],
-"again":1,
+"again":2,
 "pace":1.0
 },
 {
@@ -5310,8 +5506,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -5372,7 +5568,7 @@
 },
 {
 "id":"bridge-p-094",
-"group":"in the crowd",
+"group":"come to look",
 "role":{
 "en":"passer-by",
 "zh":"过路人",
@@ -5391,20 +5587,26 @@
 "then":[
 {
 "do":"keep",
-"en":"Waits in the press at the back of the crowd.",
-"zh":"在人群后面等着。",
-"because":"quiet",
+"en":"Turns to see what the shouting is about.",
+"zh":"转身看大家在喊什么。",
+"because":"neighbour",
 "for":[
-25,
-110
+3,
+14
 ]
+},
+{
+"do":"look",
+"en":"Goes to the rail to see what is happening to the boat.",
+"zh":"走到栏杆边，看船出了什么事。",
+"because":"help"
 },
 {
 "do":"leave",
 "by":"far-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the far bank, away from the city.",
 "zh":"沿对岸出城方向的路走去。",
@@ -5427,7 +5629,7 @@
 ]
 }
 ],
-"again":1,
+"again":2,
 "pace":1.0
 },
 {
@@ -5463,8 +5665,8 @@
 "do":"leave",
 "by":"near-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the near bank, away from the city.",
 "zh":"沿近岸出城方向的路走去。",
@@ -5562,8 +5764,8 @@
 "do":"leave",
 "by":"far-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the far bank, away from the city.",
 "zh":"沿对岸出城方向的路走去。",
@@ -5620,13 +5822,13 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
+"en":"Walks off by the road into the city, along the near bank.",
+"zh":"沿近岸往城里去的路走去。",
 "because":"onlook"
 },
 {
@@ -5682,8 +5884,8 @@
 "do":"leave",
 "by":"near-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the near bank, away from the city.",
 "zh":"沿近岸出城方向的路走去。",
@@ -5769,21 +5971,21 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
-40,
-80
+6,
+30
 ],
-"en":"Carries the load on by the road along the far bank, away from the city.",
-"zh":"带着货沿对岸出城方向的路走去。",
+"en":"Carries the load on, by way of the shops on the far bank.",
+"zh":"带着货往对岸的店铺走去。",
 "because":"sack"
 },
 {
 "do":"leave",
 "by":"near-left",
 "away":[
-40,
-90
+6,
+30
 ],
 "en":"Comes back over the bridge for the next load.",
 "zh":"过桥回来取下一担。",
@@ -5815,18 +6017,39 @@
 {
 "do":"watch",
 "drift":[
-5,
-30
+3,
+95
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
 "because":"onlook"
 },
 {
+"do":"leave",
+"by":"near-right",
+"away":[
+4,
+24
+],
+"en":"Walks off by the road along the near bank, away from the city.",
+"zh":"沿近岸出城方向的路走去。",
+"because":"onlook"
+},
+{
+"do":"home",
+"en":"Comes back to the place where the painter saw them.",
+"zh":"回到画家看见他的地方。",
+"because":"back"
+},
+{
 "do":"keep",
-"en":"Goes on leaning at the rail, looking at the water.",
-"zh":"仍倚着栏杆看水。",
-"because":"quiet"
+"en":"Looks at the river for a while.",
+"zh":"看一会儿河水。",
+"because":"quiet",
+"for":[
+60,
+200
+]
 }
 ],
 "again":1,
@@ -5902,19 +6125,26 @@
 },
 {
 "do":"look",
+"until":"under",
 "en":"Goes to the rail to see what is happening to the boat.",
 "zh":"走到栏杆边，看船出了什么事。",
 "because":"help"
 },
 {
+"do":"cross",
+"en":"Crosses the deck to the far rail to see the boat come out.",
+"zh":"穿过桥面到另一侧栏杆，看船从桥下出来。",
+"because":"cross"
+},
+{
 "do":"leave",
-"by":"near-right",
+"by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
-"en":"Walks off by the road along the near bank, away from the city.",
-"zh":"沿近岸出城方向的路走去。",
+"en":"Walks off by the road into the city, along the near bank.",
+"zh":"沿近岸往城里去的路走去。",
 "because":"off"
 },
 {
@@ -5934,7 +6164,7 @@
 ]
 }
 ],
-"again":2,
+"again":3,
 "pace":1.0
 },
 {
@@ -5968,21 +6198,21 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
-40,
-80
+6,
+30
 ],
-"en":"Carries the load on by the road along the far bank, away from the city.",
-"zh":"带着货沿对岸出城方向的路走去。",
+"en":"Carries the load on, by way of the shops on the far bank.",
+"zh":"带着货往对岸的店铺走去。",
 "because":"load"
 },
 {
 "do":"leave",
 "by":"near-left",
 "away":[
-40,
-90
+6,
+30
 ],
 "en":"Comes back over the bridge for the next load.",
 "zh":"过桥回来取下一担。",
@@ -6036,8 +6266,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -6129,19 +6359,19 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-40,
-80
+6,
+30
 ],
-"en":"Carries the load on by the road into the city, along the near bank.",
-"zh":"带着货沿近岸往城里去的路走去。",
+"en":"Carries the load on, by way of the road into the city, along the near bank.",
+"zh":"带着货往近岸往城里去的路走去。",
 "because":"load"
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
-40,
-90
+6,
+30
 ],
 "en":"Comes back over the bridge for the next load.",
 "zh":"过桥回来取下一担。",
@@ -6184,8 +6414,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -6281,19 +6511,26 @@
 },
 {
 "do":"look",
+"until":"under",
 "en":"Goes to the rail to see what is happening to the boat.",
 "zh":"走到栏杆边，看船出了什么事。",
 "because":"help"
 },
 {
+"do":"cross",
+"en":"Crosses the deck to the far rail to see the boat come out.",
+"zh":"穿过桥面到另一侧栏杆，看船从桥下出来。",
+"because":"cross"
+},
+{
 "do":"leave",
-"by":"near-right",
+"by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
-"en":"Walks off by the road along the near bank, away from the city.",
-"zh":"沿近岸出城方向的路走去。",
+"en":"Walks off by the road into the city, along the near bank.",
+"zh":"沿近岸往城里去的路走去。",
 "because":"off"
 },
 {
@@ -6313,7 +6550,7 @@
 ]
 }
 ],
-"again":2,
+"again":3,
 "pace":1.0
 },
 {
@@ -6349,8 +6586,8 @@
 "do":"leave",
 "by":"near-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the near bank, away from the city.",
 "zh":"沿近岸出城方向的路走去。",
@@ -6407,19 +6644,26 @@
 },
 {
 "do":"look",
+"until":"under",
 "en":"Goes to the rail to see what is happening to the boat.",
 "zh":"走到栏杆边，看船出了什么事。",
 "because":"help"
 },
 {
+"do":"cross",
+"en":"Crosses the deck to the far rail to see the boat come out.",
+"zh":"穿过桥面到另一侧栏杆，看船从桥下出来。",
+"because":"cross"
+},
+{
 "do":"leave",
-"by":"near-right",
+"by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
-"en":"Walks off by the road along the near bank, away from the city.",
-"zh":"沿近岸出城方向的路走去。",
+"en":"Walks off by the road into the city, along the near bank.",
+"zh":"沿近岸往城里去的路走去。",
 "because":"off"
 },
 {
@@ -6439,7 +6683,7 @@
 ]
 }
 ],
-"again":2,
+"again":3,
 "pace":1.0
 },
 {
@@ -6540,19 +6784,19 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-40,
-80
+6,
+30
 ],
-"en":"Carries the load on by the road into the city, along the near bank.",
-"zh":"带着货沿近岸往城里去的路走去。",
+"en":"Carries the load on, by way of the road into the city, along the near bank.",
+"zh":"带着货往近岸往城里去的路走去。",
 "because":"load"
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
-40,
-90
+6,
+30
 ],
 "en":"Comes back over the bridge for the next load.",
 "zh":"过桥回来取下一担。",
@@ -6595,8 +6839,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -6643,21 +6887,21 @@
 "then":[
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
-50,
-90
+6,
+30
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
 "because":"chair"
 },
 {
 "do":"leave",
 "by":"near-left",
 "away":[
-50,
-90
+6,
+30
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -6729,21 +6973,21 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
-40,
-80
+6,
+30
 ],
-"en":"Carries the load on by the road along the far bank, away from the city.",
-"zh":"带着货沿对岸出城方向的路走去。",
+"en":"Carries the load on, by way of the shops on the far bank.",
+"zh":"带着货往对岸的店铺走去。",
 "because":"load"
 },
 {
 "do":"leave",
 "by":"near-left",
 "away":[
-40,
-90
+6,
+30
 ],
 "en":"Comes back over the bridge for the next load.",
 "zh":"过桥回来取下一担。",
@@ -6836,8 +7080,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -6964,8 +7208,8 @@
 "do":"leave",
 "by":"far-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the far bank, away from the city.",
 "zh":"沿对岸出城方向的路走去。",
@@ -7030,8 +7274,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -7177,8 +7421,8 @@
 "do":"leave",
 "by":"far-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the far bank, away from the city.",
 "zh":"沿对岸出城方向的路走去。",
@@ -7237,8 +7481,8 @@
 "do":"leave",
 "by":"far-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the far bank, away from the city.",
 "zh":"沿对岸出城方向的路走去。",
@@ -7314,13 +7558,13 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
+"en":"Walks off by the road into the city, along the near bank.",
+"zh":"沿近岸往城里去的路走去。",
 "because":"off"
 },
 {
@@ -7376,8 +7620,8 @@
 "do":"leave",
 "by":"near-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Has paid, and walks off along the near bank.",
 "zh":"付了钱，沿近岸走去。",
@@ -7481,13 +7725,13 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
+"en":"Walks off by the road into the city, along the near bank.",
+"zh":"沿近岸往城里去的路走去。",
 "because":"off"
 },
 {
@@ -7581,8 +7825,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -7631,8 +7875,8 @@
 "do":"leave",
 "by":"near-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Has paid, and walks off along the near bank.",
 "zh":"付了钱，沿近岸走去。",
@@ -7830,13 +8074,13 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
+"en":"Walks off by the road into the city, along the near bank.",
+"zh":"沿近岸往城里去的路走去。",
 "because":"off"
 },
 {
@@ -7917,8 +8161,8 @@
 "do":"leave",
 "by":"far-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the far bank, away from the city.",
 "zh":"沿对岸出城方向的路走去。",
@@ -8026,10 +8270,10 @@
 "then":[
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
-40,
-80
+6,
+30
 ],
 "en":"Carries his tubs over the bridge.",
 "zh":"挑着桶过桥。",
@@ -8039,8 +8283,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-40,
-80
+6,
+30
 ],
 "en":"Comes back over the bridge for the next load.",
 "zh":"过桥回来取下一担。",
@@ -8143,8 +8387,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Has paid, and walks off along the near bank.",
 "zh":"付了钱，沿近岸走去。",
@@ -8222,8 +8466,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -8367,10 +8611,10 @@
 "then":[
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
-40,
-80
+6,
+30
 ],
 "en":"Carries his two baskets over the bridge.",
 "zh":"挑着两只筐过桥。",
@@ -8380,8 +8624,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-40,
-80
+6,
+30
 ],
 "en":"Comes back over the bridge for the next load.",
 "zh":"过桥回来取下一担。",
@@ -8453,8 +8697,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Has paid, and walks off along the near bank.",
 "zh":"付了钱，沿近岸走去。",
@@ -8748,8 +8992,8 @@
 "do":"leave",
 "by":"near-right",
 "away":[
-50,
-90
+6,
+30
 ],
 "en":"Goes on along the road with his two big baskets.",
 "zh":"挑着两只大筐沿路走去。",
@@ -8759,8 +9003,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-50,
-90
+6,
+30
 ],
 "en":"Comes back the other way for the next load.",
 "zh":"往回走，去取下一担。",
@@ -9554,8 +9798,8 @@
 "do":"leave",
 "by":"near-right",
 "away":[
-80,
-160
+6,
+20
 ],
 "en":"Walks off by the road along the near bank, away from the city.",
 "zh":"沿近岸出城方向的路走去。",
@@ -9655,8 +9899,8 @@
 "do":"leave",
 "by":"near-left",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
@@ -9766,8 +10010,8 @@
 "do":"leave",
 "by":"near-right",
 "away":[
-70,
-200
+4,
+24
 ],
 "en":"Walks off by the road along the near bank, away from the city.",
 "zh":"沿近岸出城方向的路走去。",
@@ -9942,8 +10186,8 @@
 "do":"leave",
 "by":"far-left",
 "away":[
-60,
-120
+1,
+5
 ],
 "en":"Walks off by the path along the far bank, toward the city.",
 "zh":"沿对岸往城里去的小路走去。",
@@ -10002,8 +10246,8 @@
 "do":"leave",
 "by":"far-left",
 "away":[
-60,
-120
+1,
+5
 ],
 "en":"Walks off by the path along the far bank, toward the city.",
 "zh":"沿对岸往城里去的小路走去。",
