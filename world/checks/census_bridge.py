@@ -3,6 +3,7 @@
   python3 world/checks/census_bridge.py            print marks C1, C2 and C6
   python3 world/checks/census_bridge.py sheets     make the contact sheets again
   python3 world/checks/census_bridge.py draw DIR   draw 30 people (fixed seed) and save a 4x view of each in DIR
+  python3 world/checks/census_bridge.py draw DIR 7 seen   the same with seed 7, only people whose head and foot both show
 """
 import json, os, random, sys
 from PIL import Image, ImageDraw, ImageFont
@@ -130,9 +131,9 @@ def sheets(es):
         d.text(((x - L) / 2 + 60, y / 2 + (40 if y != 1357 else 170)), n, fill="black", font=f, stroke_width=2, stroke_fill="white")
     p.save(SHOTS + "index.jpg", quality=55)
 
-def draw(es, out):
+def draw(es, out, seed=20261223, seen_feet=False):
     os.makedirs(out, exist_ok=True); im = joined(); k = 4
-    ps = random.Random(20261223).sample([e for e in es if e["kind"] == "person"], 30)
+    ps = random.Random(seed).sample([e for e in es if e["kind"] == "person" and not (seen_feet and (e["foot_hidden"] or e["head_hidden"]))], 30)
     for e in ps:
         xs = [e["box"][0], e["box"][2], e["foot"][0], e["head"][0]]; ys = [e["box"][1], e["box"][3], e["foot"][1], e["head"][1]]
         l, t, r, b = max(L, min(xs) - 15), max(0, min(ys) - 15), min(R, max(xs) + 15), min(B, max(ys) + 15)
@@ -146,5 +147,5 @@ if __name__ == "__main__":
     es = json.load(open(CENSUS))["entries"]
     a = sys.argv[1:]
     if a and a[0] == "sheets": sheets(es)
-    if a and a[0] == "draw": draw(es, a[1])
+    if a and a[0] == "draw": draw(es, a[1], int(a[2]) if len(a) > 2 else 20261223, len(a) > 3)
     else: check(es)

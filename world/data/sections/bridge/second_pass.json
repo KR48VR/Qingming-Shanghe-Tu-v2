@@ -1,0 +1,183 @@
+{
+ "about": "The second look at every panel with fresh views by helpers who never saw the list. Counts are heads inside each 400-dot panel; panels overlap, so columns do not add up to the total.",
+ "columns": [
+  "listed before",
+  "fresh count",
+  "listed after"
+ ],
+ "people": [208, 221, 219],
+ "panels": {
+  "c01r1": [7, 7, 7],
+  "c01r2": [5, 5, 5],
+  "c01r3": [0, 0, 0],
+  "c01r4": [0, 0, 0],
+  "c01r5": [3, 3, 4],
+  "c01r6": [3, 4, 4],
+  "c02r1": [5, 6, 5],
+  "c02r2": [7, 9, 7],
+  "c02r3": [3, 3, 3],
+  "c02r4": [2, 3, 2],
+  "c02r5": [4, 5, 5],
+  "c02r6": [4, 5, 5],
+  "c03r1": [12, 12, 12],
+  "c03r2": [12, 15, 13],
+  "c03r3": [6, 7, 6],
+  "c03r4": [5, 5, 5],
+  "c03r5": [6, 6, 6],
+  "c03r6": [4, 4, 4],
+  "c04r1": [13, 14, 15],
+  "c04r2": [7, 6, 7],
+  "c04r3": [2, 1, 2],
+  "c04r4": [6, 6, 6],
+  "c04r5": [4, 3, 4],
+  "c04r6": [2, 1, 2],
+  "c05r1": [20, 19, 21],
+  "c05r2": [5, 4, 5],
+  "c05r3": [0, 0, 0],
+  "c05r4": [7, 5, 7],
+  "c05r5": [1, 1, 1],
+  "c05r6": [0, 0, 0],
+  "c06r1": [22, 21, 22],
+  "c06r2": [16, 16, 16],
+  "c06r3": [4, 5, 4],
+  "c06r4": [10, 10, 10],
+  "c06r5": [1, 3, 2],
+  "c06r6": [0, 0, 0],
+  "c07r1": [9, 9, 9],
+  "c07r2": [10, 10, 10],
+  "c07r3": [12, 14, 12],
+  "c07r4": [12, 13, 13],
+  "c07r5": [1, 2, 2],
+  "c07r6": [1, 1, 1],
+  "c08r1": [1, 2, 2],
+  "c08r2": [6, 7, 6],
+  "c08r3": [13, 13, 13],
+  "c08r4": [6, 6, 6],
+  "c08r5": [4, 3, 4],
+  "c08r6": [3, 2, 3],
+  "c09r1": [3, 4, 4],
+  "c09r2": [3, 4, 4],
+  "c09r3": [5, 6, 6],
+  "c09r4": [10, 11, 10],
+  "c09r5": [5, 5, 5],
+  "c09r6": [1, 1, 1],
+  "c10r1": [3, 5, 5],
+  "c10r2": [5, 6, 6],
+  "c10r3": [6, 7, 7],
+  "c10r4": [7, 7, 7],
+  "c10r5": [5, 4, 5],
+  "c10r6": [2, 2, 2],
+  "c11r1": [6, 5, 6],
+  "c11r2": [0, 0, 0],
+  "c11r3": [0, 0, 0],
+  "c11r4": [1, 2, 1],
+  "c11r5": [7, 8, 8],
+  "c11r6": [4, 5, 5],
+  "c12r1": [5, 4, 5],
+  "c12r2": [0, 0, 0],
+  "c12r3": [0, 0, 0],
+  "c12r4": [0, 1, 0],
+  "c12r5": [2, 4, 4],
+  "c12r6": [1, 3, 3],
+  "c13r1": [0, 0, 0],
+  "c13r2": [0, 0, 0],
+  "c13r3": [0, 0, 0],
+  "c13r4": [0, 0, 0],
+  "c13r5": [1, 2, 2],
+  "c13r6": [1, 2, 2]
+ },
+ "settled": [
+  {
+   "what": "fresh 18985,547",
+   "how": "added: a small child at the long skirt on the boat's roof"
+  },
+  {
+   "what": "fresh 18005,1333",
+   "how": "added: a person under the tall hung goods"
+  },
+  {
+   "what": "fresh 16888,119",
+   "how": "added: a person crouching beside a tub"
+  },
+  {
+   "what": "fresh 17106,692",
+   "how": "added: one brown shape on the boat was two people"
+  },
+  {
+   "what": "fresh 17786,1075",
+   "how": "added as doubtful: a small face above red cloth, split from one worn figure"
+  },
+  {
+   "what": "fresh 19460,1527; 18872,5; 18633,58; 16882,294; 17351,284; 16468,1443; 16180,1570",
+   "how": "added, all doubtful"
+  },
+  {
+   "what": "fresh 18003,722",
+   "how": "not added: a stool under the awning"
+  },
+  {
+   "what": "fresh 17862,878",
+   "how": "not added: the dark shoe of the person standing above; the foot point was moved there"
+  },
+  {
+   "what": "fresh 18070,1310",
+   "how": "listed as an object, a plain round outline"
+  },
+  {
+   "what": "fresh 18215,428",
+   "how": "not added: sleeve folds of the person leaning on the rail"
+  },
+  {
+   "what": "fresh 17722,566",
+   "how": "not added: goods at the edge of the awning"
+  },
+  {
+   "what": "fresh 17216,1093",
+   "how": "not added: shade under the awning"
+  },
+  {
+   "what": "fresh 17215,848",
+   "how": "already listed: the lower body under the awning"
+  },
+  {
+   "what": "fresh 16715,95",
+   "how": "not added: a lattice or chair behind a table"
+  },
+  {
+   "what": "fresh 19050,461",
+   "how": "not added: the back hair of the person whose face is raised"
+  },
+  {
+   "what": "fresh 19130,650",
+   "how": "not added: marks on a post"
+  },
+  {
+   "what": "fresh 19250,398",
+   "how": "already listed: the body of the person leaning out beside the mast"
+  },
+  {
+   "what": "fresh 19285,390",
+   "how": "not added: a worn seam and ropes, no part of a body made out"
+  },
+  {
+   "what": "fresh 19371,1043",
+   "how": "not added: read as one head crossed by a pale worn strip; the fresh count read two. The least sure of these."
+  },
+  {
+   "what": "fresh 19680,1600 and 16635,1275",
+   "how": "already listed, with the hidden head placed elsewhere; the second was moved"
+  },
+  {
+   "what": "listed 18988,204 at the rail",
+   "how": "removed as a person and entered as a loaded donkey; the fresh look was right"
+  },
+  {
+   "what": "listed 17812,437; 18597,226; 18340,313; 19272,183; 17537,1571; 18492,1102",
+   "how": "kept: looked at again, a cap, a wide hat or a body is plain; the fresh count missed them"
+  },
+  {
+   "what": "listed 17015,1112; 16592,100; 16446,256; 18832,1410",
+   "how": "kept as doubtful"
+  }
+ ]
+}
