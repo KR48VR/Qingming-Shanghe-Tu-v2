@@ -1,0 +1,312 @@
+{
+ "about": "The painter's view: a camera with no perspective, tilted down by one angle, whose scale changes smoothly along the scroll and up the picture. world/src/painter.js turns this into the one mapping between painting and world.",
+ "how_to_read": {
+  "view.along": "dots per metre at painting height `ref`, at places x along the scroll; a smooth curve runs between them",
+  "view.up": "how the scale changes with the height g in the picture at which a thing stands: 1 at `ref`; far things (small g) are painted smaller, and below about g = 1000 figures stop growing",
+  "tilt": "read from things that are round and lie level: half their painted height over half their width is the sine of the tilt",
+  "scale": "read from standing figures: painted height = 1.6 m x scale x cos(tilt)"
+ },
+ "readings": [
+  {
+   "mark": "reading",
+   "what": "A standing grown person is taken as 1.6 m tall, cap or hair included as painted.",
+   "rests_on": "a plain assumption, set by the director; nothing in the painting gives a length"
+  },
+  {
+   "mark": "reading",
+   "what": "The water lies 1 m below the land.",
+   "rests_on": "the bank faces drawn below the quays; not measured, and the same everywhere for simplicity"
+  },
+  {
+   "mark": "reading",
+   "what": "Lengths along the scroll use the scale at height `ref` everywhere up the picture.",
+   "rests_on": "the road and the river run on through the whole scroll, so distance along it cannot depend on how high in the picture one looks. A thing far up the picture is therefore narrower in the world, against its own height, than the painter made it, and one low in the picture wider: painter.js widthStretch gives by how much."
+  }
+ ],
+ "view": {
+  "tilt_degrees": 16.62,
+  "ref": 600,
+  "water_level_m": -1.0,
+  "along": [
+   {
+    "x": 0,
+    "a": 92.76
+   },
+   {
+    "x": 2500,
+    "a": 92.75
+   },
+   {
+    "x": 5000,
+    "a": 92.23
+   },
+   {
+    "x": 7500,
+    "a": 91.4
+   },
+   {
+    "x": 10000,
+    "a": 90.62
+   },
+   {
+    "x": 12500,
+    "a": 89.47
+   },
+   {
+    "x": 15000,
+    "a": 88.15
+   },
+   {
+    "x": 17500,
+    "a": 86.94
+   },
+   {
+    "x": 20000,
+    "a": 85.85
+   },
+   {
+    "x": 23000,
+    "a": 84.82
+   },
+   {
+    "x": 26000,
+    "a": 83.76
+   },
+   {
+    "x": 29500,
+    "a": 82.78
+   },
+   {
+    "x": 33000,
+    "a": 81.74
+   },
+   {
+    "x": 36824,
+    "a": 80.78
+   }
+  ],
+  "up": [
+   {
+    "g": -1600,
+    "s": 0.3285
+   },
+   {
+    "g": -400,
+    "s": 0.4106
+   },
+   {
+    "g": 0,
+    "s": 0.4989
+   },
+   {
+    "g": 250,
+    "s": 0.6829
+   },
+   {
+    "g": 500,
+    "s": 0.9158
+   },
+   {
+    "g": 750,
+    "s": 1.141
+   },
+   {
+    "g": 1000,
+    "s": 1.2864
+   },
+   {
+    "g": 1300,
+    "s": 1.3425
+   },
+   {
+    "g": 1757,
+    "s": 1.3425
+   },
+   {
+    "g": 3600,
+    "s": 1.3425
+   }
+  ]
+ },
+ "uncertainty": {
+  "tilt": {
+   "most_likely_degrees": 16.6,
+   "nine_times_in_ten_between": [
+    14.5,
+    19.5
+   ],
+   "single_things_range_10_to_90_percent": [
+    9.2,
+    25.8
+   ],
+   "things_measured": 29,
+   "in_words": "The round things do not agree with one another: umbrellas look flatter, trays on tables look rounder. One tilt for the whole scroll is our simplification."
+  },
+  "scale": {
+   "figures_used": 83,
+   "figures_measured": 104,
+   "one_figure_off_the_curve_percent": 12.8,
+   "curve_along_percent": [
+    3.2,
+    2.8,
+    2.5,
+    2.3,
+    2.0,
+    1.9,
+    1.8,
+    1.6,
+    1.2,
+    1.0,
+    1.3,
+    2.1,
+    2.8,
+    3.6
+   ],
+   "curve_up_percent": [
+    4.2,
+    2.2,
+    0.6,
+    0.9,
+    2.3,
+    2.8,
+    3.4
+   ],
+   "in_words": "Within a stretch the curve is good to about 3 or 4 parts in 100, before the reading that a standing grown person is 1.6 m; if people were 1.5 or 1.7 m, every length in the world changes by about 6 parts in 100."
+  }
+ },
+ "measurements": [
+  {"id": "m1", "of": "standing figure", "what": "donkey driver walking behind the last donkey, twigs partly cross the head", "head": [35454, 658], "feet": [35448, 746], "dots": 88, "stretch": "opening", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m2", "of": "standing figure", "what": "boy leading the donkeys, walking and leaning forward, hair or cap included", "head": [36001, 814], "feet": [36002, 909], "dots": 95, "stretch": "opening", "sure": "fair", "mark": "seen", "used": false, "left_out_because": "bent, or perhaps not a grown person"},
+  {"id": "m3", "of": "standing figure", "what": "person at the farm fence, bent, feet half lost in the brushwood, height is short", "head": [33680, 743], "feet": [33674, 807], "dots": 64, "stretch": "opening", "sure": "fair", "mark": "seen", "used": false, "left_out_because": "bent, or perhaps not a grown person"},
+  {"id": "m4", "of": "standing figure", "what": "old man leading the donkey, bottom left; head a little bowed", "head": [29850, 1422], "feet": [29850, 1612], "dots": 190, "stretch": "opening", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m5", "of": "standing figure", "what": "man walking behind the first rider, bottom left", "head": [29206, 1269], "feet": [29203, 1467], "dots": 198, "stretch": "opening", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m6", "of": "standing figure", "what": "man with a pole on his shoulder, head bent forward", "head": [29566, 1374], "feet": [29560, 1533], "dots": 159, "stretch": "opening", "sure": "fair", "mark": "seen", "used": false, "left_out_because": "bent, or perhaps not a grown person"},
+  {"id": "m7", "of": "standing figure", "what": "walker in the sedan-chair party, walking", "head": [30276, 297], "feet": [30270, 387], "dots": 90, "stretch": "opening", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m8", "of": "standing figure", "what": "flower carrier in the sedan-chair party, low cap included, walking", "head": [30334, 333], "feet": [30342, 436], "dots": 103, "stretch": "opening", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m9", "of": "standing figure", "what": "man with a carrying pole behind the sedan chair, walking", "head": [30262, 410], "feet": [30256, 530], "dots": 120, "stretch": "opening", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m10", "of": "standing figure", "what": "porter with two loads behind the horse, walking", "head": [30107, 231], "feet": [30121, 309], "dots": 78, "stretch": "opening", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m11", "of": "standing figure", "what": "man running ahead of the chair, legs wide apart, cap included", "head": [29863, 555], "feet": [29863, 673], "dots": 118, "stretch": "opening", "sure": "fair", "mark": "seen", "used": false, "left_out_because": "bent, or perhaps not a grown person"},
+  {"id": "m12", "of": "level round thing", "what": "millstone rim under the thatched shelter", "left": [30535, 1130], "right": [30615, 1126], "low": [30573, 1140], "high": [30573, 1121], "sure": "good", "stretch": "opening", "drop_over_half_width": 0.237, "tilt_degrees": 13.7, "mark": "seen", "used": true},
+  {"id": "m13", "of": "level round thing", "what": "basin or basket by the lying ox", "left": [28607, 645], "right": [28655, 644], "low": [28631, 659], "high": [28631, 634], "sure": "fair", "stretch": "opening", "drop_over_half_width": 0.521, "tilt_degrees": 31.4, "mark": "seen", "used": true},
+  {"id": "m14", "of": "level round thing", "what": "faint oval by the far tree, top left (millstone or well mouth)", "left": [28688, 118], "right": [28768, 120], "low": [28730, 129], "sure": "fair", "stretch": "opening", "drop_over_half_width": 0.25, "tilt_degrees": 14.5, "mark": "seen", "used": true},
+  {"id": "m15", "of": "standing figure", "what": "man with folded arms on the landing, bareheaded", "head": [27280, 595], "feet": [27295, 742], "dots": 147, "stretch": "river", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m16", "of": "standing figure", "what": "man handing something over, leaning a little", "head": [27360, 640], "feet": [27367, 778], "dots": 138, "stretch": "river", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m17", "of": "standing figure", "what": "man in a dark robe, hat included", "head": [27465, 614], "feet": [27473, 762], "dots": 148, "stretch": "river", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m18", "of": "standing figure", "what": "man seen from behind at the tavern tables", "head": [27011, 741], "feet": [27010, 894], "dots": 153, "stretch": "river", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m19", "of": "standing figure", "what": "porter walking with two baskets, low cap; one foot hidden", "head": [26870, 327], "feet": [26867, 424], "dots": 97, "stretch": "river", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m20", "of": "standing figure", "what": "man in a light coat by the inn, back foot faint", "head": [24540, 433], "feet": [24537, 559], "dots": 126, "stretch": "river", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m21", "of": "standing figure", "what": "man in a short coat by the inn", "head": [24571, 449], "feet": [24572, 576], "dots": 127, "stretch": "river", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m22", "of": "standing figure", "what": "man walking under the eating shop eave, wide hat, small and faint", "head": [25552, 61], "feet": [25555, 117], "dots": 56, "stretch": "river", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m23", "of": "standing figure", "what": "cook stepping forward behind the steamer", "head": [26967, 301], "feet": [26965, 405], "dots": 104, "stretch": "river", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m24", "of": "standing figure", "what": "figure standing under the hanging goods frame, faint, a robe or legs", "head": [26757, 229], "feet": [26759, 318], "dots": 89, "stretch": "river", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m25", "of": "standing figure", "what": "man standing with a pole and bundle by the thatched inn", "head": [27656, 549], "feet": [27665, 683], "dots": 134, "stretch": "river", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m26", "of": "standing figure", "what": "porter carrying a sack, a little bent", "head": [27576, 1070], "feet": [27570, 1199], "dots": 129, "stretch": "river", "sure": "fair", "mark": "seen", "used": false, "left_out_because": "bent, or perhaps not a grown person"},
+  {"id": "m27", "of": "level round thing", "what": "mouth of the stove pot on the boat deck", "left": [24642, 611], "right": [24670, 611], "low": [24656, 616], "high": [24656, 606], "sure": "fair", "stretch": "river", "drop_over_half_width": 0.357, "tilt_degrees": 20.9, "mark": "seen", "used": true},
+  {"id": "m28", "of": "level round thing", "what": "bowl on the boat deck", "left": [24674, 672], "right": [24713, 672], "low": [24693, 680], "sure": "fair", "stretch": "river", "drop_over_half_width": 0.41, "tilt_degrees": 24.2, "mark": "seen", "used": true},
+  {"id": "m29", "of": "level round thing", "what": "porter's right basket mouth", "left": [26880, 421], "right": [26922, 422], "low": [26900, 428], "sure": "fair", "stretch": "river", "drop_over_half_width": 0.31, "tilt_degrees": 18.0, "mark": "seen", "used": true},
+  {"id": "m30", "of": "level round thing", "what": "porter's left basket mouth", "left": [26817, 394], "right": [26851, 394], "low": [26834, 400], "sure": "fair", "stretch": "river", "drop_over_half_width": 0.353, "tilt_degrees": 20.7, "mark": "seen", "used": true},
+  {"id": "m31", "of": "standing figure", "what": "man standing with back turned, by the small shop at the top", "head": [20728, 55], "feet": [20732, 128], "dots": 73, "stretch": "river", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m32", "of": "standing figure", "what": "man in long robe under the thatched eating shed", "head": [23120, 193], "feet": [23122, 287], "dots": 94, "stretch": "river", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m33", "of": "standing figure", "what": "traveller in a broad straw hat walking with a stick; hat included", "head": [23202, 245], "feet": [23208, 356], "dots": 111, "stretch": "river", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m34", "of": "standing figure", "what": "boatman walking on the side deck of the big passenger boat", "head": [22394, 676], "feet": [22392, 821], "dots": 145, "stretch": "river", "sure": "good", "mark": "seen", "used": false, "left_out_because": "stands on a boat or the bridge, above the ground"},
+  {"id": "m35", "of": "standing figure", "what": "man standing at the table under the willow; robe hem at y 1392, shoes unclear", "head": [20408, 1216], "feet": [20402, 1401], "dots": 185, "stretch": "river", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m36", "of": "standing figure", "what": "pedlar with carrying pole, walking; low hat included", "head": [24004, 23], "feet": [24008, 103], "dots": 80, "stretch": "river", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m37", "of": "standing figure", "what": "small figure by the woven bin at the top; may be a child", "head": [23931, 34], "feet": [23936, 100], "dots": 66, "stretch": "river", "sure": "fair", "mark": "seen", "used": false, "left_out_because": "bent, or perhaps not a grown person"},
+  {"id": "m38", "of": "standing figure", "what": "man standing by the ox cart, feet partly hidden by the cart", "head": [23551, 63], "feet": [23545, 172], "dots": 109, "stretch": "river", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m39", "of": "standing figure", "what": "leftmost man hauling the boat, walking and leaning a little", "head": [21060, 133], "feet": [21072, 223], "dots": 90, "stretch": "river", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m40", "of": "standing figure", "what": "last man hauling the boat, walking and leaning", "head": [21354, 275], "feet": [21383, 379], "dots": 104, "stretch": "river", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m41", "of": "standing figure", "what": "man standing on the roof of the near big boat with a pole; feet partly behind rope", "head": [22897, 742], "feet": [22905, 866], "dots": 124, "stretch": "river", "sure": "fair", "mark": "seen", "used": false, "left_out_because": "stands on a boat or the bridge, above the ground"},
+  {"id": "m42", "of": "standing figure", "what": "man in white at the stern of the near big boat, head bowed", "head": [22860, 912], "feet": [22868, 1046], "dots": 134, "stretch": "river", "sure": "fair", "mark": "seen", "used": false, "left_out_because": "stands on a boat or the bridge, above the ground"},
+  {"id": "m43", "of": "standing figure", "what": "waiter in the corner tavern, feet partly behind a bench", "head": [23292, 109], "feet": [23285, 172], "dots": 63, "stretch": "river", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m44", "of": "level round thing", "what": "wooden tub on the roof of the big passenger boat", "left": [21870, 511], "right": [21917, 512], "low": [21893, 519], "high": [21893, 503], "sure": "fair", "stretch": "river", "drop_over_half_width": 0.34, "tilt_degrees": 19.9, "mark": "seen", "used": true},
+  {"id": "m45", "of": "level round thing", "what": "brim of the traveller's straw hat", "left": [23172, 258], "right": [23230, 260], "low": [23203, 264], "sure": "fair", "stretch": "river", "drop_over_half_width": 0.172, "tilt_degrees": 9.9, "mark": "seen", "used": true},
+  {"id": "m46", "of": "standing figure", "what": "man stepping out with small bowls, square", "head": [16646, 1556], "feet": [16645, 1713], "dots": 157, "stretch": "bridge", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m47", "of": "standing figure", "what": "person in long robe seen from behind, square", "head": [16760, 1571], "feet": [16770, 1754], "dots": 183, "stretch": "bridge", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m48", "of": "standing figure", "what": "man walking away behind the donkeys, square", "head": [17660, 1131], "feet": [17680, 1301], "dots": 170, "stretch": "bridge", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m49", "of": "standing figure", "what": "capped man with arms out, one foot seen, bridge foot", "head": [17672, 954], "feet": [17657, 1127], "dots": 173, "stretch": "bridge", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m50", "of": "standing figure", "what": "man standing with his back to us, on the bridge approach", "head": [17782, 810], "feet": [17780, 993], "dots": 183, "stretch": "bridge", "sure": "good", "mark": "seen", "used": false, "left_out_because": "stands on a boat or the bridge, above the ground"},
+  {"id": "m51", "of": "standing figure", "what": "man in loose dark top pointing left", "head": [17543, 970], "feet": [17520, 1137], "dots": 167, "stretch": "bridge", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m52", "of": "standing figure", "what": "tall man in black robe with cap by the stall; hem taken as feet", "head": [17135, 1091], "feet": [17135, 1292], "dots": 201, "stretch": "bridge", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m53", "of": "standing figure", "what": "person seen from behind in the row at the bridge foot", "head": [18107, 1078], "feet": [18097, 1272], "dots": 194, "stretch": "bridge", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m54", "of": "standing figure", "what": "capped man on the bridge, near its far side", "head": [18059, 219], "feet": [18088, 334], "dots": 115, "stretch": "bridge", "sure": "good", "mark": "seen", "used": false, "left_out_because": "stands on a boat or the bridge, above the ground"},
+  {"id": "m55", "of": "standing figure", "what": "man waving, on the bridge", "head": [18058, 377], "feet": [18052, 492], "dots": 115, "stretch": "bridge", "sure": "fair", "mark": "seen", "used": false, "left_out_because": "stands on a boat or the bridge, above the ground"},
+  {"id": "m56", "of": "standing figure", "what": "capped man standing outside the near rail at the crown", "head": [18778, 153], "feet": [18772, 252], "dots": 99, "stretch": "bridge", "sure": "good", "mark": "seen", "used": false, "left_out_because": "stands on a boat or the bridge, above the ground"},
+  {"id": "m57", "of": "standing figure", "what": "man standing on the roof of the near moored boat", "head": [19135, 919], "feet": [19148, 1086], "dots": 167, "stretch": "bridge", "sure": "good", "mark": "seen", "used": false, "left_out_because": "stands on a boat or the bridge, above the ground"},
+  {"id": "m58", "of": "standing figure", "what": "sailor on the great boat, back to us, stooping slightly", "head": [19097, 578], "feet": [19093, 700], "dots": 122, "stretch": "bridge", "sure": "fair", "mark": "seen", "used": false, "left_out_because": "stands on a boat or the bridge, above the ground"},
+  {"id": "m59", "of": "standing figure", "what": "cart driver on the far-bank street", "head": [19047, 100], "feet": [19056, 177], "dots": 77, "stretch": "bridge", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m60", "of": "level round thing", "what": "umbrella, lower of the pair in the square", "left": [17576, 1421], "right": [17909, 1427], "low": [17735, 1445], "sure": "good", "stretch": "bridge", "drop_over_half_width": 0.126, "tilt_degrees": 7.2, "mark": "seen", "used": true},
+  {"id": "m61", "of": "level round thing", "what": "umbrella, upper of the pair in the square", "left": [17657, 1370], "right": [17965, 1361], "low": [17825, 1388], "sure": "good", "stretch": "bridge", "drop_over_half_width": 0.146, "tilt_degrees": 8.4, "mark": "seen", "used": true},
+  {"id": "m62", "of": "level round thing", "what": "umbrella by the riverside stalls", "left": [18572, 1088], "right": [18829, 1095], "low": [18700, 1112], "sure": "good", "stretch": "bridge", "drop_over_half_width": 0.16, "tilt_degrees": 9.2, "mark": "seen", "used": true},
+  {"id": "m63", "of": "level round thing", "what": "food tray on folding stand", "left": [17555, 735], "right": [17645, 733], "low": [17603, 756], "high": [17603, 719], "sure": "good", "stretch": "bridge", "drop_over_half_width": 0.411, "tilt_degrees": 24.3, "mark": "seen", "used": true},
+  {"id": "m64", "of": "level round thing", "what": "plate on the food table on the bridge", "left": [17714, 640], "right": [17760, 640], "low": [17738, 649], "high": [17738, 630], "sure": "fair", "stretch": "bridge", "drop_over_half_width": 0.413, "tilt_degrees": 24.4, "mark": "seen", "used": true},
+  {"id": "m65", "of": "standing figure", "what": "man seen from behind, in the storyteller's crowd", "head": [12527, 494], "feet": [12530, 643], "dots": 149, "stretch": "street", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m66", "of": "standing figure", "what": "man in dark coat at the right of the crowd", "head": [12624, 480], "feet": [12629, 627], "dots": 147, "stretch": "street", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m67", "of": "standing figure", "what": "man in pale coat in the crowd, from behind", "head": [12583, 480], "feet": [12579, 635], "dots": 155, "stretch": "street", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m68", "of": "standing figure", "what": "man from behind at the back of the crowd, feet at the hem of the robe", "head": [12420, 357], "feet": [12436, 484], "dots": 127, "stretch": "street", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m69", "of": "standing figure", "what": "small figure with folded arms, by the donkeys; perhaps a youth", "head": [12746, 376], "feet": [12757, 478], "dots": 102, "stretch": "street", "sure": "fair", "mark": "seen", "used": false, "left_out_because": "bent, or perhaps not a grown person"},
+  {"id": "m70", "of": "standing figure", "what": "walking man with a pole and bundle over the shoulder", "head": [12726, 521], "feet": [12733, 670], "dots": 149, "stretch": "street", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m71", "of": "standing figure", "what": "person standing by the sedan chair, low hair knot included", "head": [12373, 946], "feet": [12362, 1103], "dots": 157, "stretch": "street", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m72", "of": "standing figure", "what": "stout bearded man by the horse, head a little bowed", "head": [12566, 911], "feet": [12566, 1075], "dots": 164, "stretch": "street", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m73", "of": "standing figure", "what": "food seller behind the table, feet part hidden", "head": [12620, 284], "feet": [12628, 408], "dots": 124, "stretch": "street", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m74", "of": "standing figure", "what": "adult with a child on the river path, walking", "head": [13888, 318], "feet": [13888, 390], "dots": 72, "stretch": "street", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m75", "of": "standing figure", "what": "porter with shoulder pole on the gangplank, walking, a little bent", "head": [13982, 328], "feet": [13987, 391], "dots": 63, "stretch": "street", "sure": "fair", "mark": "seen", "used": false, "left_out_because": "stands on a boat or the bridge, above the ground"},
+  {"id": "m76", "of": "standing figure", "what": "man standing on the roof of the river boat", "head": [14837, 215], "feet": [14837, 279], "dots": 64, "stretch": "street", "sure": "fair", "mark": "seen", "used": false, "left_out_because": "stands on a boat or the bridge, above the ground"},
+  {"id": "m77", "of": "standing figure", "what": "ox driver from behind, walking", "head": [12505, 1211], "feet": [12486, 1372], "dots": 161, "stretch": "street", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m78", "of": "standing figure", "what": "man carrying a load by the cart at the bottom, head bent back", "head": [12293, 1507], "feet": [12286, 1710], "dots": 203, "stretch": "street", "sure": "fair", "mark": "seen", "used": false, "left_out_because": "bent, or perhaps not a grown person"},
+  {"id": "m79", "of": "level round thing", "what": "cart wheel lying flat on the ground at the wheelwright's (looks like a round tub in a small view), outer rim", "left": [12769, 747], "right": [12956, 763], "low": [12870, 781], "high": [12850, 741], "sure": "good", "stretch": "street", "drop_over_half_width": 0.214, "tilt_degrees": 12.4, "mark": "seen", "used": true},
+  {"id": "m80", "of": "level round thing", "what": "the same flat wheel, inner edge of the rim", "left": [12790, 753], "right": [12943, 762], "low": [12868, 771], "high": [12866, 747], "sure": "good", "stretch": "street", "drop_over_half_width": 0.157, "tilt_degrees": 9.0, "mark": "seen", "used": true},
+  {"id": "m81", "of": "level round thing", "what": "round tray of food on the seller's table", "left": [12636, 353], "right": [12695, 353], "low": [12668, 371], "high": [12670, 339], "sure": "good", "stretch": "street", "drop_over_half_width": 0.542, "tilt_degrees": 32.8, "mark": "seen", "used": true},
+  {"id": "m82", "of": "level round thing", "what": "hanging basket, rim", "left": [12852, 571], "right": [12938, 569], "low": [12893, 574], "high": [12893, 556], "sure": "fair", "stretch": "street", "drop_over_half_width": 0.209, "tilt_degrees": 12.1, "mark": "seen", "used": true},
+  {"id": "m83", "of": "standing figure", "what": "monk outside the temple; drawn very small", "head": [9408, 147], "feet": [9410, 203], "dots": 56, "stretch": "street", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m84", "of": "standing figure", "what": "man holding a child, by the thatched stall", "head": [9622, 325], "feet": [9629, 454], "dots": 129, "stretch": "street", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m85", "of": "standing figure", "what": "groom in a low cap beside the horse", "head": [9600, 660], "feet": [9622, 838], "dots": 178, "stretch": "street", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m86", "of": "standing figure", "what": "man in a long robe behind the left sedan chair; feet at robe hem", "head": [9786, 651], "feet": [9797, 820], "dots": 169, "stretch": "street", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m87", "of": "standing figure", "what": "bearer of the right sedan chair, legs apart", "head": [10170, 678], "feet": [10170, 821], "dots": 143, "stretch": "street", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m88", "of": "standing figure", "what": "man with bare arms by the fortune-teller's stall", "head": [11235, 694], "feet": [11242, 852], "dots": 158, "stretch": "street", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m89", "of": "standing figure", "what": "man seen from behind at the fortune-teller's stall", "head": [11275, 705], "feet": [11283, 880], "dots": 175, "stretch": "street", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m90", "of": "standing figure", "what": "stout man leading the ox, walking", "head": [10213, 842], "feet": [10218, 1040], "dots": 198, "stretch": "street", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m91", "of": "standing figure", "what": "man bending slightly at the hay stall", "head": [9326, 910], "feet": [9345, 1104], "dots": 194, "stretch": "street", "sure": "fair", "mark": "seen", "used": false, "left_out_because": "bent, or perhaps not a grown person"},
+  {"id": "m92", "of": "standing figure", "what": "man with a round fan seen from behind at the goods stall; head partly under goods", "head": [9067, 1022], "feet": [9075, 1212], "dots": 190, "stretch": "street", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m93", "of": "standing figure", "what": "ox driver seen from behind, walking", "head": [9088, 1285], "feet": [9100, 1463], "dots": 178, "stretch": "street", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m94", "of": "standing figure", "what": "old man with a staff at the bottom", "head": [9034, 1538], "feet": [9048, 1737], "dots": 199, "stretch": "street", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m95", "of": "standing figure", "what": "man facing him, sleeves together; near foot at the picture edge", "head": [9126, 1567], "feet": [9138, 1744], "dots": 177, "stretch": "street", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m96", "of": "level round thing", "what": "large umbrella over the goods stall; right end hidden by the tree and set by symmetry", "left": [8800, 940], "right": [9066, 940], "low": [8925, 1013], "sure": "fair", "stretch": "street", "drop_over_half_width": 0.549, "tilt_degrees": 33.3, "mark": "seen", "used": true},
+  {"id": "m97", "of": "level round thing", "what": "tray or bowl on the table of the corner shop", "left": [11998, 1450], "right": [12048, 1455], "low": [12022, 1461], "high": [12022, 1445], "sure": "fair", "stretch": "street", "drop_over_half_width": 0.32, "tilt_degrees": 18.7, "mark": "seen", "used": true},
+  {"id": "m98", "of": "level round thing", "what": "mouth of the tub hung on the thatched cart", "left": [11882, 966], "right": [11930, 967], "low": [11905, 973], "high": [11907, 954], "sure": "fair", "stretch": "street", "drop_over_half_width": 0.396, "tilt_degrees": 23.3, "mark": "seen", "used": true},
+  {"id": "m99", "of": "level round thing", "what": "basket in front of the shop, small", "left": [9563, 297], "right": [9598, 297], "low": [9580, 302], "sure": "fair", "stretch": "street", "drop_over_half_width": 0.286, "tilt_degrees": 16.6, "mark": "seen", "used": true},
+  {"id": "m100", "of": "standing figure", "what": "man reading a bill, by the shop", "head": [5275, 826], "feet": [5283, 1003], "dots": 177, "stretch": "gate", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m101", "of": "standing figure", "what": "man seen from behind, beside the ramp", "head": [5612, 805], "feet": [5618, 982], "dots": 177, "stretch": "gate", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m102", "of": "standing figure", "what": "man with a bag on his back, walking", "head": [5349, 1199], "feet": [5362, 1387], "dots": 188, "stretch": "gate", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m103", "of": "standing figure", "what": "man carrying a board, low in the picture", "head": [5188, 1469], "feet": [5226, 1640], "dots": 171, "stretch": "gate", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m104", "of": "standing figure", "what": "man standing outside the gate, soft cap", "head": [6950, 1065], "feet": [6959, 1243], "dots": 178, "stretch": "gate", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m105", "of": "standing figure", "what": "stout man in a dark coat outside the gate, soft cap", "head": [7028, 1092], "feet": [7035, 1284], "dots": 192, "stretch": "gate", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m106", "of": "standing figure", "what": "porter with pole behind the horse, walking", "head": [7207, 1051], "feet": [7203, 1219], "dots": 168, "stretch": "gate", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m107", "of": "standing figure", "what": "porter with two baskets, walking at the bridge end", "head": [7532, 1269], "feet": [7550, 1437], "dots": 168, "stretch": "gate", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m108", "of": "standing figure", "what": "man at the far rail of the bridge", "head": [8500, 1027], "feet": [8508, 1198], "dots": 171, "stretch": "gate", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m109", "of": "standing figure", "what": "person in a long robe at the far rail; feet taken at the hem", "head": [8444, 1039], "feet": [8455, 1212], "dots": 173, "stretch": "gate", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m110", "of": "standing figure", "what": "man leaning at the far rail", "head": [8290, 1025], "feet": [8307, 1187], "dots": 162, "stretch": "gate", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m111", "of": "standing figure", "what": "boy or groom walking beside a small donkey", "head": [8205, 1255], "feet": [8232, 1416], "dots": 161, "stretch": "gate", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m112", "of": "standing figure", "what": "far porter bent under a pack, near the top; drawn very small, not the scale of the others", "head": [8108, 55], "feet": [8110, 91], "dots": 36, "stretch": "gate", "sure": "fair", "mark": "seen", "used": false, "left_out_because": "bent, or perhaps not a grown person"},
+  {"id": "m113", "of": "level round thing", "what": "round tray carried on the head", "left": [5035, 1320], "right": [5143, 1318], "low": [5088, 1338], "high": [5092, 1302], "sure": "fair", "stretch": "gate", "drop_over_half_width": 0.333, "tilt_degrees": 19.5, "mark": "seen", "used": true},
+  {"id": "m114", "of": "level round thing", "what": "round foot of the shop post", "left": [5153, 902], "right": [5191, 902], "low": [5172, 907], "sure": "fair", "stretch": "gate", "drop_over_half_width": 0.263, "tilt_degrees": 15.3, "mark": "seen", "used": true},
+  {"id": "m115", "of": "level round thing", "what": "basket at the far rail (rim partly under its contents)", "left": [8140, 1168], "right": [8204, 1170], "low": [8172, 1176], "sure": "fair", "stretch": "gate", "drop_over_half_width": 0.219, "tilt_degrees": 12.6, "mark": "seen", "used": true},
+  {"id": "m116", "of": "standing figure", "what": "man in the clinic doorway, seen from behind", "head": [812, 721], "feet": [822, 881], "dots": 160, "stretch": "city", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m117", "of": "standing figure", "what": "porter with a shoulder pole, walking; cap included", "head": [460, 1050], "feet": [470, 1222], "dots": 172, "stretch": "city", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m118", "of": "standing figure", "what": "man in a long robe by the great tree, cap included; robe hem taken as the soles", "head": [1540, 922], "feet": [1540, 1104], "dots": 182, "stretch": "city", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m119", "of": "standing figure", "what": "man in a long robe near the storyteller, cap included", "head": [1618, 1388], "feet": [1618, 1578], "dots": 190, "stretch": "city", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m120", "of": "standing figure", "what": "man seen from behind, cap included", "head": [1679, 1419], "feet": [1678, 1608], "dots": 189, "stretch": "city", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m121", "of": "standing figure", "what": "porter from behind at the bottom of the side street", "head": [1770, 1560], "feet": [1762, 1742], "dots": 182, "stretch": "city", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m122", "of": "standing figure", "what": "man in a robe by the bookstall", "head": [2152, 605], "feet": [2165, 771], "dots": 166, "stretch": "city", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m123", "of": "standing figure", "what": "bearded man in a dark robe, cap included", "head": [2207, 998], "feet": [2222, 1189], "dots": 191, "stretch": "city", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m124", "of": "standing figure", "what": "man with a hood, walking; hood included", "head": [2423, 694], "feet": [2432, 885], "dots": 191, "stretch": "city", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m125", "of": "standing figure", "what": "man in a dark robe near the top, by the shop tables; cap included", "head": [2996, 118], "feet": [3012, 244], "dots": 126, "stretch": "city", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m126", "of": "standing figure", "what": "man standing among the tables at the top, cap included", "head": [3225, 63], "feet": [3222, 172], "dots": 109, "stretch": "city", "sure": "fair", "mark": "seen", "used": true},
+  {"id": "m127", "of": "standing figure", "what": "old man with a staff before the wine house", "head": [3903, 889], "feet": [3915, 1102], "dots": 213, "stretch": "city", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m128", "of": "standing figure", "what": "man in a green robe from behind, before the wine house", "head": [4043, 866], "feet": [4055, 1062], "dots": 196, "stretch": "city", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m129", "of": "standing figure", "what": "traveller with a pack near the right limit", "head": [5026, 1062], "feet": [5021, 1255], "dots": 193, "stretch": "city", "sure": "good", "mark": "seen", "used": true},
+  {"id": "m130", "of": "level round thing", "what": "lid of the near water barrel on the cart, inner rim", "left": [1912, 1482], "right": [2034, 1480], "low": [1973, 1500], "high": [1970, 1463], "sure": "good", "stretch": "city", "drop_over_half_width": 0.303, "tilt_degrees": 17.7, "mark": "seen", "used": true},
+  {"id": "m131", "of": "level round thing", "what": "lid of the far water barrel on the cart, inner rim", "left": [1983, 1437], "right": [2105, 1438], "low": [2045, 1452], "high": [2045, 1426], "sure": "fair", "stretch": "city", "drop_over_half_width": 0.213, "tilt_degrees": 12.3, "mark": "seen", "used": true},
+  {"id": "m132", "of": "level round thing", "what": "mouth of the first tub before the bow shop", "left": [4631, 802], "right": [4687, 800], "low": [4660, 809], "high": [4660, 794], "sure": "good", "stretch": "city", "drop_over_half_width": 0.268, "tilt_degrees": 15.5, "mark": "seen", "used": true},
+  {"id": "m133", "of": "level round thing", "what": "mouth of the fourth tub before the bow shop", "left": [4825, 807], "right": [4883, 805], "low": [4853, 816], "high": [4853, 800], "sure": "fair", "stretch": "city", "drop_over_half_width": 0.276, "tilt_degrees": 16.0, "mark": "seen", "used": true}
+ ]
+}

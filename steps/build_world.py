@@ -1,0 +1,41 @@
+"""Puts the 3D world together: checks world/data/ground.json, then copies world/ into site/world/, ready to be served.
+
+    python3 -I steps/build_world.py
+
+Nothing is worked out here about where things are: only world/src/painter.js turns painting dots into the world."""
+import json, os, shutil, sys
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+W, OUT = os.path.join(ROOT, 'world'), os.path.join(ROOT, 'site', 'world')
+MARKS = {'seen', 'documented', 'reading', 'uncertain', 'disagree'}
+PLACE = {'building': ['footprint'], 'wall': ['footprint'], 'bridge': ['deck_near', 'deck_far', 'footings'], 'tree': ['at', 'top'], 'bank': ['line'], 'cover': ['shape']}
+
+def check(ground):
+    wrong, ids = [], set()
+    for e in ground['entries']:
+        i = e.get('id')
+        if not i or i in ids: wrong.append(f'{i}: no id, or the same id twice')
+        ids.add(i)
+        if not e.get('kind'): wrong.append(f'{i}: no kind')
+        if e.get('mark') not in MARKS: wrong.append(f'{i}: no mark')
+        if e.get('mark') != 'seen' and not (e.get('why') and e.get('why_zh')): wrong.append(f'{i}: {e.get("mark")}, but no reason in both languages')
+        if i != 'land':
+            for k in PLACE.get(e.get('kind'), ['outline']):
+                if not e.get(k): wrong.append(f'{i}: no {k}')
+        if e.get('kind') == 'building' and len(e['footprint']) != 4: wrong.append(f'{i}: a footprint has four corners')
+        if e.get('name') and not (e['name'].get('en') and e['name'].get('zh')): wrong.append(f'{i}: a name in one language only')
+        for h in e.get('hidden', []):
+            if not h.get('why'): wrong.append(f'{i}: a hidden edge with no reason')
+    return wrong
+
+def main():
+    ground = json.load(open(os.path.join(W, 'data', 'ground.json'))); wrong = check(ground)
+    if wrong: sys.exit('ground.json:\n  ' + '\n  '.join(wrong))
+    shutil.rmtree(OUT, ignore_errors=True); shutil.copytree(os.path.join(W, 'src'), OUT); shutil.copytree(os.path.join(W, 'vendor'), os.path.join(OUT, 'vendor')); os.makedirs(os.path.join(OUT, 'data'))
+    for n in ('ground', 'painter'):
+        d = json.load(open(os.path.join(W, 'data', n + '.json')))
+        if n == 'painter': d.pop('measurements')          # the page needs the result, not the working; that stays in world/data
+        json.dump(d, open(os.path.join(OUT, 'data', n + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    print(f'site/world built: {len(ground["entries"])} entries, every one with its id, kind, place, mark and reason')
+
+if __name__ == '__main__': main()

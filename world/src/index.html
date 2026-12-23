@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>River Atlas in 3D · Along the River During the Qingming Festival</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A 3D reconstruction in progress, made from the handscroll Along the River During the Qingming Festival (清明上河图). Not the painting.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
+</head>
+<body>
+<header class="banner" id="banner">
+  <p><span class="two"><span lang="en">A reconstruction in progress, not the painting.</span> <span lang="zh-Hans">这是还在搭建中的复原，不是原画。</span></span>
+  <a href="../"><span lang="en">Back to the painting</span> <span lang="zh-Hans">回到原画</span></a></p>
+  <button id="lang" type="button"></button>
+</header>
+<main>
+  <h1 class="hide" id="h1"></h1>
+  <canvas id="stage" tabindex="0" role="application"></canvas>
+  <canvas id="over" aria-hidden="true"></canvas>
+  <p id="wait" class="wait" role="status"></p>
+  <div id="pad" class="pad" aria-hidden="true"><span></span></div>
+  <div id="lift" class="lift"><button id="up" type="button">↑</button><button id="down" type="button">↓</button></div>
+  <p id="stillnote" class="stillnote" hidden></p>
+  <aside id="shares" class="sheet shares" hidden></aside>
+  <section id="card" class="sheet card" hidden aria-live="polite" tabindex="-1"></section>
+  <section id="helpbox" class="sheet card" hidden tabindex="-1"></section>
+  <div class="bar" id="bar">
+    <div class="row">
+      <div id="ways" class="seg" role="group"></div>
+      <select id="stretch"></select>
+      <button id="help" type="button" class="round">?</button>
+    </div>
+    <div class="row">
+      <button id="painter" type="button" aria-pressed="false"></button>
+      <label id="strengthbox" class="strength" hidden><span id="strengthname"></span><input id="strength" type="range" min="0" max="100" value="50"></label>
+      <button id="evidence" type="button" aria-pressed="false"></button>
+      <button id="time" type="button" aria-pressed="false"></button>
+      <button id="moment" type="button"></button>
+      <span id="prevnext" hidden><button id="prev" type="button"></button> <button id="next" type="button"></button></span>
+      <span id="clock" class="clock"></span>
+    </div>
+  </div>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
