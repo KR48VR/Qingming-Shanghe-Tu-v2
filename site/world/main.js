@@ -5,6 +5,7 @@ import { Mover } from './move.js';
 import { kinds } from './kinds/index.js';
 import * as painted from './looks/painted.js';
 import { addFigures } from './kinds/figure.js';
+import { addDoubtful } from './kinds/doubtful.js';
 import { words, t, setLang, lang } from './words.js';
 
 const $ = id => document.getElementById(id), stage = $('stage'), over = $('over'), TILES = '../tiles/painting/';
@@ -47,7 +48,7 @@ async function start() {
     powerPreference: 'high-performance' });
   renderer.info.autoReset = false; renderer.setClearColor(new THREE.Color(painted.MIST), 1);
   world = new World({ painter, ground, look: painted, tiles: TILES, onLoad: redraw, renderer });
-  const people = await fetch('data/figures-bridge.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); addFigures(world, people, people.count);
+  const people = await fetch('data/figures-bridge.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); addFigures(world, people, people.count); addDoubtful(world, people.doubtful); world.built('bridge', ['people', 'person', 'animal']);
   mover = new Mover(world); camera = new THREE.PerspectiveCamera(60, 1, .12, 400);
   if (P.ORDER.includes(asked.get('at'))) here = asked.get('at');
   goTo(here, 'walk'); world.clock.running = !still; resize(); ready = true; state(); $('stretch').value = here;

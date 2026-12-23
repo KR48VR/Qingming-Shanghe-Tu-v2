@@ -32,6 +32,7 @@ def figures():                                            # the people: what the
     S = os.path.join(W, 'data', 'sections', 'bridge'); f = json.load(open(os.path.join(S, 'figures.json'))); c = json.load(open(os.path.join(S, 'census.json'))); keep = {r['id'] for r in f['figures']}
     out = {'figures': [{k: v for k, v in r.items() if k not in ('fit', 'pose_note', 'not_drawn', 'differs_from_count')} for r in f['figures']],
            'things': f['things'], 'count': {'entries': [{k: e[k] for k in ('id', 'box', 'doing', 'role', 'seen', 'size', 'wheels', 'load') if k in e} for e in c['entries'] if e['id'] in keep or e['kind'] == 'vehicle']}}
+    left = {r['id'] for r in f['left_out']}; out['doubtful'] = [{k: e[k] for k in ('id', 'kind', 'box', 'foot', 'foot_hidden', 'on', 'doing', 'seen') if k in e} for e in c['entries'] if e['id'] in left]      # the count could not tell: kinds/doubtful.js
     json.dump(out, open(os.path.join(OUT, 'data', 'figures-bridge.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 
 def main():

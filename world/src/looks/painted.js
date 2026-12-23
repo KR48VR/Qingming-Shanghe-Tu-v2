@@ -12,7 +12,8 @@
        `fixed: true` the named tone is always used (when a rule book gives the colour). `shade` 0 to 0.9 darkens.
        A thing of several colours: give its faces part: 0, 1, 2 or 3 (say skin, robe, load) and each takes its own.
      * pen.ink lines of a thing vanish by themselves where the painter drew it: his own lines are there.
-     * pen.face(points, { mark: 'uncertain', painted: true }) wears the paint and still keeps its own mark.
+     * pen.face(points, { mark: 'uncertain', painted: true }) wears the paint and still keeps its own mark. It
+       does not ask whether something stood before it: use it only for a patch known to show in the painting.
    Things that move, or are drawn many at once: use world.washes as the material, with the attributes
        position, aTag (entry number, place of the mark in MARKS, part), and, if wanted, aTone (look.toneIndex(name, fixed) + shade)
      put them where the painter put them, THEN call world.addObject(object). Their painted places are remembered there
@@ -100,11 +101,11 @@ export function washMaterial({ pars = '', pose = '', rest = '' } = {}) {
       uniform vec3 uTones[${names.length}]; varying float vShade; flat varying int vTone; flat varying vec3 vTag; varying vec3 vWorld, vRest; varying float vDist; varying vec2 vDot;
       ` + ADDED + `
       void main(){
-        float entry = floor(vTag.x + .5), part = floor(vTag.z + .5); int mark = int(vTag.y + .5); bool wears = mark == 1; if (part > 7.5) { part -= 8.; wears = true; }
+        float entry = floor(vTag.x + .5), part = floor(vTag.z + .5); int mark = int(vTag.y + .5); bool wears = mark == 1, always = part > 7.5; if (always) { part -= 8.; wears = true; }
         if (uShow == 3) { float d = clamp((nearness(vRest) + 200.) / 400., 0., 1.); d = floor(d * 16383. + .5) * 4. + part; gl_FragColor = vec4(floor(d / 256.), mod(d, 256.), floor(entry / 256.), mod(entry, 256.)) / 255.; return; }
         vec3 rx = dFdx(vRest), ry = dFdy(vRest); vec2 dx = dFdx(vDot), dy = dFdy(vDot);
         float open = abs(dx.x * dy.y - dx.y * dy.x) / max(length(cross(rx, ry)) * 7000., 1e-9);          // how squarely the face met the painter's eye
-        vec4 t = vec4(0.); float much = wears && uPaint > .5 && open > .07 ? painterSaw(vDot, vRest, entry, .22) : 0.; bool saw = much > .5; if (much > 0.) t = tileColour(vDot);
+        vec4 t = vec4(0.); float much = wears && uPaint > .5 && open > .07 ? always ? 1. : painterSaw(vDot, vRest, entry, .22) : 0.; bool saw = much > .5; if (much > 0.) t = tileColour(vDot);
         if (uShow == 4) { vec2 g = floor(clamp(vDot, 0., 65535.) + .5); float x = mod(g.x, 4096.); gl_FragColor = vec4(floor(x / 16.), mod(x, 16.) * 16. + floor(g.y / 256.), mod(g.y, 256.), saw ? 255. : 0.) / 255.; return; }
         vec3 c = much >= 1. && t.a > .5 ? t.rgb : mix(addedColour(entry, part, vTone, vShade, vWorld), t.rgb, much * t.a);
         gl_FragColor = finish(c, mark == 1 && !saw ? 3. : vTag.y, entry, vDist);

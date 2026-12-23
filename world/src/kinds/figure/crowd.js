@@ -137,7 +137,7 @@ export class Crowd {
     for (const i of order) { const t = tall[i], was = this.batch.detail[i], keep = d => was === d ? .92 : 1; want[i] = !t ? -1 : t > 210 * keep(0) && fine < FINE ? (fine++, 0) : t > 84 * keep(1) && (plain < PLAINS || t > 150) ? (plain++, 1) : 2; }
     /* far enough off and seen from the painter's side, a figure wears the painting itself (looks/figures-painted.js): then
        neither our outline nor our strokes show on it, and they are not drawn */
-    const worn = new Uint8Array(this.list.length); this.list.forEach((f, i) => { const far = want[i] === 2 && f.r.dots / tall[i] > 1.85; if (!far) return; const e = view.eye, x = e && e.x - f.X, y = e && e.y - f.Y, z = e && e.z - f.Z; worn[i] = Math.abs(f.heading - f.painted.heading) < .35 && (!e || z / Math.hypot(x, y, z) > .86) ? 1 : 0; });
+    const worn = new Uint8Array(this.list.length); this.list.forEach((f, i) => { const e = view.eye, far = !e || want[i] === 2 && f.r.dots / tall[i] > 1.85; if (!far) return; const x = e && e.x - f.X, y = e && e.y - f.Y, z = e && e.z - f.Z; worn[i] = Math.abs(f.heading - f.painted.heading) < .35 && (!e || z / Math.hypot(x, y, z) > .86) ? 1 : 0; });
     if (this.detail !== undefined) { want.fill(this.detail); worn.fill(0); } this.batch.setDetail(want, order, worn);
   }
 }

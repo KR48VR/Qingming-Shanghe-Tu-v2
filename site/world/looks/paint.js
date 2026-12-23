@@ -78,7 +78,8 @@ export class Paint {
     im.onload = () => {
       this.waiting--; let n = this.layers.findIndex(k => k === null);
       if (n < 0) { let old = null; this.layers.forEach((k, i) => { const c = this.cells.get(k); if (c.used < this.frame - 2 && (!old || c.used < old.used)) { old = c; n = i; } }); if (n < 0) { this.cells.delete(key); return; } this.cells.delete(this.layers[n]); }
-      const gl = this.renderer.getContext(), st = this.renderer.state, set = (k, v) => (st.pixelStorei ? st.pixelStorei(k, v) : gl.pixelStorei(k, v));      // through three.js, which remembers what it set st.bindTexture(gl.TEXTURE_2D_ARRAY, this.renderer.properties.get(this.tex).__webglTexture);
+      const gl = this.renderer.getContext(), st = this.renderer.state, set = (k, v) => (st.pixelStorei ? st.pixelStorei(k, v) : gl.pixelStorei(k, v));      // through three.js, which remembers what it set
+      st.bindTexture(gl.TEXTURE_2D_ARRAY, this.renderer.properties.get(this.tex).__webglTexture);
       set(gl.UNPACK_FLIP_Y_WEBGL, false); set(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); set(gl.UNPACK_ALIGNMENT, 4); set(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); set(gl.UNPACK_ROW_LENGTH, 0); set(gl.UNPACK_SKIP_ROWS, 0); set(gl.UNPACK_SKIP_PIXELS, 0);
       gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, n, im.naturalWidth, im.naturalHeight, 1, gl.RGBA, gl.UNSIGNED_BYTE, im);
       this.layers[n] = key; t.layer = n; this.fresh = true; this.world.onLoad();

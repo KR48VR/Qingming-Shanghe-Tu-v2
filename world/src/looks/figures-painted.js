@@ -11,7 +11,8 @@ import { shared } from './painted.js';
 import { paint, PAINT_GLSL, DOT_GLSL } from './paint.js';
 /** How far the figures wear the painting itself on every face the painter saw: 0 not at all, 1 fully. Only at a distance:
     where the screen shows fewer dots than the painting has, the painter's own strokes make the person; closer than that
-    the weave of the scan would cover the few lines that do, so they give way, little by little, to the drawn look. */
+    the weave of the scan would cover the few lines that do, so they give way, little by little, to the drawn look. From the
+    painter's own view they always wear it: there everything about them does, and each stands on its painted self. */
 export const clothed = { value: 1 };
 
 const NOISE = `
@@ -64,9 +65,11 @@ export function figureMaterials({ bones, strokes, strokesWide }) {
         c *= .93 + .13 * noise(q * 9.) + .06 * (noise(q * 31.) - .5);                                   // the wash pools unevenly
         if (near > 0.) c *= 1. + near * (.09 * (noise(q * vec2(40., 260.)) - .5) + .09 * (noise(q * vec2(260., 40.)) - .5));   // threads of the silk
         if (!gl_FrontFacing) c *= .76;
+        float afar = uClothed * (uLensOn >= 1. ? 1. : smoothstep(.95, 1.9, max(length(dFdx(vDot)), length(dFdy(vDot)))));
+        if (afar > 0. && uPaint > .5) { vec4 k = thingTone(vTag.x, 0.); if (k.a > .5) c = mix(c, k.rgb * (1.04 - .5 * vShade), .6 * afar); }      // what the painter does not show of a figure leans to the tone of what he does, ink and all, so that it does not stand out beside the painted parts
         if (uClothed > 0. && uPaint > .5 && vTag.y < 1.5 && gl_FrontFacing) {                              // the painter saw this face: his own strokes
           vec3 rx = dFdx(vHome), ry = dFdy(vHome); vec2 dx = dFdx(vDot), dy = dFdy(vDot); float open = abs(dx.x * dy.y - dx.y * dy.x) / max(length(cross(rx, ry)) * 7000., 1e-9);
-          float coarse = max(length(dx), length(dy)), much = smoothstep(.95, 1.9, coarse) * smoothstep(.10, .34, open); if (much > 0.) much *= painterSaw(vDot, vHome, vTag.x, .30); if (much > 0.) { vec4 t = tileColour(vDot); c = mix(c, t.rgb, much * t.a * uClothed); }
+          float coarse = uLensOn >= 1. ? 2. : max(length(dx), length(dy)), much = smoothstep(.95, 1.9, coarse) * smoothstep(.10, .34, open); if (much > 0.) much *= painterSaw(vDot, vHome, vTag.x, .30); if (much > 0.) { vec4 t = tileColour(vDot); c = mix(c, t.rgb, much * t.a * uClothed); }
         }
         gl_FragColor = finish(c, vTag.y, vTag.x, vDist, false);
       }`,
@@ -81,7 +84,7 @@ export function figureMaterials({ bones, strokes, strokesWide }) {
       void main(){ mat4 m = posed(aBone.xyz, aBone.w); vec3 w = (m * vec4(position, 1.)).xyz; float z = size(m); vec3 n = normalize(mat3(m) * normal);
         w.y -= aHang * z * smoothstep(-.1, 1., -n.y);
         float d = dotAt(w), line = .0064 * z * (.55 + .9 * noise(vec2(position.x + position.z, position.y) * 17. + aBone.w)), least = .62 * uMinInk * d;
-        float worn = uClothed * smoothstep(1.1, 1.85, d * 82.) * (uLensOn >= 1. ? 1. : smoothstep(.5, .9, (uEye.z - w.z) / max(.01, distance(uEye, w))));      // where the figure wears the painting, the painter's own outline is on it
+        float worn = uClothed * (uLensOn >= 1. ? 1. : smoothstep(1.1, 1.85, d * 82.) * smoothstep(.5, .9, (uEye.z - w.z) / max(.01, distance(uEye, w))));      // where the figure wears the painting, the painter's own outline is on it
         vThin = clamp(line / least, .30, 1.); w += n * max(line, least) * (1. - worn);
         vTag = aTag; vColour = aColour.rgb; vDist = distance(w, uEye); gl_Position = seeWorld(w); }`,
     fragmentShader: SHOW + `
