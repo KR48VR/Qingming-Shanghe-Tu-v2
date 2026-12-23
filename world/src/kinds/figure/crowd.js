@@ -60,7 +60,13 @@ export class Crowd {
     if (r.rides) { const a = this.byId.get(r.rides), Z = a.Z + (a.now.P[a.f.index.load][2]) * a.size, g = P.toPainting(P.toLevel(x, 0).X, 0, Z)[1]; return { X: P.toLevel(x, y).X, Y: P.raised(x, g, y), Z }; }
     if (r.on === 'ground') return P.toLevel(x, y);
     const p = w.deckPoint(x, y, [[x, y]])[0], h = w.deckHeight(p.X, p.Z); if (h && Math.abs(P.toPainting(p.X, p.Y, p.Z)[1] - y) < 3) return p;
+    if (r.on === 'bridge') { const q = this.nearDeck(x, y); if (q) return q; }
     return r.on === 'bridge' ? P.toLevel(x, y) : (({ X, Y, Z }) => ({ X, Y, Z }))(P.toGround(x, y));
+  }
+  /** Painted on the bridge, but its foot falls just past the deck's drawn edge: the height of the deck nearest to where it is seen. */
+  nearDeck(x, y) {
+    let best = null; for (let Y = 0; Y < 8; Y += .06) { const p = P.atHeight(x, y, Y); for (const [a, b] of [[0, 0], [0, .6], [0, -.6], [0, 1.4], [0, -1.4], [.7, 0], [-.7, 0], [1.5, 0], [-1.5, 0], [0, 2.4], [0, -2.4], [2.6, 0], [-2.6, 0]]) { const h = this.world.deckHeight(p.X + a, p.Z + b); if (!h) continue; const off = Math.abs(h.Y - Y) * 3 + Math.hypot(a, b); if (!best || off < best.off) best = { off, p }; } }
+    return best && best.off < 3.5 ? best.p : null;
   }
   /* what a figure's foot finds under it: its own painted footing near its own place, the world's floor elsewhere */
   floorFor(f) { return (X, Z, Y) => { const p = f.painted, s = this.world.standAt(X, Z, Y).Y; if (Math.hypot(X - p.X, Z - p.Z) < 1.1 * f.size && (f.r.on !== 'ground' && f.r.on !== 'bridge' || Math.abs(s - p.Y) > .3 * f.size)) return p.Y; return s; }; }

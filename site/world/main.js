@@ -4,6 +4,7 @@ import { World, P, lens, inside } from './world.js';
 import { Mover } from './move.js';
 import { kinds } from './kinds/index.js';
 import * as painted from './looks/painted.js';
+import { addFigures } from './kinds/figure.js';
 import { words, t, setLang, lang } from './words.js';
 
 const $ = id => document.getElementById(id), stage = $('stage'), over = $('over'), TILES = '../tiles/painting/';
@@ -44,7 +45,9 @@ async function start() {
   const [painter, ground] = await Promise.all(['painter', 'ground'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })));
   renderer = new THREE.WebGLRenderer({ canvas: stage, antialias: true, powerPreference: 'high-performance' });
   renderer.info.autoReset = false; renderer.setClearColor(new THREE.Color(painted.MIST), 1);
-  world = new World({ painter, ground, look: painted, tiles: TILES, onLoad: redraw }); mover = new Mover(world); camera = new THREE.PerspectiveCamera(60, 1, .12, 400);
+  world = new World({ painter, ground, look: painted, tiles: TILES, onLoad: redraw, renderer });
+  const people = await fetch('data/figures-bridge.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); addFigures(world, people, people.count);
+  mover = new Mover(world); camera = new THREE.PerspectiveCamera(60, 1, .12, 400);
   if (P.ORDER.includes(asked.get('at'))) here = asked.get('at');
   goTo(here, 'walk'); world.clock.running = !still; resize(); ready = true; state(); $('stretch').value = here;
   requestAnimationFrame(frame);
@@ -101,6 +104,7 @@ $('strength').oninput = () => { over.style.transition = 'none'; over.style.opaci
 function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); over.width = w * ratio; over.height = h * ratio; if (paint) keepPaint(); redraw(); }
 addEventListener('resize', () => renderer && resize());
 
+const cell = new THREE.Box3(), level = each => Math.floor(Math.log2(Math.max(1, each * 1.25)));
 const frustum = new THREE.Frustum(), M = new THREE.Matrix4(), eye = new THREE.Vector3(), corner = new THREE.Vector3();
 function boxDots(b) { if (!b.dots) { const d = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 }; for (let i = 0; i < 8; i++) { const [x, y] = P.toPainting(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z); d.x0 = Math.min(d.x0, x); d.x1 = Math.max(d.x1, x); d.y0 = Math.min(d.y0, y); d.y1 = Math.max(d.y1, y); } b.dots = d; } return b.dots; }
 function look() {                                         // what this picture can see, and how sharp its ground must be
@@ -108,11 +112,15 @@ function look() {                                         // what this picture c
   if (paint) {
     const b = paintBox(); P.setCamera(camera, b); lens.uLensOn.value = 1; s.uGrain.value = 0; lens.uLensV.value.set(paint.cx, paint.cy, 2 / (b.x1 - b.x0), 2 / (b.y1 - b.y0)); eye.copy(camera.position); s.uEye.value.copy(eye);
     const hit = d => d.x1 > b.x0 - 30 && d.x0 < b.x1 + 30 && d.y1 > b.y0 - 30 && d.y0 < b.y1 + 30;
-    return { sees: (box, d) => hit(d || boxDots(box)), dotsPerPixel: () => paint.h / (h * ratio) };
+    return { sees: (box, d) => hit(d || boxDots(box)), dotsPerPixel: () => paint.h / (h * ratio), dotsOf: boxDots, cells: d => { const q = { x0: Math.max(d.x0, b.x0), x1: Math.min(d.x1, b.x1), y0: Math.max(d.y0, b.y0), y1: Math.min(d.y1, b.y1) }; return q.x1 > q.x0 && q.y1 > q.y0 ? [[q, level(paint.h / (h * ratio))]] : []; } };
   }
   lens.uLensOn.value = 0; s.uGrain.value = mover.mode === 'walk' ? mover.size : 0; camera.aspect = w / h; mover.aim(camera, w < h ? 68 : 56); eye.copy(camera.position); s.uEye.value.copy(eye); s.uMistFar.value.set(...MISTS[mover.mode]);
   frustum.setFromProjectionMatrix(M.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)); const far = MISTS[mover.mode][1], per = 2 * Math.tan(camera.fov * Math.PI / 360) / (h * ratio);
-  return { sees: box => box.distanceToPoint(eye) < far && frustum.intersectsBox(box), dotsPerPixel: box => Math.max(.4, box.distanceToPoint(eye)) * per * 88 };
+  const cells = (d, box) => {                              // a thing standing where it was painted, or one that has moved: judged by where it is now
+    const out = [], still = d.x1 - d.x0 > 600; if (!still) return [[d, level(Math.max(.4, box.distanceToPoint(eye)) * per * 82)]];
+    for (let x = Math.max(0, Math.floor(d.x0 / 512)) * 512; x < Math.min(d.x1, P.PAINTING.w); x += 512) for (let y = 0; y < P.PAINTING.h; y += 512) { const a = P.toLevel(x, y), c = P.toLevel(x + 512, y + 700); cell.min.set(a.X, 0, a.Z); cell.max.set(c.X, 7, c.Z); if (cell.distanceToPoint(eye) < far && frustum.intersectsBox(cell)) out.push([{ x0: x, x1: x + 511, y0: y, y1: y + 511 }, level(Math.max(.4, cell.distanceToPoint(eye)) * per * 82)]); }
+    return out; };
+  return { cells, dotsOf: boxDots, sees: box => box.distanceToPoint(eye) < far && frustum.intersectsBox(box), dotsPerPixel: box => Math.max(.4, box.distanceToPoint(eye)) * per * 88 };
 }
 function draw() {
   painted.shared.uShow.value = evidence ? 1 : 0; const v = look(); world.prepare(v); renderer.info.reset(); renderer.render(world.scene, camera); last = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
@@ -130,9 +138,9 @@ function frame(now) {
     if (world.clock.running) redraw(); tellTime();
   }
   const s = paint ? here : P.stretchAt(P.toPainting(mover.X, 0, mover.Z)[0]); if (s !== $('stretch').value && document.activeElement !== $('stretch')) { here = s; $('stretch').value = s; }
-  if (dirty > 0 || world.ground.wanted) {
+  if (dirty > 0 || world.waiting) {
     const moved = dirty > 0; dirty = Math.max(0, dirty - 1); draw();
-    if (!$('wait').hidden && world.ground.wanted === 0) { $('wait').style.opacity = 0; setTimeout(() => { $('wait').hidden = true; }, 850); }
+    if (!$('wait').hidden && world.waiting === 0) { $('wait').style.opacity = 0; setTimeout(() => { $('wait').hidden = true; }, 850); }
     if (evidence && moved && now > sharesDue) { sharesDue = now + 700; showShares(); }
     if (dt > .045 && dt < .1 && ratio > 1.2 && !still) { if (++slow > 45) { ratio = 1.2; resize(); } } else slow = Math.max(0, slow - 1);     // a slower phone draws fewer dots
   }
@@ -236,4 +244,4 @@ const shade = m => ({ uncertain: '#6b655c', reading: '#8a5d08' })[m] || painted.
 
 start().catch(e => { console.error(e); $('wait').innerHTML = ''; const a = document.createElement('a'); a.href = '../'; a.textContent = t('back'); $('wait').append(t('failed') + ' ', a); });
 /** For the try-outs, and for a builder looking about in the browser's console. */
-window.atlas = { get world() { return world; }, get mover() { return mover; }, get clock() { return world.clock; }, P, lens, painted, get camera() { return camera; }, get renderer() { return renderer; }, get last() { return last; }, get paint() { return paint; }, get ready() { return ready && world.ground.wanted === 0; }, get still() { return still; }, get gliding() { return !!glide; }, setPaint(o) { Object.assign(paint, o); keepPaint(); redraw(); }, draw, what, words, goTo, redraw };
+window.atlas = { get world() { return world; }, get mover() { return mover; }, get clock() { return world.clock; }, P, lens, painted, get camera() { return camera; }, get renderer() { return renderer; }, get last() { return last; }, get paint() { return paint; }, get ready() { return ready && world.waiting === 0; }, get still() { return still; }, get gliding() { return !!glide; }, setPaint(o) { Object.assign(paint, o); keepPaint(); redraw(); }, draw, what, words, goTo, redraw };

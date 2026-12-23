@@ -44,7 +44,7 @@ export class Ground {
   constructor({ entries, look, tiles, onLoad }) {
     this.tiles = tiles; this.onLoad = onLoad || (() => {}); this.group = new THREE.Group(); this.cache = new Map(); this.waiting = 0; this.queue = []; this.patches = new Map(); this.wanted = 0;
     this.maskData = makeMask(entries);
-    const mask = new THREE.DataTexture(this.maskData, BOX.nx, BOX.ny, THREE.RGFormat); mask.unpackAlignment = 1; mask.minFilter = mask.magFilter = THREE.LinearFilter; mask.needsUpdate = true;
+    const mask = this.mask = new THREE.DataTexture(this.maskData, BOX.nx, BOX.ny, THREE.RGFormat); mask.unpackAlignment = 1; mask.minFilter = mask.magFilter = THREE.LinearFilter; mask.needsUpdate = true;
     const box = new THREE.Vector4(BOX.x, BOX.y, BOX.nx * CELL, BOX.ny * CELL);
     this.silk = { value: flat() }; this.loadSilk();
     this.mats = {};
@@ -61,6 +61,9 @@ export class Ground {
     }
     this.banks(entries.filter(e => e.kind === 'bank'));
   }
+
+  /** The hand-drawn outlines have changed. */
+  remask(entries) { this.maskData.set(makeMask(entries)); this.mask.needsUpdate = true; }
 
   loadSilk() {                                     // the silk's own tone, from the atlas's silk sheet at its smallest useful size
     const c = document.createElement('canvas'); c.width = 1151; c.height = 55; const g = c.getContext('2d'); let n = 0;

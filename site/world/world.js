@@ -12,13 +12,15 @@ const PART = 2048;                                       // things are joined in
 const inside = (poly, x, z) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [a, b] = poly[i], [d, e] = poly[j]; if ((b > z) !== (e > z) && x < (d - a) * (z - b) / (e - b) + a) c = !c; } return c; };
 
 export class World {
-  constructor({ painter, ground, look, tiles, onLoad }) {
+  constructor({ painter, ground, look, tiles, onLoad, renderer }) {
+    this.onLoad = onLoad || (() => {}); this.anyCamera = new THREE.PerspectiveCamera();
     P.start(painter, ground); startLens();
     this.look = look; this.scene = new THREE.Scene(); this.clock = new Clock();
     this.data = ground; this.entries = ground.entries; this.byId = new Map(this.entries.map(e => [e.id, e]));
     this.ground = new Ground({ entries: this.entries, look, tiles, onLoad }); this.scene.add(this.ground.group);
-    this.washes = look.washMaterial(); this.lines = look.inkMaterial(); this.parts = []; this.decks = []; this.blocks = [];
-    this.build();
+    this.washes = look.washMaterial(); this.lines = look.inkMaterial(); this.cuts = look.cutMaterial(this.ground.silk); this.gone = []; this.parts = []; this.decks = []; this.blocks = [];
+    this.build(); this.hiders();
+    if (renderer) this.paint = new look.Paint(this, renderer, look, tiles);
     // The water's drift: a slow breath whose strength wanders by numbered draws. At t = 0 the water lies as painted.
     const w = this.water = { phase: 0, pace: 1, reset() { this.phase = 0; this.pace = 1; }, step(dt, t, draw) { this.pace = Math.min(1.5, Math.max(.6, this.pace + (draw() - .5) * .04)); this.phase += dt * this.pace; }, state() { return [this.phase, this.pace]; } };
     this.clock.add('water', w);
@@ -38,15 +40,45 @@ export class World {
     const W = P.waterLevel();
     for (const [a, b, e] of this.ground.nearEdges) { const p = pen(a.x); p.begin(e ? e.number : 0, e ? 'reading' : 'uncertain'); p.face([[a.p.X, 0, a.p.Z], [b.p.X, 0, b.p.Z], [b.p.X, W - .03, b.p.Z], [a.p.X, W - .03, a.p.Z]], { tone: 'earthShade', shade: .1 }); }
     for (const [a, b, e] of this.ground.edges) { const p = pen(a.x); p.begin(e ? e.number : 0, e ? e.mark : 'uncertain'); p.ink([[a.p.X, .015, a.p.Z], [b.p.X, .015, b.p.Z]], { width: .06, dark: .42 }); }
-    for (const p of pens.values()) for (const o of p.done(this.washes, this.lines)) this.addObject(o);
+    for (const p of pens.values()) for (const o of p.done(this.washes, this.lines, this.cuts)) this.addObject(o);
   }
 
   /** Add anything else to be drawn. It is left out of a picture when it is out of sight. */
   addObject(o) {
     const g = o.geometry, box = new THREE.Box3();
     if (g && g.attributes.aA) { for (const k of ['aA', 'aB']) { const a = g.attributes[k]; for (let i = 0; i < a.count; i++) box.expandByPoint(new THREE.Vector3(a.getX(i), a.getY(i), a.getZ(i))); } } else box.setFromObject(o);
-    o.userData.box = box; this.parts.push(o); this.scene.add(o); return o;
+    o.userData.box = box; this.parts.push(o); this.scene.add(o); this.rememberPlaces(o); return o;
   }
+  /** Note where the painter put a thing: call it (addObject does) while the thing stands as at the painted moment. */
+  rememberPlaces(o) {
+    o.updateMatrixWorld(true); const d = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 }, v = new THREE.Vector3(), m = new THREE.Matrix4(); let any = false;
+    const take = (g, M) => { const b = g.boundingBox || (g.computeBoundingBox(), g.boundingBox); for (let i = 0; i < 8; i++) { v.set(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z).applyMatrix4(M); const [x, y] = P.toPainting(v.x, v.y, v.z); d.x0 = Math.min(d.x0, x); d.x1 = Math.max(d.x1, x); d.y0 = Math.min(d.y0, y); d.y1 = Math.max(d.y1, y); } };
+    o.traverse(c => {
+      if (!c.isMesh || !c.material.uniforms?.uRest) return; any = true; const g = c.geometry, rest = c.userData.rest = c.matrixWorld.clone();
+      if (c.isInstancedMesh) {
+        for (let k = 0; k < 4; k++) { const a = new Float32Array(c.instanceMatrix.count * 4); for (let i = 0; i < c.instanceMatrix.count; i++) for (let j = 0; j < 4; j++) a[4 * i + j] = c.instanceMatrix.array[16 * i + 4 * k + j]; g.setAttribute('aRest' + k, new THREE.InstancedBufferAttribute(a, 4)); }
+        for (let i = 0; i < c.count; i++) { c.getMatrixAt(i, m); take(g, m.premultiply(rest)); }
+      } else if (g.attributes.aRest) { const a = g.attributes.aRest; for (let i = 0; i < a.count; i++) { const [x, y] = P.toPainting(a.getX(i), a.getY(i), a.getZ(i)); d.x0 = Math.min(d.x0, x); d.x1 = Math.max(d.x1, x); d.y0 = Math.min(d.y0, y); d.y1 = Math.max(d.y1, y); } } else take(g, rest);
+      const before = c.onBeforeRender; c.onBeforeRender = function (r, s, cam, geo, material, group) { if (before) before.call(this, r, s, cam, geo, material, group); material.uniforms.uRest.value.copy(c.userData.rest); material.uniformsNeedUpdate = true; };
+    });
+    if (any) { o.userData.restDots = d; this.paint?.refresh(d); }
+  }
+  /** Take a thing out of the world, and out of the painter's map. */
+  removeObject(o) { this.scene.remove(o); this.parts = this.parts.filter(p => p !== o); if (o.userData.restDots) this.paint?.refresh(o.userData.restDots); }
+
+  /** The hand-drawn outlines of boats, people and carts not built yet hide what stood behind them from the painter. */
+  hiders() {
+    if (this.standIns) this.scene.remove(this.standIns); const pen = new Pen(this.look);
+    for (const e of this.entries) {
+      if (e.kind !== 'cover' || e.of === 'seal' || this.gone.some(g => e.stretch === g.stretch && g.of.includes(e.of))) continue;
+      const foot = Math.max(...e.shape.map(p => p[1])) - 6, x = e.shape.reduce((s, p) => s + p[0], 0) / e.shape.length, [f] = this.deckPoint(x, foot, [[x, foot]]); pen.begin(this.look.STAND_IN, 'reading');
+      const up = e.shape.map(([a, b]) => { const p = P.toLevel(a, foot); return [p.X, f.Y + P.raised(a, foot, Math.min(b, foot)), f.Z]; });
+      for (const t of THREE.ShapeUtils.triangulateShape(e.shape.map(p => new THREE.Vector2(...p)), [])) pen.face(t.map(i => up[i]));
+    }
+    const [m] = pen.done(this.washes, this.lines); this.standIns = m || null; if (m) { m.visible = false; this.scene.add(m); }
+  }
+  /** Real shapes now stand for these hand-drawn outlines (`of`: boat, people, person, animal, cart, ...): drop them. */
+  built(stretch, of) { this.gone.push({ stretch, of }); this.hiders(); this.ground.remask(this.entries.filter(e => !(e.kind === 'cover' && this.gone.some(g => e.stretch === g.stretch && g.of.includes(e.of))))); this.paint?.refresh(); }
 
   /** The points on a bridge's deck that painting dots show, for a thing whose middle is painted at (x, y) on that deck. */
   deckPoint(x, y, points) {
@@ -92,15 +124,23 @@ export class World {
 
   /** view: see Ground.update. Hides what is out of sight, then nothing more: the page draws. */
   prepare(view) {
+    this.figures?.prepare(view);
     this.ground.update(view); this.look.shared.uTime.value = this.water.phase;
     for (const o of this.parts) o.visible = !o.userData.hidden && view.sees(o.userData.box, null);
+    if (this.paint) {                                      // the painting, as sharp as each thing in sight needs it
+      const need = []; let x0 = 1e9, x1 = -1e9; for (const o of this.parts) { const d = o.userData.restDots || (o.userData.cut && view.dotsOf(o.userData.box)); if (!o.visible || !d) continue; x0 = Math.min(x0, d.x0); x1 = Math.max(x1, d.x1); need.push(...view.cells(d, o.userData.box)); }
+      this.paint.want(need); if (x1 > x0) this.paint.see({ x0: Math.max(0, x0), x1: Math.min(P.PAINTING.w - 1, x1) }); else this.paint.unmapped = 0;
+    }
   }
 
+  /** Whether anything is still on its way: tiles, or the painter's map. */
+  get waiting() { return this.ground.wanted + (this.paint ? this.paint.missing + this.paint.unmapped : 0); }
+
   /** Draw the counting picture, small, and give it back: for each dot the mark (red) and the entry (green, blue). */
-  count(renderer, camera, w, h) {
+  count(renderer, camera, w, h, show = 2) {
     if (!this.target || this.target.width !== w || this.target.height !== h) { this.target?.dispose(); this.target = new THREE.WebGLRenderTarget(w, h, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); this.pixels = new Uint8Array(w * h * 4); }
     const s = this.look.shared, was = s.uShow.value, size = s.uSize.value.clone(), colour = renderer.getClearColor(new THREE.Color()), alpha = renderer.getClearAlpha();
-    s.uShow.value = 2; s.uSize.value.set(w, h); renderer.setClearColor(0x000000, 0); renderer.setRenderTarget(this.target); renderer.clear(); renderer.render(this.scene, camera);
+    s.uShow.value = show; s.uSize.value.set(w, h); renderer.setClearColor(0x000000, 0); renderer.setRenderTarget(this.target); renderer.clear(); renderer.render(this.scene, camera);
     renderer.readRenderTargetPixels(this.target, 0, 0, w, h, this.pixels);
     renderer.setRenderTarget(null); renderer.setClearColor(colour, alpha); s.uShow.value = was; s.uSize.value.copy(size);
     return this.pixels;

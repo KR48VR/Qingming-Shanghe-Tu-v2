@@ -13,9 +13,10 @@ import * as tree from './tree.js';
 import * as wall from './wall.js';
 import * as bridge from './bridge.js';
 import * as flat from './flat.js';
+import * as figure from './figure.js';               // people and animals: not from ground.json, see figure.js
 
 export const kinds = {
-  building, tree, wall, bridge,
+  building, tree, wall, bridge, figure,
   bank: flat.of({ en: 'The water’s edge', zh: '水边' }), water: flat.of({ en: 'Water', zh: '水面' }), land: flat.of({ en: 'Open ground', zh: '空地' }),
   road: flat.of({ en: 'Road', zh: '道路' }), path: flat.of({ en: 'Path', zh: '小路' }), square: flat.of({ en: 'Open square', zh: '空场' }), field: flat.of({ en: 'Field', zh: '田地' }),
 };
