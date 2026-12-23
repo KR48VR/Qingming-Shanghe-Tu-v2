@@ -5,12 +5,13 @@ import { Mover } from './move.js';
 import { kinds } from './kinds/index.js';
 import * as painted from './looks/painted.js';
 import { addFigures } from './kinds/figure.js';
+import { addLife } from './life/life.js';
 import { addDoubtful } from './kinds/doubtful.js';
 import { words, t, setLang, lang } from './words.js';
 
 const $ = id => document.getElementById(id), stage = $('stage'), over = $('over'), TILES = '../tiles/painting/';
 const asked = new URLSearchParams(location.search), less = matchMedia('(prefers-reduced-motion: reduce)');
-let still = less.matches, world, mover, renderer, camera, dirty = 3, evidence = false, paint = null, glide = null, here = 'opening', spot = 0, ready = false, ratio = Math.min(devicePixelRatio || 1, 2);
+let still = less.matches, world, mover, renderer, camera, dirty = 3, evidence = false, paint = null, glide = null, here = 'opening', spot = 0, ready = false, ratio = Math.min(devicePixelRatio || 1, 2), pace = 1;
 const want = { ahead: 0, side: 0, turn: 0, climb: 0, tilt: 0, fast: false }, keys = new Set(), pad = { x: 0, y: 0 }, lift = { v: 0 };
 const MISTS = { walk: [45, 190], fly: [70, 280], soar: [190, 560] };
 const redraw = () => { dirty = Math.max(dirty, 2); };
@@ -25,6 +26,7 @@ function sayAll() {
   $('stretch').setAttribute('aria-label', t('stretch')); $('stretch').replaceChildren(...P.ORDER.map(s => new Option(t(s), s))); $('stretch').value = here;
   $('help').setAttribute('aria-label', t('help')); $('evidence').textContent = t('evidence'); $('moment').textContent = t('moment'); $('strengthname').textContent = t('strength');
   $('up').setAttribute('aria-label', t('up')); $('down').setAttribute('aria-label', t('down')); $('prev').textContent = t('prev'); $('next').textContent = t('next'); $('stillnote').textContent = t('still');
+  $('pace').setAttribute('aria-label', t('pace')); $('pace').replaceChildren(...[1, 3, 10].map(n => new Option(t('pace' + n), n))); $('pace').value = pace;
   if (!ready) $('wait').textContent = t('loading');
   $('card').hidden = true; if (!$('helpbox').hidden) showHelp(); state(); if (evidence) showShares();
 }
@@ -34,11 +36,11 @@ $('lang').onclick = () => { setLang(lang === 'zh' ? 'en' : 'zh'); try { localSto
 function state() {
   for (const b of $('ways').children) b.setAttribute('aria-pressed', String(!paint && mover && b.dataset.way === mover.mode));
   $('painter').textContent = t(paint ? 'painterOff' : 'painter'); $('painter').setAttribute('aria-pressed', String(!!paint)); $('strengthbox').hidden = !paint;
-  $('evidence').setAttribute('aria-pressed', String(evidence)); $('time').hidden = still; const on = world && world.clock.running; $('time').textContent = t(on ? 'pause' : 'time'); $('time').setAttribute('aria-pressed', String(!!on));
+  $('evidence').setAttribute('aria-pressed', String(evidence)); $('time').hidden = $('pace').hidden = still; const on = world && world.clock.running; $('time').textContent = t(on ? 'pause' : 'time'); $('time').setAttribute('aria-pressed', String(!!on));
   $('prevnext').hidden = !still || !!paint; $('stillnote').hidden = !still || !ready || !!paint || evidence || !$('card').hidden || !$('helpbox').hidden; document.body.classList.toggle('still', still); document.body.classList.toggle('paint', !!paint); tellTime();
 }
 let told = '';
-function tellTime() { const n = world ? Math.round(world.clock.t) : 0, s = n ? t('after').replace('{n}', n) : t('atMoment'); if (s !== told) { told = s; $('clock').textContent = s; } }
+function tellTime() { const n = world ? Math.round(world.clock.t) : 0, s = !n ? t('atMoment') : n < 120 ? t('after').replace('{n}', n) : t('afterLong').replace('{m}', Math.floor(n / 60)).replace('{n}', n % 60); if (s !== told) { told = s; $('clock').textContent = s; } }
 
 /* ---------- starting ---------- */
 async function start() {
@@ -48,7 +50,8 @@ async function start() {
     powerPreference: 'high-performance' });
   renderer.info.autoReset = false; renderer.setClearColor(new THREE.Color(painted.MIST), 1);
   world = new World({ painter, ground, look: painted, tiles: TILES, onLoad: redraw, renderer });
-  const people = await fetch('data/figures-bridge.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); addFigures(world, people, people.count); addDoubtful(world, people.doubtful); world.built('bridge', ['people', 'person', 'animal']);
+  const people = await fetch('data/figures-bridge.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); addFigures(world, people, people.count);
+  addLife(world, ...await Promise.all(['behaviour-bridge', 'walk-bridge'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })))); addDoubtful(world, people.doubtful); world.built('bridge', ['people', 'person', 'animal']);
   mover = new Mover(world); camera = new THREE.PerspectiveCamera(60, 1, .12, 400);
   if (P.ORDER.includes(asked.get('at'))) here = asked.get('at');
   goTo(here, 'walk'); world.clock.running = !still; resize(); ready = true; state(); $('stretch').value = here;
@@ -132,7 +135,7 @@ let before = 0, last = {}, slow = 0, sharesDue = 0;
 function frame(now) {
   requestAnimationFrame(frame); const dt = Math.min(.1, (now - before) / 1000 || 0); before = now; if (!ready || document.hidden) return;
   if (!still) {
-    world.clock.tick(dt); hands();
+    for (let i = 0, end = performance.now() + 24; i < pace && performance.now() < end; i++) world.clock.tick(dt); hands();      // a slow machine falls behind; it never takes a different path
     if (glide && (want.ahead || want.side || want.turn || want.climb || want.tilt || touches.size)) glide = null;      // the visitor's own hands come first
     if (glide) { glide.at = Math.min(1, glide.at + dt / 1.5); const e = glide.at * glide.at * (3 - 2 * glide.at), f = glide.from, o = glide.to, m = (a, b) => a + (b - a) * e; mover.X = m(f.X, o.X); mover.Y = m(f.Y, o.Y); mover.Z = m(f.Z, o.Z); mover.yaw = m(f.yaw, f.yaw + clampAngle(o.yaw - f.yaw)); mover.pitch = m(f.pitch, o.pitch); if (glide.at === 1) { mover.floor = o.floor; glide = null; } redraw(); }
     else if (paint) { if (want.ahead || want.side || want.turn || want.climb) { const v = paint.h * .8 * dt; paint.cx += (want.turn + want.side) * v; paint.cy -= want.ahead * v; paint.h *= 1 - want.climb * dt; keepPaint(); redraw(); } }
@@ -198,6 +201,7 @@ less.addEventListener('change', () => { still = less.matches; if (still) { world
 /* ---------- controls ---------- */
 $('stretch').onchange = () => { goTo($('stretch').value); };
 $('time').onclick = () => { world.clock.running = !world.clock.running; state(); };
+$('pace').onchange = () => { pace = +$('pace').value; };
 $('moment').onclick = () => { world.clock.running = false; world.clock.paintedMoment(); redraw(); state(); };
 $('evidence').onclick = () => { evidence = !evidence; $('shares').hidden = !evidence; dirty = 3; sharesDue = 0; if (evidence) showShares(); state(); };
 function small() { const w = stage.clientWidth, h = stage.clientHeight, k = Math.min(1, 480 / Math.max(w, h)); return [Math.round(w * k), Math.round(h * k)]; }
@@ -232,7 +236,7 @@ function ask(sx, sy) {
     const e = a.e, k = kinds[e.kind], name = e.name || k.name; panel(box, lang === 'zh' ? name.zh : name.en); box.dataset.entry = e.id;
     if (a.ground) line(a.mark, ...(a.mark === 'reading' ? words.hidden : words.brush)); if (a.ground && !paint && mover.mode === 'walk') line('reading', ...words.grain);
     if (a.cover && a.mark === 'reading') { const n = words[a.cover.of] || words.other; line('seen', words.stood[0].replace('{thing}', n[0]), words.stood[1].replace('{thing}', n[1])); }
-    for (const s of k.says(e, a.mark)) line(s.mark, s.en, s.zh || s.en);
+    for (const s of world.life.says(e, k.says(e, a.mark))) line(s.mark, s.en, s.zh || s.en);
     const foot = a.ground ? a.dot : e.at || (e.footprint && e.footprint[0]), how = foot && P.localSize(...foot); if (how && Math.abs(how - 1) > .15) { const n = Math.round(how < 1 ? how * 10 : (how - 1) * 10), w = how < 1 ? words.smaller : words.larger; line('reading', w[0].replace('{n}', n), w[1].replace('{n}', n)); }
     const c = document.createElement('canvas'), pts = a.ground || !(e.shape || e.footprint) ? null : e.shape || e.footprint, xs = pts && pts.map(p => p[0]), ys = pts && pts.map(p => p[1]);
     let b = pts ? { x0: Math.min(...xs) - 40, x1: Math.max(...xs) + 40, y0: Math.min(...ys) - 40, y1: Math.max(...ys) + 40 } : { x0: a.dot[0] - 260, x1: a.dot[0] + 260, y0: a.dot[1] - 170, y1: a.dot[1] + 170 };

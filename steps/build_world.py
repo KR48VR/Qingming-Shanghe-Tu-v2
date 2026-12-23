@@ -44,6 +44,7 @@ def main():
         if n == 'painter': d.pop('measurements')          # the page needs the result, not the working; that stays in world/data
         json.dump(d, open(os.path.join(OUT, 'data', n + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     figures()
+    for n in ('behaviour', 'walk'): json.dump(json.load(open(os.path.join(W, 'data', 'sections', 'bridge', n + '.json'))), open(os.path.join(OUT, 'data', n + '-bridge.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f'site/world built: {len(ground["entries"])} entries, every one with its id, kind, place, mark and reason')
 
 if __name__ == '__main__': main()
