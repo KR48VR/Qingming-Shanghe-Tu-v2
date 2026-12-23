@@ -15,8 +15,8 @@
  {
   "id": "yuhui-2012b",
   "cite": {
-   "en": "Yu Hui (余輝), “A new look at Zhang Zeduan's Qingming shanghe tu” (张择端《清明上河图》卷新探), Palace Museum Journal (故宫博物院院刊), 2012, no. 5, pages 112 to 140. The museum's own file, read as page pictures for pages 112 to 115 and as the file's own text for the rest. That text drops most of the marks around titles. Title translated by Claude.",
-   "zh": "余辉，《张择端〈清明上河图〉卷新探》，《故宫博物院院刊》2012年第5期，第112至140页。所据为故宫博物院网站文件，第112至115页按页面图像阅读，其余按文件自带文字阅读；该文字层多脱漏书名号等标点。"
+   "en": "Yu Hui (余輝), “A new look at Zhang Zeduan's Qingming shanghe tu” (张择端《清明上河图》卷新探), Palace Museum Journal (故宫博物院院刊), 2012, no. 5, pages 112 to 140. The museum's own file, read as page pictures for pages 112 to 115 and 136 and as the file's own text for the rest. That text drops most of the marks around titles. Title translated by Claude.",
+   "zh": "余辉，《张择端〈清明上河图〉卷新探》，《故宫博物院院刊》2012年第5期，第112至140页。所据为故宫博物院网站文件，第112至115、136页按页面图像阅读，其余按文件自带文字阅读；该文字层多脱漏书名号等标点。"
   },
   "link": "https://www.dpm.org.cn/Uploads/File/2018/06/05/u5b167df5352f9.pdf",
   "checked": "2026-12-23",
@@ -49,6 +49,58 @@
   "short": {
    "en": "Cheng Minsheng on the camels",
    "zh": "程民生论驼队"
+  }
+ },
+ {
+  "id": "cheng-colours",
+  "cite": {
+   "en": "Cheng Minsheng (程民生), “The colours of the city of Kaifeng in the Song” (惊艳:宋代开封的城市色彩), Journal of Henan University (Social Sciences). Read in a repost. Title translated by Claude.",
+   "zh": "程民生，《惊艳：宋代开封的城市色彩》，《河南大学学报（社会科学版）》。所据为转载本。"
+  },
+  "link": "https://www.aisixiang.com/data/189356.html",
+  "checked": "2026-12-23",
+  "short": {
+   "en": "Cheng Minsheng on the colours of Kaifeng",
+   "zh": "程民生论开封色彩"
+  }
+ },
+ {
+  "id": "cheng-qing",
+  "cite": {
+   "en": "Cheng Minsheng (程民生), “How the colour qing developed and was widely used in the Song” (青色在宋代的发展与广泛运用), Journal of Hebei University (Philosophy and Social Sciences). Read in a repost. Title translated by Claude.",
+   "zh": "程民生，《青色在宋代的发展与广泛运用》，《河北大学学报（哲学社会科学版）》。所据为转载本。"
+  },
+  "link": "https://www.aisixiang.com/data/188946.html",
+  "checked": "2026-12-23",
+  "short": {
+   "en": "Cheng Minsheng on the colour qing",
+   "zh": "程民生论青色"
+  }
+ },
+ {
+  "id": "huang-liu-2023",
+  "cite": {
+   "en": "Huang Zhigao and Liu Shuli (黃智高, 劉淑麗), extract, cut and edited, from A Hundred Trades, A Hundred Dresses: Men's Dress of the Common People of the Northern Song (百工百衣——北宋平民男服详考与图绘), Encyclopedia of China Publishing House, October 2023. Printed with the publisher's leave by The Beijing News (新京报), 26 January 2024. Book title translated by Claude; the book itself has not been read.",
+   "zh": "黄智高、刘淑丽，《百工百衣——北宋平民男服详考与图绘》（中国大百科全书出版社，2023年10月）节选，有删节修改，经出版社授权刊于《新京报》，2024年1月26日。原书尚未查阅。"
+  },
+  "link": "https://www.bjnews.com.cn/detail/1706255156169901.html",
+  "checked": "2026-12-23",
+  "short": {
+   "en": "Huang and Liu on men’s dress",
+   "zh": "黄智高、刘淑丽 2023"
+  }
+ },
+ {
+  "id": "huang-zhigao-2024",
+  "cite": {
+   "en": "Huang Zhigao (黃智高), “What dress shows of the change from Tang to Song” (唐宋变革的服饰实证), Chinese Social Sciences Today, 8 November 2024. Title translated by Claude.",
+   "zh": "黄智高，《唐宋变革的服饰实证》，《中国社会科学报》，2024年11月8日。"
+  },
+  "link": "https://cssn.cn/skgz/bwyc/202411/t20241108_5801307.shtml",
+  "checked": "2026-12-23",
+  "short": {
+   "en": "Huang Zhigao 2024",
+   "zh": "黄智高 2024"
   }
  }
 ]

@@ -107,6 +107,34 @@
    "to_check": "The manual gives these figures for halls and side buildings; using them for shops is Claude's reading."
   },
   {
+   "id": "buildings-roof-openings",
+   "mark": "reading",
+   "en": "Some roofs have openings for light and air, small raised vents, and added rain covers standing out from the eaves. Eating houses keep a rubbish tub inside or at the door.",
+   "zh": "有的屋顶开天窗、气窗，设气楼，屋檐前加建雨搭。饭馆里面或门口放有垃圾桶。",
+   "sources": [
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 128",
+     "words": "房顶上的各种天窗",
+     "read": "publisher's own page",
+     "pinyin": "fángdǐng shàng de gè zhǒng tiānchuāng",
+     "translation": "the various skylights on the roofs",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 127",
+     "words": "饭店里面或门口放置有垃圾桶",
+     "read": "publisher's own page",
+     "pinyin": "fàndiàn lǐmiàn huò ménkǒu fàngzhì yǒu lājītǒng",
+     "translation": "rubbish tubs are placed inside eating houses or at their doors",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Before you close an unseen roof slope, look for a vent or skylight on the seen one and repeat it if the plan calls for it. Put one wooden tub by the door of an eating house where it is painted.",
+   "whose": "Yu Hui."
+  },
+  {
    "id": "buildings-roof-kinds",
    "mark": "seen",
    "en": "Roofs are of grey tile or of thatch. Most are plain two-slope roofs. The tall wineshops and the gate have richer ones, with the slopes broken at the gable.",
@@ -483,14 +511,23 @@
      "read": "page picture"
     }
    ],
-   "for_the_builder": "Two kinds of shade. Mats: woven bamboo in a light frame, on two poles in front, tied to the eaves behind, with a soft check pattern. Umbrellas: a pole, many ribs and a cloth or oiled-paper cover, about 2 to 3 metres across; from below show the ribs. Take shape and colour from the painting first."
+   "for_the_builder": "Two kinds of shade. Mats: woven bamboo in a light frame, on two poles in front, tied to the eaves behind, with a soft check pattern. Umbrellas: a pole, many ribs and a cloth or oiled-paper cover, about 2 to 3 metres across; from below show the ribs. Take shape and colour from the painting first. Yu Hui sees dark red on umbrellas."
   },
   {
    "id": "buildings-colours",
-   "mark": "reading",
-   "en": "The simplest painted finish in the manual is red earth brushed on the wood, with white lines along the edges. Whether shops had even that is not told. The painter shows wood as plain brown.",
-   "zh": "《营造法式》中最简单的彩饰是土朱通刷木面、白粉勾边（丹粉刷饰）。店铺是否用此，未见记载；画中木构多为素色。",
+   "mark": "documented",
+   "en": "The capital's simplest and commonest finish was red and white: red earth brushed on the wood, white on the walls. Shops used more to draw customers. In front of eating houses the doors and windows next to the frame of poles were all done in red and green, and this too was called the “gate of welcome”. The painter himself shows most wood as plain brown, with a dark red on the gate posts and columns of official buildings and on umbrellas.",
+   "zh": "京城最简单、最常见的装饰是赤白两色：木面刷土朱，墙面刷白。店铺为招徕顾客用色更多：食店门前枋木扎缚如山棚，近里门面窗户皆以朱绿装饰，也叫“欢门”。画家笔下木构多为素色，衙署门柱和遮阳伞等则用暗红。",
    "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 4, on eating shops (食店): image 39, left page",
+     "words": "近裏門面窻戶皆朱綠裝飾謂之驩門",
+     "read": "page picture",
+     "pinyin": "jìn lǐ ménmiàn chuānghù jiē zhū lǜ zhuāngshì, wèi zhī huānmén",
+     "translation": "the shop front nearer in, with its windows and doors, is all decorated in red and green; it is called the gate of welcome",
+     "translated_by": "Claude"
+    },
     {
      "id": "yzfs-siku",
      "where": "chapter 14, painting, “houses finished in red and white” (丹粉刷飾屋舍): part 06051720.cn, PDF page 151",
@@ -501,12 +538,16 @@
      "translated_by": "Claude"
     },
     {
-     "id": "dongjing-meng-hua-lu",
-     "where": "chapter 2, on the Imperial Way (御街): image 16: black-lacquered and red-lacquered barriers stood along it"
+     "id": "cheng-colours",
+     "where": "the part on red and white in the city, and on shops"
+    },
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 123, on the painter’s use of dark red"
     }
    ],
-   "for_the_builder": "Default: bare wood, brown to grey. Use red earth with thin white edges only on the grand wineshop, the temple and official buildings, and mark it a reading. Do not use blue and green patterns or gold anywhere on shops.",
-   "whose": "Claude."
+   "for_the_builder": "Painted look: follow the painting. Lifelike look: white or earth-coloured walls, bare brown wood on small shops, dull red earth on official and temple columns and gates, and red with green on the door and window frames of eating houses and wineshops. Mark every colour the painting does not show as an addition. No gold, no blue-and-green palace patterns.",
+   "to_check": "The memoir says this of soup shops (瓠羹店) with their hanging meat; other eating shops may have been plainer."
   },
   {
    "id": "buildings-furniture",
@@ -662,6 +703,15 @@
    "zh": "雨水由街边明沟排入渠，再由渠排入河。",
    "sources": [
     {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on peddlers and services (諸色雜賣): image 35, right page",
+     "words": "每遇春時官差人夫監淘在城渠",
+     "read": "page picture",
+     "pinyin": "měi yù chūn shí, guān chāi rénfū jiān táo zài chéng qú",
+     "translation": "each spring the government sends labourers, under supervision, to dredge the channels in the city",
+     "translated_by": "Claude"
+    },
+    {
      "id": "yuhui-2012",
      "where": "the part on the city seen from the air",
      "words": "当时是用明渠排水，雨水由沟排到渠里，再由渠排到河里",
@@ -671,8 +721,8 @@
      "translated_by": "Claude"
     }
    ],
-   "for_the_builder": "A shallow open ditch along each side of the main street, crossed by a plank or a flat stone at shop doors, falling toward the river. Draw it only where the painting leaves room for it.",
-   "whose": "Yu Hui, from the painting seen as if from the air."
+   "for_the_builder": "A shallow open ditch along each side of the main street, crossed by a plank or a flat stone at shop doors, falling toward the river. Draw it only where the painting leaves room for it. In spring the ditches of the capital were being cleaned: a pit with heaps of mud beside it is a fair addition.",
+   "whose": "Yu Hui, from the painting seen as if from the air; the memoir for the dredging."
   }
  ],
  "not_yet_read": [

@@ -166,6 +166,10 @@
      "read": "page picture"
     },
     {
+     "id": "yuhui-2012b",
+     "where": "printed page 136: the “人-shaped mast”, also called the mast that can lie down; following Xi Longfei, the painted tow line hangs in the true curve of a hanging rope"
+    },
+    {
      "id": "chang-2010",
      "where": "printed page 75",
      "words": "汴河裡的船未見有用帆的",
@@ -175,7 +179,7 @@
      "translated_by": "Claude"
     }
    ],
-   "for_the_builder": "Two poles joined at the top, feet apart across the boat, with many stay ropes fanning down behind and before. Do not add sails.",
+   "for_the_builder": "Two poles joined at the top, feet apart across the boat, with many stay ropes fanning down behind and before. Hang the tow line in the natural curve of a heavy rope, not in a straight line. Do not add sails.",
    "whose": "Green for the two legs; Chang for the sails. Chang thinks the sails have been taken down and that some boats carry more than one mast.",
    "to_check": "Look at each boat: build two legs where two are painted."
   },
@@ -590,6 +594,49 @@
     }
    ],
    "for_the_builder": "A working crew of about ten on a common grain boat: one steersman giving orders, eight or nine who haul, pole or scull. Let the same figures change jobs. For a painted boat use the painted number first. A convoy had an official over it; he does no boat work."
+  },
+  {
+   "id": "boats-passengers",
+   "mark": "reading",
+   "en": "The boat in trouble is a passenger boat: through its open front door men and women can be seen sitting inside. The crew had been eating on the roof when the danger came. A steersman turns the rudder to swing the boat across and slow it.",
+   "zh": "遇险的大船是客船：透过敞开的前舱门，可见男女乘客坐在里面。险情出现时船工们正在船顶上吃饭；舵工转舵横摆，以减慢船速。",
+   "sources": [
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 130",
+     "words": "透过前舱敞开的舱门，可以窥见里面安坐着男女乘客",
+     "read": "publisher's own page",
+     "pinyin": "tòuguò qiáncāng chǎngkāi de cāngmén, kěyǐ kuījiàn lǐmiàn ānzuò zhe nánnǚ chéngkè",
+     "translation": "through the open door of the front cabin one can glimpse men and women passengers sitting inside",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 131: the crew at their meal, the rudder, the pole against the bridge"
+    }
+   ],
+   "for_the_builder": "Seat passengers inside the front cabin, looking out but staying in. Leave the bowls and dishes on the roof where they are painted. After t = 0 the boat's swing across the stream slows it; it does not hit the bridge.",
+   "whose": "Yu Hui, who also says such boats could hold four or five hundred people. That does not fit a boat of about 15 metres; do not use it.",
+   "to_check": "The museum record calls the same boat a grain boat. See boats-trouble-disagree."
+  },
+  {
+   "id": "boats-offering",
+   "mark": "reading",
+   "en": "A grain boat at the landing, riding high because its cargo is out, has a board hung over its side with two flasks, a bowl and two plates on it. Yu Hui reads it as an offering to the god of the river, in thanks for a safe journey.",
+   "zh": "码头边一条卸完粮的船，船身浮起，船帮外吊着一块木板，上面放两把壶、一碗、两碟。余辉认为是祭水神，感谢一路平安。",
+   "sources": [
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 133",
+     "words": "上面摆放着两把供壶和一碗两碟",
+     "read": "publisher's own page",
+     "pinyin": "shàngmiàn bǎifàng zhe liǎng bǎ gòng hú hé yì wǎn liǎng dié",
+     "translation": "on it are set two offering flasks, one bowl and two plates",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Keep the board, still, with its vessels. Someone may stand before it for a moment. Label it as Yu Hui's reading: others take it for an offering to ancestors.",
+   "whose": "Yu Hui; Dai Liqiang, as Yu reports, takes it for an offering to ancestors."
   },
   {
    "id": "boats-families",

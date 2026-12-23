@@ -1,0 +1,535 @@
+{
+ "about": {
+  "en": "What the evidence says about what people wore in the painted city, by trade and standing, for whoever makes the moving figures. The painting comes first: where it shows a thing, build what it shows. `for_the_builder` says what to do with each rule. Each quotation says how it was read.",
+  "zh": "关于画中人物按行业与身份的穿着，证据说了什么，供制作活动人物者使用。画作优先：画中可见之处，照画建造。for_the_builder 说明每条规则该怎样用（英文）。每条引文都注明阅读方式。"
+ },
+ "for": "every person in every stretch",
+ "written_by": "Claude, 23 December 2026. Chinese by Claude, not yet checked by a Chinese reader.",
+ "how_read": {
+  "page picture": "Read by eye on a picture of the printed or handwritten page.",
+  "publisher's own page": "Read as text on the page of the holder, author’s publisher or issuing body itself.",
+  "typed copy, not yet checked against the printed page": "Read on a copy typed or reposted by someone else. Used for its meaning. The wording is not checked."
+ },
+ "rests_on": "Yu Hui 2012, Huang and Liu 2023, Huang 2024 and Hansen 1996 on the painting; Meng Yuanlao's memoir for dress by trade; Cheng Minsheng for colours. Yu, Huang and Liu all lean on the same passage of the memoir.",
+ "rules": [
+  {
+   "id": "dress-by-trade",
+   "mark": "documented",
+   "en": "Each trade had its own dress and did not go beyond it. People in the street could tell at once what a man did.",
+   "zh": "士农工商，诸行百户，衣装各有本色，不敢越外；街市行人一看便认得是何色目。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 5, on customs (民俗): image 41, left page",
+     "words": "其士農工商諸行百戶衣裝各有本色不敢越外",
+     "read": "page picture",
+     "pinyin": "qí shì nóng gōng shāng zhū háng bǎi hù, yīzhuāng gè yǒu běnsè, bù gǎn yuè wài",
+     "translation": "scholars, farmers, craftsmen, traders and all the hundred trades: each has its proper dress and dares not go beyond it",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 136, on men’s dress following their trade"
+    }
+   ],
+   "for_the_builder": "Make a small set of dresses, one for each trade, and keep every man of a trade close to it: same hat, same length, same colours, with small differences of wear and size. Do not mix at random."
+  },
+  {
+   "id": "dress-labourers",
+   "mark": "seen",
+   "en": "Labourers wear a short jacket to the hip or thigh, a belt, long trousers or bare legs, a cloth on the head, and straw or hemp shoes.",
+   "zh": "体力劳动者：各式头巾，短衣，腰带，长裤，麻鞋。",
+   "sources": [
+    {
+     "id": "huang-liu-2023",
+     "where": "the part on the whole scroll",
+     "words": "各式头巾配以短衣、腰带、长裤、麻鞋等",
+     "read": "publisher's own page",
+     "pinyin": "gèshì tóujīn pèi yǐ duǎnyī, yāodài, chángkù, máxié děng",
+     "translation": "all kinds of head cloths, with short clothes, belts, long trousers, hemp shoes and so on",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 21, PDF page 51 of the booklet on the journal’s site",
+     "words": "the laborers wear trousers so they can more easily pull their loads.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "Short jacket crossing in front or with a round neck, tied at the waist; loose trousers to the ankle or rolled to the knee; soft flat shoes. Knees and elbows must be free. Follow the painted man first."
+  },
+  {
+   "id": "dress-tucked-up",
+   "mark": "seen",
+   "en": "For work, the front and back of a coat are pulled up and tucked into the belt.",
+   "zh": "干活时把衣摆提起，系在腰间。",
+   "sources": [
+    {
+     "id": "huang-liu-2023",
+     "where": "the part comparing the scroll with other paintings",
+     "words": "衣摆提起系于腰间",
+     "read": "publisher's own page",
+     "pinyin": "yībǎi tíqǐ jì yú yāojiān",
+     "translation": "the hem of the coat lifted and tied at the waist",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 136",
+     "words": "下摆卷起系在腰间，以便于腿脚运动",
+     "read": "page picture",
+     "pinyin": "xiàbǎi juǎnqǐ jì zài yāojiān, yǐbiàn yú tuǐjiǎo yùndòng",
+     "translation": "the hem rolled up and tied at the waist, so that the legs can move",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Show the coat hem gathered up in folds at the waist, with the trousers clear below. When the man stops work, the hem may stay up: he does not let it down each time. Sleeves are pushed up or tied back only where painted."
+  },
+  {
+   "id": "dress-boatmen",
+   "mark": "seen",
+   "en": "Boatmen wear short light-coloured clothes, almost to a man.",
+   "zh": "船工几乎都穿浅色短打。",
+   "sources": [
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 136",
+     "words": "船工的衣着几乎都是浅色短打",
+     "read": "page picture",
+     "pinyin": "chuángōng de yīzhuó jīhū dōu shì qiǎnsè duǎndǎ",
+     "translation": "the boatmen’s clothes are almost all short and light-coloured",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Off-white to pale brown short jacket and trousers, sleeves up, feet bare or in straw sandals. Give them one palette so that a crew reads as a crew.",
+   "to_check": "Bare feet are Claude's reading where the painting is not clear."
+  },
+  {
+   "id": "dress-porters",
+   "mark": "seen",
+   "en": "The porters at the landing wear white sleeveless jackets, called beida at the time.",
+   "zh": "码头搬运工都穿白色坎肩，当时称“背搭”。",
+   "sources": [
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 136, with note 4",
+     "words": "码头搬运工皆着白色坎肩",
+     "read": "page picture",
+     "pinyin": "mǎtóu bānyùngōng jiē zhuó báisè kǎnjiān",
+     "translation": "the porters at the landing all wear white sleeveless jackets",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "A white sleeveless jacket open or tied in front, arms bare, trousers tucked, a pad or folded cloth on the shoulder under the sack.",
+   "to_check": "The shoulder pad is an addition unless painted."
+  },
+  {
+   "id": "dress-shop-hands",
+   "mark": "seen",
+   "en": "Warehouse hands, waiters and yamen runners wear a black head cloth and a grey round-necked long coat, its hem rolled up and tied at the waist.",
+   "zh": "货栈伙计、饭馆酒保和差役头戴黑巾，身着灰色盘领长衫，下摆卷起系在腰间。",
+   "sources": [
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 136",
+     "words": "头戴黑巾，身着灰色盘领长衫",
+     "read": "page picture",
+     "pinyin": "tóu dài hēijīn, shēn zhuó huīsè pánlǐng chángshān",
+     "translation": "a black cloth on the head, a grey round-necked long coat on the body",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "This is the default for men who serve in shops and inns: grey coat, black cloth, one end of the hem at the belt.",
+   "to_check": "Yu Hui says this of men in the service trades in general; look at each one."
+  },
+  {
+   "id": "dress-pawnshop",
+   "mark": "documented",
+   "en": "The manager of a pawnshop wore a black coat and a horn belt, and no hat. Men who wrapped incense in the perfume shops wore a hat and a shoulder cape.",
+   "zh": "质库掌事着皂衫、角带，不顶帽；香铺裹香人则顶帽、披背。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 5, on customs: image 41, left page",
+     "words": "香鋪裹香人即頂披背質庫掌事即着皂衫角帶不頂帽之類",
+     "read": "page picture",
+     "pinyin": "xiāngpù guǒ xiāng rén jí dǐng pībèi, zhìkù zhǎngshì jí zhuó zàoshān jiǎodài bù dǐng mào zhī lèi",
+     "translation": "the men who wrap incense in the incense shops wear a … and a shoulder cape; managers of pawnshops wear a black coat and a horn belt and no hat",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Two exact dresses. Pawnshop: black long coat, belt with horn plaques, head cloth but no hat. Incense shop: hat, and a cape or sleeveless over-garment over the shoulders.",
+   "to_check": "In this print the word for “hat” seems to be missing after 頂 for the incense men; other editions, as quoted by Huang and Liu, have 頂帽披背. Whether 背 is a cape or a sleeveless coat is disputed."
+  },
+  {
+   "id": "dress-clean-vendors",
+   "mark": "documented",
+   "en": "Food sellers dressed with care and kept bright, clean bowls, trays, carts and loads. Sellers of medicine and fortune-tellers wore a hat and belt like gentlemen.",
+   "zh": "卖饮食的人衣着器皿鲜净，车担奇巧；卖药卖卦的都具冠带。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 5, on customs: image 41, left page",
+     "words": "其賣藥賣卦皆具冠帶",
+     "read": "page picture",
+     "pinyin": "qí mài yào mài guà jiē jù guāndài",
+     "translation": "those who sell medicine and those who tell fortunes all wear cap and belt",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Do not make vendors ragged. Clean clothes, tidy trays, a cloth over the food. A fortune-teller wears a tall hat, a long robe and a belt."
+  },
+  {
+   "id": "dress-boy-vendor",
+   "mark": "documented",
+   "en": "One street seller described in the wineshops: a boy in a white cloth coat, a blue-patterned cloth folded with him, carrying a white china jar of hot pickles.",
+   "zh": "酒店里有小儿子着白虔布衫，青花手巾，挟白磁缸子卖辣菜。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 2, on food and drink: image 24, left page",
+     "words": "又有小兒子着白虔布衫青花手巾挾白磁缸子賣辣菜",
+     "read": "page picture",
+     "pinyin": "yòu yǒu xiǎo érzi zhuó bái qiánbù shān, qīnghuā shǒujīn, xié bái cí gāngzi mài làcài",
+     "translation": "there are also boys in coats of white Qian cloth, with blue-patterned hand cloths, holding white china jars under their arms and selling hot pickles",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "A ready-made figure for the wineshop: a boy going from table to table with a jar under his arm. Mark him as an addition."
+  },
+  {
+   "id": "dress-women-serving",
+   "mark": "documented",
+   "en": "Women of the neighbourhood who poured wine in the shops tied a blue-patterned cloth round the waist and wore their hair in a high knot.",
+   "zh": "街坊妇人在店中为酒客换汤斟酒：腰系青花布手巾，绾危髻。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 2, on food and drink: image 23, left page",
+     "words": "更有街坊婦人腰繫青花布手巾綰危髻爲酒客換湯斟酒",
+     "read": "page picture",
+     "pinyin": "gèng yǒu jiēfāng fùrén, yāo xì qīnghuā bù shǒujīn, wǎn wēijì, wèi jiǔkè huàn tāng zhēn jiǔ",
+     "translation": "there are also women of the neighbourhood, with blue-patterned cloths tied at the waist and hair in high knots, who change the hot water and pour wine for the drinkers",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "A serving woman: hair in a high knot, long skirt, a short coat, and a blue-and-white patterned cloth as an apron. She moves between tables with a wine flask. An addition, not a painted person."
+  },
+  {
+   "id": "dress-scholars",
+   "mark": "seen",
+   "en": "Men of letters wear long robes with crossed or round collars and a black kerchief over a stiff form. The high, straight-sided kerchief is theirs alone.",
+   "zh": "士人穿交领或圆领长衣，头戴硬胎黑头巾；高桶状头巾是文士的标志。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 11, PDF page 31 of the booklet on the journal’s site",
+     "words": "Low-level officials, clerks, students, and examination candidates all wore such kerchiefs tied over a stiff black form.",
+     "read": "page picture"
+    },
+    {
+     "id": "huang-zhigao-2024",
+     "where": "the part on head-dress",
+     "words": "士人群体此时出现了专门的、群体象征性鲜明的高桶状头巾",
+     "read": "publisher's own page",
+     "pinyin": "shìrén qúntǐ cǐshí chūxiànle zhuānmén de, qúntǐ xiàngzhēngxìng xiānmíng de gāotǒngzhuàng tóujīn",
+     "translation": "at this time men of letters had a special kerchief, tall and tub-shaped, a clear sign of their group",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "huang-liu-2023",
+     "where": "the part on the whole scroll: long robes with crossed or round collars"
+    }
+   ],
+   "for_the_builder": "Long robe to the ankle, wide sleeves, belt or sash, black kerchief that keeps its shape. They walk slowly with hands in sleeves or holding a round fan. Never tuck their hems up."
+  },
+  {
+   "id": "dress-hats-stiff",
+   "mark": "documented",
+   "en": "Song head-dress was mostly stiff, like a hat to be put on and taken off, not a cloth wound afresh each day. Working men still wore soft cloths.",
+   "zh": "宋代头衣多为硬质，如帽子般可取可戴，不必每日重裹；劳动者仍多用软巾。",
+   "sources": [
+    {
+     "id": "huang-zhigao-2024",
+     "where": "the part on head-dress",
+     "words": "硬型头衣拿取有力，戴用方便",
+     "read": "publisher's own page",
+     "pinyin": "yìngxíng tóuyī náqǔ yǒulì, dàiyòng fāngbiàn",
+     "translation": "stiff head-dress is firm to the hand and easy to wear",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Model officials', soldiers' and shopkeepers' head-dress as rigid shapes with crisp edges. Model workmen's as soft cloth with a knot and loose ends."
+  },
+  {
+   "id": "dress-qing-kerchief",
+   "mark": "documented",
+   "en": "The common man's head cloth was usually qing, a dark blue to blue-green, dyed with indigo. Farmers, butchers, peddlers and students all wore it.",
+   "zh": "平民男子通常戴青巾，农夫、屠夫、小贩、书生都戴。青色多以蓝草染成。",
+   "sources": [
+    {
+     "id": "cheng-qing",
+     "where": "the part on the dress of officials and people",
+     "words": "平民男子通常戴青巾",
+     "read": "typed copy, not yet checked against the printed page",
+     "pinyin": "píngmín nánzǐ tōngcháng dài qīngjīn",
+     "translation": "ordinary men usually wore the qing kerchief",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Lifelike look: dark blue-black for most head cloths. Painted look: keep the painter's ink black.",
+   "to_check": "Yu Hui calls the same cloths in the painting black. Qing could mean very dark blue."
+  },
+  {
+   "id": "dress-colours-allowed",
+   "mark": "documented",
+   "en": "By a rule of 989, common people, traders, craftsmen and clerks could wear only black and white, with belts of iron or horn, and not purple. In 1025 patterned stuffs of dark brown with white flowers, and blue, yellow and purple tie-dyes, were forbidden in the capital. Such rules had to be repeated, so they were often broken.",
+   "zh": "端拱二年（989）诏：县镇公人、庶人、商贾、伎术等只许服皂、白衣，铁、角带，不得服紫。天圣三年（1025）又禁在京士庶穿黑褐地白花及蓝、黄、紫地撮晕花样。禁令屡下，可见时有违犯。",
+   "sources": [
+    {
+     "id": "huang-liu-2023",
+     "where": "the part quoting the Song History, chapter on dress (宋史·舆服五)"
+    },
+    {
+     "id": "cheng-colours",
+     "where": "the first parts, on the colours of the capital"
+    }
+   ],
+   "for_the_builder": "For the crowd: undyed white, off-white, grey, brown and black, with dark blue for head cloths and women's skirts. A little colour on women, children, the rich and entertainers. Purple only for high officials.",
+   "to_check": "The rules are read in Huang and Liu's quotation, not in the Song History itself. That they were often broken is Claude's inference from their being repeated."
+  },
+  {
+   "id": "dress-shoes",
+   "mark": "documented",
+   "en": "Low shoes were the rule for all sorts of men, not the high boots of the age before.",
+   "zh": "宋人多穿低帮鞋，不同于唐人常见的长靿靴。",
+   "sources": [
+    {
+     "id": "huang-zhigao-2024",
+     "where": "the parts on body dress and footwear",
+     "words": "宋人以圆领或交领短衫搭配长裤、低帮鞋",
+     "read": "publisher's own page",
+     "pinyin": "Sòng rén yǐ yuánlǐng huò jiāolǐng duǎnshān dāpèi chángkù, dībāngxié",
+     "translation": "people of the Song wore a short coat with round or crossed collar together with long trousers and low shoes",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Low shoes for townsmen, straw sandals or bare feet for labourers. High boots only where painted."
+  },
+  {
+   "id": "dress-back-seam",
+   "mark": "seen",
+   "en": "Many coats have a seam straight down the middle of the back, because cloth was woven only two or three feet wide.",
+   "zh": "许多人的上衣背后正中有一条竖缝，因为当时布幅只有两三尺宽。",
+   "sources": [
+    {
+     "id": "yuhui-2012",
+     "where": "the part on customs and craft",
+     "words": "还有很多人的背后都有一条竖线，当时的手工纺织布料的门面也就两三尺宽",
+     "read": "publisher's own page",
+     "pinyin": "hái yǒu hěn duō rén de bèihòu dōu yǒu yì tiáo shùxiàn, dāngshí de shǒugōng fǎngzhī bùliào de ménmiàn yě jiù liǎng sān chǐ kuān",
+     "translation": "many people also have an upright line down the back; the hand-woven cloth of the time was only two or three feet wide",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 137"
+    }
+   ],
+   "for_the_builder": "Every upper garment gets a centre seam down the back. This is one detail of backs that the painting itself gives us."
+  },
+  {
+   "id": "dress-women",
+   "mark": "seen",
+   "en": "Women in the painting wear the beizi, an open-fronted coat slit at both sides, over a long skirt or trousers. Yu Hui sees a short, rather loose one, ending above the knee, in three places, and takes it as the fashion of 1102 to 1110.",
+   "zh": "画中妇女上身着褙子，两侧开衩，腰束长裙或长裤。余辉指出三处较短而宽松的对襟褙子，长在膝盖以上，是崇宁至大观年间（1102至1110）的式样。",
+   "sources": [
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 114",
+     "words": "中的妇女上身着褙子，两侧开跨，腰束长裙或长裤",
+     "read": "page picture",
+     "pinyin": "zhōng de fùnǚ shàngshēn zhuó bèizi, liǎng cè kāi kuà, yāo shù chángqún huò chángkù",
+     "translation": "the women in it wear the beizi on the upper body, slit at both sides, with a long skirt or trousers tied at the waist",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 114",
+     "words": "三处出现较短 较宽松的对襟褙子，皆裁在膝盖以上",
+     "read": "page picture",
+     "pinyin": "sān chù chūxiàn jiào duǎn jiào kuānsōng de duìjīn bèizi, jiē cái zài xīgài yǐshàng",
+     "translation": "in three places there appear shorter, looser open-fronted beizi, all cut above the knee",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Straight open coat, edges meeting but not tied, side slits, narrow sleeves; skirt or trousers beneath. Hem above the knee for the fashionable, longer for older and poorer women.",
+   "to_check": "The date depends on Yu Hui's reading; others date the scroll differently."
+  },
+  {
+   "id": "dress-women-colour",
+   "mark": "documented",
+   "en": "Working women mostly wore qing (dark blue) skirts with a plain white upper coat.",
+   "zh": "下层女子多穿青裙，配素白上衣（“青裙缟袂”）。",
+   "sources": [
+    {
+     "id": "cheng-qing",
+     "where": "the part on the dress of officials and people",
+     "words": "宋代女子多穿青裙",
+     "read": "typed copy, not yet checked against the printed page",
+     "pinyin": "Sòngdài nǚzǐ duō chuān qīngqún",
+     "translation": "women of the Song mostly wore qing skirts",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Lifelike look: dark blue skirt, white or pale coat for boat women, servants and sellers.",
+   "to_check": "Cheng's examples are from poems of many regions, mostly not from the capital."
+  },
+  {
+   "id": "dress-women-hair",
+   "mark": "seen",
+   "en": "Married women put their hair up. The fashionable knot of the time was broad and flat, “the coiled dragon of good fortune”. A girl rides by with a braid hanging below her hat.",
+   "zh": "已婚妇女挽髻；当时时髦的是大而扁的“盘福龙”。画中一骑马女子帽下垂辫，韩森推测未婚。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 18, PDF page 45 of the booklet on the journal’s site",
+     "words": "Because married women put their hair up, she is probably unmarried.",
+     "read": "page picture"
+    },
+    {
+     "id": "yuhui-2012b",
+     "where": "printed pages 114 and 115"
+    }
+   ],
+   "for_the_builder": "Broad low knot for the women by the sedan chair and before the main wineshop. High or simple knots for others. A braid only for the painted rider."
+  },
+  {
+   "id": "dress-women-veil",
+   "mark": "seen",
+   "en": "Women who ride out wear a felt hat with thin gauze hanging round it to hide the face.",
+   "zh": "骑驴出行的妇女戴帷帽，毡笠四周垂下薄纱，遮挡面部。",
+   "sources": [
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 114",
+     "words": "策蹇妇女均头戴帷帽，在毡笠周围下垂薄纱",
+     "read": "page picture",
+     "pinyin": "cè jiǎn fùnǚ jūn tóu dài wéimào, zài zhānlì zhōuwéi xià chuí bóshā",
+     "translation": "the women riding donkeys all wear veiled hats, with thin gauze hanging down round a felt hat",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 12, PDF page 33 of the booklet on the journal’s site",
+     "words": "a woman, who is wearing a veiled traveling hat, rides into the city.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "A wide round hat with see-through cloth to the shoulders, moving with the donkey's step. Do not model a face to be seen clearly through it."
+  },
+  {
+   "id": "dress-monks-daoists",
+   "mark": "seen",
+   "en": "Buddhist monks have shaved heads and long robes. Two Daoists wear long white robes and are known by their hair pins and the way their hair is done.",
+   "zh": "僧人剃发，着长袍。两名道士穿白色长袍，以发簪和发式可辨。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 25, PDF page 59 of the booklet on the journal’s site",
+     "words": "two figures in long white robes, whose hair pins and hairstyle identify them as Daoists.",
+     "read": "page picture"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 20, PDF page 49 of the booklet on the journal’s site",
+     "words": "a robed Buddhist monk with a shaved head.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "Monk: bare scalp, wide robe, one shoulder cloth where painted. Daoist: hair in a top knot with a pin through it, long pale robe, no kerchief.",
+   "to_check": "Cheng Minsheng says Daoist dress was mostly qing in texts. The painter's two are pale."
+  },
+  {
+   "id": "dress-rain",
+   "mark": "seen",
+   "en": "For rain, boatmen and haulers had a round hat and a coat of straw bundles. One of the five haulers wears them.",
+   "zh": "船夫、纤夫备有圆笠和草蓑衣；画中五名纤夫里有一人穿戴着。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 12, PDF page 33 of the booklet on the journal’s site",
+     "words": "The middle figure wears the type of round hat and straw rain coat that hang on so many of the boats.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "Round woven hat with a shallow crown, tied under the chin; straw coat in two or three layers from the shoulders, shedding outward. Hang the spare ones on the boats. Rain itself is not painted."
+  },
+  {
+   "id": "dress-children",
+   "mark": "seen",
+   "en": "Children are small and few: one learning to walk, some listening to the storyteller, one stretching out its arms, one on a man's shoulders.",
+   "zh": "儿童不多：有的学步，有的围听说书，有的张开双臂，有的骑在大人肩上。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 25, PDF page 59 of the booklet on the journal’s site",
+     "words": "One figure guides a small child learning to walk.",
+     "read": "page picture"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 20, PDF page 49 of the booklet on the journal’s site",
+     "words": "a child with outstretched arms stands at their feet.",
+     "read": "page picture"
+    },
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 135: four children among those listening to the storyteller"
+    }
+   ],
+   "for_the_builder": "Short jacket and trousers or a bare lower body where painted; hair in tufts or cropped where painted. A child stays within a few steps of its grown-up.",
+   "to_check": "No written source on children's dress was read."
+  },
+  {
+   "id": "dress-beggars",
+   "mark": "documented",
+   "en": "Even beggars had their proper way of dressing, and the others would not put up with one who was careless about it.",
+   "zh": "至于乞丐，亦有规格，稍似懈怠，众所不容。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 5, on customs: image 41, left page",
+     "words": "至於乞丐者亦有規格稍似懈怠衆所不容",
+     "read": "page picture",
+     "pinyin": "zhì yú qǐgài zhě yì yǒu guīgé, shāo sì xièdài, zhòng suǒ bù róng",
+     "translation": "as for beggars, they too have their rules; if one is at all slack, the rest do not allow it",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Poor but recognisable: patched, not wild. Few of them."
+  }
+ ],
+ "not_yet_read": [
+  {
+   "what": "Shen Congwen's history of Chinese dress (中國古代服飾研究), Zhou Xibao's (中國古代服飾史, 1984) and Huang Zhigao and Liu Shuli's book of 2023.",
+   "why_not": "In copyright; only an authorised extract of the last was read, and Zhou is known here through Yu Hui.",
+   "zh": "沈从文《中国古代服饰研究》、周锡保《中国古代服饰史》及黄智高、刘淑丽 2023 年专著：版权书，仅读到后者授权节选。"
+  },
+  {
+   "what": "The Song History on dress (宋史·輿服志) in a page picture.",
+   "why_not": "Not opened. Its rules on colour are used in Huang and Liu's quotation.",
+   "zh": "《宋史·舆服志》页面图像：未查阅，其服色规定据黄、刘引文。"
+  },
+  {
+   "what": "Children's dress, underclothes, how a head cloth was tied, how leg wraps were wound.",
+   "why_not": "No source read so far tells it.",
+   "zh": "儿童服装、内衣、头巾系法、绑腿缠法：所读文献均未述及。"
+  },
+  {
+   "what": "Song clothes found in graves, such as those of Huang Sheng and Zhao Boyun.",
+   "why_not": "The digs are Southern Song and of rich families; reports not found in an open form.",
+   "zh": "宋墓出土服饰（黄昇墓、赵伯澐墓等）：属南宋富家，报告未见公开全文。"
+  }
+ ]
+}
