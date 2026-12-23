@@ -47,10 +47,23 @@ not make it up, and do not cite anything you have not been given.
   does not look through a tilted camera: he draws uprights at their full height, as if seen from the side, and
   lays the ground back behind them at a fraction of its true depth. That fraction, the scale, and the
   measurements they rest on are recorded in `world/data/painter.json`.
-- **The painter's sizes are kept.** He draws far things smaller and people large beside their houses. The world
-  keeps his proportions and does not correct them to a surveyor's. A thing is as large in the world as it is
-  painted, in every direction alike; `P.localSize(x, g)` says how large the painter draws things at a place
-  against the middle of the picture, and a walker takes the size of the place they stand in.
+- **The world is a place.** (This replaces an earlier rule, "the painter's sizes are kept", which made the bridge a
+  wedge and the far people half-sized, and looked wrong from everywhere but the painter's side.) The painter draws
+  near things large and far things small. The world undoes that: every person, animal and thing is built at its
+  true size, whatever size it is painted. A standing adult is about 1.6 m anywhere; a bridge is the same width from
+  end to end; a walker's eye stays at one height. `P.localSize(x, g)` still says how large the painter draws things
+  at a place, and is used to undo his sizing, never to shrink the world.
+- **Where things stand.** Each thing keeps the place the painter gave it, by its anchor (a person's foot, a
+  building's footing). Built at true size, far things need more room than he gave them, so some must move apart.
+  They move as little as possible, keep their order and their neighbours, and stay on what they stand on. Every
+  move is recorded in `world/data/sections/<stretch>/place.json`, with how far and why. Nothing moves silently.
+- **The cost, stated.** The world no longer lines up exactly with the painting from the painter's side. The
+  painter's view stays, to compare the two, and each thing can say how far it stands from its painted place.
+- **The painter's brushwork belongs to his side.** A surface shows the painting's own pixels only when it is seen
+  from near the painter's direction. From elsewhere it is drawn plainly, in the same hand: line, wash, the pattern
+  of tile, plank and thatch. Paint seen from the wrong side is worse than no paint.
+- **Look from where nobody has looked.** Every job is checked from above, from behind and from the far end, with
+  time running, as well as from the painter's side. The awkward views are kept as links and pictures.
 - **One clock.** Time `t` is seconds since the painted moment, and `t = 0` is the painting: everything stands
   exactly where and how the painter put it. The world steps in fixed steps from `t = 0`, with numbered random
   draws from a fixed seed. No `Math.random`, no wall-clock time in what happens. The same start always gives the
