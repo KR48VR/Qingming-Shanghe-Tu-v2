@@ -51,7 +51,7 @@ export function addLife(world, data, walk) {
     },
   };
   const NOW = () => { const s = Math.round(world.clock.t); return s ? [`Now, ${s} seconds after the painted moment: `, `现在（画中一刻之后 ${s} 秒）：`] : ['At the painted moment: ', '画中的一刻：']; };
-  const line = (s, [en, zh]) => { const b = data.because[s.because], src = (b.sources || []).map(q => `${q.id}, ${q.where}`).join('; '); return { mark: b.mark, en: `${en}${s.en}${s.because === 'seen' ? '' : ` Why: ${b.en}`}${src && s.because !== 'seen' ? ` [${src}]` : ''}`, zh: `${zh}${s.zh}${s.because === 'seen' ? '' : `依据：${b.zh}`}${src && s.because !== 'seen' ? `［${src}］` : ''}` }; };
+  const line = (s, [en, zh]) => { const b = data.because[s.because], cite = s.because === 'seen' ? [] : b.sources || [], ids = [...new Set(cite.map(q => q.id))].join(', '), where = cite.map(q => q.where).join('; '); return { mark: b.mark, en: `${en}${s.en}${s.because === 'seen' ? '' : ` Why: ${b.en}`}${ids ? ` [${ids}] There: ${where}.` : ''}`, zh: `${zh}${s.zh}${s.because === 'seen' ? '' : `依据：${b.zh}`}${ids ? ` [${ids}]（${where}）` : ''}` }; };
   const before = world.prepare; world.prepare = function (view) { boat.flush(); before.call(world, view); };
   world.clock.add('life', life); world.life = life; return life;
 }

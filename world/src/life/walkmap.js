@@ -5,6 +5,7 @@
      map.ask({ X, Z, Y }, { X, Z, Y }, radius, crowd)   gives a request; when request.done, request.path is the places to pass, or null
      map.work(n)                                        look at n more squares
      map.free(X, Z, Y)                                  metres from here to the nearest thing one cannot walk through (0 if inside it) */
+const hypot = (a, b) => Math.sqrt(a * a + b * b);
 const NONE = 255;
 export class WalkMap {
   constructor(world, d) {
@@ -28,7 +29,7 @@ export class WalkMap {
   square(X, Z, Y = 0) { const i = Math.floor((X - this.x0) / this.cell), j = Math.floor((Z - this.z0) / this.cell); if (i < 0 || j < 0 || i >= this.w || j >= this.h) return -1; const c = j * this.w + i, n = this.n, a = Math.abs(this.Y[n + c] - Y), b = Math.abs(this.Y[c] - Y); if (a < .9 && b < .9 && this.open[c] !== this.open[n + c]) return this.open[c] ? c : n + c; return a < b && a < .9 ? n + c : c; }
   free(X, Z, Y) { const c = this.square(X, Z, Y); return c < 0 ? 0 : this.far[c] / 10; }
   /** the nearest open square with room for `radius`, no more than `reach` metres off */
-  near(X, Z, Y, radius = 0, reach = 1.2, ok) { const k = Math.ceil(reach / this.cell); let best = -1, b = 1e9; for (let j = -k; j <= k; j++) for (let i = -k; i <= k; i++) { const x = X + i * this.cell, z = Z + j * this.cell, c = this.square(x, z, Y); if (c < 0 || !this.open[c] || this.far[c] / 10 < radius || Math.abs(this.Y[c] - Y) > .9) continue; if (ok && !ok(c)) continue; const [a, e] = this.place(c), d = Math.hypot(a - X, e - Z); if (d < b) { b = d; best = c; } } return b <= reach ? best : -1; }
+  near(X, Z, Y, radius = 0, reach = 1.2, ok) { const k = Math.ceil(reach / this.cell); let best = -1, b = 1e9; for (let j = -k; j <= k; j++) for (let i = -k; i <= k; i++) { const x = X + i * this.cell, z = Z + j * this.cell, c = this.square(x, z, Y); if (c < 0 || !this.open[c] || this.far[c] / 10 < radius || Math.abs(this.Y[c] - Y) > .9) continue; if (ok && !ok(c)) continue; const [a, e] = this.place(c), d = hypot(a - X, e - Z); if (d < b) { b = d; best = c; } } return b <= reach ? best : -1; }
 
   ask(a, b, radius, crowd) { const r = { a, b, radius, crowd, done: false, path: null }; this.queue.push(r); return r; }
   drop(r) { if (this.busy === r) this.busy = null; this.queue = this.queue.filter(q => q !== r); }
@@ -37,7 +38,7 @@ export class WalkMap {
   pop() { const h = this.heap, o = h[0], l = h.pop(); if (h.length) { h[0] = l; let i = 0; for (;;) { let a = 2 * i + 1; if (a >= h.length) break; if (a + 1 < h.length && h[a + 1][0] < h[a][0]) a++; if (h[i][0] <= h[a][0]) break; const t = h[a]; h[a] = h[i]; h[i] = t; i = a; } } return o[1]; }
   begin(r) {
     this.busy = r; this.run++; this.heap = []; for (const c of this.crowded) this.crowd[c] = 0; this.crowded = [];
-    for (const [X, Z, Y, R] of r.crowd || []) { const k = Math.ceil((R + .2) / this.cell); for (let j = -k; j <= k; j++) for (let i = -k; i <= k; i++) { if (Math.hypot(i, j) * this.cell > R + .2) continue; const c = this.square(X + i * this.cell, Z + j * this.cell, Y); if (c >= 0 && !this.crowd[c]) { this.crowd[c] = 1; this.crowded.push(c); } } }
+    for (const [X, Z, Y, R] of r.crowd || []) { const k = Math.ceil((R + .2) / this.cell); for (let j = -k; j <= k; j++) for (let i = -k; i <= k; i++) { if (hypot(i, j) * this.cell > R + .2) continue; const c = this.square(X + i * this.cell, Z + j * this.cell, Y); if (c >= 0 && !this.crowd[c]) { this.crowd[c] = 1; this.crowded.push(c); } } }
     let room = r.radius; r.goal = -1; while (r.goal < 0 && room > .05) { r.goal = this.near(r.b.X, r.b.Z, r.b.Y || 0, room); room -= .1; } r.room = room = r.radius; r.start = -1; while (r.start < 0 && room > .05) { r.start = this.near(r.a.X, r.a.Z, r.a.Y || 0, room, 1.3); room -= .1; }
     if (r.goal < 0 || r.start < 0) { this.end(null); return; } [r.gx, r.gz] = this.place(r.goal); this.cost[r.start] = 0; this.from[r.start] = -1; this.seen[r.start] = this.run; this.push(r.start, 0);
   }
@@ -47,12 +48,12 @@ export class WalkMap {
       if (!this.busy) { if (!this.queue.length) return; this.begin(this.queue.shift()); n -= 60; continue; } const r = this.busy; if (!this.heap.length) { this.end(null); continue; }
       const c = this.pop(); if (this.shut[c] === this.run) continue; this.shut[c] = this.run; n--; if (c === r.goal) { this.end(this.trace(r, c)); continue; }
       const need = r.radius * 10; for (let q = 0; q < 8; q++) {
-        const t = this.next[8 * c + q]; if (t < 0 || this.shut[t] === this.run) continue; const far = this.far[t], tight = far < need; if (tight && far < need * .55) { const [x, z] = this.place(t); if (Math.hypot(x - r.a.X, z - r.a.Z) > 1.3 && Math.hypot(x - r.b.X, z - r.b.Z) > 1.3) continue; }
-        const go = (q < 4 ? 1 : 1.414) * this.cell * (1 + (tight ? 5 : far < need + 3 ? .5 : 0) + (this.crowd[t] ? 7 : 0)), v = this.cost[c] + go; if (this.seen[t] === this.run && v >= this.cost[t]) continue; this.seen[t] = this.run; this.cost[t] = v; this.from[t] = c; const [x, z] = this.place(t); this.push(t, v + 1.05 * Math.hypot(x - r.gx, z - r.gz));
+        const t = this.next[8 * c + q]; if (t < 0 || this.shut[t] === this.run) continue; const far = this.far[t], tight = far < need; if (tight && far < need * .55) { const [x, z] = this.place(t); if (hypot(x - r.a.X, z - r.a.Z) > 1.3 && hypot(x - r.b.X, z - r.b.Z) > 1.3) continue; }
+        const go = (q < 4 ? 1 : 1.414) * this.cell * (1 + (tight ? 5 : far < need + 3 ? .5 : 0) + (this.crowd[t] ? 7 : 0)), v = this.cost[c] + go; if (this.seen[t] === this.run && v >= this.cost[t]) continue; this.seen[t] = this.run; this.cost[t] = v; this.from[t] = c; const [x, z] = this.place(t); this.push(t, v + 1.05 * hypot(x - r.gx, z - r.gz));
       }
     }
   }
   trace(r, c) { const all = []; for (let k = c; k >= 0; k = this.from[k]) all.push(k); all.reverse(); const out = [], pt = k => { const [X, Z] = this.place(k); return { X, Z, Y: this.Y[k] }; }; let i = 0; while (i < all.length - 1) { let j = Math.min(all.length - 1, i + 14); while (j > i + 1 && !this.clear(pt(all[i]), pt(all[j]), Math.min(r.radius, .3))) j--; out.push(pt(all[j])); i = j; } return out.length ? out : [pt(c)]; }
   /** can one go straight from a to b with this much room, and with no press of people that the path went round? */
-  clear(a, b, radius) { const d = Math.hypot(b.X - a.X, b.Z - a.Z), n = Math.ceil(d / (this.cell * .8)); let y = null; for (let i = 0; i <= n; i++) { const t = i / n, c = this.square(a.X + (b.X - a.X) * t, a.Z + (b.Z - a.Z) * t, a.Y + (b.Y - a.Y) * t); if (c < 0 || this.far[c] < radius * 10 || this.crowd[c] || y !== null && Math.abs(this.Y[c] - y) > .36) return false; y = this.Y[c]; } return true; }
+  clear(a, b, radius) { const d = hypot(b.X - a.X, b.Z - a.Z), n = Math.ceil(d / (this.cell * .8)); let y = null; for (let i = 0; i <= n; i++) { const t = i / n, c = this.square(a.X + (b.X - a.X) * t, a.Z + (b.Z - a.Z) * t, a.Y + (b.Y - a.Y) * t); if (c < 0 || this.far[c] < radius * 10 || this.crowd[c] || y !== null && Math.abs(this.Y[c] - y) > .36) return false; y = this.Y[c]; } return true; }
 }

@@ -1,7 +1,7 @@
 /* Takes the twelve small pictures in world/shots/behaviour/.   node world/checks/make_life_shots.js
    The views stand still; only time is different. Three pages side by side, each running on from picture to picture. */
 const path = require('path'), fs = require('fs'), { serve, launch } = require('./look.js'), OUT = path.join(__dirname, '../shots/behaviour');
-const VIEW = { river: { X: 208.5, Z: 23, Y: 11.5, yaw: .04, pitch: -.5, mode: 'fly' }, deck: { X: 208.2, Z: 4.4, up: 2.9, yaw: 1.05, pitch: -.24, mode: 'walk' }, meeting: { X: 208.6, Z: 14.5, Y: 9.6, yaw: .05, pitch: -.52, mode: 'fly' } };
+const VIEW = { river: { X: 208.5, Z: 23, Y: 11.5, yaw: .04, pitch: -.5, mode: 'fly' }, deck: { X: 207.4, Z: 4.2, Y: 9.6, yaw: 1.02, pitch: -.42, mode: 'fly' }, meeting: { X: 208.6, Z: 14.5, Y: 9.6, yaw: .05, pitch: -.52, mode: 'fly' } };
 const SETS = [['river', [0, 20, 60, 120, 240], 1], ['deck', [0, 20, 60, 120, 240], 6], ['meeting', [8, 34], 11]];
 const put = v => { const b = document.querySelector(`[data-way=${v.mode}]`); if (b.getAttribute('aria-pressed') !== 'true') b.click(); const m = atlas.mover, w = atlas.world; m.put(v.mode, { X: v.X, Z: v.Z, yaw: v.yaw, pitch: v.pitch }); m.X = v.X; m.Z = v.Z; m.yaw = v.yaw; m.pitch = v.pitch; if (v.Y) m.Y = v.Y; else { const d = w.deckHeight(v.X, v.Z); m.floor = d.Y; m.Y = d.Y + v.up; } atlas.redraw(); };
 const run = async t => { const c = atlas.clock; while (c.t < t - 1e-6) { const a = performance.now(); while (c.t < t - 1e-6 && performance.now() - a < 200) c.step(); await new Promise(r => setTimeout(r)); } atlas.redraw(); };

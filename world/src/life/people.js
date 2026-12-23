@@ -1,7 +1,7 @@
 /* Everyone as an agent: a card (what they are about), a place in it, and the few rules of life.js for getting along with the
    rest. Nothing here knows a story; the scenes come from the cards and from who is in whose way. */
 import * as P from '../painter.js';
-const { sin, cos, hypot, atan2, abs, min, max, PI } = Math, wrap = a => atan2(sin(a), cos(a)), RAD = PI / 180;
+const { sin, cos, atan2, abs, min, max, PI } = Math, hypot = (a, b) => Math.sqrt(a * a + b * b), wrap = a => atan2(sin(a), cos(a)), RAD = PI / 180;
 const OFF = [0, 10, -10, 22, -22, 36, -36, 54, -54, 75, -75, 100, -100].map(v => v * RAD), WIDE = { person: .165, beast: .20 }, ROOM = { rider: .42, chair: .5, barrow: .48, pack: .34 }, PACE = .62;
 const FIRM = /leaning|sitting|squatting|climbing/;
 

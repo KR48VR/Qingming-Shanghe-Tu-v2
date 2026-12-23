@@ -2,11 +2,12 @@
    boat goes under the bridge by its poles, and past it the mast goes up again. The way it takes was looked for so that hull,
    roof and lowered mast keep clear of the timbers; world/checks/try_life.mjs B4 measures it at every step.
    Only numbers are changed here on the clock. The drawn shape follows once for each picture (`flush`). */
+const hypot = (a, b) => Math.sqrt(a * a + b * b);
 const ID = 'bridge-b-03', DOWN = -34, UP = 60, ease = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 /* the middle of the boat (x, z) and how far it has swung, in degrees from the painted moment */
 const WAY = [[222.76, -.78, 0], [221, .1, 0], [219.3, 1, -2], [217.3, 1.9, -14], [215.3, 2.1, -28], [213, 2, -37], [210.5, 1.9, -40], [208.5, 1.1, -40], [206.5, .1, -40], [204.8, -.65, -37], [203, -1, -33], [200, -1.1, -31], [192, -1.1, -31]];
 const CLEAR = 202.8, FAST = .42, SLOW = .24;             // the stern is out from under the bridge; metres a second under it, and after it
-const along = (() => { const s = [0]; for (let i = 1; i < WAY.length; i++) s.push(s[i - 1] + Math.hypot(WAY[i][0] - WAY[i - 1][0], WAY[i][1] - WAY[i - 1][1])); const n = WAY.length, m = [0, 1, 2].map(k => WAY.map((p, i) => i === 0 ? (WAY[1][k] - p[k]) / (s[1] - s[0]) : i === n - 1 ? 0 : (WAY[i + 1][k] - WAY[i - 1][k]) / (s[i + 1] - s[i - 1]))); m[2][0] = 0;
+const along = (() => { const s = [0]; for (let i = 1; i < WAY.length; i++) s.push(s[i - 1] + hypot(WAY[i][0] - WAY[i - 1][0], WAY[i][1] - WAY[i - 1][1])); const n = WAY.length, m = [0, 1, 2].map(k => WAY.map((p, i) => i === 0 ? (WAY[1][k] - p[k]) / (s[1] - s[0]) : i === n - 1 ? 0 : (WAY[i + 1][k] - WAY[i - 1][k]) / (s[i + 1] - s[i - 1]))); m[2][0] = 0;
   const f = d => { d = clamp(d, 0, s[n - 1]); let i = 0; while (i < n - 2 && s[i + 1] < d) i++; const h = s[i + 1] - s[i], t = (d - s[i]) / h, a = 2 * t ** 3 - 3 * t * t + 1, b = t ** 3 - 2 * t * t + t, c = -2 * t ** 3 + 3 * t * t, e = t ** 3 - t * t; return [0, 1, 2].map(k => a * WAY[i][k] + b * h * m[k][i] + c * WAY[i + 1][k] + e * h * m[k][i + 1]); }; f.end = s[n - 1]; return f; })();
 
 export class Passage {
