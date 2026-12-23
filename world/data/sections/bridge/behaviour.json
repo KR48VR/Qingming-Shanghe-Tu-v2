@@ -596,7 +596,7 @@
 {
 "from":12.33,
 "to":24.07,
-"want":27
+"want":29
 }
 ],
 "places":{
@@ -642,10 +642,10 @@
 "within":true
 },
 "far-shops":{
-"X":207.5,
-"Z":-13.8,
+"X":209,
+"Z":-13.9,
 "about":[
-3.4,
+2.4,
 0.5
 ],
 "en":"the shops on the far bank",
@@ -3399,17 +3399,6 @@
 ]
 },
 "then":[
-{
-"do":"pause",
-"part":2,
-"for":[
-35,
-80
-],
-"en":"Brings the load on to the far part of the bridge from the bank, and rests there.",
-"zh":"挑着货从对岸走上桥的远端，歇一歇。",
-"because":"thin"
-},
 {
 "do":"leave",
 "by":"far-street",
@@ -8416,8 +8405,8 @@
 "zh":"四下看看，找个宽敞些的地方。",
 "because":"neighbour",
 "for":[
-5,
-8
+3,
+6
 ]
 },
 {
@@ -8769,8 +8758,8 @@
 "zh":"四下看看，找个宽敞些的地方。",
 "because":"neighbour",
 "for":[
-8,
-11
+6,
+9
 ]
 },
 {
