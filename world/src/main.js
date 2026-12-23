@@ -261,6 +261,7 @@ function ask(sx, sy) {
     if (a.cover && a.mark === 'reading') { const n = words[a.cover.of] || words.other; line('seen', words.stood[0].replace('{thing}', n[0]), words.stood[1].replace('{thing}', n[1])); }
     for (const s of world.life.says(e, k.says(e, a.mark))) line(s.mark, s.en, s.zh || s.en);
     const foot = a.ground ? a.dot : e.at || (e.footprint && e.footprint[0]), how = foot && P.localSize(...foot); if (how && Math.abs(how - 1) > .15) { const n = Math.round(how < 1 ? how * 10 : (how - 1) * 10), w = how < 1 ? words.smaller : words.larger; line('reading', w[0].replace('{n}', n), w[1].replace('{n}', n)); }
+    const far = a.ground ? 0 : world.places.moved(e); if (far > .5) { const n = far.toFixed(1); line('reading', words.shifted[0].replace('{n}', n), words.shifted[1].replace('{n}', n)); }
     const c = document.createElement('canvas'), pts = a.ground || !(e.shape || e.footprint) ? null : e.shape || e.footprint, xs = pts && pts.map(p => p[0]), ys = pts && pts.map(p => p[1]);
     let b = pts ? { x0: Math.min(...xs) - 40, x1: Math.max(...xs) + 40, y0: Math.min(...ys) - 40, y1: Math.max(...ys) + 40 } : { x0: a.dot[0] - 260, x1: a.dot[0] + 260, y0: a.dot[1] - 170, y1: a.dot[1] + 170 };
     b.x0 = Math.max(0, b.x0); b.x1 = Math.min(P.PAINTING.w, b.x1); b.y0 = Math.max(0, b.y0); b.y1 = Math.min(P.PAINTING.h, b.y1); if (b.y1 - b.y0 < 40) b.y0 = b.y1 - 200;

@@ -46,7 +46,7 @@ def main():
     figures()
     for n in ('behaviour', 'walk'): json.dump(json.load(open(os.path.join(W, 'data', 'sections', 'bridge', n + '.json'))), open(os.path.join(OUT, 'data', n + '-bridge.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     B = os.path.join(W, 'data', 'sections', 'bridge'); have = os.path.exists(os.path.join(B, 'place.json')); q = json.load(open(os.path.join(B, 'place.json'))) if have else {}      # where things stand: src/place.js
-    json.dump({'moves': q.get('moves', {}), 'sizes': q.get('sizes', {}), 'frame': json.load(open(os.path.join(B, 'bridge-frame.json'))), 'deck': json.load(open(os.path.join(B, 'painted-deck.json')))}, open(os.path.join(OUT, 'data', 'place-bridge.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    json.dump({'moves': q.get('moves', {}), 'sizes': q.get('sizes', {}), 'parents': q.get('parents', {}), 'heights': q.get('heights', {}), 'frame': json.load(open(os.path.join(B, 'bridge-frame.json'))), 'deck': json.load(open(os.path.join(B, 'painted-deck.json')))}, open(os.path.join(OUT, 'data', 'place-bridge.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     print(f'site/world built: {len(ground["entries"])} entries, every one with its id, kind, place, mark and reason')
 
 if __name__ == '__main__': main()

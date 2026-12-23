@@ -21,7 +21,7 @@ export class World {
     this.data = ground; this.made = make(P); this.entries = [...ground.entries, ...this.made.entries]; this.byId = new Map(this.entries.map(e => [e.id, e]));
     this.ground = new Ground({ entries: this.entries, look, tiles, onLoad }); this.scene.add(this.ground.group);
     this.washes = look.washMaterial(); this.lines = look.inkMaterial(); this.cuts = look.cutMaterial(this.ground.silk); this.gone = []; this.pools = []; this.parts = []; this.decks = []; this.blocks = [];
-    this.build(); this.hiders(); this.clearGround([]); this.setEdge(); this.kin = new Map(['ramp', 'far-ramp'].map(k => [this.byId.get('bridge-bridge/' + k)?.number, this.byId.get('bridge-bridge/deck')?.number]).filter(q => q[0] && q[1]));      // one painted surface under two names: they share their tone (looks/paint.js)
+    this.places.things = new Map(this.made.things.map(t => [t.id, t])); this.build(); this.hiders(); this.clearGround([]); this.setEdge(); this.kin = new Map(['ramp', 'far-ramp'].map(k => [this.byId.get('bridge-bridge/' + k)?.number, this.byId.get('bridge-bridge/deck')?.number]).filter(q => q[0] && q[1]));      // one painted surface under two names: they share their tone (looks/paint.js)
     if (renderer) this.paint = new look.Paint(this, renderer, look, tiles);
     // The water's drift: a slow breath whose strength wanders by numbered draws. At t = 0 the water lies as painted.
     const w = this.water = { phase: 0, pace: 1, reset() { this.phase = 0; this.pace = 1; }, step(dt, t, draw) { this.pace = Math.min(1.5, Math.max(.6, this.pace + (draw() - .5) * .04)); this.phase += dt * this.pace; }, state() { return [this.phase, this.pace]; } };

@@ -1,0 +1,16 @@
+/* Plans on the ground, for make_place.mjs and try_place.mjs: outlines, overlaps, and what may stand where. */
+export const hull = p => { p = [...p].sort((a, b) => a[0] - b[0] || a[1] - b[1]); const c = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), half = q => { const h = []; for (const v of q) { while (h.length > 1 && c(h.at(-2), h.at(-1), v) <= 0) h.pop(); h.push(v); } h.pop(); return h; }; return p.length < 3 ? p : [...half(p), ...half([...p].reverse())]; };
+export const area = p => Math.abs(p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0)) / 2;
+export const middle = p => [p.reduce((s, q) => s + q[0] / p.length, 0), p.reduce((s, q) => s + q[1] / p.length, 0)];
+export const inside = (p, x, z) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [a, b] = p[i], [d, e] = p[j]; if ((b > z) !== (e > z) && x < (d - a) * (z - b) / (e - b) + a) c = !c; } return c; };
+/** How deep two convex outlines overlap, and the shortest way to push b clear of a: [depth, dx, dz], or null. */
+export function deep(a, b) {
+  let best = null; for (const p of [a, b]) for (let i = 0; i < p.length; i++) { const q = p[i], r = p[(i + 1) % p.length], l = Math.hypot(r[0] - q[0], r[1] - q[1]); if (l < 1e-6) continue; const n = [(r[1] - q[1]) / l, -(r[0] - q[0]) / l], A = a.map(v => v[0] * n[0] + v[1] * n[1]), B = b.map(v => v[0] * n[0] + v[1] * n[1]); for (const [d, s] of [[Math.max(...A) - Math.min(...B), 1], [Math.max(...B) - Math.min(...A), -1]]) { if (d <= 0) return null; if (!best || d < best[0]) best = [d, n[0] * s, n[1] * s]; } } return best;
+}
+export const pointsOf = (t, l, low = 1e9) => { const o = []; for (const p of t.parts) for (const f of p.faces) for (const q of f.p) { const v = l ? l.point(q) : q; if (v[1] < low) o.push([v[0], v[2]]); } return o; };
+/** The nearest point outside an outline. */
+export function outOf(p, x, z, m = .12) { let best = null; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length], d = [b[0] - a[0], b[1] - a[1]], L = d[0] ** 2 + d[1] ** 2 || 1, t = Math.min(1, Math.max(0, ((x - a[0]) * d[0] + (z - a[1]) * d[1]) / L)), q = [a[0] + d[0] * t, a[1] + d[1] * t], e = Math.hypot(q[0] - x, q[1] - z); if (!best || e < best.e) best = { e, q }; } const dx = best.q[0] - x, dz = best.q[1] - z, l = best.e || 1; return [best.q[0] + dx / l * m, best.q[1] + dz / l * m]; }
+/** The round spots an animal or a person covers on the ground: [x, z, radius]. */
+export const spots = f => f.kind === 'person' ? [[f.X, f.Z, .175]] : f.kind === 'beast' ? [.36, 0, -.40].map(o => [f.X + Math.sin(f.heading) * o * f.size, f.Z + Math.cos(f.heading) * o * f.size, .17 * f.size]) : [[f.X, f.Z, .3]];
+/** Whether the count joins two of its people or animals: it names them together, or one rides or leads the other, or they do one thing. */
+export function together(count) { const by = new Map(count.entries.map(e => [e.id, e])), has = (a, b) => (by.get(a)?.with || []).includes(b); return (a, b) => { if (has(a.id, b.id) || has(b.id, a.id) || a.r.rides === b.id || b.r.rides === a.id || (a.r.by || []).includes(b.id) || (b.r.by || []).includes(a.id)) return true; const p = by.get(a.id), q = by.get(b.id); return !!(p?.activity && p.activity === q?.activity); }; }
