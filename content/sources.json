@@ -145,8 +145,8 @@
  {
   "id": "dongjing-meng-hua-lu",
   "cite": {
-   "en": "Meng Yuanlao (孟元老), 东京梦华录 (Dōngjīng mèng huá lù, a memoir of the Northern Song capital; preface dated 1147). Read in a Ming woodblock printing collated by Shen Shilong (沈士龍), held by the National Archives of Japan (Naikaku Bunko, call number 292-0106), as page pictures. A Ming printing of a Song text, not a Song printing.",
-   "zh": "孟元老《东京梦华录》（记北宋都城的回忆录，自序作于1147年）。所读为明刻本，沈士龙校，日本国立公文书馆（内阁文库）藏，索书号292-0106，按页面图像阅读。此为宋人著作的明代刻本，并非宋刻。"
+   "en": "Meng Yuanlao (孟元老), 东京梦华录 (Dōngjīng mèng huá lù, a memoir of the Northern Song capital). Read in a Ming woodblock printing collated by Shen Shilong (沈士龍), held by the National Archives of Japan (Naikaku Bunko, call number 292-0106), as page pictures. A Ming printing of a Song text, not a Song printing.",
+   "zh": "孟元老《东京梦华录》（记北宋都城的回忆录）。所读为明刻本，沈士龙校，日本国立公文书馆（内阁文库）藏，索书号292-0106，按页面图像阅读。此为宋人著作的明代刻本，并非宋刻。"
   },
   "link": "https://www.digital.archives.go.jp/file/1075014",
   "checked": "2026-12-23",
@@ -231,6 +231,110 @@
   "short": {
    "en": "Zhou and Liu 2023, canal finds",
    "zh": "周润山、刘海旺 2023"
+  }
+ },
+ {
+  "id": "liudiyu-2015",
+  "cite": {
+   "en": "Liu Diyu (劉滌宇), interviewed by Qian Guanyu, “There is more than one Qingming scroll” (《清明上河图》不止一幅，有些画的其实是苏州), The Paper (澎湃新闻), 10 July 2015. Title translated by Claude. His book of 2014 has not been read.",
+   "zh": "刘涤宇访谈，钱冠宇采访，《〈清明上河图〉不止一幅，有些画的其实是苏州》，澎湃新闻，2015年7月10日。其2014年专著尚未查阅。"
+  },
+  "link": "https://m.thepaper.cn/newsDetail_forward_1331066",
+  "checked": "2026-12-23",
+  "short": {
+   "en": "Liu Diyu, interview 2015",
+   "zh": "刘涤宇访谈 2015"
+  }
+ },
+ {
+  "id": "yuhui-2012b",
+  "cite": {
+   "en": "Yu Hui (余輝), “A new look at Zhang Zeduan's Qingming shanghe tu” (张择端《清明上河图》卷新探), Palace Museum Journal (故宫博物院院刊), 2012, no. 5, pages 112 to 140. The museum's own file, read as page pictures for pages 112 to 115 and 136 and as the file's own text for the rest. That text drops most of the marks around titles. Title translated by Claude.",
+   "zh": "余辉，《张择端〈清明上河图〉卷新探》，《故宫博物院院刊》2012年第5期，第112至140页。所据为故宫博物院网站文件，第112至115、136页按页面图像阅读，其余按文件自带文字阅读；该文字层多脱漏书名号等标点。"
+  },
+  "link": "https://www.dpm.org.cn/Uploads/File/2018/06/05/u5b167df5352f9.pdf",
+  "checked": "2026-12-23",
+  "short": {
+   "en": "Yu Hui, journal article 2012",
+   "zh": "余辉 2012（院刊）"
+  }
+ },
+ {
+  "id": "liang-2015",
+  "cite": {
+   "en": "Liang Jerway (梁哲瑋), Image of Transportation: Study on Carts Paintings' Development in China (運輸的圖像：盤車圖的形塑和變遷). Master's thesis, Graduate Institute of Art History, National Taiwan University, January 2015. Printed pages 22, 27, 28 and 46 read as page pictures.",
+   "zh": "梁哲瑋，《運輸的圖像：盤車圖的形塑和變遷》，台湾大学艺术史研究所硕士论文，2015年1月。印刷页码第22、27、28、46页按页面图像阅读。"
+  },
+  "link": "https://tdr.lib.ntu.edu.tw/jspui/bitstream/123456789/4796/1/ntu-104-1.pdf",
+  "checked": "2026-12-23",
+  "short": {
+   "en": "Liang’s thesis on cart paintings",
+   "zh": "梁哲玮盘车图硕士论文"
+  }
+ },
+ {
+  "id": "cheng-camels",
+  "cite": {
+   "en": "Cheng Minsheng (程民生), “Are the camels in the Qingming shanghe tu those of foreign merchants?” (《清明上河图》中的驼队是胡商吗). Read in a repost of 7 August 2016, which does not name the journal. Title translated by Claude.",
+   "zh": "程民生，《〈清明上河图〉中的驼队是胡商吗》。所据为2016年8月7日转载本，未注明原刊。"
+  },
+  "link": "https://www.aisixiang.com/data/100922.html",
+  "checked": "2026-12-23",
+  "short": {
+   "en": "Cheng Minsheng on the camels",
+   "zh": "程民生论驼队"
+  }
+ },
+ {
+  "id": "cheng-colours",
+  "cite": {
+   "en": "Cheng Minsheng (程民生), “The colours of the city of Kaifeng in the Song” (惊艳:宋代开封的城市色彩), Journal of Henan University (Social Sciences). Read in a repost. Title translated by Claude.",
+   "zh": "程民生，《惊艳：宋代开封的城市色彩》，《河南大学学报（社会科学版）》。所据为转载本。"
+  },
+  "link": "https://www.aisixiang.com/data/189356.html",
+  "checked": "2026-12-23",
+  "short": {
+   "en": "Cheng Minsheng on the colours of Kaifeng",
+   "zh": "程民生论开封色彩"
+  }
+ },
+ {
+  "id": "cheng-qing",
+  "cite": {
+   "en": "Cheng Minsheng (程民生), “How the colour qing developed and was widely used in the Song” (青色在宋代的发展与广泛运用), Journal of Hebei University (Philosophy and Social Sciences). Read in a repost. Title translated by Claude.",
+   "zh": "程民生，《青色在宋代的发展与广泛运用》，《河北大学学报（哲学社会科学版）》。所据为转载本。"
+  },
+  "link": "https://www.aisixiang.com/data/188946.html",
+  "checked": "2026-12-23",
+  "short": {
+   "en": "Cheng Minsheng on the colour qing",
+   "zh": "程民生论青色"
+  }
+ },
+ {
+  "id": "huang-liu-2023",
+  "cite": {
+   "en": "Huang Zhigao and Liu Shuli (黃智高, 劉淑麗), extract, cut and edited, from A Hundred Trades, A Hundred Dresses: Men's Dress of the Common People of the Northern Song (百工百衣——北宋平民男服详考与图绘), Encyclopedia of China Publishing House, October 2023. Printed with the publisher's leave by The Beijing News (新京报), 26 January 2024. Book title translated by Claude; the book itself has not been read.",
+   "zh": "黄智高、刘淑丽，《百工百衣——北宋平民男服详考与图绘》（中国大百科全书出版社，2023年10月）节选，有删节修改，经出版社授权刊于《新京报》，2024年1月26日。原书尚未查阅。"
+  },
+  "link": "https://www.bjnews.com.cn/detail/1706255156169901.html",
+  "checked": "2026-12-23",
+  "short": {
+   "en": "Huang and Liu on men’s dress",
+   "zh": "黄智高、刘淑丽 2023"
+  }
+ },
+ {
+  "id": "huang-zhigao-2024",
+  "cite": {
+   "en": "Huang Zhigao (黃智高), “What dress shows of the change from Tang to Song” (唐宋变革的服饰实证), Chinese Social Sciences Today, 8 November 2024. Title translated by Claude.",
+   "zh": "黄智高，《唐宋变革的服饰实证》，《中国社会科学报》，2024年11月8日。"
+  },
+  "link": "https://cssn.cn/skgz/bwyc/202411/t20241108_5801307.shtml",
+  "checked": "2026-12-23",
+  "short": {
+   "en": "Huang Zhigao 2024",
+   "zh": "黄智高 2024"
   }
  }
 ]

@@ -139,9 +139,9 @@
   },
   {
    "id": "bridge-red",
-   "mark": "documented",
-   "en": "The memoir of the capital says this bridge was decorated with red paint. It does not say which parts. In the painted look, use only the colour the painting itself shows on the bridge. In the lifelike look, red on the timbers is allowed, labelled as resting on this one line.",
-   "zh": "《东京梦华录》说此桥“饰以丹雘”，即涂以红色，但没有说涂在哪些部位。画风外观只用画中桥上实际可见的颜色；写实外观可在桥木上用红色，并注明仅以这一句为据。",
+   "mark": "disagree",
+   "en": "The memoir of the capital says the Rainbow Bridge was decorated with red paint. Yu Hui points out that the bridge in the painting is the colour of bare wood, and takes the difference as a sign that the painter meant no one particular bridge. So: do not paint this bridge red, in either look. Use the colour the painting shows. The tap-note may say what the memoir says of the real bridge.",
+   "zh": "《东京梦华录》说虹桥“饰以丹雘”，即涂以红色。余辉指出，画中的桥是原木本色，并据此认为画家画的并不是某一座特定的桥。因此：两种外观都不要把这座桥涂成红色，用画中所见的颜色。点开说明时，可以提到《东京梦华录》对真实虹桥的记述。",
    "sources": [
     {
      "id": "dongjing-meng-hua-lu",
@@ -150,9 +150,13 @@
      "reading": "shì yǐ dān huò",
      "translation": "decorated with red paint (translated by the project's reader, a Claude session)",
      "how_read": "page picture, read by the project's reader; the director's own check of the picture is still to be done"
+    },
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 123, as reported by the project's reader; the director has not yet read this page"
     }
    ],
-   "to_check": "Whether the painting shows any red on the bridge. A Ming printing of a Song text."
+   "to_check": "The director is to read Yu Hui's page 123. The memoir is a Ming printing of a Song text."
   },
   {
    "id": "bridge-underside-seen",
