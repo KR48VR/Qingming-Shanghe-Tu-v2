@@ -20,7 +20,7 @@ export class People {
     this.things = this.crowd.list.filter(f => f.kind === 'thing').map(t => ({ t, a: this.byId.get(t.by[0].id), size0: t.size }));
     /* a seat where a painted guest sits already is left out */
     this.seats = data.seats.flatMap(s => [-.36, .36].map(d => ({ ...s, X: s.X + d }))).filter(s => !this.list.some(a => hypot(a.f.painted.X - s.X, a.f.painted.Z - s.Z) < .6));
-    this.rail = this.railPlaces(0); this.farRail = this.railPlaces(1); this.midst = this.midPlaces(); const own = p => this.list.some(a => !a.aboard && !a.f.mount && hypot(a.f.painted.X - p.X, a.f.painted.Z - p.Z) < .55); this.midst = this.midst.filter(p => !own(p)); this.stops = [...this.rail, ...this.farRail].filter(p => p.s > 3.8 && !own(p));      // never on a place someone may come home to
+    this.rail = this.railPlaces(0); this.farRail = this.railPlaces(1); this.midst = this.midPlaces(); const own = p => this.list.some(a => !a.aboard && !a.f.mount && hypot(a.f.painted.X - p.X, a.f.painted.Z - p.Z) < .55); this.midst = this.midst.filter(p => !own(p)); this.stops = [...this.rail, ...this.farRail, ...this.farRail].filter(p => p.s > 3.8 && !own(p));      // never on a place someone may come home to
     this.reset(() => .5);
   }
   /** places to stand along a rail, looking down at the water: 0 the near one, 1 the far one. s: metres along the bridge from its near foot */
@@ -40,21 +40,22 @@ export class People {
     for (const { t, size0 } of this.things) { t.size = size0; } this.look();
   }
   /* ---- what is where ---- */
-  /** Rule 12: how many people stand or walk on each part of the deck (data.parts), and how many are on their way to stop there */
+  /** Rule 12: how many people are staying on each part of the deck (data.parts; whoever only passes through does not count), and in `fill` also how many are on their way to stop there */
   parts() {
-    const F = this.world.places.frame, c = F.near_foot.centre, D = this.data.parts; this.fill = D.map(() => 0); this.cells = new Map();
-    for (const a of this.list) { a.part = -1; const f = a.f; if (f.kind !== 'person' || a.aboard) continue; const x = f.X - c[0], z = f.Z - c[1], u = x * F.across[0] + z * F.across[1], s = x * F.along[0] + z * F.along[1]; if (abs(u) > F.width / 2 || (f.mount ? f.mount.Y : f.Y) < -.1) continue; a.part = D.findIndex(d => s >= d.from && s < d.to); if (a.part < 0) continue; this.fill[a.part]++; const k = this.cell(a.part, s, u); this.cells.set(k, (this.cells.get(k) || 0) + 1); }
+    const F = this.world.places.frame, c = F.near_foot.centre, D = this.data.parts; this.fill = D.map(() => 0); this.here = D.map(() => 0); const along = q => (q.X - c[0]) * F.along[0] + (q.Z - c[1]) * F.along[1]; this.cells = new Map();
+    for (const a of this.list) { a.part = -1; const f = a.f; if (f.kind !== 'person' || a.aboard) continue; const x = f.X - c[0], z = f.Z - c[1], u = x * F.across[0] + z * F.across[1], s = x * F.along[0] + z * F.along[1]; if (abs(u) > F.width / 2 || (f.mount ? f.mount.Y : f.Y) < -.1) continue; a.part = D.findIndex(d => s >= d.from && s < d.to); if (a.part < 0) continue; const T = a.head.trip || f.mount && this.byId.get(f.mount.id).trip; if (T) { const e = along(T.to); if (e < D[a.part].from || e >= D[a.part].to) continue; }      // only passing through
+      this.fill[a.part]++; this.here[a.part]++; const k = this.cell(a.part, s, u); this.cells.set(k, (this.cells.get(k) || 0) + 1); }
     for (const a of this.list) { const to = a.trip && a.c.then[a.i].do === 'pause' && a.s.to; if (to && a.part !== to.part) { this.fill[to.part]++; const k = this.cell(to.part, to.s, to.u); this.cells.set(k, (this.cells.get(k) || 0) + 1); } }
   }
   /** each part is six cells, three along by two across */
   cell(part, s, u) { const d = this.data.parts[part]; return part * 6 + min(2, max(0, Math.floor((s - d.from) / (d.to - d.from) * 3))) * 2 + (u > 0 ? 1 : 0); }
   /** someone whose time is up stays a little longer, though not for ever, where the deck would grow thin without them */
-  stays(a, m) { m.most ??= 240 + 240 * this.draw(); if (a.part < 0 || this.t > m.till + m.most || this.fill[a.part] > this.data.parts[a.part].want) return false; if (!(m.ask > this.t)) m.ask = this.t + 2 + 4 * this.draw(); return true; }
+  stays(a, m) { m.most ??= 300 + 300 * this.draw(); if (a.part < 0 || this.t > m.till + m.most || this.here[a.part] > this.data.parts[a.part].want) return false; if (!(m.ask > this.t)) m.ask = this.t + 2 + 4 * this.draw(); return true; }
   /** Rule 13: nobody sets out over the top toward the far end while several others are on their way up or over it: they wait their turn, one by one */
   crest(a, to) {
-    const F = this.world.places.frame, c = F.near_foot.centre, along = q => (q.X - c[0]) * F.along[0] + (q.Z - c[1]) * F.along[1]; if (a.leads || a.part < 0 || along(a.f) > 9 || along(to) < 9.5) return true; let n = 0;
-    for (const b of this.list) { if (b === a || b.part < 0 || b.f.kind !== 'person') continue; const h = b.head, T = h.trip || b.f.mount && this.byId.get(b.f.mount.id).trip; if (!T || along(T.to) < 9.5) continue; const s = along(b.f); if (s < 18 && s > (h.leads ? 2.5 : -1)) n++; }
-    return n < 5;
+    const F = this.world.places.frame, c = F.near_foot.centre, along = q => (q.X - c[0]) * F.along[0] + (q.Z - c[1]) * F.along[1]; if (a.leads || a.part < 0 || along(a.f) > 9 || along(to) < 9.5) return true; let n = 0, great = 0;
+    for (const b of this.list) { if (b === a || b.part < 0 || b.f.kind !== 'person') continue; const h = b.head, T = h.trip || b.f.mount && this.byId.get(b.f.mount.id).trip; if (!T || along(T.to) < 9.5) continue; const s = along(b.f); if (s > 18 || h.meet) continue; if (h.leads && b.party !== b.id && !h.f.r.rides && ['chair', 'rider'].includes(h.c.heavy)) { if (s > 2) great = 1; } else if (s > 5) n++; }
+    return n < (great ? 2 : along(a.f) < 3 ? 3 : 5);
   }
   look() {
     this.parts();
@@ -135,7 +136,7 @@ export class People {
   meeting(a) {
     if (a.meet || a.head !== a || !['chair', 'rider'].includes(a.c.heavy) || a.f.Y < .9) return; const f = a.f;
     for (const b of this.list) { if (b === a || b.head !== b || !b.trip || b.meet || !['chair', 'rider'].includes(b.c.heavy)) continue; const g = b.f, dx = g.X - f.X, dz = g.Z - f.Z, d = hypot(dx, dz), z = (f.size + g.size) / 2; if (d > 3 * z || abs(g.Y - f.Y) > 1.2) continue; if (dx * sin(f.heading) + dz * cos(f.heading) < .3 * d || -(dx * sin(g.heading) + dz * cos(g.heading)) < .3 * d) continue; if (this.meetings.some(m => (m.a === a && m.b === b || m.a === b && m.b === a) && this.t - m.t < 90)) continue;
-      const m = { a, b, t: this.t, till: this.t + 13 + 7 * this.draw(), wait: null, first: this.meetings.length === 0 }; this.meetings.push(m); a.meet = b.meet = m; for (const p of this.list) if ((p.head === a || p.head === b) && !p.f.mount && p.f.kind === 'person' && !p.how?.trail && p.lead) p.speak = { m, other: p.head === a ? b : a, next: this.t + .4 + 2 * this.draw() }; return; }
+      const m = { a, b, t: this.t, till: this.t + (this.meetings.length ? 13 : 42) + 7 * this.draw(), wait: null, first: this.meetings.length === 0 }; this.meetings.push(m); a.meet = b.meet = m; for (const p of this.list) if ((p.head === a || p.head === b) && !p.f.mount && p.f.kind === 'person' && !p.how?.trail && p.lead) p.speak = { m, other: p.head === a ? b : a, next: this.t + .4 + 2 * this.draw() }; return; }
   }
   settle() {
     for (const m of this.meetings) { if (m.done) continue; if (!m.wait) { if (this.t < m.till) continue; const [w, g] = this.draw() < .5 ? [m.a, m.b] : [m.b, m.a]; m.wait = w; m.goes = g; g.meet = null; g.stuck = 0; if (g.trip) this.plan(g, g.trip); for (const p of this.list) if (p.speak?.m === m) p.speak = null; continue; }
@@ -205,7 +206,7 @@ export class People {
   goto(a, s, m) { if (!this.reach(a, s.to, m)) return false; if (m.till === undefined) { m.since = this.t; m.till = this.t + this.secs(s.wait); if (!a.c.heavy) a.f.face({ X: this.places[s.to].X, Z: this.places[s.to].Z }); } return this.unload(a, m); }
   buy(a, s, m) { const was = m.till; if (this.goto(a, s, m)) { a.note = null; return true; } if (was !== undefined && !m.paid && m.till - this.t < 4) { m.paid = true; a.f.play('lead', { over: .8 }); a.note = 'pay'; } return false; }
   /** Rule 7: across the deck to the far rail, to see the boat come out */
-  cross(a, s, m) { if (!m.to) { let best = null, b = 1e9; for (const p of this.farRail) { const d = abs(p.s - 8.6) + 2 * p.inn; if (d < b && this.spare(p, a)) { b = d; best = p; } } if (!best) return true; m.to = best; m.trip = this.go(a, best); return false; } if (a.trip) return false; if (m.trip.lost) return true; if (m.till === undefined) { m.till = this.t + 14 + 22 * this.draw(); a.f.face(this.boat.bow()); a.there = true; } return this.boat.over && this.t >= m.till; }
+  cross(a, s, m) { if (!m.to) { let best = null, b = 1e9; for (const p of this.farRail) { const d = abs(p.s - 7.6) + 2 * p.inn; if (d < b && this.spare(p, a)) { b = d; best = p; } } if (!best) return true; m.to = best; m.trip = this.go(a, best); return false; } if (a.trip) return false; if (m.trip.lost) return true; if (m.till === undefined) { m.till = this.t + 14 + 22 * this.draw(); a.f.face(this.boat.bow()); a.there = true; } return this.boat.over && this.t >= m.till; }
   /** Rule 12: on the way over, stop at a rail or on the deck where there is room: in the part of the deck that is thinnest for its size, and there where fewest stand */
   pause(a, s, m) {
     if (!m.to) {
@@ -215,7 +216,7 @@ export class People {
     }
     if (a.trip) return false; if (m.trip.lost) return true;
     if (m.till === undefined) { m.till = this.t + this.secs(s.for); const b = m.to.mid && this.list.filter(b => b !== a && !b.f.mount && !b.aboard && abs(b.f.Y - a.f.Y) < .9 && hypot(b.f.X - a.f.X, b.f.Z - a.f.Z) < 2.2).sort((p, q) => hypot(p.f.X - a.f.X, p.f.Z - a.f.Z) - hypot(q.f.X - a.f.X, q.f.Z - a.f.Z))[0]; if (!a.c.heavy) a.f.face(b ? { X: b.f.X, Z: b.f.Z } : this.outward(m.to)); }
-    return this.t >= m.till && !(m.ask > this.t) && !this.stays(a, m);
+    if (this.t < m.till || m.ask > this.t || this.stays(a, m)) return false; const D = this.data.parts; if ((m.moves || 0) < 3 && a.part >= 0 && this.fill.some((n, i) => n < D[i].want - 2)) { const k = (m.moves || 0) + 1; a.s = { moves: k }; return false; } return true;      // room elsewhere on the bridge: there first, before going off it
   }
   haul(a, s, m) { const f = a.f; if (!m.go) { m.go = this.t + 4; return false; } if (this.t < m.go) return false; if (!m.on) { m.on = true; f.play('pull', { over: 1 }); const r = this.boat.ropes[0].move.at; f.face({ X: r[0], Z: r[2] }); } const h = f.heading; return this.boat.hauling(.1, [f.X + sin(h) * .22 * f.size, f.Y + .56 * f.size, f.Z + cos(h) * .22 * f.size]); }
   lookStep(a, m, s) { if (s.until === 'under' && this.boat.phase >= 1 && this.boat.deep > -5.5 + 3 * a.lag) return true; if (!m.to) { if (this.boat.over) return true; let best = null, b = 1e9; for (const p of this.rail) { const d = hypot(p.X - a.f.X, p.Z - a.f.Z) + 3 * p.inn; if (d < b && this.spare(p, a)) { b = d; best = p; } } if (!best) return true; if (!this.crest(a, best)) return false; m.to = best; this.go(a, best); return false; } if (a.trip) return false; if (!m.there) { m.there = true; a.f.face(this.boat.bow()); m.next = this.t + 4 + 5 * this.draw(); } if (!this.boat.over) { if (this.t > m.next) { m.next = this.t + 6 + 6 * this.draw(); const d = this.draw(); a.f.play(d < .3 ? 'point' : d < .45 ? 'call' : 'stand', { over: .9 }); a.f.face(this.boat.bow()); } return false; } m.till ??= this.t + 3 + 40 * this.draw(); return this.t >= m.till; }
