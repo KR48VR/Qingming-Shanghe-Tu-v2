@@ -1,0 +1,729 @@
+{
+ "about": {
+  "en": "What the evidence says about the boats of the Bian River, for whoever builds and moves them. The painting comes first: where it shows a thing, build what it shows. `for_the_builder` says what to do with each rule. Each quotation says how it was read.",
+  "zh": "关于汴河上的船，证据说了什么，供建造者使用。画作优先：画中可见之处，照画建造。for_the_builder 说明每条规则该怎样用（英文）。每条引文都注明阅读方式。"
+ },
+ "for": "boats in every stretch, the bridge stretch first",
+ "written_by": "Claude, 23 December 2026. Chinese by Claude, not yet checked by a Chinese reader.",
+ "how_read": {
+  "page picture": "Read by eye on a picture of the printed or handwritten page.",
+  "publisher's own page": "Read as text on the page of the holder, author’s publisher or issuing body itself.",
+  "typed copy, not yet checked against the printed page": "Read on a copy typed or reposted by someone else. Used for its meaning. The wording is not checked."
+ },
+ "rests_on": "Green 1997, Chang 2010, Hansen 1996, Yu Hui, Huang 2017, Zhang Linsheng 2015, and Meng Yuanlao's memoir. Green and Chang both work from the painting itself, so their agreement is not outside proof. Huang works from Song records.",
+ "rules": [
+  {
+   "id": "boats-three-hulls",
+   "mark": "reading",
+   "en": "Three shapes of big hull. One: the planks sweep up evenly to a small, high, upright stern board, round and full like a cargo boat. Two: a flat bottom with a clear corner where it meets the side, a small low stern board, and a small overhang above it. Three: a large low stern board under a long overhang, planks running smoothly with no corner.",
+   "zh": "大船船身有三种。一：船板均匀上收，至一块又小又高的直立尾板，船身圆而饱满，如货船。二：平底，底与舷相接处有明显的折角，尾板小而低，上有小段外伸。三：尾板宽而低，上有长段外伸，船板圆顺，无折角。",
+   "sources": [
+    {
+     "id": "green-1997",
+     "where": "printed pages 9 and 11, list of three types",
+     "words": "Vessels with a small counter overhanging a small low transom and with a noticeable chine indicating a flat bottomed vessel",
+     "read": "page picture"
+    },
+    {
+     "id": "chang-2010",
+     "where": "printed pages 36 and 75: cargo boats round and short, passenger boats narrow and long"
+    }
+   ],
+   "for_the_builder": "Make three hull shapes, not one. Give each painted boat the shape its stern shows. Where trees or another boat hide the stern, use the round cargo shape for a boat with a woven roof and few windows, and the long flat one for a boat with rows of windows.",
+   "whose": "Green and his co-authors, from the painting. Chang, following Ma Huamin, divides them by use."
+  },
+  {
+   "id": "boats-flat-bottom",
+   "mark": "documented",
+   "en": "Boats made for this river were shallow and flat below. In 1080 the court ordered a hundred shallow-bottomed boats from each of three canal towns to run on the Bian.",
+   "zh": "行于汴河的船底浅而平。1080年朝廷下令真、楚、泗三州各造浅底船百艘，入汴河行运。",
+   "sources": [
+    {
+     "id": "chang-2010",
+     "where": "printed page 35, quoting the Song collection of government papers (宋會要, 食貨 50.4)"
+    },
+    {
+     "id": "chang-2010",
+     "where": "printed page 36, on the cargo boats in the painting",
+     "words": "船底寬平",
+     "read": "page picture",
+     "pinyin": "chuándǐ kuān píng",
+     "translation": "the bottom of the boat broad and flat",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "yuhui-2014",
+     "where": "the paragraph on the painter’s skill: barges sit at different depths by the weight they carry"
+    }
+   ],
+   "for_the_builder": "Close the unseen underside as a broad flat bottom with no keel standing below it. Keep the hull shallow: an empty boat floats high and a laden one low, as the painter shows.",
+   "to_check": "The order of 1080 is read in the thesis, not in the Song papers themselves."
+  },
+  {
+   "id": "boats-planks-nails",
+   "mark": "reading",
+   "en": "Planks lie edge to edge and flush, not overlapping, and are held by slanting nails. A row of nail heads runs along the lower edge of each plank; on the flat-bottomed kind, along both edges.",
+   "zh": "船板平接，不相叠压，以斜钉固定。每块船板下缘有一排钉；平底的一种，上下两缘都有。",
+   "sources": [
+    {
+     "id": "green-1997",
+     "where": "printed page 11",
+     "words": "The vessels all show very clearly the nail pattern on the lower part of each strake",
+     "read": "page picture"
+    },
+    {
+     "id": "chang-2010",
+     "where": "printed page 76, on the rows of nails"
+    }
+   ],
+   "for_the_builder": "Smooth sides with drawn plank lines, and a row of small nail heads along the lower edge of every plank. Carry the same pattern round to the unseen side.",
+   "whose": "Green and his co-authors. They say it is uncertain whether the planks overlap, and take the stern as a sign that they do not."
+  },
+  {
+   "id": "boats-wood",
+   "mark": "documented",
+   "en": "Four sunken boats found in 2018 in the bed of the old Bian canal at Yongcheng are built of planks of pine.",
+   "zh": "2018年在永城段汴河（通济渠）故道发现的四艘沉船均为木板结构，松木材质。",
+   "sources": [
+    {
+     "id": "zhou-liu-2023",
+     "where": "the part on the Yongcheng stretch",
+     "words": "四艘沉船均为木板结构，松木材质",
+     "read": "typed copy, not yet checked against the printed page",
+     "pinyin": "sì sōu chénchuán jūn wéi mùbǎn jiégòu, sōngmù cáizhì",
+     "translation": "all four sunken boats are built of planks, of pine",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Lifelike look: pine, weathered grey-brown, pale where rubbed. The painted look keeps the painting's own colour.",
+   "to_check": "The article does not date the four boats. They lie in the canal of the Tang and Song but may be of either time."
+  },
+  {
+   "id": "boats-false-stern",
+   "mark": "reading",
+   "en": "The passenger boats have a stern that runs on past the hull proper, over the water. It gives more deck and cabin room and shelters the rudder.",
+   "zh": "客船船尾越过船体本身，向后伸出水面之上，古称“虚梢”，今内河船称“假尾”。它增加了甲板和舱室的面积，也遮护着舵。",
+   "sources": [
+    {
+     "id": "chang-2010",
+     "where": "printed page 75, following Xi Longfei (席龍飛)",
+     "words": "從而增加了甲板和艙室的面積",
+     "read": "page picture",
+     "pinyin": "cóng’ér zēngjiāle jiǎbǎn hé cāngshì de miànjī",
+     "translation": "and so increased the area of deck and cabin",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "green-1997",
+     "where": "printed page 9, type 3"
+    }
+   ],
+   "for_the_builder": "Build the overhang as an open frame of beams with planks on top and sides, hollow below, with the rudder post passing up through it.",
+   "whose": "Chang, following Xi Longfei. The hollow frame below is Claude's reading of the painting."
+  },
+  {
+   "id": "boats-rudder",
+   "mark": "reading",
+   "en": "The rudder hangs at the middle of the stern. Part of its blade lies in front of its post, so that the water helps to turn it. It is slung from a crosswise roller at the stern and can be wound up in shallow water and let down in deep.",
+   "zh": "舵悬于船尾正中。舵叶有一部分在舵杆之前，借水势省力。舵吊在船尾的横向圆辊上，水浅时绞起，水深时放下。",
+   "sources": [
+    {
+     "id": "chang-2010",
+     "where": "printed page 76, quoting Xi Longfei on rudders",
+     "words": "將舵降下可提高舵效；將舵提起可得到保護",
+     "read": "page picture",
+     "pinyin": "jiāng duò jiàngxià kě tígāo duòxiào; jiāng duò tíqǐ kě dédào bǎohù",
+     "translation": "let down, the rudder works better; lifted, it is protected",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "green-1997",
+     "where": "printed page 9",
+     "words": "the axial, semi-balanced rudders appear to be fixed on a hinge system on the transom with chains so that they can be raised and lowered",
+     "read": "page picture"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 9, PDF page 27 of the booklet on the journal’s site",
+     "words": "could be lowered or raised according to the depth of the water",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "A wide low blade, about a third of it in front of the post. Hang it from a horizontal roller by two lines. When a boat is towed or sculled, one person at the stern moves a long tiller slowly. At a mooring in shallow water, set the blade raised.",
+   "whose": "Green, Chang and Hansen agree on this.",
+   "to_check": "Whether the lifting lines are chain (Green) or chain or rope (Chang, from Xi). Follow each painted stern. The share of a third is Claude's estimate from the painting, not a measured figure."
+  },
+  {
+   "id": "boats-mast-legs",
+   "mark": "reading",
+   "en": "The mast that takes the tow line has two legs, spread like a tall narrow A. It is a towing mast. No boat in the painting is seen under sail.",
+   "zh": "系纤绳的桅杆有两条腿，张开如窄长的“人”字。这是拉纤用的桅。画中不见有船张帆。",
+   "sources": [
+    {
+     "id": "green-1997",
+     "where": "printed page 11",
+     "words": "The masts which are used to attach the tracking lines are bipod.",
+     "read": "page picture"
+    },
+    {
+     "id": "chang-2010",
+     "where": "printed page 75",
+     "words": "汴河裡的船未見有用帆的",
+     "read": "page picture",
+     "pinyin": "Biànhé lǐ de chuán wèi jiàn yǒu yòng fān de",
+     "translation": "none of the boats on the Bian River is seen using a sail",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Two poles joined at the top, feet apart across the boat, with many stay ropes fanning down behind and before. Do not add sails.",
+   "whose": "Green for the two legs; Chang for the sails. Chang thinks the sails have been taken down and that some boats carry more than one mast.",
+   "to_check": "Look at each boat: build two legs where two are painted."
+  },
+  {
+   "id": "boats-mast-stays",
+   "mark": "seen",
+   "en": "Under tow, the ropes behind the mast are pulled tight and those in front hang a little slack.",
+   "zh": "拉纤时，桅后的绳索绷紧，桅前的绳索略微松垂。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 10, PDF page 29 of the booklet on the journal’s site",
+     "words": "he shows the shrouds towards the back of the boat pulled tight while those to the front sag slightly.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "Straight lines behind the mast and slightly curved ones in front while the tow line pulls. When the pull stops, let all of them slacken."
+  },
+  {
+   "id": "boats-mast-lowers",
+   "mark": "reading",
+   "en": "The foot of the mast turns on a pin between two posts, so the mast can be laid back along the roof and raised again.",
+   "zh": "桅脚装在两柱之间的转轴上，桅杆可以向后放倒在船篷上，也可再立起。",
+   "sources": [
+    {
+     "id": "chang-2010",
+     "where": "printed page 75",
+     "words": "「轉軸」的使用不但桅杆起落方便，又適宜於拉縴過橋",
+     "read": "page picture",
+     "pinyin": "“zhuǎnzhóu” de shǐyòng bùdàn wéigān qǐluò fāngbiàn, yòu shìyí yú lāqiàn guò qiáo",
+     "translation": "the use of a turning pin not only made it easy to raise and lower the mast, it also suited passing bridges under tow",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "chang-2010",
+     "where": "printed page 81: a story in Shen Kuo’s Mengxi bitan of a ship whose fixed mast was given such a pin by workmen at Kunshan, in the years 1056 to 1063"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 13, PDF page 35 of the booklet on the journal’s site",
+     "words": "Other boatmen quickly lower the mast, so the boat can make it under the bridge, while others struggle with poles to hold the boat steady.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "Put the turning point just above the deck. The mast swings back toward the stern in one plane. Men on the roof take its weight and ease it down by the front ropes. In the painting the men at the bridge are doing this: start from the painted angle at t = 0.",
+   "whose": "Chang. How the ropes were handled is Claude's reading of the painting; no text on it was found.",
+   "to_check": "Shen Kuo's own text has not been opened."
+  },
+  {
+   "id": "boats-under-a-bridge",
+   "mark": "reading",
+   "en": "To pass a bridge, the mast comes down first, then the boat goes through by its oars and poles. A boat going into or out of the city laid its mast down at the first bridge and went on by sculling.",
+   "zh": "过桥时先放倒桅杆，再靠橹和篙穿过桥孔。进城或出城的船，到第一座桥便应放倒桅杆，此后摇橹前行。",
+   "sources": [
+    {
+     "id": "yuhui-2012",
+     "where": "the part on the boat at the bridge",
+     "words": "再往后就要靠摇橹前进了",
+     "read": "publisher's own page",
+     "pinyin": "zài wǎng hòu jiù yào kào yáo lǔ qiánjìn le",
+     "translation": "after that it had to go forward by sculling",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 13, PDF page 35 of the booklet on the journal’s site",
+     "words": "Under it is a walkway at water level where a few trackers stand",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "Order of events for a boat going upstream through the bridge: the haulers slacken; the tow line is let go from the mast; the mast is laid back; men with poles fend off from the bridge and the banks; the boat is sculled or poled through; past the bridge the mast goes up and the line is taken ashore again. Boats going downstream come with the mast already down.",
+   "whose": "Yu Hui. The order of steps between is Claude's, built from what the painting shows and the two scholars say.",
+   "to_check": "Whether haulers led the line along the walkway under the bridge, instead of letting it go. The painting shows a walkway and men on it. Hansen calls them trackers."
+  },
+  {
+   "id": "boats-trouble-disagree",
+   "mark": "disagree",
+   "en": "Why the boat at the bridge is in trouble. Hansen: its tow line has snapped and the current has swung it round. Yu Hui: the haulers were not paying attention and pulled it to the bridge before the mast was down. The Palace Museum: a grain boat is simply lowering its mast to go through.",
+   "zh": "桥下大船为何遇险，说法不一。韩森：纤绳断了，水流把船冲横。余辉：纤夫走神，桅杆未放就把船拉到桥下。故宫博物院：漕船正放倒桅杆，准备过桥。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 13, PDF page 35 of the booklet on the journal’s site",
+     "words": "a boat whose tow-line has snapped",
+     "read": "page picture"
+    },
+    {
+     "id": "yuhui-2012",
+     "where": "the part on the boat at the bridge",
+     "words": "这几个纤夫走神了",
+     "read": "publisher's own page",
+     "pinyin": "zhè jǐ gè qiànfū zǒushén le",
+     "translation": "these few haulers let their attention wander",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "dpm-record",
+     "where": "the paragraph on the middle section",
+     "words": "桥下一艘漕船正放倒桅杆欲穿过桥孔",
+     "read": "publisher's own page",
+     "pinyin": "qiáo xià yì sōu cáochuán zhèng fàngdǎo wéigān yù chuānguò qiáokǒng",
+     "translation": "under the bridge a grain boat is laying down its mast to pass through the arch",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Do not show a snapped rope or a careless hauler as fact. From t = 0, continue only what all three allow: the mast goes down, poles hold the boat, the rope thrown from the bridge is caught, the boat steadies."
+  },
+  {
+   "id": "boats-hauling",
+   "mark": "documented",
+   "en": "On canals the usual way to move a boat a long way was to haul it by men on the bank. Laden boats coming up the Bian to the capital were hauled almost the whole way, against the current. In the painting five men haul one boat.",
+   "zh": "在运河上远行，主要靠人在岸上拉纤。重载入京的船在汴河上逆流而行，几乎全程拉纤。画中五人拉一条船。",
+   "sources": [
+    {
+     "id": "huang-2017",
+     "where": "first summary and the part on the number of haulers",
+     "words": "载重的漕船基本上全程依靠拉纤",
+     "read": "typed copy, not yet checked against the printed page",
+     "pinyin": "zàizhòng de cáochuán jīběnshang quánchéng yīkào lāqiàn",
+     "translation": "laden grain boats relied on hauling for essentially the whole way",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 12, PDF page 33 of the booklet on the journal’s site",
+     "words": "five trackers are pulling it upstream, against the current.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "Haulers walk on the bank ahead of the boat, one behind another on the line, leaning well forward, each with a band across the chest or shoulder as painted. Keep them slow and in step. The line runs from the mast top and clears moored boats. Use five men where five are painted."
+  },
+  {
+   "id": "boats-hauling-rope",
+   "mark": "reading",
+   "en": "What the tow line was made of is not told for this river. On the Yangtze in later times it was always plaited bamboo. In the Song itself, plaited bamboo rope was an ordinary product: the building manual sets out how to make it, in lengths of 200 feet.",
+   "zh": "此河上纤绳用什么材料，尚未见到记载。后世长江上的纤绳一律用竹篾编成。宋代竹索本是寻常之物：《营造法式》记有制法，每条长二百尺。",
+   "sources": [
+    {
+     "id": "holtzman-2010",
+     "where": "fourth paragraph",
+     "words": "The tracking line could be as long as 800 yards, and was always made of bamboo.",
+     "read": "publisher's own page"
+    },
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 12, bamboo work, “bamboo rope” (竹笍索): part 06051720.cn, PDF page 96",
+     "words": "每條長二百尺臨時量度所用長短截之",
+     "read": "page picture",
+     "pinyin": "měi tiáo cháng èrbǎi chǐ, línshí liángdù suǒ yòng chángduǎn jié zhī",
+     "translation": "each rope is 200 feet long; when needed, measure the length wanted and cut it",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Colour the tow line as pale plaited bamboo, and let it hang as a stiff, heavy rope in a shallow curve. Soft hemp for the small lines.",
+   "whose": "Claude, from a much later river and from a building manual. The manual's rope was for tying scaffolding, not for boats."
+  },
+  {
+   "id": "boats-long-oar",
+   "mark": "seen",
+   "en": "A very long oar at the bow and another at the stern, each worked by a crowd of men: eight on one oar in the painting. The boat goes downstream this way.",
+   "zh": "船头、船尾各有一支极长的橹，由多人合摇：画中一支橹上有八人。船以此顺流而下。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 12, PDF page 33 of the booklet on the journal’s site",
+     "words": "eight men heave with effort as they use a sculling oar to guide their boat",
+     "read": "page picture"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 16, PDF page 41 of the booklet on the journal’s site",
+     "words": "that going downstream bears men who work long sculling oars at both ends of the boat.",
+     "read": "page picture"
+    },
+    {
+     "id": "needham-1971",
+     "where": "pages 621 to 625, on sculling: used here for the way the oar moves"
+    }
+   ],
+   "for_the_builder": "The oar pivots on the end of the boat with its blade in the water. The men stand close together on the deck facing the shaft, and push and pull it from side to side all together. It is not lifted out between strokes. The boat drifts with the current while the two oars steer and drive it.",
+   "to_check": "Needham was read earlier in a machine-read scan and nothing is quoted from him here."
+  },
+  {
+   "id": "boats-poles",
+   "mark": "seen",
+   "en": "Long poles, some with an iron hook at the end, are used to hold a boat off, to push, and to catch hold.",
+   "zh": "长篙用来撑住船身、推船和钩住东西，有的篙头带铁钩。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 11, PDF page 31 of the booklet on the journal’s site",
+     "words": "a man holding a hooked boat pole stands on a wooden walkway along the edge of the vessel.",
+     "read": "page picture"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 13, PDF page 35 of the booklet on the journal’s site",
+     "words": "a boatman tries to grab the bridge above him with his hook.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "A man with a pole sets it against the bed or the bank, leans his body on it and walks aft along the side walkway. At the bridge, poles press up and out against the timbers."
+  },
+  {
+   "id": "boats-anchor",
+   "mark": "reading",
+   "en": "Moored boats lie close to the bank on ropes made fast ashore. For anchoring there is a windlass with rope at the bow. Both iron anchors and anchor stones were in use; a stone one was found beside one of the sunken boats at Yongcheng.",
+   "zh": "停泊的船以绳索系岸，紧靠河岸。船头设有绞车和绳索，用来起放锚碇。铁锚与石碇并用；永城一艘沉船旁就发现过一件石锚。",
+   "sources": [
+    {
+     "id": "chang-2010",
+     "where": "printed page 76",
+     "words": "船上還有設有錨（鐵製停泊工具）和碇石",
+     "read": "page picture",
+     "pinyin": "chuán shàng hái yǒu shè yǒu máo (tiězhì tíngbó gōngjù) hé dìngshí",
+     "translation": "the boats are also fitted with anchors (an iron tool for mooring) and anchor stones",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 11, PDF page 31 of the booklet on the journal’s site",
+     "words": "two large winches through which the boats’ mooring lines run, keeping the two boats close to shore.",
+     "read": "page picture"
+    },
+    {
+     "id": "zhou-liu-2023",
+     "where": "the part on the Yongcheng stretch",
+     "words": "酂阳1号沉船附近伴出一石锚",
+     "read": "typed copy, not yet checked against the printed page",
+     "pinyin": "Cuóyáng yī hào chénchuán fùjìn bànchū yì shí máo",
+     "translation": "a stone anchor was found near the sunken boat Cuoyang 1",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "At moorings use ropes to stakes on the bank. Put a windlass on the bow of large boats. Show an anchor on deck only where the painting does. None is seen in the water.",
+   "whose": "Chang for the windlass; Hansen reads two large winches in the painting.",
+   "to_check": "Hansen's winches stand near the tow line. Look at whether they are on the boats or on the bank."
+  },
+  {
+   "id": "boats-gangplank",
+   "mark": "seen",
+   "en": "A plank with cross strips runs from the boat to the bank. Goods and people go over it one at a time.",
+   "zh": "一块钉有横条的跳板从船上搭到岸上，人货依次通过。",
+   "sources": [
+    {
+     "id": "zhang-linsheng-2015",
+     "where": "the part on boats: ropes staked on the bank and boarding planks are clearly shown"
+    }
+   ],
+   "for_the_builder": "A single springy plank, one person wide, with cross strips. It bends a little under each step and shifts as the boat lifts. People wait for the plank to clear."
+  },
+  {
+   "id": "boats-roofs-cabin",
+   "mark": "seen",
+   "en": "Cargo boats have a rounded roof of woven matting over the hold, with hatches. Passenger boats have a long cabin of even height with lattice windows on both sides, a door toward the bow, and a roof men walk on.",
+   "zh": "货船舱上覆圆拱形编席篷，设有舱口。客船有一长排高度大致相同的舱室，两侧开棂窗，前面设门，顶上可以走人。",
+   "sources": [
+    {
+     "id": "chang-2010",
+     "where": "printed pages 36 and 37"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 9, PDF page 27 of the booklet on the journal’s site",
+     "words": "a boatman rests on the boat’s woven roof.",
+     "read": "page picture"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 10, PDF page 29 of the booklet on the journal’s site",
+     "words": "an open window shows a woman with a small child on the left.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "Mat roofs: bent ribs with woven mat over them, dark and slightly shaggy. Passenger roofs: flat enough to stand on, able to hold the men painted there. Repeat the seen side's windows on the unseen side."
+  },
+  {
+   "id": "boats-kitchen",
+   "mark": "seen",
+   "en": "There is a stove aboard, under a mat awning at one end, and a man cooks there. Round rain hats and straw raincoats hang from the roof edge.",
+   "zh": "船上有炉灶，设在船的一端席篷之下，有人在那里做饭。篷檐下挂着圆斗笠和草蓑衣。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 9, PDF page 27 of the booklet on the journal’s site",
+     "words": "a man stands by the stove in the kitchen.",
+     "read": "page picture"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 8, PDF page 25 of the booklet on the journal’s site",
+     "words": "a man dozes under a roof from which hang several circular rain-hats and rain coats made from bundles of straw.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "One small stove on a fireproof base of clay or brick at the end of the boat, with a pot, a water jar and firewood by it. A thin line of smoke at meal times. Hang two or three hats and straw coats under the eaves. Several boats, not only this one, may have them.",
+   "to_check": "The clay or brick base, jar and wood are Claude's additions: mark them uncertain."
+  },
+  {
+   "id": "boats-inside-cabin",
+   "mark": "reading",
+   "en": "Inside the better passenger boats stand tables and chairs, seen through the windows. A boat hired for pleasure or long journeys was furnished like a room.",
+   "zh": "较好的客船舱内有桌椅，从窗外就能看见。供游玩或远行的船，舱内陈设如同房间。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 11, PDF page 31 of the booklet on the journal’s site",
+     "words": "One can see tables and chairs through the windows of the boat close to shore",
+     "read": "page picture"
+    },
+    {
+     "id": "zhang-linsheng-2015",
+     "where": "quoting Zhang Shunmin on the very large river boats, richly fitted inside and entered by steps"
+    }
+   ],
+   "for_the_builder": "Tables and chairs of the same kind as in the inns, set beside the windows; a clear passage down the middle; bedding rolled at the back. Behind lattice windows show only shapes. Anything beyond tables and chairs is an addition: mark it uncertain.",
+   "whose": "Hansen for the furniture. The arrangement is Claude's.",
+   "to_check": "Zhang Shunmin's own text (畫墁集) has not been opened."
+  },
+  {
+   "id": "boats-inside-hold",
+   "mark": "reading",
+   "en": "A canal grain boat was divided across its width by plank walls into separate holds. The clearest account is of 1637, five hundred years later. In the Song, walls of this kind are proved for sea ships by digs. The painting does not show them.",
+   "zh": "运河粮船以横向木板隔成若干舱。最清楚的记述出自1637年，晚了五百年。宋代海船有隔舱，已由出土实物证实；画中没有画出。",
+   "sources": [
+    {
+     "id": "green-1997",
+     "where": "printed page 2, quoting Needham’s translation of the Tiangong kaiwu of 1637",
+     "words": "Bulkheads are set at intervals to divide the vessel",
+     "read": "publisher's own page"
+    },
+    {
+     "id": "chang-2010",
+     "where": "printed page 77: the sea ship dug up at Quanzhou, with its cross walls"
+    }
+   ],
+   "for_the_builder": "Under a lifted hatch show a hold as wide as the hull, with a plank wall before and behind and a floor of loose boards. Grain lies in sacks where sacks are painted. Mark the inside of every hold as an addition.",
+   "whose": "Claude, reasoning from a later book and from sea ships.",
+   "to_check": "Read in Green's quotation, not in Needham or the Chinese text."
+  },
+  {
+   "id": "boats-side-boards",
+   "mark": "reading",
+   "en": "Large boards and long bundles of bamboo are fixed along the sides of two passenger boats near the bridge. The bundles steady the boat and mark how deep it may be loaded: the water must not rise above them.",
+   "zh": "桥边两艘客船船舷外侧附有大木板和成捆的竹子。竹捆可稳住船身，又是载重的标志：水面不得没过竹捆。",
+   "sources": [
+    {
+     "id": "chang-2010",
+     "where": "printed page 76",
+     "words": "同時也作為裝載吃水限度的標誌",
+     "read": "page picture",
+     "pinyin": "tóngshí yě zuòwéi zhuāngzài chīshuǐ xiàndù de biāozhì",
+     "translation": "and at the same time serves as the mark of how deep it may be loaded",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Tie a long bundle of bamboo along each side at about the laden waterline. Build it only on the boats that show it, and on their unseen side too.",
+   "whose": "Chang."
+  },
+  {
+   "id": "boats-size-disagree",
+   "mark": "disagree",
+   "en": "How big the boats are. Green and his co-authors put the largest in the painting at about 15 metres. Zhang Linsheng takes a big one for a “ten thousand shi” boat, carrying some 500 tons or more. Huang shows from Song rules that the usual grain boat on the Bian was rated at 400 to 500 shi, which is far smaller.",
+   "zh": "船有多大，说法不一。格林等人估计画中最大的船约长15米。张临生认为大船是“万石船”，载重约五百吨以上。黄纯艳据宋代规定指出，汴河上常见的漕船为四百料至五百料，要小得多。",
+   "sources": [
+    {
+     "id": "green-1997",
+     "where": "printed page 9",
+     "words": "The largest vessel is about 15 metres long.",
+     "read": "page picture"
+    },
+    {
+     "id": "zhang-linsheng-2015",
+     "where": "the part on boats",
+     "words": "可以载重一万石（约500吨以上）",
+     "read": "typed copy, not yet checked against the printed page",
+     "pinyin": "kěyǐ zàizhòng yí wàn dàn (yuē wǔbǎi dūn yǐshàng)",
+     "translation": "can carry ten thousand shi (about 500 tons or more)",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "huang-2017",
+     "where": "the part on the number of haulers",
+     "words": "汴河每五百料船二十五只为一纲，四百料船三十只为一纲",
+     "read": "typed copy, not yet checked against the printed page",
+     "pinyin": "Biànhé měi wǔbǎi liào chuán èrshíwǔ zhī wéi yì gāng, sìbǎi liào chuán sānshí zhī wéi yì gāng",
+     "translation": "on the Bian, twenty-five boats of 500 liao make one convoy, or thirty boats of 400 liao",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Let the painter's view decide the length, then report each big boat's length beside the 15 metres. Do not use 500 tons for weight, depth in the water or crew.",
+   "to_check": "Huang gives the last words as a quotation from a Song source, which has not been opened."
+  },
+  {
+   "id": "boats-crew",
+   "mark": "documented",
+   "en": "By rule a grain boat on the Bian had one hauler for every 50 shi of its rated load: eight or nine men for the usual boat. One steersman was in charge of the boat; haulers and polemen were the same men, doing whichever work the water asked for. By 1066 many of them were hired by the trip.",
+   "zh": "按规定，汴河漕船每五十石力胜配一名牵驾：常见的船约八九人。梢工（舵手）主管一船；纤夫和篙手本是同一批人，看水情轮换干活。到1066年前后，许多人是按趟雇来的。",
+   "sources": [
+    {
+     "id": "huang-2017",
+     "where": "the part on the number of haulers",
+     "words": "每船八至九人",
+     "read": "typed copy, not yet checked against the printed page",
+     "pinyin": "měi chuán bā zhì jiǔ rén",
+     "translation": "eight to nine men to each boat",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "huang-2017",
+     "where": "the parts on the steersman and on hired men"
+    }
+   ],
+   "for_the_builder": "A working crew of about ten on a common grain boat: one steersman giving orders, eight or nine who haul, pole or scull. Let the same figures change jobs. For a painted boat use the painted number first. A convoy had an official over it; he does no boat work."
+  },
+  {
+   "id": "boats-families",
+   "mark": "documented",
+   "en": "Boats were homes. Boatmen carried small goods of their own to sell and lived aboard. A poet writes of a boatman on the Bian whose son learns to read by lamplight and whose daughter cuts out clothes at the window.",
+   "zh": "船就是家。船夫附带自己的小宗货物贩卖，并以船为家。有诗写汴河船家：大儿灯下识字，小女窗间学剪裳。",
+   "sources": [
+    {
+     "id": "huang-2017",
+     "where": "the parts on the poleman (a poem by Zheng Xie, 鄭獬) and on private goods"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 11, PDF page 31 of the booklet on the journal’s site",
+     "words": "The drying clothes hang on the roof of the sampan where she lives.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "Give small boats a family: washing on the roof, a child, a cooking pot, a lamp inside at night. On cargo boats leave a corner for the crew's own bundles.",
+   "to_check": "The poem is read in Huang's quotation only."
+  },
+  {
+   "id": "boats-cargo",
+   "mark": "documented",
+   "en": "What came up the Bian was above all rice, six million shi a year by the quota, and with it cloth, silver, copper money, spices and every kind of southern goods.",
+   "zh": "汴河运来的首先是米，定额每年六百万石，还有布帛、银两、铜钱、香药和东南各种货物。",
+   "sources": [
+    {
+     "id": "huang-2017",
+     "where": "the parts on the grain quota and on other convoys"
+    },
+    {
+     "id": "menghualu-naj",
+     "where": "chapter 1, on rivers (河道): image 10, left page",
+     "words": "運東南之糧凡東南方物自此入京城公私仰給焉",
+     "read": "page picture",
+     "pinyin": "yùn dōngnán zhī liáng; fán dōngnán fāngwù, zì cǐ rù jīngchéng, gōng sī yǎngjǐ yān",
+     "translation": "it carries the grain of the south-east; all the products of the south-east enter the capital by it, and officials and people alike depend on it",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Cargo seen or implied near the bridge: sacks of rice first, then bales, jars and chests. Nothing heavy or bulky that the painting does not show."
+  },
+  {
+   "id": "boats-season",
+   "mark": "documented",
+   "en": "The river was closed in the winter cold and boats came back with spring. Boatmen of the convoys went back to camp in winter.",
+   "zh": "汴河冬季停航，春天复航；纲船士卒冬季还营。",
+   "sources": [
+    {
+     "id": "huang-2017",
+     "where": "the part on leave for the boatmen",
+     "words": "河冬涸，舟卒亦还营，至春复集",
+     "read": "typed copy, not yet checked against the printed page",
+     "pinyin": "hé dōng hé, zhōu zú yì huán yíng, zhì chūn fù jí",
+     "translation": "in winter the river ran dry and the boatmen went back to camp, to gather again in spring",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "zhang-linsheng-2015",
+     "where": "the part on boats: closed each winter, open again at Qingming"
+    }
+   ],
+   "for_the_builder": "The painted day is near the start of the season: many arrivals, unloading, repairs. No ice, no bare river bed.",
+   "to_check": "After 1078 the river took clearer water and may have run all year; the Hong Kong Education Bureau's booklet says so, citing a book not seen."
+  },
+  {
+   "id": "boats-low-bridges",
+   "mark": "documented",
+   "en": "Not every boat could go right through the city. Two bridges in the middle of it were low and flat, and boats could not pass; only the flat boats of the western river could.",
+   "zh": "并非每条船都能穿城而过。城中的州桥与相国寺桥低平，不通舟船，只有西河的平船能过。",
+   "sources": [
+    {
+     "id": "menghualu-naj",
+     "where": "chapter 1, on rivers: images 10 and 11",
+     "words": "其橋與相國寺橋皆低平不通舟船唯西河平船可過",
+     "read": "page picture",
+     "pinyin": "qí qiáo yǔ Xiàngguósì qiáo jiē dī píng, bù tōng zhōuchuán, wéi xīhé píngchuán kě guò",
+     "translation": "this bridge and the Xiangguo Temple bridge are both low and flat and do not let boats through; only the flat boats of the western river can pass",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Big boats with masts and cabins turn back or unload on the eastern side. They are never shown sailing on through the city. (That they unloaded in the east is Claude's inference from the low bridges.)"
+  },
+  {
+   "id": "boats-night-chain",
+   "mark": "documented",
+   "en": "At night, west of the Zhou Bridge, three iron chains were wound up level with the water to stop boats that broke loose. Two square, shallow boats lay there with great iron spears set on their bows.",
+   "zh": "州桥以西，夜间把三条铁索绞上水面，拦住漂失的船只。那里还有两只方浅船，船头架着数条巨干铁枪。",
+   "sources": [
+    {
+     "id": "menghualu-naj",
+     "where": "chapter 1, on rivers: image 11, right page",
+     "words": "岸上有鐵索三條遇夜絞上水面蓋防遺失舟船矣",
+     "read": "page picture",
+     "pinyin": "àn shàng yǒu tiěsuǒ sān tiáo, yù yè jiǎo shàng shuǐmiàn, gài fáng yíshī zhōuchuán yǐ",
+     "translation": "on the bank are three iron chains; at night they are wound up to the surface of the water, to guard against boats adrift",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Outside the stretch now being built, but it tells how boats lay at night: made fast, not moving. At night keep all large boats moored.",
+   "to_check": "That large boats did not move at night is Claude's reading. Huang quotes poems in which some did."
+  }
+ ],
+ "not_yet_read": [
+  {
+   "what": "Joseph Needham, Science and Civilisation in China, volume 4 part 3 (1971), pages on river boats, rudders, two-legged masts and hauling (about 390 to 700).",
+   "why_not": "In copyright; no lawful open copy was found. Wellcome Collection holds it on its shelves only. Used through Green's quotations.",
+   "zh": "李约瑟《中国科学技术史》第四卷第三分册论内河船、舵、人字桅与拉纤各节：版权保护中，未见合法公开本，仅通过格林的引文使用。"
+  },
+  {
+   "what": "Tiangong kaiwu (天工開物, 1637), chapter on boats and carts, for the canal grain boat part by part.",
+   "why_not": "The National Archives of Japan has open scans. It asks for 30 seconds between pages, and that time went to the memoir of the capital first.",
+   "zh": "《天工开物》“舟车”篇论漕舫：日本国立公文书馆有公开扫描本，但须每页间隔三十秒，时间先用于《东京梦华录》。"
+  },
+  {
+   "what": "The dig report on the Song river boat at Jinghai, Tianjin (Wenwu 1983, no. 7), the nearest real boat of this kind, with its rudder.",
+   "why_not": "Not found in an open form. Chang's thesis names it but gives no measurements.",
+   "zh": "天津静海元蒙口宋船发掘简报（《文物》1983年第7期）：最接近的实物，未见公开全文。"
+  },
+  {
+   "what": "Ma Huamin's article on the boats of the painting (中原文物 1990, no. 4) and Xi Longfei's history of Chinese shipbuilding (2000), which Chang follows.",
+   "why_not": "Not found online in an open form.",
+   "zh": "马华民论画中船舶一文（《中原文物》1990年第4期）与席龙飞《中国造船史》：未见公开全文。"
+  },
+  {
+   "what": "The Song sources behind Huang's figures (宋會要輯稿, 天聖令).",
+   "why_not": "Not opened in a page picture.",
+   "zh": "黄纯艳所引宋代原始文献（《宋会要辑稿》《天圣令》）：未见页面图像。"
+  },
+  {
+   "what": "How the mast was lowered, step by step, and what ropes were let go first.",
+   "why_not": "No text or study read so far describes it.",
+   "zh": "放倒桅杆的具体步骤和先松哪根绳：所读文献均未记述。"
+  }
+ ]
+}
