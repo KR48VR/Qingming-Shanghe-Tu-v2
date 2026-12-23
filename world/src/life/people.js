@@ -25,7 +25,7 @@ export class People {
 
   reset(draw) {
     this.n = 0; this.t = 0; this.meetings = []; this.map.reset(); this.lost = 0; for (const s of this.seats) s.by = null;
-    for (const a of this.list) Object.assign(a, { i: 0, s: {}, trip: null, over: null, meet: null, note: null, stuck: 0, path: null, k: .9 + .2 * draw(), side: 0, vx: 0, vz: 0, px: a.f.X, pz: a.f.Z, sitting: false, say: null, eye: null, turned: 0, wants: 0, trail: null, on: false, from: null, gap0: 0, behind: 0, gone: 0, near: 0, speak: null, seek: 0, py: a.f.Y, v: 0, by: null, inside: false, file: 0, at: 0, went: false, lag: draw() });
+    for (const a of this.list) Object.assign(a, { i: 0, s: {}, trip: null, over: null, meet: null, note: null, stuck: 0, path: null, k: .9 + .2 * draw(), side: 0, vx: 0, vz: 0, px: a.f.X, pz: a.f.Z, sitting: false, say: null, quiet: 0, there: false, eye: null, turned: 0, wants: 0, trail: null, on: false, from: null, gap0: 0, behind: 0, gone: 0, near: 0, speak: null, seek: 0, py: a.f.Y, v: 0, by: null, inside: false, file: 0, at: 0, went: false, lag: draw() });
     for (const { t, size0 } of this.things) { t.size = size0; } this.look();
   }
   /* ---- what is where ---- */
