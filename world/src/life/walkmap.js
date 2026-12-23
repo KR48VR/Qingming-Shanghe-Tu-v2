@@ -39,8 +39,8 @@ export class WalkMap {
   begin(r) {
     this.busy = r; this.run++; this.heap = []; for (const c of this.crowded) this.crowd[c] = 0; this.crowded = [];
     for (const [X, Z, Y, R] of r.crowd || []) { const k = Math.ceil((R + .2) / this.cell); for (let j = -k; j <= k; j++) for (let i = -k; i <= k; i++) { if (hypot(i, j) * this.cell > R + .2) continue; const c = this.square(X + i * this.cell, Z + j * this.cell, Y); if (c >= 0 && !this.crowd[c]) { this.crowd[c] = 1; this.crowded.push(c); } } }
-    let room = r.radius; r.goal = -1; while (r.goal < 0 && room > .05) { r.goal = this.near(r.b.X, r.b.Z, r.b.Y || 0, room); room -= .1; } r.room = room = r.radius; r.start = -1; while (r.start < 0 && room > .05) { r.start = this.near(r.a.X, r.a.Z, r.a.Y || 0, room, 1.3); room -= .1; }
-    if (r.goal < 0 || r.start < 0) { this.end(null); return; } [r.gx, r.gz] = this.place(r.goal); this.cost[r.start] = 0; this.from[r.start] = -1; this.seen[r.start] = this.run; this.push(r.start, 0);
+    let room = r.radius; r.goal = -1; while (r.goal < 0 && room > .05) { r.goal = this.near(r.b.X, r.b.Z, r.b.Y || 0, room); room -= .1; } r.room = room = r.radius; const own = this.square(r.a.X, r.a.Z, r.a.Y || 0); r.start = own >= 0 && this.open[own] ? own : -1; while (r.start < 0 && room > .05) { r.start = this.near(r.a.X, r.a.Z, r.a.Y || 0, room, 1.3); room -= .1; }
+    if (r.goal < 0 || r.start < 0) { this.end(null); return; } r.least = Math.min(2, this.far[r.start], this.far[r.goal]); [r.gx, r.gz] = this.place(r.goal); this.cost[r.start] = 0; this.from[r.start] = -1; this.seen[r.start] = this.run; this.push(r.start, 0);
   }
   end(path) { const r = this.busy; r.done = true; r.path = path; r.crowd = null; this.busy = null; }
   work(n) {
@@ -48,7 +48,7 @@ export class WalkMap {
       if (!this.busy) { if (!this.queue.length) return; this.begin(this.queue.shift()); n -= 60; continue; } const r = this.busy; if (!this.heap.length) { this.end(null); continue; }
       const c = this.pop(); if (this.shut[c] === this.run) continue; this.shut[c] = this.run; n--; if (c === r.goal) { this.end(this.trace(r, c)); continue; }
       const need = r.radius * 10; for (let q = 0; q < 8; q++) {
-        const t = this.next[8 * c + q]; if (t < 0 || this.shut[t] === this.run) continue; const far = this.far[t], tight = far < need; if (tight && far < need * .55) { const [x, z] = this.place(t); if (hypot(x - r.a.X, z - r.a.Z) > 1.3 && hypot(x - r.b.X, z - r.b.Z) > 1.3) continue; }
+        const t = this.next[8 * c + q]; if (t < 0 || this.shut[t] === this.run) continue; const far = this.far[t], tight = far < need; if (far < r.least) continue; if (tight && far < need * .55) { const [x, z] = this.place(t); if (hypot(x - r.a.X, z - r.a.Z) > 1.3 && hypot(x - r.b.X, z - r.b.Z) > 1.3) continue; }
         const go = (q < 4 ? 1 : 1.414) * this.cell * (1 + (tight ? 5 : far < need + 3 ? .5 : far < need + 7 ? .2 : 0) + (this.crowd[t] ? 7 : 0)), v = this.cost[c] + go; if (this.seen[t] === this.run && v >= this.cost[t]) continue; this.seen[t] = this.run; this.cost[t] = v; this.from[t] = c; const [x, z] = this.place(t); this.push(t, v + 1.05 * hypot(x - r.gx, z - r.gz));
       }
     }
