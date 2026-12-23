@@ -48,7 +48,7 @@ export function build(c) {
   const four = profile(FOUR, 0), three = profile(THREE_, .012), W = .40 * s;
   for (let i = 0; i < 21; i++) {
     const isFour = i % 2 === 0, logs = isFour ? four : three, u = i / 20, out = i < 2;
-    c.as(out ? 'outer-logs' : isFour ? 'ribs-of-four' : 'ribs-of-three', out ? ['Outermost logs of the arch', '桥拱最外侧的拱木'] : isFour ? ['Ribs of four logs (eleven)', '四根一榀的拱肋（十一榀）'] : ['Ribs of three logs (ten)', '三根一榀的拱肋（十榀）'], out ? 'seen-bridge' : 'two-sets', out ? 'two-sets' : 'two-sets');
+    c.as(out ? 'outer-logs' : isFour ? 'ribs-of-four' : 'ribs-of-three', out ? ['Outermost logs of the arch', '桥拱最外侧的拱木'] : isFour ? ['Ribs of four logs (eleven)', '四根一榀的拱肋（十一榀）'] : ['Ribs of three logs (ten)', '三根一榀的拱肋（十榀）'], out ? 'seen-bridge' : 'underside', 'underside');
     const wide = isFour ? 0 : .012;
     logs.forEach((l, k) => {
       l = l.map(q => ({ ...q, h: Math.max(.1, Math.min(q.h, Math.max(Y(q.t) - .12 * s, .3) - q.Y)) }));      // no log stands up through the planks
@@ -126,12 +126,13 @@ export function build(c) {
   c.as('banks', ['Stone face behind the far foot', '对岸桥脚后的石面'], 'near-foot', 'near-foot'); { const a = at(.985, .05), b = at(.985, .97), h = Y(.985) - .1; if (h > .1) c.sheet([[a[0], 0, a[2]], [b[0], 0, b[2]], [b[0], h, b[2]], [a[0], h, a[2]]], { tone: 'stone', shade: .25 }); }
 
   /* the rope thrown down from the deck, and the thin one hanging to the walkway */
-  const tow = [[18694, 270], [18704, 292], [18716, 318], [18712, 345], [18735, 362], [18770, 372], [18788, 350], [18765, 333], [18740, 320]], tail = [[18740, 320], [18772, 324], [18800, 345], [18798, 375], [18775, 380], [18752, 372], [18768, 390], [18800, 408], [18815, 440]];
+  // traced from the painting six times enlarged: the rope is pale, thin and curved
+  const bend = P => { const out = []; for (let i = 0; i + 1 < P.length; i++) { const a = P[Math.max(0, i - 1)], b = P[i], d = P[i + 1], e = P[Math.min(P.length - 1, i + 2)]; for (let k = 0; k < 4; k++) { const t = k / 4, h = j => .5 * (2 * b[j] + (d[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * d[j] - e[j]) * t * t + (3 * b[j] - a[j] - 3 * d[j] + e[j]) * t * t * t); out.push([h(0), h(1)]); } } out.push(P.at(-1)); return out; }, thin = (P, g, r) => { const q = bend(P).map(([x, y]) => c.at(x, y, g)); for (let i = 0; i + 1 < q.length; i++) c.log(q[i], q[i + 1], r, { n: 4, s, tone: 'pale', ends: false, line: 0 }); };
   const gRope = x => c.dots(at(tOf(x, -.02), -.02))[1];
-  c.as('thrown-rope', ['Rope thrown from the bridge', '从桥上抛下的绳'], 'tow-rope', 'tow-rope', { move: { kind: 'hang', at: seen(18694, 270, -.02), axis: [0, 0, 1], range: [-40, 40], en: 'Hangs from the bridge fence; swings from its top end, and can be let go.', zh: '从桥栏垂下，可绕上端摆动，也可松手抛下。' } });
-  { const g = gRope(18694); c.through([...tow, ...tail.slice(1)].map(([x, y]) => c.at(x, y, g)), { width: .05, dark: .7 }); }
+  c.as('thrown-rope', ['Rope thrown from the bridge', '从桥上抛下的绳'], 'tow-rope', 'back', { move: { kind: 'hang', at: seen(18694, 270, -.02), axis: [0, 0, 1], range: [-40, 40], en: 'Hangs from the bridge fence; swings from its top end, and can be let go.', zh: '从桥栏垂下，可绕上端摆动，也可松手抛下。' } });
+  { const g = gRope(18694); thin([[18700, 270], [18704, 284], [18715, 302], [18730, 316], [18748, 322], [18764, 331], [18780, 347], [18788, 361], [18786, 372], [18772, 368], [18756, 372], [18745, 381], [18762, 383], [18784, 386], [18795, 396], [18788, 401], [18770, 398], [18778, 408], [18790, 420], [18806, 420], [18813, 410], [18806, 412], [18814, 430], [18830, 441]], g, .016); thin([[18748, 322], [18730, 323], [18714, 324], [18712, 336], [18716, 348], [18730, 359], [18746, 365]], g, .016); }
   c.as('hanging-rope', ['Thin rope hanging to the walkway', '垂到走道的细绳'], 'goods', 'back', { move: { kind: 'hang', at: seen(18602, 292, -.02), axis: [0, 0, 1], range: [-25, 25], en: 'Hangs from the bridge fence; swings from its top end.', zh: '从桥栏垂下，可绕上端摆动。' } });
-  { const g = gRope(18602); c.through([[18602, 292], [18606, 340], [18609, 420], [18611, 500], [18613, 556]].map(([x, y]) => c.at(x, y, g)), { width: .035, dark: .7 }); }
+  { const g = gRope(18602); thin([[18602, 292], [18606, 340], [18609, 420], [18611, 500], [18613, 556]], g, .012); }
   /* the far foot: a stone face over the water, the walkway along it, a log beam behind, and the posts that carry the bridge */
   const K = c.begin('bridge-s-07', 'walkway', { name: ['Walkway and bank wall under the bridge', '桥下的走道与岸墙'], box: [18430, 420, 19400, 566] });
   const gw = 447, gf = 505, wx = [18430, 19400], lip = x => along([[18430, 496], [18486, 509], [18700, 506], [18900, 502], [19400, 500]], x);
