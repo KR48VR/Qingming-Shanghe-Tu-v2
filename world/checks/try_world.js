@@ -1,6 +1,6 @@
 /* Pass marks that need a browser: G2 (drawn), G5 to G10.  Groups run side by side:
      node world/checks/try_world.js                 every group
-     node world/checks/try_world.js move page       only those  (view, move, legs, still, facts, page, speed)
+     node world/checks/try_world.js move page       only those  (view, people, move, legs, still, facts, page, speed)
    The test browser draws without a real graphics chip, so its speed says little about a real phone. */
 const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '../..'), SITE = path.join(ROOT, 'site'), marks = JSON.parse(fs.readFileSync(path.join(__dirname, 'landmarks.json'))).landmarks;
@@ -34,6 +34,22 @@ const groups = {
     await p.context().close();
   },
 
+  async people() {
+    const all = JSON.parse(fs.readFileSync(path.join(ROOT, 'world/data/sections/bridge/census.json'))).entries.filter(e => e.kind === 'person' && e.head && e.foot && !e.head_hidden && !e.foot_hidden && e.foot[1] > e.head[1]); let s = 5151; const d = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }, pick = []; while (pick.length < 20) pick.push(all.splice(Math.floor(d() * all.length), 1)[0]);
+    const p = await open('?at=bridge', DESK); await p.click('#painter'); await p.waitForFunction('!!atlas.paint'); await wait(500);
+    const got = await p.evaluate(async pick => {
+      const { P, world, renderer, camera } = atlas, { Pen } = await import('./make.js'), out = [];
+      for (const m of pick) {
+        const g = P.toLevel(...m.foot), H = P.heightOf(m.foot[0], m.foot[1], m.foot[1] - m.head[1]), r = H * .12, pen = new Pen(atlas.painted); pen.begin(60000, 'disagree'); pen.face([[g.X - r, 0, g.Z], [g.X + r, 0, g.Z], [g.X + r, H, g.Z], [g.X - r, H, g.Z]]); const [mesh] = pen.done(world.washes, world.lines); world.scene.add(mesh);
+        atlas.setPaint({ cx: m.foot[0], cy: Math.max(200, Math.min(1550, m.foot[1] - 60)), h: 400 }); atlas.draw(); world.scene.children.forEach(c => { c.visible = c === mesh; });
+        const w = 1200, h = 750, px = world.count(renderer, camera, w, h), wide = 400 * document.getElementById('stage').clientWidth / document.getElementById('stage').clientHeight; let x0 = 1e9, x1 = -1, y0 = 1e9, y1 = -1; for (let i = 0; i < px.length; i += 4) if (px[i + 1] + 256 * px[i + 2] === 60000) { const k = i / 4, x = k % w, y = Math.floor(k / w); x0 = Math.min(x0, x); x1 = Math.max(x1, x + 1); y0 = Math.min(y0, y); y1 = Math.max(y1, y + 1); }
+        world.scene.remove(mesh); world.scene.children.forEach(c => { c.visible = true; }); out.push({ id: m.id, posture: m.posture, at: m.foot[1], dx: atlas.paint.cx + ((x0 + x1) / 2 / w - .5) * wide - m.head[0], dy: atlas.paint.cy - (y1 / h - .5) * 400 - m.head[1], shape: (x1 - x0) / w * wide / ((y1 - y0) / h * 400) });
+      } return out;
+    }, pick);
+    const off = got.map(g => Math.hypot(g.dx, g.dy)), up = got.map(g => Math.abs(g.dy)), shape = got.map(g => g.shape), out = got.filter((g, i) => off[i] > 6); say('H4', !out.length, `20 people, seed 5151, as upright markers: within 6 dots of the head point: ${20 - out.length} of 20; in height alone the worst is ${Math.max(...up).toFixed(1)} dots; outside: ${out.map(g => `${g.id} (${g.posture}, head ${Math.abs(g.dx).toFixed(0)} dots to one side of the foot)`).join(', ') || 'none'}`);
+    say('H4', Math.max(...shape) - Math.min(...shape) < .02, `the marker's width over its height is ${Math.min(...shape).toFixed(3)} to ${Math.max(...shape).toFixed(3)} everywhere (feet from y ${Math.min(...got.map(g => g.at))} to ${Math.max(...got.map(g => g.at))})`); await p.context().close();
+  },
+
   async move() {
     const one = async (label, size) => {
       const p = await open('?at=street', size); await p.evaluate(() => { atlas.clock.running = false; }); const mm = (a, b) => Math.hypot(a.X - b.X, a.Z - b.Z), said = []; let all = true; const need = (ok, t) => { if (!ok) all = false; said.push(t + (ok ? '' : ' NO')); };
@@ -43,7 +59,7 @@ const groups = {
       for (const [way, key] of [['walk', '1'], ['fly', '2'], ['soar', '3']]) {
         await p.keyboard.press(key); await wait(200); await p.waitForFunction('!atlas.gliding', null, { timeout: 15000 }); await wait(200); let [a, b] = await hold('w'); need(b.mode === way && ahead(a, b) > .3, `${way}: W ahead ${ahead(a, b).toFixed(1)} m`);
         [a, b] = await hold('ArrowRight'); if (way === 'soar') need(mm(a, b) > 1, `right slides ${mm(a, b).toFixed(1)} m`); else need(b.yaw - a.yaw > .1, `right turns ${((b.yaw - a.yaw) * 57.3).toFixed(0)}°`);
-        [a, b] = await hold('r'); if (way === 'walk') need(b.pitch > a.pitch + .05 && Math.abs(b.Y - b.floor - 1.55) < .02, 'R looks up, eyes stay at 1.55 m'); else need(b.Y > a.Y + .4, `R climbs ${(b.Y - a.Y).toFixed(1)} m`);
+        [a, b] = await hold('r'); if (way === 'walk') need(b.pitch > a.pitch + .05 && Math.abs(b.Y - b.floor - 1.55 * b.size) < .02 * b.size, `R looks up, eyes stay at 1.55 m times the size of the place (${b.size.toFixed(2)})`); else need(b.Y > a.Y + .4, `R climbs ${(b.Y - a.Y).toFixed(1)} m`);
         if (way !== 'walk') { [a, b] = await hold('g', 500); need(b.pitch < a.pitch, 'G tilts down'); await hold('t', 400); }
         if (size.hasTouch) {
           const box = await p.locator('#pad').boundingBox(), cx = box.x + box.width / 2, cy = box.y + box.height / 2; a = await at(p); await touch('touchStart', [[cx, cy]]); await touch('touchMove', [[cx, cy - 45]]); await wait(900); await touch('touchEnd', []); await wait(300); b = await at(p); need(Math.abs(ahead(a, b)) > .3 || mm(a, b) > .3, `thumb pad ${mm(a, b).toFixed(1)} m`);
@@ -61,13 +77,17 @@ const groups = {
     const p = await open('?at=opening', DESK), r = await p.evaluate(() => {
       const { world: w, mover: m, P } = atlas; atlas.clock.running = false; let s = 5; const d = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }; const bad = { water: 0, under: 0, out: 0, wall: 0 }; let steps = 0, metres = 0;
       for (const st of P.ORDER) for (let go = 0; go < 6; go++) { atlas.goTo; const [a] = w.data.starts[st], q = P.toLevel(a[0], a[1]); m.put('walk', { X: q.X, Z: q.Z, yaw: d() * 6.28 }); let turn = 0;
-        for (let i = 0; i < 1500; i++) { if (i % 40 === 0) turn = d() * 2 - 1; const x = m.X, z = m.Z; m.step(1 / 30, { ahead: 1, side: 0, turn, climb: 0, tilt: 0, fast: true }); steps++; metres += Math.hypot(m.X - x, m.Z - z); const g = w.standAt(m.X, m.Z, m.floor), t = P.toPainting(m.X, 0, m.Z); if (g.on === 'water') bad.water++; if (m.Y < g.Y + .8) bad.under++; if (t[0] < 0 || t[0] > 36824 || t[1] < 0 || t[1] > 1757) bad.out++; if (!w.canStand(m.X, m.Z, m.floor)) bad.wall++; } }
+        for (let i = 0; i < 1500; i++) { if (i % 40 === 0) turn = d() * 2 - 1; const x = m.X, z = m.Z; m.step(1 / 30, { ahead: 1, side: 0, turn, climb: 0, tilt: 0, fast: true }); steps++; metres += Math.hypot(m.X - x, m.Z - z); const g = w.standAt(m.X, m.Z, m.floor), t = P.toPainting(m.X, 0, m.Z); if (g.on === 'water') bad.water++; if (m.Y < g.Y + .5 * m.size) bad.under++; if (t[0] < 0 || t[0] > 36824 || t[1] < 0 || t[1] > 1757) bad.out++; if (!w.canStand(m.X, m.Z, m.floor)) bad.wall++; } }
       const cross = (from, to, n) => { m.put('walk', { X: from[0], Z: from[1], yaw: 0 }); let top = 0; for (let i = 0; i < n; i++) { const dx = to[0] - m.X, dz = to[1] - m.Z; if (Math.hypot(dx, dz) < 1.2) return { ok: true, top }; m.yaw = Math.atan2(dx, -dz); m.step(1 / 30, { ahead: 1, side: 0, turn: 0, climb: 0, tilt: 0 }); top = Math.max(top, m.floor); } return { ok: false, top, left: Math.hypot(to[0] - m.X, to[1] - m.Z) }; };
       const over = w.decks.map(({ e, d }) => { const mid = c => [(c.n[0] + c.f[0]) / 2, (c.n[1] + c.f[1]) / 2], go = (a, b, k) => [a[0] + (a[0] - b[0]) * k, a[1] + (a[1] - b[1]) * k], A = mid(d[0]), B = mid(d[d.length - 1]), l = Math.hypot(A[0] - B[0], A[1] - B[1]), out = 1 / l; return { id: e.id, ...cross(go(A, B, out), go(B, A, out), 1800) }; });
+      const B = w.decks.find(k => k.e.id === 'bridge-bridge-1').d, mid = c => [(c.n[0] + c.f[0]) / 2, (c.n[1] + c.f[1]) / 2], S = mid(B[0]), T = mid(B[B.length - 1]); m.put('walk', { X: S[0], Z: S[1], yaw: 0 }); let last = 1.55 * m.size, jump = 0, off = 0, low = 9, high = 0; const eyes = [];
+      for (let i = 0; i < 1800 && Math.hypot(T[0] - m.X, T[1] - m.Z) > .6; i++) { m.yaw = Math.atan2(T[0] - m.X, m.Z - T[1]); m.step(1 / 30, { ahead: 1, side: 0, turn: 0, climb: 0, tilt: 0 }); const eye = 1.55 * m.size, z = P.sizeAt(m.X, m.floor, m.Z); jump = Math.max(jump, Math.abs(eye / last - 1)); last = eye; off = Math.max(off, Math.abs(m.size / z - 1)); low = Math.min(low, eye); high = Math.max(high, eye); }
+      const h5 = { jump: jump * 100, off: off * 100, low, high, done: Math.hypot(T[0] - m.X, T[1] - m.Z) <= .6 };
       const g = w.byId.get('gate-wall-9').passage_foot.map(q => P.toLevel(...q)), a = [(g[0].X + g[1].X) / 2, (g[0].Z + g[1].Z) / 2], b = [(g[2].X + g[3].X) / 2, (g[2].Z + g[3].Z) / 2], k = 2 / Math.hypot(a[0] - b[0], a[1] - b[1]); const gate = cross([a[0] + (a[0] - b[0]) * k, a[1] + (a[1] - b[1]) * k], [b[0] - (a[0] - b[0]) * k, b[1] - (a[1] - b[1]) * k], 900);
-      return { bad, steps, metres, over, gate };
+      return { bad, steps, metres, over, gate, h5 };
     });
     say('G5', Object.values(r.bad).every(v => !v), `${r.steps} steps of wandering, ${Math.round(r.metres)} m, from all six stretches: in water ${r.bad.water}, under the ground ${r.bad.under}, off the scroll ${r.bad.out}, inside a wall ${r.bad.wall}`);
+    say('H5', r.h5.done && r.h5.jump <= 2 && r.h5.off < 6, `near foot to far foot of the rainbow bridge: eye height goes from ${r.h5.high.toFixed(2)} to ${r.h5.low.toFixed(2)} m; largest change between two pictures ${r.h5.jump.toFixed(2)} parts in 100; never further than ${r.h5.off.toFixed(1)} parts in 100 from localSize`);
     say('G5', r.over.every(o => o.ok) && r.gate.ok, `walks across every bridge: ${r.over.map(o => `${o.id} ${o.ok ? `yes, highest ${o.top.toFixed(1)} m` : `NO, stopped ${o.left.toFixed(1)} m short`}`).join('; ')}; and through the city gate: ${r.gate.ok ? 'yes' : 'NO, ' + r.gate.left.toFixed(1) + ' m short'}`); await p.context().close();
   },
 

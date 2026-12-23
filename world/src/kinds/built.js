@@ -2,7 +2,7 @@
    things. Each PART of a thing is an entry of the world by itself, so that a tap can say which part it is, what mark it
    has and what it rests on. The shapes are made in rainbow.js, boats.js, houses.js, shades.js and goods.js. */
 import { Craft } from './craft.js';
-import { RULES } from './evidence.js';
+import { RULES, SOURCES } from './evidence.js';
 import * as rainbow from './rainbow.js';
 import * as boats from './boats.js';
 import * as houses from './houses.js';
@@ -20,7 +20,7 @@ export function make(P) {
   for (const t of c.things) {
     for (const g of t.ground) replaced.add(g);
     t.parts = t.parts.filter(p => p.faces.length || p.inks.length);
-    for (const p of t.parts) { const [a, b, x, y] = t.box, e = { id: p.id, kind: 'built', thing: t, part: p, mark: RULES[p.r].mark, name: t.name, shape: [[a, b], [x, b], [x, y], [a, y]] }; parts.set(p.id, p); entries.push(e); }
+    for (const p of t.parts) { const [a, b, x, y] = t.box, e = { id: p.id, kind: 'built', thing: t, part: p, mark: RULES[p.r].mark, name: t.name, at: [(a + x) / 2, Math.min(y, 1750)], shape: [[a, b], [x, b], [x, y], [a, y]] }; parts.set(p.id, p); entries.push(e); }
     const first = entries.find(e => e.thing === t); for (const w of t.walls) walls.push({ e: first, b: w }); for (const f of t.floors) floors.push({ e: first, d: f, floor: true }); if (t.deck) floors.push({ e: first, d: t.deck });
   }
   return made = { P, craft: c, things: c.things, entries, replaced, floors, walls, parts };
@@ -35,9 +35,9 @@ export function put(p, pen) {
 }
 /** What a visitor is told: which part, and what stands behind the mark of the very face that was tapped. */
 export function says(e, mark) {
-  const p = e.part, of = r => ({ mark: RULES[r].mark, en: `${p.name.en}. ${RULES[r].en}`, zh: `${p.name.zh}。${RULES[r].zh}`, src: RULES[r].src, where: RULES[r].where });
+  const p = e.part, cite = r => { const q = RULES[r]; return q.src ? [` Source: ${SOURCES[q.src][0]}, ${q.where}.`, `出处：${SOURCES[q.src][1]}（${q.where}）。`] : ['', '']; }, of = r => ({ r, mark: RULES[r].mark, en: `${p.name.en}. ${RULES[r].en}${cite(r)[0]}`, zh: `${p.name.zh}。${RULES[r].zh}${cite(r)[1]}`, src: RULES[r].src, where: RULES[r].where });
   const used = [...new Set([...p.faces.map(f => f.r), ...p.inks.map(f => f.r)])], hit = mark ? used.filter(r => RULES[r].mark === mark) : []; const first = hit[0] || p.r, out = [of(first)];
-  for (const r of used) if (r !== first && !out.some(o => o.r === r) && out.length < 3) { const o = of(r); out.push({ ...o, en: RULES[r].en, zh: RULES[r].zh }); }
+  for (const r of used) if (r !== first && !out.some(o => o.r === r) && out.length < 3) { const o = of(r); out.push({ ...o, en: RULES[r].en + cite(r)[0], zh: RULES[r].zh + cite(r)[1] }); }
   if (p.move) out.push({ mark: 'reading', en: 'This part can move. ' + p.move.en, zh: '这一部分可以活动。' + p.move.zh });
   return out;
 }

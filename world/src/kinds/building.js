@@ -13,14 +13,14 @@ export function measure(e, P) {
   const under = (l, x) => { const dx = l[1][0] - l[0][0], t = Math.abs(dx) < 1 ? .5 : Math.min(1, Math.max(0, (x - l[0][0]) / dx)); return l[0][1] + t * (l[1][1] - l[0][1]); };
   const high = (l, on) => l && l.length ? l.reduce((s, p) => s + P.raised(p[0], under(on, p[0]), p[1]), 0) / l.length : null;
   let ridge = high(e.ridge, axis), eave = high(e.eave, [nl, nr]), guessed = false;
-  if (!(ridge > 1.1)) { ridge = 2.4; guessed = true; }            // the painted lines cannot be read as a height here
-  if (!(eave > .9 && eave < ridge - .3)) eave = ridge * .62;
+  const size = P.localSize(...nl); if (!(ridge > size)) { ridge = 2.2 * size; guessed = true; }            // the painted lines cannot be read as a height here
+  if (!(eave > .55 * size && eave < ridge * .95)) eave = ridge * .62;
   return { ridge, eave, along, guessed };
 }
 export const walls = (e, P) => e.on || e.floor_dots ? null : e.footprint.map(p => { const q = P.toLevel(p[0], p[1]); return [q.X, q.Z]; });
 
 export function draw(e, { P, pen, deckPoint }) {
-  if (e.on === 'bridge') { stall(e, pen, deckPoint); return; }
+  if (e.on === 'bridge') { stall(e, pen, deckPoint, P); return; }
   const f = e.footprint.map(p => { const q = P.toLevel(p[0], p[1]); return [q.X, q.Z]; }), m = measure(e, P);
   const q = m.along ? f : [f[1], f[2], f[3], f[0]];             // turned so that the ridge runs from side 3-0 to side 1-2
   const up = e.floor_dots ? P.heightOf(e.footprint[0][0], (e.footprint[0][1] + e.footprint[2][1]) / 2, e.floor_dots) : 0;      // a tower stands on its base
@@ -41,13 +41,14 @@ export function draw(e, { P, pen, deckPoint }) {
   pen.ink([ea, r0, ed], { width: .08 }); pen.ink([eb, r1, ec], { width: .08 });
 }
 /** A mat awning standing on the bridge: four posts and a sloping mat, over the deck. */
-function stall(e, pen, deckPoint) {
-  const n = e.footprint.length, m = e.footprint.reduce((a, p) => [a[0] + p[0] / n, a[1] + p[1] / n], [0, 0]), f = deckPoint(m[0], m[1], e.footprint), high = f.reduce((a, p) => a + p.Y / 4, 0), top = f.map((p, i) => [p.X, high + (i < 2 ? 1.8 : 2.2), p.Z]);
+function stall(e, pen, deckPoint, P) {
+  const n = e.footprint.length, m = e.footprint.reduce((a, p) => [a[0] + p[0] / n, a[1] + p[1] / n], [0, 0]), f = deckPoint(m[0], m[1], e.footprint), high = f.reduce((a, p) => a + p.Y / 4, 0), top = f.map((p, i) => [p.X, high + (i < 2 ? 1.8 : 2.2) * P.localSize(...e.footprint[0]), p.Z]);
   f.forEach((p, i) => pen.ink([[p.X, p.Y, p.Z], top[i]], { width: .06 })); pen.face(top, { tone: 'roof' }); pen.ink([...top, top[0]], { width: .06 });
 }
 export function says(e) {
   return [
     e.mark === 'seen' ? { mark: 'seen', en: 'Where it stands is traced from the painting.', zh: '位置依画面描出。' } : { mark: 'reading', en: e.why, zh: e.why_zh },
     { mark: 'reading', en: 'The plain block is only a stand-in. Its height is worked out from the painted roof, where the roof can be read; its shape, its back and its walls are ours, until the real building is made.', zh: '这个素色的块体只是暂时代替：能看清屋顶的，高度依画中的屋顶推算；形状、背面和墙面都是我们补的，日后会换成真正的房屋。' },
+    ...(e.thin ? [{ mark: 'reading', en: e.thin.en, zh: e.thin.zh }] : []),
   ];
 }

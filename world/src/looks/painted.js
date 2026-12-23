@@ -24,7 +24,7 @@ export const toneIndex = n => Math.max(0, names.indexOf(n));
 
 export const shared = {
   uShow: { value: 0 }, uMist: { value: rgb(MIST) }, uMistFar: { value: new THREE.Vector2(60, 260) }, uEye: { value: new THREE.Vector3() },
-  uSize: { value: new THREE.Vector2(1, 1) }, uMinInk: { value: 1 }, uTime: { value: 0 }, uFine: { value: 1 },
+  uSize: { value: new THREE.Vector2(1, 1) }, uMinInk: { value: 1 }, uTime: { value: 0 }, uFine: { value: 1 }, uGrain: { value: 1 },
   uMarks: { value: [new THREE.Vector3(), ...MARKS.slice(1).map(m => rgb(MARK_COLOURS[m]))] },
   uTones: { value: names.map(n => rgb(tones[n])) },
 };
@@ -112,7 +112,7 @@ export function groundMaterial({ silk, isWater, isBank }) {
       attribute vec2 aDot, aLevel; varying vec2 vDot, vLevel; varying vec3 vWorld; varying float vDist; uniform vec3 uEye;
       void main(){ vDot = aDot; vLevel = aLevel; vWorld = position; vDist = distance(position, uEye); gl_Position = seeWorld(position); }`,
     fragmentShader: SHOW + NOISE + `
-      varying vec2 vDot, vLevel; varying vec3 vWorld; varying float vDist; uniform float uTime, uFine;
+      varying vec2 vDot, vLevel; varying vec3 vWorld; varying float vDist; uniform float uTime, uFine, uGrain;
       uniform sampler2D uTile, uMask, uSilk; uniform vec4 uBox, uMaskBox; uniform float uHas;
       void main(){
         ${isWater || isBank ? '' : 'if (texture2D(uMask, (vLevel - uMaskBox.xy) / uMaskBox.zw).r > .5) discard;'}
@@ -130,6 +130,19 @@ export function groundMaterial({ silk, isWater, isBank }) {
         if (uHas > .5 && cover < 1.) c = mix(texture2D(uTile, (dot0 - uBox.xy) / uBox.zw).rgb, silk, cover);
         ${isWater ? 'c *= mix(vec3(.80, .90, .93), vec3(.97, .99, .99), uLensOn);' : ''}
         ${isBank ? 'c *= .9;' : ''}
+        // ADDED, not painted: close to a walker the painting runs out of dots, so the threads of the silk and small
+        // specks of ink are drawn here to keep it silk and ink. uGrain is the walker's size, or 0 when not walking.
+        float close = uGrain > 0. ? 1. - smoothstep(2.5, 11., vDist / uGrain) : 0.;
+        if (close > 0.) {
+          vec2 q = vWorld.xz / uGrain, s = q * 58.; float soft = 1. - smoothstep(.35, 1.1, max(fwidth(s.x), fwidth(s.y)));
+          float over = step(.5, fract((floor(s.x) + floor(s.y)) * .5)), thread = mix(abs(fract(s.x) - .5), abs(fract(s.y) - .5), over);
+          float slub = noise(vec2(q.x * 3., q.y * 46.)) + noise(vec2(q.x * 46., q.y * 3.)) - 1.;
+          c *= 1. + close * (soft * (.10 - .42 * thread) + .11 * slub);
+          vec2 g = q * 9., cell = floor(g); float h = hash(cell), r = .05 + .16 * hash(cell + 7.);
+          float speck = (1. - smoothstep(r * .5, r, distance(fract(g), vec2(.25 + .5 * hash(cell + 3.), .25 + .5 * hash(cell + 5.))) + .06 * (noise(q * 60.) - .5))) * step(.86, h);
+          float dry = smoothstep(.68, .8, noise(vec2(q.x * 1.7 + q.y * .4, q.y * 21.))) * smoothstep(.55, .75, noise(q * .8));
+          c = mix(c, vec3(.27, .2, .13), close * (.42 * speck + .13 * dry));
+        }
         c = mix(c, uMist, smoothstep(0., 620., off));
         float mark = off > 0. ? 4. : cover > .5 ? 3. : 1.;
         gl_FragColor = finish(c, mark, 0., vDist);

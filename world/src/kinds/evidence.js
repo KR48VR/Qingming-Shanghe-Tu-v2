@@ -67,3 +67,16 @@ export const RULES = {
   'tow-rope': R('seen', 'hansen-1996', 'section 13, PDF page 35 of the booklet on the journal’s site', 'A loose rope hangs from the bridge in curves. Someone has thrown it down to the crew.', '一根松开的绳从桥上弯弯曲曲垂下，是有人抛给船工的。', 'boats-trouble-disagree'),
   gangplank: R('reading', 'zhang-linsheng-2015', 'the part on boats: ropes staked on the bank and boarding planks are clearly shown', 'A boarding plank to the bank. Such planks are shown on other boats of the scroll; here it would lie behind the boat.', '通向岸边的跳板。画卷中别的船画有跳板，这条船的跳板应在船后，画中未见。', 'boats-gangplank'),
 };
+
+/** The short names of the sources used here, copied from content/sources.json; world/checks/try_built.mjs holds them to it. */
+export const SOURCES = {
+  'chang-2010': ["Chang’s thesis on Song shipbuilding", "张焕裕宋代造船硕士论文"],
+  'dongjing-meng-hua-lu': ["The memoir of the capital, 东京梦华录", "《东京梦华录》"],
+  'green-1997': ["Green 1997", "格林 1997"],
+  'hansen-1996': ["Hansen 1996", "韩森 1996"],
+  'nova-2000': ["NOVA’s film on rebuilding the bridge", "NOVA重建虹桥纪录片"],
+  'yang-2018': ["Yang’s thesis on timber arch bridges", "杨艳木拱桥博士论文"],
+  'yuhui-2012': ["Yu Hui 2012", "余辉 2012"],
+  'yzfs-siku': ["The building manual of 1103, Qing court copy", "《营造法式》四库全书本"],
+  'zhang-linsheng-2015': ["Zhang Linsheng 2015", "张临生 2015"],
+};

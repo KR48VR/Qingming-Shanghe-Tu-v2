@@ -6,7 +6,7 @@ export function height(e, P) {
   if (e.height_dots) return P.heightOf(e.footprint[1][0], (e.footprint[1][1] + e.footprint[2][1]) / 2, e.height_dots);
   const f = e.footprint, near = x => { let g = null; for (let i = 0; i < f.length; i++) { const p = f[i], q = f[(i + 1) % f.length]; if ((p[0] <= x) !== (q[0] <= x)) { const y = p[1] + (q[1] - p[1]) * (x - p[0]) / (q[0] - p[0]); g = g === null ? y : Math.max(g, y); } } return g; };
   const h = (e.top || []).map(p => { const g = near(p[0]); return g === null ? null : P.raised(p[0], g, p[1]); }).filter(v => v !== null && v > .2);
-  h.sort((a, b) => a - b); return Math.min(14, h.length ? h[h.length >> 1] : 1.4);
+  h.sort((a, b) => a - b); return Math.min(14, h.length ? h[h.length >> 1] : 1.4 * P.localSize(...f[0]));
 }
 const lay = (l, P) => l.map(p => { const q = P.toLevel(p[0], p[1]); return [q.X, q.Z]; });
 /** The outlines that stand in a walker's way. A gate with a passage is two of them, with the way through between. */
@@ -28,5 +28,6 @@ export function says(e) {
   return [
     e.mark === 'seen' ? { mark: 'seen', en: 'Its footing and its top edge are traced from the painting.', zh: '墙脚和墙头依画面描出。' } : { mark: 'reading', en: e.why, zh: e.why_zh },
     { mark: 'reading', en: 'The plain block is a stand-in. Its far side is ours.', zh: '素色块体只是暂时代替，背面是我们补的。' },
+    ...(e.thin ? [{ mark: 'reading', en: e.thin.en, zh: e.thin.zh }] : []),
   ];
 }

@@ -56,7 +56,7 @@ function placeOf(s, mode, n = 0) {
   const p = P.toLevel(...from), q = P.toLevel(...to), yaw = Math.atan2(q.X - p.X, -(q.Z - p.Z));
   if (mode === 'walk') return { X: p.X, Z: p.Z, yaw };
   if (mode === 'fly') { const X = p.X + 5, Z = P.toLevel(from[0], 1757).Z + 5; return { X, Z, yaw: Math.atan2(q.X - X, Z - q.Z), Y: 12, pitch: -.36 }; }
-  const m = P.toLevel(from[0] - 900, 1757); return { X: m.X, Z: m.Z + 26, yaw: -.12, Y: 62, pitch: -.86 };
+  const m = P.toLevel(from[0] - 900, 1757); return { X: m.X, Z: m.Z + 20, yaw: -.12, Y: 58, pitch: -.98 };
 }
 function goTo(s, mode = mover.mode, n = 0) {
   here = s; spot = n; const put = () => { if (paint) { const a = world.data.starts[s][0]; paint.cx = a[0] - 300; keepPaint(); } mover.put(mode, placeOf(s, mode, n)); redraw(); state(); };
@@ -106,11 +106,11 @@ function boxDots(b) { if (!b.dots) { const d = { x0: 1e9, x1: -1e9, y0: 1e9, y1:
 function look() {                                         // what this picture can see, and how sharp its ground must be
   const s = painted.shared, w = stage.clientWidth, h = stage.clientHeight; s.uSize.value.set(w * ratio, h * ratio); s.uMinInk.value = 1.1 * ratio;
   if (paint) {
-    const b = paintBox(); P.setCamera(camera, b); lens.uLensOn.value = 1; lens.uLensV.value.set(paint.cx, paint.cy, 2 / (b.x1 - b.x0), 2 / (b.y1 - b.y0)); eye.copy(camera.position); s.uEye.value.copy(eye);
+    const b = paintBox(); P.setCamera(camera, b); lens.uLensOn.value = 1; s.uGrain.value = 0; lens.uLensV.value.set(paint.cx, paint.cy, 2 / (b.x1 - b.x0), 2 / (b.y1 - b.y0)); eye.copy(camera.position); s.uEye.value.copy(eye);
     const hit = d => d.x1 > b.x0 - 30 && d.x0 < b.x1 + 30 && d.y1 > b.y0 - 30 && d.y0 < b.y1 + 30;
     return { sees: (box, d) => hit(d || boxDots(box)), dotsPerPixel: () => paint.h / (h * ratio) };
   }
-  lens.uLensOn.value = 0; camera.aspect = w / h; mover.aim(camera, w < h ? 68 : 56); eye.copy(camera.position); s.uEye.value.copy(eye); s.uMistFar.value.set(...MISTS[mover.mode]);
+  lens.uLensOn.value = 0; s.uGrain.value = mover.mode === 'walk' ? mover.size : 0; camera.aspect = w / h; mover.aim(camera, w < h ? 68 : 56); eye.copy(camera.position); s.uEye.value.copy(eye); s.uMistFar.value.set(...MISTS[mover.mode]);
   frustum.setFromProjectionMatrix(M.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)); const far = MISTS[mover.mode][1], per = 2 * Math.tan(camera.fov * Math.PI / 360) / (h * ratio);
   return { sees: box => box.distanceToPoint(eye) < far && frustum.intersectsBox(box), dotsPerPixel: box => Math.max(.4, box.distanceToPoint(eye)) * per * 88 };
 }
@@ -220,9 +220,10 @@ function ask(sx, sy) {
   if (a.off || a.mark === 'none' || !a.e) { panel(box, t('bare')); line('uncertain', ...words.bareSay); }
   else {
     const e = a.e, k = kinds[e.kind], name = e.name || k.name; panel(box, lang === 'zh' ? name.zh : name.en); box.dataset.entry = e.id;
-    if (a.ground) line(a.mark, ...(a.mark === 'reading' ? words.hidden : words.brush));
+    if (a.ground) line(a.mark, ...(a.mark === 'reading' ? words.hidden : words.brush)); if (a.ground && !paint && mover.mode === 'walk') line('reading', ...words.grain);
     if (a.cover && a.mark === 'reading') { const n = words[a.cover.of] || words.other; line('seen', words.stood[0].replace('{thing}', n[0]), words.stood[1].replace('{thing}', n[1])); }
     for (const s of k.says(e)) line(s.mark, s.en, s.zh || s.en);
+    const foot = a.ground ? a.dot : e.at || (e.footprint && e.footprint[0]), how = foot && P.localSize(...foot); if (how && Math.abs(how - 1) > .15) { const n = Math.round(how < 1 ? how * 10 : (how - 1) * 10), w = how < 1 ? words.smaller : words.larger; line('reading', w[0].replace('{n}', n), w[1].replace('{n}', n)); }
     const c = document.createElement('canvas'), pts = a.ground || !(e.shape || e.footprint) ? null : e.shape || e.footprint, xs = pts && pts.map(p => p[0]), ys = pts && pts.map(p => p[1]);
     let b = pts ? { x0: Math.min(...xs) - 40, x1: Math.max(...xs) + 40, y0: Math.min(...ys) - 40, y1: Math.max(...ys) + 40 } : { x0: a.dot[0] - 260, x1: a.dot[0] + 260, y0: a.dot[1] - 170, y1: a.dot[1] + 170 };
     b.x0 = Math.max(0, b.x0); b.x1 = Math.min(P.PAINTING.w, b.x1); b.y0 = Math.max(0, b.y0); b.y1 = Math.min(P.PAINTING.h, b.y1); if (b.y1 - b.y0 < 40) b.y0 = b.y1 - 200;

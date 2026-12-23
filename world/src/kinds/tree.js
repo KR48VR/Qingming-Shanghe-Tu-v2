@@ -3,7 +3,7 @@
 export const name = { en: 'Tree', zh: '树' };
 
 export function draw(e, { P, pen, draws }) {
-  const [x, y] = e.at, f = P.toLevel(x, y), s = P.scaleAt(x, y), H = Math.min(24, Math.max(2.5, P.raised(x, y, e.top[1]))), W = Math.min(H * 1.7, Math.max(1.5, (e.crown || 200) / s));
+  const [x, y] = e.at, f = P.toLevel(x, y), s = P.scaleAt(x), H = Math.min(24, Math.max(1.6 * P.localSize(x, y), P.raised(x, y, e.top[1]))), W = Math.min(H * 1.7, Math.max(1.5, (e.crown || 200) / s));
   const lean = Math.max(-H * .35, Math.min(H * .35, (e.top[0] - x) / s * .5)), form = e.form || 'bare', r = () => draws(), pm = v => (r() * 2 - 1) * v;
   const at = (h, a, out) => [f.X + lean * h / H + Math.cos(a) * out, h, f.Z + Math.sin(a) * out];
   const line = (pts, o) => pen.ink(pts, { mark: 'reading', ...o });
