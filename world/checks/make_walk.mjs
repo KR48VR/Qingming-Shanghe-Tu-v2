@@ -9,10 +9,11 @@ import fs from 'node:fs'; import path from 'node:path'; import { createHash } fr
 import { load, ROOT } from './life_world.mjs';
 const { isCarried } = await import('../src/kinds/figure/carried.js'), { world, P } = await load({ people: false }), CELL = .2, X0 = 166, X1 = 246, Z0 = -16.2, Z1 = 31.2, W = Math.round((X1 - X0) / CELL), H = Math.round((Z1 - Z0) / CELL), LOW = [.22, .42], HIGH = 1.25;
 const open = [new Uint8Array(W * H), new Uint8Array(W * H)], Y = [new Float32Array(W * H).fill(NaN), new Float32Array(W * H).fill(NaN)], deckOf = k => k.e.id === 'bridge-bridge-1', bridge = world.decks.filter(deckOf);
+const whole = (X, Z, Y) => [[0, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]].every(([a, b]) => world.canStand(X + a * CELL * .49, Z + b * CELL * .49, Y));      // the whole square, not its middle only
 for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
   const X = X0 + (i + .5) * CELL, Z = Z0 + (j + .5) * CELL, n = j * W + i, d = world.onDeck(bridge, X, Z);
-  if (d) { Y[1][n] = d.Y; if (world.canStand(X, Z, d.Y)) open[1][n] = 1; }
-  const near = d && d.Y < .9 ? null : world.standAt(X, Z, 0); if (near && near.on !== 'water' && Math.abs(near.Y) < .9 && !(d && d.Y > .9 && d.Y < 1.9)) { Y[0][n] = near.Y; if (world.canStand(X, Z, near.Y)) open[0][n] = 1; }
+  if (d) { Y[1][n] = d.Y; if (whole(X, Z, d.Y)) open[1][n] = 1; }
+  const near = d && d.Y < .9 ? null : world.standAt(X, Z, 0); if (near && near.on !== 'water' && Math.abs(near.Y) < .9 && !(d && d.Y > .9 && d.Y < 1.9)) { Y[0][n] = near.Y; if (whole(X, Z, near.Y)) open[0][n] = 1; }
 }
 /* what is built, square by square: each face is walked over finely, and shuts the squares it stands in */
 const shut = (x, y, z) => { const i = Math.floor((x - X0) / CELL), j = Math.floor((z - Z0) / CELL); if (i < 0 || j < 0 || i >= W || j >= H) return; const n = j * W + i; for (const l of [0, 1]) { const up = y - Y[l][n]; if (up > LOW[l] && up < HIGH) open[l][n] = 0; } };

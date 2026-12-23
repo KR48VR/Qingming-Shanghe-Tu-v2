@@ -60,11 +60,11 @@ B = {
 B = {k: {a: b for a, b in v.items() if b is not None} for k, v in B.items()}
 
 PLACES = {  # metres; the four ways out lie beyond the edge of the stretch
- 'near-left': (173, 14, 4, 'the road into the city, along the near bank', '近岸往城里去的路'), 'near-right': (240, 25.5, 3, 'the road along the near bank, away from the city', '近岸出城方向的路'),
- 'far-right': (239.5, -12.6, 2.6, 'the road along the far bank, away from the city', '对岸出城方向的路'), 'far-left': (178, -11.6, 1.8, 'the path along the far bank, toward the city', '对岸往城里去的小路'),
- 'wineshop': (191, 28.2, .5, 'the wineshop door', '脚店门前'), 'far-sheds': (212, -8.4, .6, 'the far end of the bridge', '桥的对岸一头'),
- 'by-the-shed': (196.4, 19.3, .5, 'the mat shed by the river', '河边的席棚'), 'food-stall': (204.2, 9.7, .5, 'the food stall on the bridge', '桥上的食摊'), 'drinks': (203, 25, .5, 'the drinks stand', '饮子摊'),
- 'umbrella': (205.2, 12.4, .4, 'the big umbrella at the bridge foot', '桥头的大伞下'), 'tools': (200.6, 16.6, .4, 'the tools laid out for sale', '卖工具的地摊'),
+ 'near-left': (173.5, 14, [6, 4], 'the road into the city, along the near bank', '近岸往城里去的路'), 'near-right': (240, 25.5, [4, 3], 'the road along the near bank, away from the city', '近岸出城方向的路'),
+ 'far-right': (229.8, -14.4, [4.4, 1.3], 'the road along the far bank, away from the city', '对岸出城方向的路'), 'far-left': (179.5, -11.6, [2.6, 1.6], 'the path along the far bank, toward the city', '对岸往城里去的小路'),
+ 'wineshop': (191, 28.2, [1.5, 1], 'the wineshop door', '脚店门前'), 'far-sheds': (212.5, -8.2, [2.5, 1.2], 'the far end of the bridge', '桥的对岸一头'),
+ 'by-the-shed': (196.4, 19.3, [.6, .4], 'the mat shed by the river', '河边的席棚'), 'food-stall': (204.2, 9.7, [.5, .5], 'the food stall on the bridge', '桥上的食摊'), 'drinks': (202.8, 25, [1, .8], 'the drinks stand', '饮子摊'),
+ 'umbrella': (205.2, 12.4, [.4, .4], 'the big umbrella at the bridge foot', '桥头的大伞下'), 'tools': (200.6, 16.6, [.4, .4], 'the tools laid out for sale', '卖工具的地摊'),
 }
 P = {k: {'X': v[0], 'Z': v[1], 'about': v[2], 'en': v[3], 'zh': v[4]} for k, v in PLACES.items()}
 # benches with a table before them, from the built shops: middle of the bench, which way a guest faces, height in metres; each takes two
@@ -112,9 +112,9 @@ card('p-063', 'men on the walkway', [act('call', 'walkway', 'Calls out to the bo
 card('p-069', 'men on the walkway', [watch((4, 12), 'walkway'), act('point', 'walkway', 'Points after the boat.', '指着远去的船。', (5, 8), face='boat'), home('walkway'), keep('walkway', 'Leans on the rail of the walkway.', '倚着栈道的栏杆。')], role='worker', again=3)
 # ---------- 3. the rail ----------
 card('p-058 p-060 p-074 p-025 p-029', 'at the rail', [{**watch((1, 2))}, keep('outside', 'Stays, holding the rail; the boat has gone through.', '船已过去，仍扶着栏杆。')], again=1)
-card('p-081 p-102 p-110 p-121', 'at the rail', [watch((5, 30)), keep('quiet', 'Goes on leaning at the rail, looking at the water.', '仍倚着栏杆看水。')], again=1)
+card('p-081 p-102 p-110 p-121 p-124', 'at the rail', [watch((5, 30)), keep('quiet', 'Goes on leaning at the rail, looking at the water.', '仍倚着栏杆看水。')], again=1)
 rail = 'at the rail'
-for ids, by in (('p-035 p-045 p-056 p-066 p-098', 'far-right'), ('p-048 p-070 p-084 p-092 p-124', 'near-left'), ('p-061 p-080 p-095', 'near-right')): card(ids, rail, [watch(), leave(by, 'onlook'), home('back'), keep('quiet', 'Looks at the river for a while.', '看一会儿河水。', **{'for': [60, 200]})], again=1)
+for ids, by in (('p-035 p-045 p-056 p-066 p-098', 'far-right'), ('p-048 p-070 p-084 p-092', 'near-left'), ('p-061 p-080 p-095', 'near-right')): card(ids, rail, [watch(), leave(by, 'onlook'), home('back'), keep('quiet', 'Looks at the river for a while.', '看一会儿河水。', **{'for': [60, 200]})], again=1)
 card('p-073 p-090', rail, [watch((2, 40)), eat('s-15'), leave('near-right'), home(), keep(**{'for': [60, 160]})], again=1); card('p-106 p-087', rail, [watch((2, 60)), buy('umbrella'), leave('near-left'), home(), keep(**{'for': [60, 160]})], again=1)
 card('p-077 p-078 p-085', 'in the crowd', [watch((6, 60)), leave('near-left', 'onlook'), home(), keep(**{'for': [50, 160]})], again=1)
 card('p-104 p-111 p-113', 'come to look', [keep('neighbour', 'Turns to see what the shouting is about.', '转身看大家在喊什么。', **{'for': [3, 14]}), look(), leave('near-right'), home(), keep(**{'for': [60, 200]})], again=2)
