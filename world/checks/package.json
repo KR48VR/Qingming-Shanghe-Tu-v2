@@ -1,0 +1,1 @@
+{ "name": "river-atlas-3d-checks", "private": true, "type": "commonjs", "description": "What the try-outs need: a test browser (playwright) and the standard accessibility checker (axe-core).", "dependencies": { "axe-core": "4.14.1", "playwright": "^1.50.0" } }

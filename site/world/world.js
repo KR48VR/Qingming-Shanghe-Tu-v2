@@ -1,0 +1,118 @@
+/* The world: its entries, everything drawn, where one can stand, and the counting picture. It knows nothing of the
+   page. Later builders add things with world.addObject(object3D, {x}) and movers with world.clock.add(...). */
+import * as THREE from 'three';
+import * as P from './painter.js';
+import { startLens, lens } from './looks/lens.js';
+import { Clock } from './clock.js';
+import { Ground } from './ground.js';
+import { Pen } from './make.js';
+import { kinds } from './kinds/index.js';
+
+const PART = 2048;                                       // things are joined into parts of the scroll this many dots long
+const inside = (poly, x, z) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [a, b] = poly[i], [d, e] = poly[j]; if ((b > z) !== (e > z) && x < (d - a) * (z - b) / (e - b) + a) c = !c; } return c; };
+
+export class World {
+  constructor({ painter, ground, look, tiles, onLoad }) {
+    P.start(painter, ground); startLens();
+    this.look = look; this.scene = new THREE.Scene(); this.clock = new Clock();
+    this.data = ground; this.entries = ground.entries; this.byId = new Map(this.entries.map(e => [e.id, e]));
+    this.ground = new Ground({ entries: this.entries, look, tiles, onLoad }); this.scene.add(this.ground.group);
+    this.washes = look.washMaterial(); this.lines = look.inkMaterial(); this.parts = []; this.decks = []; this.blocks = [];
+    this.build();
+    // The water's drift: a slow breath whose strength wanders by numbered draws. At t = 0 the water lies as painted.
+    const w = this.water = { phase: 0, pace: 1, reset() { this.phase = 0; this.pace = 1; }, step(dt, t, draw) { this.pace = Math.min(1.5, Math.max(.6, this.pace + (draw() - .5) * .04)); this.phase += dt * this.pace; }, state() { return [this.phase, this.pace]; } };
+    this.clock.add('water', w);
+  }
+
+  build() {
+    const pens = new Map(), pen = x => { const c = Math.max(0, Math.min(17, Math.floor(x / PART))); if (!pens.has(c)) pens.set(c, new Pen(this.look)); return pens.get(c); };
+    this.entries.forEach((e, i) => {
+      e.number = i + 1; const k = kinds[e.kind]; if (!k) return;
+      const pts = e.footprint || e.shape || (e.at ? [e.at] : e.line || e.outline || [[0, 0]]), x = pts.reduce((s, p) => s + p[0], 0) / pts.length, p = pen(x);
+      let n = 0; for (const c of e.id) n = (Math.imul(n, 31) + c.codePointAt(0)) >>> 0;
+      const draws = () => { n = (n + 0x6D2B79F5) >>> 0; let t = Math.imul(n ^ (n >>> 15), n | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+      p.begin(e.number, 'reading'); k.draw(e, { P, pen: p, draws, deckPoint: (x, y, points) => this.deckPoint(x, y, points) });
+      for (const b of [k.walls && k.walls(e, P)].flatMap(b => !b ? [] : Array.isArray(b[0][0]) ? b : [b])) { const xs = b.map(q => q[0]), zs = b.map(q => q[1]); this.blocks.push({ e, b, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) }); }
+      if (k.deck && e.deck_near) this.decks.push({ e, d: k.deck(e, P) });
+    });
+    const W = P.waterLevel();
+    for (const [a, b, e] of this.ground.nearEdges) { const p = pen(a.x); p.begin(e ? e.number : 0, e ? 'reading' : 'uncertain'); p.face([[a.p.X, 0, a.p.Z], [b.p.X, 0, b.p.Z], [b.p.X, W - .03, b.p.Z], [a.p.X, W - .03, a.p.Z]], { tone: 'earthShade', shade: .1 }); }
+    for (const [a, b, e] of this.ground.edges) { const p = pen(a.x); p.begin(e ? e.number : 0, e ? e.mark : 'uncertain'); p.ink([[a.p.X, .015, a.p.Z], [b.p.X, .015, b.p.Z]], { width: .06, dark: .42 }); }
+    for (const p of pens.values()) for (const o of p.done(this.washes, this.lines)) this.addObject(o);
+  }
+
+  /** Add anything else to be drawn. It is left out of a picture when it is out of sight. */
+  addObject(o) {
+    const g = o.geometry, box = new THREE.Box3();
+    if (g && g.attributes.aA) { for (const k of ['aA', 'aB']) { const a = g.attributes[k]; for (let i = 0; i < a.count; i++) box.expandByPoint(new THREE.Vector3(a.getX(i), a.getY(i), a.getZ(i))); } } else box.setFromObject(o);
+    o.userData.box = box; this.parts.push(o); this.scene.add(o); return o;
+  }
+
+  /** The points on a bridge's deck that painting dots show, for a thing whose middle is painted at (x, y) on that deck. */
+  deckPoint(x, y, points) {
+    let best = null;                                      // of all heights, the one where the line of sight meets the deck
+    for (let Y = 0; Y < 8; Y += .02) { const p = P.atHeight(x, y, Y), h = this.deckHeight(p.X, p.Z); if (h && (!best || Math.abs(h.Y - Y) < best.off)) best = { off: Math.abs(h.Y - Y), Y: h.Y }; }
+    return points.map(([a, b]) => { const p = P.atHeight(a, b, best ? best.Y : 0), h = this.deckHeight(p.X, p.Z); return { X: p.X, Y: h ? h.Y : p.Y, Z: p.Z }; });
+  }
+
+  /* ---- standing and walking ---- */
+
+  /** The deck above a world place, if there is one: { Y, e }. */
+  deckHeight(X, Z) {
+    for (const { e, d } of this.decks) for (let i = 0; i < d.length - 1; i++) {
+      const a = d[i], b = d[i + 1]; if (!inside([a.n, b.n, b.f, a.f], X, Z)) continue;
+      const ma = [(a.n[0] + a.f[0]) / 2, (a.n[1] + a.f[1]) / 2], mb = [(b.n[0] + b.f[0]) / 2, (b.n[1] + b.f[1]) / 2], l = (mb[0] - ma[0]) ** 2 + (mb[1] - ma[1]) ** 2 || 1;
+      const t = Math.min(1, Math.max(0, ((X - ma[0]) * (mb[0] - ma[0]) + (Z - ma[1]) * (mb[1] - ma[1])) / l)); return { Y: a.Y + t * (b.Y - a.Y), e };
+    }
+    return null;
+  }
+
+  /** The surface a walker at (X, Z), now at height Y, would stand on: { Y, on, e }. */
+  standAt(X, Z, Y = 0) {
+    const g = P.groundAt(X, Z);
+    const h = this.deckHeight(X, Z);
+    if (h && (Math.abs(h.Y - Y) < .9 || (g.on === 'water' && h.Y - Y < .9))) return { Y: h.Y, on: 'bridge', e: h.e, x: g.x, g: g.g };
+    return g;
+  }
+  /** Whether a walker may be here: on land or a bridge, inside the painted scroll, not in a building. */
+  canStand(X, Z, Y = 0) {
+    const s = this.standAt(X, Z, Y); if (s.on === 'water' || Math.abs(s.Y - Y) > .9) return false;
+    if (s.x < 40 || s.x > P.PAINTING.w - 40 || s.g < 15 || s.g > P.PAINTING.h - 12) return false;
+    if (s.on !== 'bridge') for (const k of this.blocks) if (X > k.x0 && X < k.x1 && Z > k.z0 && Z < k.z1 && inside(k.b, X, Z)) return false;
+    return true;
+  }
+  /** The entry of the ground at a level painting place: the smallest road, field or water there, else open ground. */
+  groundEntry(x, y, water) {
+    const hit = this.entries.filter(e => e.outline && (water ? e.kind === 'water' : e.kind !== 'water') && inside(e.outline, x, y));
+    const area = e => { let s = 0; const o = e.outline; for (let i = 0; i < o.length; i++) { const p = o[i], q = o[(i + 1) % o.length]; s += p[0] * q[1] - q[0] * p[1]; } return Math.abs(s); };
+    return hit.sort((a, b) => area(a) - area(b))[0] || this.byId.get('land');
+  }
+
+  /* ---- each picture ---- */
+
+  /** view: see Ground.update. Hides what is out of sight, then nothing more: the page draws. */
+  prepare(view) {
+    this.ground.update(view); this.look.shared.uTime.value = this.water.phase;
+    for (const o of this.parts) o.visible = !o.userData.hidden && view.sees(o.userData.box, null);
+  }
+
+  /** Draw the counting picture, small, and give it back: for each dot the mark (red) and the entry (green, blue). */
+  count(renderer, camera, w, h) {
+    if (!this.target || this.target.width !== w || this.target.height !== h) { this.target?.dispose(); this.target = new THREE.WebGLRenderTarget(w, h, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); this.pixels = new Uint8Array(w * h * 4); }
+    const s = this.look.shared, was = s.uShow.value, size = s.uSize.value.clone(), colour = renderer.getClearColor(new THREE.Color()), alpha = renderer.getClearAlpha();
+    s.uShow.value = 2; s.uSize.value.set(w, h); renderer.setClearColor(0x000000, 0); renderer.setRenderTarget(this.target); renderer.clear(); renderer.render(this.scene, camera);
+    renderer.readRenderTargetPixels(this.target, 0, 0, w, h, this.pixels);
+    renderer.setRenderTarget(null); renderer.setClearColor(colour, alpha); s.uShow.value = was; s.uSize.value.copy(size);
+    return this.pixels;
+  }
+  /** The share of what is on screen under each mark, in whole parts of a hundred, adding up to 100. */
+  shares(renderer, camera, w, h) {
+    const px = this.count(renderer, camera, w, h), n = [0, 0, 0, 0, 0, 0]; let all = 0;
+    for (let i = 0; i < px.length; i += 4) if (px[i]) { n[px[i]]++; all++; }
+    if (!all) return null;
+    const raw = n.map(v => v * 100 / all), out = raw.map(Math.floor); let left = 100 - out.reduce((a, b) => a + b, 0);
+    raw.map((v, i) => [v - Math.floor(v), i]).sort((a, b) => b[0] - a[0]).slice(0, left).forEach(([, i]) => out[i]++);
+    return Object.fromEntries(this.look.MARKS.map((m, i) => [m, out[i]]).slice(1));
+  }
+}
+export { P, lens, inside };
