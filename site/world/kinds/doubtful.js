@@ -16,6 +16,10 @@ export function says(e) {
     { mark: 'uncertain', en: 'So it stands as a flat cut-out of the painted patch, and does not move.' + (r.foot_hidden ? ' Its foot is not seen; where it stands is a guess.' : ''), zh: '因此只立一片取自画面的平面剪影，不会移动。' + (r.foot_hidden ? '脚部不可见，站立的位置是估计的。' : '') }];
 }
 
+/* Two peep out of a boat, and the place we guess for the hidden foot lies inside our cabin wall. Each stands so many
+   metres nearer, along the painter's own line of sight: its foot and its patch stay on their painted dots. */
+const FORWARD = { 'bridge-p-198': .3, 'bridge-p-201': .3 };
+
 /** list: the count's doubtful entries. Call it after the figures: they know how to find a place on a boat. */
 export function addDoubtful(world, list) {
   const pen = new Pen(world.look);
@@ -23,7 +27,7 @@ export function addDoubtful(world, list) {
     const [x0, y0, x1, y1] = r.box, [fx, fy] = r.foot, cx = (x0 + x1) / 2, foot = Math.max(fy, y1), c = Math.min(x1 - x0, y1 - y0) * .22;
     const e = { id: r.id, kind: 'doubtful', doubt: r, mark: 'uncertain', shape: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], at: [fx, fy], name: r.kind === 'animal' ? { en: 'Doubtful: perhaps an animal', zh: '存疑：或为牲畜' } : name };
     world.entries.push(e); e.number = world.entries.length; world.byId.set(e.id, e); pen.begin(e.number, 'uncertain');
-    const p = world.figures.placeOf({ id: r.id, foot: [fx, foot], on: r.on || 'ground' }), g = P.toPainting(p.X, 0, p.Z)[1];      // g: where the painter would see the ground straight under it
+    const p = world.figures.placeOf({ id: r.id, foot: [fx, foot], on: r.on || 'ground' }); const near = FORWARD[r.id] || 0, by = P.shares(); p.Z += near; p.Y += near * by.depth / by.upright; const g = P.toPainting(p.X, 0, p.Z)[1];      // g: where the painter would see the ground straight under it
     const up = (x, y) => { const q = P.toLevel(x, g); return [q.X, P.raised(x, g, y), p.Z]; };
     const round = [[x0 + c, y0], [x1 - c, y0], [x1, y0 + c], [x1, y1 - c], [x1 - c, y1], [x0 + c, y1], [x0, y1 - c], [x0, y0 + c]].map(q => up(...q)), m = up(cx, (y0 + y1) / 2);
     pen.face(round, { mark: 'uncertain', painted: true, out: [0, 0, 1] }); e.place = { X: p.X, Y: p.Y, Z: p.Z };
