@@ -92,6 +92,7 @@ export class World {
 
   /** view: see Ground.update. Hides what is out of sight, then nothing more: the page draws. */
   prepare(view) {
+    this.figures?.prepare(view);
     this.ground.update(view); this.look.shared.uTime.value = this.water.phase;
     for (const o of this.parts) o.visible = !o.userData.hidden && view.sees(o.userData.box, null);
   }

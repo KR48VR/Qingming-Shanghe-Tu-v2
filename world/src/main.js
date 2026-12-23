@@ -4,6 +4,7 @@ import { World, P, lens, inside } from './world.js';
 import { Mover } from './move.js';
 import { kinds } from './kinds/index.js';
 import * as painted from './looks/painted.js';
+import { addFigures } from './kinds/figure.js';
 import { words, t, setLang, lang } from './words.js';
 
 const $ = id => document.getElementById(id), stage = $('stage'), over = $('over'), TILES = '../tiles/painting/';
@@ -44,7 +45,9 @@ async function start() {
   const [painter, ground] = await Promise.all(['painter', 'ground'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })));
   renderer = new THREE.WebGLRenderer({ canvas: stage, antialias: true, powerPreference: 'high-performance' });
   renderer.info.autoReset = false; renderer.setClearColor(new THREE.Color(painted.MIST), 1);
-  world = new World({ painter, ground, look: painted, tiles: TILES, onLoad: redraw }); mover = new Mover(world); camera = new THREE.PerspectiveCamera(60, 1, .12, 400);
+  world = new World({ painter, ground, look: painted, tiles: TILES, onLoad: redraw });
+  const people = await fetch('data/figures-bridge.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); addFigures(world, people, people.count);
+  mover = new Mover(world); camera = new THREE.PerspectiveCamera(60, 1, .12, 400);
   if (P.ORDER.includes(asked.get('at'))) here = asked.get('at');
   goTo(here, 'walk'); world.clock.running = !still; resize(); ready = true; state(); $('stretch').value = here;
   requestAnimationFrame(frame);

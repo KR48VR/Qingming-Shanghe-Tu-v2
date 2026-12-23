@@ -1,0 +1,100 @@
+/* The figures of a stretch in the world: made from their records, put in their places, marked part by part, drawn in one
+   batch, and moved on the world's clock. */
+import * as P from '../../painter.js';
+import { person as FP, beast as FB } from './bones.js';
+import { person } from './body.js';
+import { beast } from './beast.js';
+import { Batch, skinned, hexRgb } from './batch.js';
+import { Figure } from './mover.js';
+
+/* colours where the painting shows none of a part: the undyed cloth, ink and wood of its neighbours */
+const PLAIN = { skin: '#a68a68', top: '#ab9069', legs: '#ab9069', hips: '#7a6551', head: '#544b40', body: '#8a7050', mane: '#55493c', load: '#937549', cloth: '#6e5c50', wood: '#8a6d47', shoe: '#5b5044' };
+const MARKS = ['none', 'seen', 'documented', 'reading', 'uncertain', 'disagree'], LIFT = 1.05;    // the silk's dark threads are drawn by the look, so the wash itself is a little lighter
+const soft = h => '#' + hexRgb(h).map((v, i) => Math.round(v * .4 + [180, 148, 107][i] * .6).toString(16).padStart(2, '0')).join('');   // a face is bare silk with a little warmth; one spot of it is a poor witness
+const lift = h => hexRgb(h).map(v => Math.min(255, Math.round(v * LIFT)));
+
+export function coloursOf(r) {
+  if (r.kind === 'animal') { const c = r.colours || {}; return Object.fromEntries(Object.entries({ body: c.body || PLAIN.body, mane: c.mane || PLAIN.mane, load: c.load || PLAIN.load, cloth: PLAIN.cloth, top: PLAIN.body }).map(([k, v]) => [k, lift(v)])); }
+  const of = n => r.parts.find(p => p.part === n)?.colour, top = of('top') || PLAIN.top, head = of('head') || PLAIN.head, dark = h => { const c = hexRgb(h), l = (c[0] + c[1] + c[2]) / 3; return l > 105 ? c.map(v => Math.round(v * 80 / l)) : c; }, hat = r.dress.head;
+  const c = Object.fromEntries(Object.entries({ skin: soft(of('face') || of('hands') || PLAIN.skin), top, sleeve: of('armR') || of('armL') || top, legs: of('legs') || PLAIN.legs, hips: of('hips') || PLAIN.hips, load: PLAIN.load, wood: PLAIN.wood, shoe: PLAIN.shoe }).map(([k, v]) => [k, lift(v)]));
+  c.hat = hat === 'headcloth-pale' ? lift(head) : ['wide-hat', 'round-hat', 'pointed-hat'].includes(hat) ? hexRgb(head) : dark(head); c.hair = ['hair', 'hair-knot', 'tufts', 'bald'].includes(hat) ? dark(head) : hexRgb('#4a4238'); return c;
+}
+export const shapesOf = r => [true, false].map(fine => r.kind === 'animal' ? beast({ kind: r.animal === 'unclear' ? 'donkey' : r.animal, loads: r.loads }, { id: r.id, fine }) : person({ ...r.dress, build: r.build, loads: r.loads }, { id: r.id, fine }));
+
+/** Which record part a piece of the body belongs to. */
+const PART = { neck: 'top', chest: 'top', hair: 'head', beard: 'face', handR: 'hands', handL: 'hands', legR: 'legs', legL: 'legs', footR: 'feet', footL: 'feet' }, LEG = { fr: 'legs', fl: 'legs', hr: 'legs', hl: 'legs', mane: 'neck' };
+
+/** Marks for one shape as painted: a face is `seen` when its part is seen in the painting, it turns to the painter, no
+    nearer face of the same figure covers it, and it falls inside the box the count gives for what shows. */
+export function markShape(r, box, shape, at) {
+  const animal = r.kind === 'animal', parts = Object.fromEntries(r.parts.map(p => [p.part, p])), rec = i => parts[animal ? LEG[shape.part[i]] || shape.part[i] : PART[shape.part[i]] || shape.part[i]] || parts.top || parts.body, d = at.map(p => P.toPainting(...p));
+  const other = i => MARKS.indexOf(rec(i)?.rest.mark || 'uncertain'), shows = i => rec(i)?.seen && !(animal && LEG[shape.part[i]] === 'legs' && !r.seen_legs.includes(shape.part[i]));
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [x, y] of d) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } x0 = Math.floor(x0); y0 = Math.floor(y0); const w = Math.ceil(x1) - x0 + 2, h = Math.ceil(y1) - y0 + 2, near = new Float32Array(w * h).fill(-1e9), face = [];
+  for (const [a, b, c] of shape.tris) {
+    const A = d[a], B = d[b], C = d[c], s = (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0]); face.push(s); if (Math.abs(s) < 1e-6) continue;
+    for (let y = Math.floor(Math.min(A[1], B[1], C[1])); y <= Math.max(A[1], B[1], C[1]); y++) for (let x = Math.floor(Math.min(A[0], B[0], C[0])); x <= Math.max(A[0], B[0], C[0]); x++) {
+      const px = x + .5, py = y + .5, u = ((B[0] - px) * (C[1] - py) - (B[1] - py) * (C[0] - px)) / s, v = ((C[0] - px) * (A[1] - py) - (C[1] - py) * (A[0] - px)) / s, t = 1 - u - v; if (u < 0 || v < 0 || t < 0) continue;
+      const z = u * at[a][2] + v * at[b][2] + t * at[c][2], i = (y - y0) * w + x - x0; if (z > near[i]) near[i] = z;
+    }
+  }
+  const eps = .03 * r.dots / P.scaleAt(r.foot[0]), clear = (x, y, z) => { if (box && (x < box[0] - 1.5 || x > box[2] + 1.5 || y < box[1] - 1.5 || y > box[3] + 1.5)) return false; const i = (Math.floor(y) - y0) * w + Math.floor(x) - x0; return z > (near[i] ?? -1e9) - eps; };
+  const tri = shape.tris.map(([a, b, c], i) => { if (!shows(a) || face[i] >= 0) return other(a); const x = (d[a][0] + d[b][0] + d[c][0]) / 3, y = (d[a][1] + d[b][1] + d[c][1]) / 3, z = (at[a][2] + at[b][2] + at[c][2]) / 3; return clear(x, y, z) ? 1 : other(a); });
+  return { tri, face, dots: d, stroke: shape.strokes.map(s => { const p = parts[animal ? LEG[s.part] || s.part : PART[s.part] || s.part]; return p?.seen ? 1 : MARKS.indexOf(p?.rest.mark || 'uncertain'); }) };
+}
+
+export class Crowd {
+  /** records: figures.json. census: the count, for boxes and words. */
+  constructor(world, { figures }, census) {
+    this.world = world; this.list = []; this.byId = new Map(); this.census = new Map(census.entries.map(e => [e.id, e])); this.running = true;
+    const order = [...figures].sort((a, b) => (a.kind === 'animal' ? 0 : 1) - (b.kind === 'animal' ? 0 : 1));
+    for (const r of order) {
+      const f = new Figure(r, this.placeOf(r), P.heightOf(r.foot[0], r.foot[1], r.dots), null); f.floor = this.floorFor(f); f.reset(); this.list.push(f); this.byId.set(r.id, f);
+      const c = this.census.get(r.id), b = c.box, e = { id: r.id, kind: 'figure', figure: f, count: c, mark: 'seen', shape: [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], at: r.foot }; e.name = nameOf(r, c); world.entries.push(e); e.number = world.entries.length; world.byId.set(e.id, e); f.entry = e;
+    }
+    for (const f of this.list) if (f.r.rides) f.ride(this.byId.get(f.r.rides));
+    this.items = this.list.map(f => this.item(f)); this.make();
+  }
+  /** The place a record stands on. */
+  placeOf(r) {
+    const [x, y] = r.foot, w = this.world;
+    if (r.rides) { const a = this.byId.get(r.rides), Z = a.Z + (a.now.P[a.f.index.load][2]) * a.size, g = P.toPainting(P.toLevel(x, 0).X, 0, Z)[1]; return { X: P.toLevel(x, y).X, Y: P.raised(x, g, y), Z }; }
+    if (r.on === 'ground') return P.toLevel(x, y);
+    const p = w.deckPoint(x, y, [[x, y]])[0], h = w.deckHeight(p.X, p.Z); if (h && Math.abs(P.toPainting(p.X, p.Y, p.Z)[1] - y) < 3) return p;
+    return r.on === 'bridge' ? P.toLevel(x, y) : (({ X, Y, Z }) => ({ X, Y, Z }))(P.toGround(x, y));
+  }
+  /* what a figure's foot finds under it: its own painted footing near its own place, the world's floor elsewhere */
+  floorFor(f) { return (X, Z, Y) => { const p = f.painted, s = this.world.standAt(X, Z, Y).Y; if (Math.hypot(X - p.X, Z - p.Z) < 1.1 * f.size && (f.r.on !== 'ground' && f.r.on !== 'bridge' || Math.abs(s - p.Y) > .3 * f.size)) return p.Y; return s; }; }
+  item(f) {
+    const r = f.r, c = this.census.get(r.id), shapes = shapesOf(r), marked = new Map(), rest = f.f.rest; f.reset();
+    const mk = s => { if (!marked.has(s)) marked.set(s, markShape(r, c?.box, s, skinned(s, f.now, rest).map(p => [f.X + p[0] * f.size, f.Y + p[1] * f.size, f.Z + p[2] * f.size]))); return marked.get(s); };
+    return { number: f.entry.number, frame: f.f, shapes, colours: coloursOf(r), marks: mk, dots: s => mk(s).dots };
+  }
+  make() {
+    const old = this.batch; this.batch = new Batch(this.items); if (old) { old.meshes.forEach(m => { this.world.scene.remove(m); this.world.parts.splice(this.world.parts.indexOf(m), 1); }); old.dispose(); }
+    for (const m of this.batch.meshes) { this.world.addObject(m); m.userData.box = { distanceToPoint: () => 0, min: { x: -1e6, y: -1e6, z: -1e6 }, max: { x: 1e6, y: 1e6, z: 1e6 }, dots: { x0: -1e9, x1: 1e9, y0: -1e9, y1: 1e9 } }; m.userData.figures = true; }
+    this.list.forEach(f => { f.changed = true; }); this.write();
+  }
+  /** Put a new shape on a figure (after figure.hold): the batch is made again. */
+  remake(f) { this.items[this.list.indexOf(f)] = this.item(f); this.make(); }
+  write() { this.list.forEach((f, i) => { if (!f.changed) return; f.changed = false; this.batch.pose(i, f.now, f.f.rest, f, f.size); }); }
+
+  /* ---- on the clock ---- */
+  reset() { for (const f of this.list) { f.reset(); if (!this.still) f.play('rest'); } this.write(); }
+  step(dt, t, draw) { for (const f of this.list) f.step(dt, t, draw); for (const h of this.after || []) h(dt, t); }
+  state() { return this.list.reduce((s, f) => s + f.X * 7 + f.Z * 3 + f.heading + f.pose.q.reduce((a, q) => a + q[0] + q[1] * 2 + q[2] * 3, 0), 0).toFixed(6); }
+
+  /** Before each picture: who is in sight, and who is near enough for the fine shape. */
+  prepare(view) {
+    this.write(); const want = new Int8Array(this.list.length);
+    this.list.forEach((f, i) => { const b = f.box ||= new Box(), s = f.size; b.set(f.X, f.Y, f.Z, s); const seen = view.sees(b, b.dots()); want[i] = !seen ? -1 : f.r.dots / Math.max(.05, view.dotsPerPixel(b)) > 210 ? 0 : 1; });
+    if (this.detail !== undefined) want.fill(this.detail); this.batch.setDetail(want);
+  }
+}
+import { Box3, Vector3 } from 'three';
+class Box extends Box3 {
+  set(X, Y, Z, s) { (this.min ||= new Vector3()).set(X - s, Y - .3 * s, Z - s); (this.max ||= new Vector3()).set(X + s, Y + 1.5 * s, Z + s); return this; }
+  dots() { const a = P.toPainting(this.min.x, this.max.y, this.min.z), b = P.toPainting(this.max.x, this.min.y, this.max.z); return { x0: a[0], x1: b[0], y0: a[1], y1: b[1] }; }
+}
+const ZH = { boatman: '船工', porter: '脚夫', onlooker: '看热闹的人', child: '孩童', woman: '妇女', groom: '牵马人', carter: '车夫', attendant: '随从', peddler: '小贩', stallholder: '摊主', 'barrow man': '推车人', 'donkey driver': '赶驴人', 'chair-bearer': '轿夫', 'shop servant': '店伙计', 'traveller of some standing': '有身份的行人', 'the mounted traveller of the atlas note': '图志中提到的骑马人' };
+export const roleZh = g => ZH[g] || g;
+function nameOf(r, c) { if (r.kind === 'animal') return { en: r.name[0], zh: r.name[1] }; return c.size === 'child' ? { en: 'A child', zh: '孩童' } : { en: 'A person', zh: '人物' }; }
