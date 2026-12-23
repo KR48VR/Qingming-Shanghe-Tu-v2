@@ -73,7 +73,7 @@ export class Crowd {
     if (this.placed) return this.placed(r); const W = this.world.places, m = W.move(r.id); if (r.rides) { const a = this.byId.get(r.rides); return { X: a.X, Y: a.Y + a.size * .8, Z: a.Z }; }
     if (lay.on === 'deck') { const [X, Y, Z] = W.onFrame(lay.s + m[0], lay.u + m[1]); return { X, Y, Z }; }
     if (lay.on === 'boat') { const [X, Y, Z] = W.built(this.world.made.things.find(t => t.id === lay.boat)).point([lay.X, lay.Y, lay.Z]); return { X: X + m[0], Y, Z: Z + m[1] }; }
-    const [X, Z] = Q.go(lay.X, lay.Z); return { X: X + m[0], Y: lay.Y, Z: Z + m[1] };
+    const up = W.parent(r.id), [X, , Z] = up ? up.point([lay.X, lay.Y, lay.Z]) : (([a, b]) => [a, 0, b])(Q.go(lay.X, lay.Z)), x = X + m[0], z = Z + m[1]; return { X: x, Y: W.heights[r.id] ?? W.footing(x, z), Z: z };
   }
   /** Where a record stands in the painter's layout: there his pixels are looked up. */
   layoutOf(r) {

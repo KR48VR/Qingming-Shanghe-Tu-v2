@@ -48,8 +48,14 @@ export class Placing {
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), table = (rows, s) => { let i = 0; while (i < rows.length - 2 && rows[i + 1][0] < s) i++; const [a, b] = [rows[i], rows[i + 1]], t = Math.min(1, Math.max(0, (s - a[0]) / (b[0] - a[0]))); return a[1] + (b[1] - a[1]) * t; };
 /** place: data/place-bridge.json as the page has it: { moves: { id: [along, toward the painter] }, sizes: { id: factor } }; frame, deck: see data/sections/bridge. */
 export class Places {
-  constructor(place, frame, deck) { this.moves = place?.moves || {}; this.sizes = place?.sizes || {}; this.frame = frame; if (frame) setFrame(frame); this.deck = deck; this.kept = new Map(); }
+  constructor(place, frame, deck) { this.moves = place?.moves || {}; this.sizes = place?.sizes || {}; this.parents = place?.parents || {}; this.heights = place?.heights || {}; this.things = new Map(); this.frame = frame; if (frame) setFrame(frame); this.deck = deck; this.kept = new Map(); }
+  /** What lies or stands under, in or at another thing goes with it, as in the layout: goods under their awning, guests at their table. */
+  parent(id) { const t = this.things.get(this.parents[id]); return t ? this.built(t) : null; }
+  /** The height of whatever a person or thing on the ground finds under it: 0, or the bridge's eased way up. */
+  footing(X, Z) { const f = this.frame, c = f.near_foot.centre, x = X - c[0], z = Z - c[1], s = x * f.along[0] + z * f.along[1], u = x * f.across[0] + z * f.across[1], w = f.walking_surface; return Math.abs(u) <= f.width / 2 && s >= w.starts_at_s && s <= w.ends_at_s ? this.height(s) : 0; }
   move(id) { return this.moves[id] || [0, 0]; }
+  /** Metres between an entry's spot in the layout and its place. */
+  moved(e) { if (e.figure) return Math.hypot(e.figure.painted.X - e.figure.layout.X, e.figure.painted.Z - e.figure.layout.Z); if (e.doubt) return Math.hypot(e.place.X - e.layout.X, e.place.Z - e.layout.Z); const l = e.thing ? this.built(e.thing) : this.entry(e); return l ? Math.hypot(l.to[0] - l.at[0], l.to[2] - l.at[2]) : 0; }
   /** How far along (metres from the near foot) and across (metres from the middle, plus away from the boat in trouble) a layout place lies on the painted deck. */
   onDeck(X, Z) {
     const r = this.deck.rows; let best = null;
@@ -62,7 +68,7 @@ export class Places {
   /** The place on the bridge s metres along and u across. */
   onFrame(s, u) { const f = this.frame, c = f.near_foot.centre; return [c[0] + s * f.along[0] + u * f.across[0], this.height(s), c[1] + s * f.along[1] + u * f.across[1]]; }
   /** Placing of a thing standing on the ground or lying in the water, from its layout anchor. */
-  still(id, at, size) { const g = P.toPainting(...at), k = this.sizes[id] || 1 / (size || P.localSize(g[0], P.toPainting(at[0], 0, at[2])[1])), [X, Z] = go(at[0], at[2]), m = this.move(id); return new Placing(at, k, [X + m[0], at[1], Z + m[1]]); }
+  still(id, at, size) { const g = P.toPainting(...at), k = this.sizes[id] || 1 / (size || P.localSize(g[0], P.toPainting(at[0], 0, at[2])[1])), [X, Z] = go(at[0], at[2]), m = this.move(id), up = this.parent(id), b = up ? up.point(at) : [X, at[1], Z]; return new Placing(at, k, [b[0] + m[0], at[1], b[2] + m[1]]); }
   /** Placing of a built thing, once for all its parts: anchored at the middle of its footing. */
   built(t) {
     if (t.placed) return null; if (this.kept.has(t.id)) return this.kept.get(t.id);
