@@ -18,7 +18,7 @@
     11  People who stand or sit together turn to each other now and then, for a word.
     12  The bridge stays peopled by coming and going. Whoever walks off turns back before long, and those who pass over stop a while
         at a rail or on the deck, in the part that is thinnest for its size and where fewest stand. Whoever has stopped goes on when their time is up,
-        and stays a little longer, though not for ever, where the deck would grow thin without them. What we aim at once time runs
+        and stays a little longer, though not for ever, where the deck would grow thin without them; staying on, they stroll now and then to another place near by. What we aim at once time runs
         is about 35 staying on the near part, 20 over the middle and 29 on the far part, besides those who only pass; the painter has 52, 29 and 8. The far part was chosen by the person this
         is for, from pictures at 8, 19 and 29. It is our reading.
     13  Nobody sets out over the top toward the far end while five others are on their way: they go one by one, not in a column.
