@@ -1,12 +1,17 @@
 /* A larger tree. Its place, height and width are read from the painting. Its branches are our own ink strokes in the
    painter's manner (a knotted willow with whips before leaf, a bare tree, a pine), the same every time. */
+import * as THREE from 'three';
 export const name = { en: 'Tree', zh: '树' };
 
 export function draw(e, { P, pen, draws }) {
   const [x, y] = e.at, f = P.toLevel(x, y), s = P.scaleAt(x), H = Math.min(24, Math.max(1.6 * P.localSize(x, y), P.raised(x, y, e.top[1]))), W = Math.min(H * 1.7, Math.max(1.5, (e.crown || 200) / s));
   const lean = Math.max(-H * .35, Math.min(H * .35, (e.top[0] - x) / s * .5)), form = e.form || 'bare', r = () => draws(), pm = v => (r() * 2 - 1) * v;
   const at = (h, a, out) => [f.X + lean * h / H + Math.cos(a) * out, h, f.Z + Math.sin(a) * out];
-  const line = (pts, o) => pen.ink(pts, { mark: 'reading', ...o });
+  const line = (pts, o) => pen.ink(pts, { mark: 'reading', tree: true, ...o });
+  if (e.shape) {                                          // the painted tree itself, stood up at its foot, facing the painter
+    const up = e.shape.map(([a, b]) => [P.toLevel(a, y).X, Math.max(0, P.raised(a, y, b)), f.Z]);
+    for (const t of THREE.ShapeUtils.triangulateShape(e.shape.map(p => new THREE.Vector2(...p)), [])) pen.stand(t.map(i => up[i]), [f.X, f.Z]);
+  }
   const willow = form === 'willow' || form === 'old-stump', fork = H * (willow ? .36 : form === 'pine' ? .55 : .42), thick = Math.min(1.1, H * (willow ? .085 : .042));
   // trunk: a few overlapping strokes, knotted for a willow
   const knots = 5, heart = [at(0, 0, 0)];
@@ -36,6 +41,6 @@ export function draw(e, { P, pen, draws }) {
 export function says(e) {
   return [
     e.mark === 'seen' ? { mark: 'seen', en: 'Where it stands, and how tall and wide it is, are traced from the painting.', zh: '它的位置、高低和宽窄依画面描出。' } : { mark: 'reading', en: e.why, zh: e.why_zh },
-    { mark: 'reading', en: 'The branches are ours, drawn in the painter’s manner. The painting shows only one side of the tree.', zh: '枝条是我们仿画家笔意补画的，原画只画了树的一面。' },
+    { mark: 'reading', en: 'From the painter’s side you see his own tree, stood upright. As you walk round it, it gives way to branches of ours, drawn in his manner: the painting shows only one side.', zh: '从画家那一面看，是他亲笔画的树立了起来；绕着走时，会换成我们仿他笔意补画的枝条，因为原画只画了一面。' },
   ];
 }

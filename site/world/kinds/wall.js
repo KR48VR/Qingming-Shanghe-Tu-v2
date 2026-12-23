@@ -18,8 +18,8 @@ export function walls(e, P) {
 export function draw(e, { P, pen }) {
   const Y = height(e, P), earth = e.of === 'earth', at = (p, y) => [p[0], y, p[1]];
   const block = (f, y0, y1) => {
-    f.forEach((p, i) => { const q = f[(i + 1) % f.length], s = .06 + .2 * Math.abs(p[1] - q[1]) / (Math.hypot(p[0] - q[0], p[1] - q[1]) || 1); pen.face([at(p, y0), at(q, y0), at(q, y1), at(p, y1)], { tone: earth ? 'brick' : 'wall', shade: s }); pen.ink([at(p, y0), at(p, y1), at(q, y1)], { width: .06 }); pen.ink([at(p, y0), at(q, y0)], { width: .05, dark: .6 }); });
-    for (const t of THREE.ShapeUtils.triangulateShape(f.map(p => new THREE.Vector2(...p)), [])) { pen.face(t.map(i => at(f[i], y1)), { tone: earth ? 'brick' : 'wall', shade: 0 }); if (y0) pen.face(t.map(i => at(f[i], y0)), { tone: 'brickShade', shade: .3 }); }
+    f.forEach((p, i) => { const q = f[(i + 1) % f.length], s = .06 + .2 * Math.abs(p[1] - q[1]) / (Math.hypot(p[0] - q[0], p[1] - q[1]) || 1); pen.face([at(p, y0), at(q, y0), at(q, y1), at(p, y1)], { mark: 'seen', tone: earth ? 'brick' : 'wall', shade: s }); pen.ink([at(p, y0), at(p, y1), at(q, y1)], { width: .06 }); pen.ink([at(p, y0), at(q, y0)], { width: .05, dark: .6 }); });
+    for (const t of THREE.ShapeUtils.triangulateShape(f.map(p => new THREE.Vector2(...p)), [])) { pen.face(t.map(i => at(f[i], y1)), { mark: 'seen', tone: earth ? 'brick' : 'wall', shade: 0 }); if (y0) pen.face(t.map(i => at(f[i], y0)), { tone: 'brickShade', shade: .3 }); }
   };
   for (const f of walls(e, P)) block(f, 0, Y);
   if (e.passage_foot) block(lay(e.passage_foot, P), Math.min(Y - .5, P.heightOf(e.passage_foot[0][0], e.passage_foot[0][1], e.passage_dots)), Y);
@@ -27,7 +27,7 @@ export function draw(e, { P, pen }) {
 export function says(e) {
   return [
     e.mark === 'seen' ? { mark: 'seen', en: 'Its footing and its top edge are traced from the painting.', zh: '墙脚和墙头依画面描出。' } : { mark: 'reading', en: e.why, zh: e.why_zh },
-    { mark: 'reading', en: 'The plain block is a stand-in. Its far side is ours.', zh: '素色块体只是暂时代替，背面是我们补的。' },
+    { mark: 'reading', en: 'The plain block is a stand-in, clothed in the painting’s own brushwork where the painter could see it. Its far side is ours.', zh: '这个简单的块体只是暂时代替，画家看得见的那几面铺着原画的笔墨；背面是我们补的。' },
     ...(e.thin ? [{ mark: 'reading', en: e.thin.en, zh: e.thin.zh }] : []),
   ];
 }

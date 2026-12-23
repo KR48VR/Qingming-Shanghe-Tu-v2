@@ -27,8 +27,8 @@ export function draw(e, { P, pen, deckPoint }) {
   const [a, b, c, d] = q, at = (p, Y) => [p[0], Y || up, p[1]], E = m.eave, R = m.ridge, w = { width: .055, dark: .8 };
   const g0 = mid(a, d), g1 = mid(b, c), out = (p, o, by) => { const n = Math.hypot(p[0] - o[0], p[1] - o[1]) || 1, s = by / n; return [p[0] + (p[0] - o[0]) * s, p[1] + (p[1] - o[1]) * s]; };
   // walls
-  for (const [p, r, s] of [[a, b, .05], [b, c, .22], [c, d, .3], [d, a, .16]]) pen.face([at(p, 0), at(r, 0), at(r, E - .05), at(p, E - .05)], { tone: 'wall', shade: s });
-  for (const [p, r, g] of [[b, c, g1], [d, a, g0]]) pen.face([at(p, E - .05), at(r, E - .05), at(g, R - .14)], { tone: 'wall', shade: .14 });
+  for (const [p, r, s] of [[a, b, .05], [b, c, .22], [c, d, .3], [d, a, .16]]) pen.face([at(p, 0), at(r, 0), at(r, E - .05), at(p, E - .05)], { mark: 'seen', tone: 'wall', shade: s });
+  for (const [p, r, g] of [[b, c, g1], [d, a, g0]]) pen.face([at(p, E - .05), at(r, E - .05), at(g, R - .14)], { mark: 'seen', tone: 'wall', shade: .14 });
   for (const p of q) pen.ink([at(p, 0), at(p, E - .16)], w);
   pen.ink([at(a, 0), at(b, 0), at(c, 0), at(d, 0), at(a, 0)], { ...w, dark: .65 });
   // the roof, carried a little past the walls
@@ -36,19 +36,19 @@ export function draw(e, { P, pen, deckPoint }) {
   const h0 = out(g0, g1, by), h1 = out(g1, g0, by), A = out(a, d, by), B = out(b, c, by), C = out(c, b, by), D = out(d, a, by);
   const o = (p, g, h) => [p[0] + h[0] - g[0], p[1] + h[1] - g[1]], y = E - drop;
   const ea = at(o(A, g0, h0), y), eb = at(o(B, g1, h1), y), ec = at(o(C, g1, h1), y), ed = at(o(D, g0, h0), y), r0 = at(h0, R), r1 = at(h1, R);
-  pen.face([ea, eb, r1, r0], { tone: 'roof', shade: .02 }); pen.face([ec, ed, r0, r1], { tone: 'roof', shade: .16 });
+  pen.face([ea, eb, r1, r0], { mark: 'seen', part: 1, tone: 'roof', shade: .02 }); pen.face([ec, ed, r0, r1], { mark: 'seen', part: 1, tone: 'roof', shade: .16 });
   pen.ink([r0, r1], { width: .13, dark: .9 }); pen.ink([ea, eb], { width: .07 }); pen.ink([ec, ed], { width: .07 });
   pen.ink([ea, r0, ed], { width: .08 }); pen.ink([eb, r1, ec], { width: .08 });
 }
 /** A mat awning standing on the bridge: four posts and a sloping mat, over the deck. */
 function stall(e, pen, deckPoint, P) {
   const n = e.footprint.length, m = e.footprint.reduce((a, p) => [a[0] + p[0] / n, a[1] + p[1] / n], [0, 0]), f = deckPoint(m[0], m[1], e.footprint), high = f.reduce((a, p) => a + p.Y / 4, 0), top = f.map((p, i) => [p.X, high + (i < 2 ? 1.8 : 2.2) * P.localSize(...e.footprint[0]), p.Z]);
-  f.forEach((p, i) => pen.ink([[p.X, p.Y, p.Z], top[i]], { width: .06 })); pen.face(top, { tone: 'roof' }); pen.ink([...top, top[0]], { width: .06 });
+  f.forEach((p, i) => pen.ink([[p.X, p.Y, p.Z], top[i]], { width: .06 })); pen.face(top, { mark: 'seen', tone: 'roof' }); pen.ink([...top, top[0]], { width: .06 });
 }
 export function says(e) {
   return [
     e.mark === 'seen' ? { mark: 'seen', en: 'Where it stands is traced from the painting.', zh: '位置依画面描出。' } : { mark: 'reading', en: e.why, zh: e.why_zh },
-    { mark: 'reading', en: 'The plain block is only a stand-in. Its height is worked out from the painted roof, where the roof can be read; its shape, its back and its walls are ours, until the real building is made.', zh: '这个素色的块体只是暂时代替：能看清屋顶的，高度依画中的屋顶推算；形状、背面和墙面都是我们补的，日后会换成真正的房屋。' },
+    { mark: 'reading', en: 'The plain block is only a stand-in, clothed in the painting’s own brushwork where the painter could see it. Its height is worked out from the painted roof, where the roof can be read; its shape, its back and its walls are ours, until the real building is made.', zh: '这个简单的块体只是暂时代替，画家看得见的那几面铺着原画的笔墨：能看清屋顶的，高度依画中的屋顶推算；形状、背面和墙面都是我们补的，日后会换成真正的房屋。' },
     ...(e.thin ? [{ mark: 'reading', en: e.thin.en, zh: e.thin.zh }] : []),
   ];
 }
