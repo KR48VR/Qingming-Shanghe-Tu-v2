@@ -141,5 +141,18 @@
    "en": "NOVA’s film on rebuilding the bridge",
    "zh": "NOVA重建虹桥纪录片"
   }
+ },
+ {
+  "id": "dongjing-meng-hua-lu",
+  "cite": {
+   "en": "Meng Yuanlao (孟元老), 东京梦华录 (Dōngjīng mèng huá lù, a memoir of the Northern Song capital; preface dated 1147). Read in a Ming woodblock printing collated by Shen Shilong (沈士龍), held by the National Archives of Japan (Naikaku Bunko, call number 292-0106), as page pictures. A Ming printing of a Song text, not a Song printing.",
+   "zh": "孟元老《东京梦华录》（记北宋都城的回忆录，自序作于1147年）。所读为明刻本，沈士龙校，日本国立公文书馆（内阁文库）藏，索书号292-0106，按页面图像阅读。此为宋人著作的明代刻本，并非宋刻。"
+  },
+  "link": "https://www.digital.archives.go.jp/file/1075014",
+  "checked": "2026-12-23",
+  "short": {
+   "en": "The memoir of the capital, 东京梦华录",
+   "zh": "《东京梦华录》"
+  }
  }
 ]

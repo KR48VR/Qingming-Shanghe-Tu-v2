@@ -13,6 +13,14 @@
    "zh": "一道木拱从此岸跨到彼岸，河中不立一根桥柱。",
    "sources": [
     {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 1, 河道 (rivers), leaf 3; picture 10 of 95",
+     "words": "從東水門外七里曰虹橋 其橋無柱 皆以巨木虛架 飾以丹雘 宛如飛虹",
+     "reading": "Cóng Dōngshuǐmén wài qī lǐ yuē Hóngqiáo. Qí qiáo wú zhù, jiē yǐ jù mù xū jià, shì yǐ dān huò, wǎn rú fēi hóng.",
+     "translation": "The one seven li outside the East Water Gate is called the Rainbow Bridge. This bridge has no posts; it is all made of huge timbers framed over empty space, decorated with red paint, just like a rainbow in flight. (Translated by the project's reader, a Claude session.)",
+     "how_read": "page picture, read by the project's reader; the director's own check of the picture is still to be done"
+    },
+    {
      "id": "yang-2018",
      "where": "printed page 35: the first such bridge spanned the river without piers"
     }
@@ -57,9 +65,9 @@
   },
   {
    "id": "bridge-bound",
-   "mark": "reading",
-   "en": "The logs are tied to one another with rope where they cross. No pegs or cut joints.",
-   "zh": "木与木相交之处用绳索捆扎，不用榫卯。",
+   "mark": "disagree",
+   "en": "Sources differ on what holds the logs together where they cross. Yang, rebuilding the structure from the painting, has them tied with rope. Hansen, describing the painting, sees iron bands. Look closely at the painting's underside of the bridge and build what is seen there; if it cannot be made out, use rope bindings and mark them uncertain. Either way, no pegs or cut joints.",
+   "zh": "木与木相交之处靠什么固定，各家说法不同。杨艳据画复原结构，认为用绳索捆扎；韩森（Valerie Hansen）描述此画时，看到的是铁箍。请细看画中桥底，照所见建造；若辨认不清，则用绳索捆扎，并标为不确定。无论哪种，都不用榫卯。",
    "sources": [
     {
      "id": "yang-2018",
@@ -69,9 +77,14 @@
     {
      "id": "yang-2018",
      "where": "printed page 52: bound by ropes, where the later bridges of Fujian and Zhejiang use cut joints"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 13, read as a page picture",
+     "words": "shows its cantilevered wooden beams, held together by iron bands."
     }
    ],
-   "to_check": "What the rope was made of. The 1999 builders used bamboo rope in some places and iron nails in others; that was their choice and is not evidence for the original."
+   "to_check": "The director has not yet looked at the painting's underside at full size to see which it shows. The 1999 builders used bamboo rope in some places and iron nails in others; that was their choice and is not evidence for the original."
   },
   {
    "id": "bridge-size",
@@ -86,7 +99,7 @@
     },
     {
      "id": "nova-2000",
-     "where": "transcript, Tang Huan Cheng: about 60 feet, from the number of people standing at the railing",
+     "where": "transcript, “PROFESSOR TANG [voice over translation]”: worked out from the number of people standing at the railing",
      "words": "a span of about 60 feet"
     }
    ],
@@ -95,8 +108,8 @@
   {
    "id": "bridge-deck",
    "mark": "reading",
-   "en": "The walking surface follows the curve of the arch, in planks laid on the logs.",
-   "zh": "桥面随拱的弧度起伏，木板铺在拱木之上。",
+   "en": "The walking surface follows the curve of the arch, in planks laid on the logs. At each end, curved timbers ease the steep rise onto the bridge.",
+   "zh": "桥面随拱的弧度起伏，木板铺在拱木之上。两端各有弯木，使上桥的陡坡变缓。",
    "sources": [
     {
      "id": "yang-2018",
@@ -105,8 +118,8 @@
     },
     {
      "id": "nova-2000",
-     "where": "transcript, narrator",
-     "words": "the decking will be nailed to the curved timbers."
+     "where": "transcript, narrator, on the ramps at each end of the 1999 bridge, not the whole deck",
+     "words": "the decking will be nailed to the curved timbers that reduce the steep incline at either end of the arch"
     }
    ],
    "to_check": "Yang says the top is stepped for walkers. Look at the painting: build what it shows."
@@ -125,6 +138,23 @@
    "to_check": "This is recorded of the first bridge of the kind, at Qingzhou, not of this one. Build what the painting shows at the two feet."
   },
   {
+   "id": "bridge-red",
+   "mark": "documented",
+   "en": "The memoir of the capital says this bridge was decorated with red paint. It does not say which parts. In the painted look, use only the colour the painting itself shows on the bridge. In the lifelike look, red on the timbers is allowed, labelled as resting on this one line.",
+   "zh": "《东京梦华录》说此桥“饰以丹雘”，即涂以红色，但没有说涂在哪些部位。画风外观只用画中桥上实际可见的颜色；写实外观可在桥木上用红色，并注明仅以这一句为据。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 1, 河道 (rivers), leaf 3; picture 10 of 95",
+     "words": "飾以丹雘",
+     "reading": "shì yǐ dān huò",
+     "translation": "decorated with red paint (translated by the project's reader, a Claude session)",
+     "how_read": "page picture, read by the project's reader; the director's own check of the picture is still to be done"
+    }
+   ],
+   "to_check": "Whether the painting shows any red on the bridge. A Ming printing of a Song text."
+  },
+  {
    "id": "bridge-underside-seen",
    "mark": "seen",
    "en": "The painting shows the bridge from below on the near side: the ends of the logs and the cross logs. Build the underside to match what is seen there, log for log.",
@@ -133,7 +163,7 @@
     {
      "id": "nova-2000",
      "where": "transcript, Bashar Altabba",
-     "words": "The good thing about the scroll is it gave us an underside of the bridge."
+     "words": "The good thing about the scroll is it gave us an underside of the bridge"
     }
    ]
   },
@@ -175,8 +205,8 @@
     },
     {
      "id": "nova-2000",
-     "where": "transcript, Bashar Altabba and Marcus Brandt",
-     "words": "There is no question this is acting as an arch."
+     "where": "transcript, Bashar Altabba; others on the team answer that some of the logs still bend like beams",
+     "words": "There is no question this is acting as an arch"
     }
    ],
    "note": "This does not change the shape that is built."
@@ -184,14 +214,10 @@
  ],
  "not_yet_read": [
   {
-   "what": "东京梦华录 (Dōngjīng mèng huá lù), chapter 1, on the rivers and bridges of the capital: the passage on this kind of bridge, widely quoted, said to give its colour.",
-   "why_not": "No page picture of an old edition has been reached. One library's copy is closed to outside readers; two others refused. Until a page is read, nothing rests on it.",
-   "zh": "《东京梦华录》卷一“河道”：常被引用的虹桥一段，据说提到了桥的颜色。尚未读到旧刻本的页面图像，在读到之前不以此为据。"
-  },
-  {
    "what": "Tang Huancheng's own books on old Chinese bridges, which Yang's sizes and drawings go back to.",
    "why_not": "Not found online in a form that can be read.",
    "zh": "唐寰澄论中国古桥的著作，杨艳所引尺寸与图样的来源。尚未找到可读的版本。"
   }
- ]
+ ],
+ "checked_by": "The film's words were checked word for word on the broadcaster's own page by the project's reader on 23 December 2026: four matched, three were corrected here. Hansen's words on iron bands were read from the page picture by the director."
 }
