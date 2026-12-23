@@ -81,7 +81,11 @@ export function place(f, pose) {
   const P = new Array(f.n), Q = new Array(f.n);
   for (let i = 0; i < f.n; i++) {
     const p = f.parent[i];
-    if (p < 0) { const c = i && pose.carry?.[f.names[i]]; P[i] = i ? (c ? c.at : [0, 0, 0]) : pose.at; Q[i] = c ? c.q : pose.q[i]; } else { P[i] = add(P[p], qRot(Q[p], f.step[i])); Q[i] = qMul(Q[p], pose.q[i]); }
+    if (p < 0) { const c = i && pose.carry?.[f.names[i]]; P[i] = i ? (c ? c.at : [0, 0, 0]) : pose.at; Q[i] = c ? c.q : pose.q[i]; } else {                                               // P + (Q turns step), Q times q: written out, since this runs many thousands of times a second
+      const o = P[p], a = Q[p], x = a[0], y = a[1], z = a[2], w = a[3], v = f.step[i], b = pose.q[i], tx = 2 * (y * v[2] - z * v[1]), ty = 2 * (z * v[0] - x * v[2]), tz = 2 * (x * v[1] - y * v[0]);
+      P[i] = [o[0] + (v[0] + w * tx + y * tz - z * ty), o[1] + (v[1] + w * ty + z * tx - x * tz), o[2] + (v[2] + w * tz + x * ty - y * tx)];
+      Q[i] = [w * b[0] + x * b[3] + y * b[2] - z * b[1], w * b[1] - x * b[2] + y * b[3] + z * b[0], w * b[2] + x * b[1] - y * b[0] + z * b[3], w * b[3] - x * b[0] - y * b[1] - z * b[2]];
+    }
   }
   return { P, Q };
 }
