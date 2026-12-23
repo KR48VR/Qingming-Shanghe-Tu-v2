@@ -8,6 +8,7 @@ import * as boats from './boats.js';
 import * as houses from './houses.js';
 import * as shades from './shades.js';
 import * as goods from './goods.js';
+import * as carts from './carts.js';
 import { isCarried } from './figure/carried.js';
 
 export const name = { en: 'Part of a building', zh: '建筑的一部分' };
@@ -16,7 +17,7 @@ let made = null;
 /** Build it all, once. P must be started. Gives { things, entries, replaced, floors, walls, parts }. */
 export function make(P) {
   if (made && made.P === P) return made;
-  const c = new Craft(P); for (const m of [rainbow, houses, shades, boats, goods]) m.build(c);
+  const c = new Craft(P); for (const m of [rainbow, houses, shades, boats, goods, carts]) m.build(c);
   const entries = [], replaced = new Set(), floors = [], walls = [], parts = new Map();
   for (const t of c.things) {
     for (const g of t.ground) replaced.add(g);

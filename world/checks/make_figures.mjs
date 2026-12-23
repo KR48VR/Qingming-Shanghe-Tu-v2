@@ -8,6 +8,28 @@ import { WORDS } from '../src/kinds/figure/body.js'; import { THINGS, VEHICLES }
 startView();
 const DIR = 'world/data/sections/bridge/', census = readJson(DIR + 'census.json'), marks = readJson(DIR + 'figure-marks.json').marks, sources = new Set(readJson('content/sources.json').map(s => s.id));
 const rules = Object.fromEntries(['dress', 'street', 'carts-and-animals', 'boats'].flatMap(b => readJson(`world/data/rules/${b}.json`).rules.map(r => [r.id, { book: b, ids: [...new Set(r.sources.map(s => s.id))].filter(i => sources.has(i)) }])));
+/* where a figure is built facing more than 60 degrees from what the count says: what was read in the painting instead */
+const DIFFERS = {
+  "bridge-p-001": "The count says facing away-left with the back mostly turned; brow and eye marks show, so the face is built turned to us and down to the left.",
+  "bridge-p-003": "The count says left; the face is read three-quarters toward us, while the hips do turn left.",
+  "bridge-p-006": "The count says right; the body is read as seen from behind and bending away, only the cap showing above the back.",
+  "bridge-p-020": "The count says left; both feet and the front knee point right, so the body is built lunging right with the head tipped toward us.",
+  "bridge-p-022": "The count says left; the small pale face with two dark marks is read as nearly toward us. Nothing else of the child shows.",
+  "bridge-p-039": "The count says left, where the arm points; face and body are read as nearly toward us.",
+  "bridge-p-040": "The count says right, where the pole slants; the body squats toward us and the face turns a little left.",
+  "bridge-p-043": "The count says walking left; the front shoe points right, so he is built walking right. The awning hides the head.",
+  "bridge-p-046": "The count says left, where the arm is flung; the face is read as mostly toward us.",
+  "bridge-p-072": "The count says left; head and shoulders are read as mostly toward us, turned a little left. Little shows.",
+  "bridge-p-083": "The count says right; the face is read three-quarters to the left, over a dish or tray the count does not mention.",
+  "bridge-p-087": "The count gives left for the outstretched arm, and also says the face is toward the viewer; it is built toward us with the arm to the left.",
+  "bridge-p-095": "The count says right; the face is read as turned only partly right, more toward us.",
+  "bridge-p-114": "The count says left, as he walks; hips and legs are built going left, the face is read as nearly toward us.",
+  "bridge-p-129": "The count says facing away, only the back of a head; a bearded face turned to the right is read there.",
+  "bridge-p-168": "The count says away-left; a face turned partly toward us, low over the arms, is read there.",
+  "bridge-p-174": "The count says left, where the long arm reaches; the open-mouthed face is read as mostly toward us.",
+  "bridge-p-207": "The count says right, as he steps, and also says the face is toward the viewer; face and chest are built toward us.",
+  "bridge-p-208": "The count says away-left; toes, knees, elbow and the edge of the face all point right, so he is built away-right."
+};
 const only = process.argv.slice(2), figures = [], left = [], NONE = 'Nothing read so far tells it; the plainest form that joins what is seen.';
 
 /** The mark for what the painting does not show of a part: from a rule where one speaks, else a plain reason. */
@@ -30,7 +52,7 @@ const round = v => +v.toFixed(2);
 for (const e of census.entries) {
   if (e.kind !== 'person' && e.kind !== 'animal') continue; if (only.length && !only.includes(e.id.slice(7))) continue;
   if (e.clear === 'doubtful') { left.push({ id: e.id, why: 'Marked doubtful in the count: not built until someone decides.', zh: '清点中标为存疑，未定之前不做。' }); continue; }
-  const m = marks[e.id]; if (['bridge-p-065', 'bridge-p-067'].includes(e.id)) m.withBridge = true; if (e.id === 'bridge-p-069') m.dress.head = 'headcloth-pale'; /* the count: a soft light cap */ if (!m) throw new Error('no marks for ' + e.id);
+  const m = marks[e.id]; if (['bridge-p-065', 'bridge-p-067'].includes(e.id)) m.withBridge = true; if (e.id === 'bridge-p-161') m.setDown = true; if (e.id === 'bridge-p-069') m.dress.head = 'headcloth-pale'; /* the count: a soft light cap */ if (!m) throw new Error('no marks for ' + e.id);
   if (e.kind === 'person') {
     const child = e.size === 'child' || e.id === 'bridge-p-057', f = fitOne(m, e, { child }), c = carried(m, f), { parts, legs, arms } = dressOf(m, e), rec = toRecord(F, { at: f.pose.at, q: f.pose.q });
     const home = [f.pose.at[0], f.pose.at[2]], a = -f.facing * Math.PI / 180, x = Math.cos(a) * home[0] + Math.sin(a) * home[1], z = -Math.sin(a) * home[0] + Math.cos(a) * home[1]; rec.at = [x, f.pose.at[1], z].map(v => +v.toFixed(4)); { const t = f.v, q = [t[4], 0, t[5]]; if (q.some(v => Math.abs(v) > .05)) rec.turn.pelvis = q.map(v => +v.toFixed(1)); else delete rec.turn.pelvis; }
@@ -38,7 +60,7 @@ for (const e of census.entries) {
     const seat = /^animal:/.test(e.on);
     figures.push({ id: e.id, kind: 'person', on: e.on, foot: f.ground.map(round), dots: round(f.H), facing: +f.facing.toFixed(1), posture: e.posture, build: { age: child ? 'child' : 'grown', bulk: m.bulk || 1, head: +f.head.toFixed(3) }, pose: rec,
       dress: { head: m.dress.head, beard: m.dress.beard || 'none', top: m.dress.top, sleeves: arms, legs, hips: m.dress.hips === 'none' ? null : m.dress.hips, belt: !!m.dress.belt, feet: m.dress.feet, cross: m.dress.cross, hands: m.hands },
-      parts: [...parts, ...c.loads.map(l => ({ part: 'load', type: l.type, seen: true, en: THINGS[l.type][0], zh: THINGS[l.type][1], rest: rest(THINGS[l.type][2]) }))], ...(c.loads.length && { loads: c.loads }), ...(c.left.length && { not_drawn: c.left }), with: e.with, ...(seat && { rides: e.on.slice(7) }), sure: m.sure, pose_note: m.note, fit: { head_off: round(f.miss), cost: Math.round(f.cost) } });
+      parts: [...parts, ...c.loads.map(l => ({ part: 'load', type: l.type, seen: true, en: THINGS[l.type][0], zh: THINGS[l.type][1], rest: rest(THINGS[l.type][2]) }))], ...(c.loads.length && { loads: c.loads }), ...(c.left.length && { not_drawn: c.left }), with: e.with, ...(seat && { rides: e.on.slice(7) }), ...(DIFFERS[e.id] && { differs_from_count: DIFFERS[e.id] }), sure: m.sure, pose_note: m.note, fit: { head_off: round(f.miss), cost: Math.round(f.cost) } });
   } else {
     const f = fitBeast(m, e), rec = toRecord(FB, f.pose), t = f.v, a = -f.facing * Math.PI / 180, [px, , pz] = f.pose.at; rec.at = [Math.cos(a) * px + Math.sin(a) * pz, f.pose.at[1], -Math.sin(a) * px + Math.cos(a) * pz].map(v => +v.toFixed(4)); if (Math.abs(t[4]) > .05) rec.turn.pelvis = [+t[4].toFixed(1), 0, 0]; else delete rec.turn.pelvis;
     const S = new Set(m.seen_parts), P = (part, en, zh, seen, why) => ({ part, seen, en, zh, rest: { mark: 'reading', why } }), like = 'Carried over from the side the painter shows, on the ordinary build of the animal.';

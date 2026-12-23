@@ -9,7 +9,7 @@
      const f = world.figures.byId.get('bridge-p-160');      // the ids are the count's; world.figures.list has them all
 
      f.play(name, options)       begin a movement; it blends in from whatever the figure is doing
-                                 people: stand, walk, walk-pole, walk-pack, walk-chair, walk-barrow, walk-pull, walk-lead, lean, sit,
+                                 people: stand, walk, stand-pole, lower, walk-pole, walk-pack, walk-chair, walk-barrow, walk-pull, walk-lead, lean, sit,
                                          squat, bend, pull, push, ride, lead, call, point     animals: stand, walk, walk-loaded
                                  'rest' is the painted pose with the smallest life in it; it is what everyone does until told otherwise
                                  options: over (seconds to blend, .7), speed (metres a second), spot: true (walk on the spot),
@@ -19,10 +19,17 @@
                                  It takes the walk that fits the load by itself. It does NOT look for a way round things: give it
                                  the places of a path one after another, and ask world.canStand.
      f.face({ X, Z } | degrees)  turn there on the feet. 0 is toward the painter, 90 to the right of the picture
-     f.hold(load, { mark, why }) put a thing in the hands or on the shoulder (figure/things.js has the words); f.hold(null) puts all down.
-                                 This makes the batch again (some tens of thousandths of a second): do it seldom
-     f.follow(other, { behind, side, move })   go along with another figure or thing: a led donkey, the second bearer
-     f.ride(animal)              sit on it and go where it goes (the painted riders do so from the start)
+     f.setDown({ then }), f.pickUp({ then })   a painted porter goes down until the loads stand on the ground, leaves them there and is free
+                                 to go anywhere; pickUp walks back to them, goes under the pole and rises. Costs nothing to draw
+     f.hold(load, { mark, why }) give a figure something it was NOT painted with (figure/things.js has the words): { type: 'shoulder-pole',
+                                 with: 'basket' }, { type: 'stick' }, { type: 'pack' } ...; hand: 'L' for the left; hold(null) takes it back.
+                                 It draws the whole batch afresh, which stops the picture for a moment (see the figure in try_figures.mjs):
+                                 do it while nobody looks, or at the start. Back at t = 0 it is gone
+     f.follow(other, { behind, side, move })   go along with another figure: a led donkey, the second bearer. With no `side` the follower
+                                 comes along like a trailer, facing the one ahead. Two who carry a chair must turn in a curve, not on the
+                                 spot: give the front one { radius: 3 } (metres) in walkTo
+     f.ride(animal, { then })    get up on an animal from beside it, and go where it goes; f.dismount({ side, then }) gets down. The
+                                 painted riders sit from the start. Drive the ANIMAL: animal.walkTo(...)
      f.backToPainted({ now, then })   walk home if away, and take up the painted pose exactly, every joint as in figures.json. It then
                                  holds still until told otherwise; `now: true` does it at once
      The painted sedan chair (bridge-v-02) and barrows (bridge-v-01, bridge-v-03) are in the list too, of kind `thing`: they go where
@@ -64,10 +71,16 @@ const lower = s => s[0].toLowerCase() + s.slice(1);
 
 export function addFigures(world, records, census) {
   const crowd = world.figures = new Crowd(world, records, census);
-  /** Put a thing in a figure's hands or on its shoulder. */
+  /** Give a figure something it was not painted with, or take back what was given (null). A pole comes with its loads. */
   Figure.prototype.hold = function (load, { mark = 'uncertain', why = 'Given for the movement; not in the painting.' } = {}) {
-    const r = this.r = { ...this.r }; if (load === null) { r.loads = []; r.parts = r.parts.filter(p => p.part !== 'load'); } else { if (!THINGS[load.type]) throw new Error('no thing called ' + load.type); r.loads = [...(r.loads || []), load]; r.parts = [...r.parts, { part: 'load', type: load.type, seen: false, en: THINGS[load.type][0], zh: THINGS[load.type][1], rest: { mark, why } }]; }
-    const now = { X: this.X, Y: this.Y, Z: this.Z, heading: this.heading, pose: this.pose, now: this.now, doing: this.doing, exact: this.exact, feet: this.feet, s: this.s, b: this.b, from: this.from }; crowd.remake(this); Object.assign(this, now, { changed: true }); return this;
+    if (load && !THINGS[load.type]) throw new Error('no thing called ' + load.type); if (this.r.loads?.length && !this.first) throw new Error(`${this.id} has a painted load; use setDown and pickUp`);
+    this.first ||= this.r; this.firstLoad ??= this.painted.load; const base = this.first, list = [], free = {}, I = this.f.index, chest = this.f.rest[I.chest], L = load?.hand === 'L' ? 'L' : 'R';
+    if (load?.type === 'shoulder-pole') {
+      const at = this.f.rest[I['arm' + L]], c = [at[0] - chest[0], at[1] + .05 - chest[1], at[2] - chest[2] + .02], end = .56, kind = load.with || 'basket', size = load.size || [.30, .20], drop = load.drop ?? .16; list.push({ type: 'shoulder-pole', on: 'pole', len: [end + .02, end + .02] }, { type: kind, on: 'loadA', size, drop }, { type: kind, on: 'loadB', size, drop });
+      free.pole = { rel: c, q: [0, 0, 0, 1] }; free.loadA = { rel: [c[0], c[1], c[2] + end], q: [0, 0, 0, 1] }; free.loadB = { rel: [c[0], c[1], c[2] - end], q: [0, 0, 0, 1] };
+    } else if (load?.type === 'pack') list.push({ size: [.24, .34], ...load, on: 'chest' }); else if (load) list.push({ len: [.12, .5], size: [.16, .18], drop: .02, upright: !['stick', 'boat-pole'].includes(load.type), ...load, on: 'held' + L });
+    this.r = load ? { ...base, loads: list, parts: [...base.parts, ...list.map(l => ({ part: 'load', type: l.type, seen: false, en: THINGS[l.type][0], zh: THINGS[l.type][1], rest: { mark, why } }))] } : base; this.painted.load = load ? (Object.keys(free).length ? free : this.firstLoad) : this.firstLoad; this.down = null; if (!load) this.first = null;
+    if (this.exact || this.doing === 'painted' || this.doing === 'rest') this.play(free.pole ? 'stand-pole' : 'stand'); crowd.remake(this); return this;
   };
   world.clock.add('figures', crowd); return crowd;
 }

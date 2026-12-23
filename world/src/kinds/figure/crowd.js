@@ -93,8 +93,9 @@ export class Crowd {
   /* what a figure's foot finds under it: its own painted footing near its own place, the world's floor elsewhere */
   floorFor(f) { return (X, Z, Y) => { const p = f.painted, s = this.world.standAt(X, Z, Y).Y; if (Math.hypot(X - p.X, Z - p.Z) < 1.1 * f.size && (f.r.on !== 'ground' && f.r.on !== 'bridge' || Math.abs(s - p.Y) > .3 * f.size)) return p.Y; return s; }; }
   item(f) {
-    const r = f.r, c = this.census.get(r.id), shapes = shapesOf(r), marked = new Map(), rest = f.f.rest; f.reset();
+    const r = f.r, c = this.census.get(r.id), shapes = shapesOf(r), marked = new Map(), rest = f.f.rest, was = { ...f }; f.reset();
     const mk = s => { if (!marked.has(s)) marked.set(s, markShape(r, c?.box, s, skinned(s, f.now, rest).map(p => [f.X + p[0] * f.size, f.Y + p[1] * f.size, f.Z + p[2] * f.size]))); return marked.get(s); };
+    shapes.forEach(mk); Object.assign(f, was, { painted: f.painted, changed: true });      // whatever it was doing, it goes on doing
     return { number: f.entry.number, frame: f.f, shapes, colours: coloursOf(r), marks: mk, homes: s => mk(s).homes };
   }
   /** The painter's map (looks/paint.js) must see everyone as painted, whoever is in sight or has walked off: a still copy
@@ -121,14 +122,14 @@ export class Crowd {
   }
 
   /* ---- on the clock ---- */
-  reset() { for (const f of this.list) { f.reset(); if (!this.still) f.play('rest'); } this.write(); }
+  reset() { const given = this.list.filter(f => f.first); for (const f of given) { f.r = f.first; f.painted.load = f.firstLoad; f.first = null; this.items[this.list.indexOf(f)] = this.item(f); } if (given.length) this.make(); for (const f of this.list) { f.reset(); if (!this.still) f.play('rest'); } this.write(); }
   step(dt, t, draw) { for (const f of this.list) f.step(dt, t, draw); for (const h of this.after || []) h(dt, t); }
   state() { return this.list.reduce((s, f) => s + f.X * 7 + f.Z * 3 + f.heading + f.pose.q.reduce((a, q) => a + q[0] + q[1] * 2 + q[2] * 3, 0), 0).toFixed(6); }
 
   /** Before each picture: who is in sight, and who is near enough for the fine shape. */
   prepare(view) {
     this.write(); const want = new Int8Array(this.list.length);
-    this.list.forEach((f, i) => { const b = f.box ||= new Box(), s = f.size; b.set(f.X, f.Y, f.Z, s); const seen = view.sees(b, b.dots()); want[i] = !seen ? -1 : f.r.dots / Math.max(.05, view.dotsPerPixel(b)) > 210 ? 0 : 1; });
+    this.list.forEach((f, i) => { const b = f.box ||= new Box(), s = f.size; b.set(f.X, f.Y, f.Z, s); const seen = view.sees(b, b.dots()) || (f.down && Object.values(f.down.lie).some(l => { const c = f.box2 ||= new Box(); c.set(l.at[0], l.at[1] - s * .6, l.at[2], s * .6); return view.sees(c, c.dots()); })); want[i] = !seen ? -1 : f.r.dots / Math.max(.05, view.dotsPerPixel(b)) > 210 ? 0 : 1; });
     if (this.detail !== undefined) want.fill(this.detail); this.batch.setDetail(want);
   }
 }

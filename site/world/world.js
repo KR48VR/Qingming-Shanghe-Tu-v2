@@ -26,7 +26,7 @@ export class World {
     // The water's drift: a slow breath whose strength wanders by numbered draws. At t = 0 the water lies as painted.
     const w = this.water = { phase: 0, pace: 1, reset() { this.phase = 0; this.pace = 1; }, step(dt, t, draw) { this.pace = Math.min(1.5, Math.max(.6, this.pace + (draw() - .5) * .04)); this.phase += dt * this.pace; }, state() { return [this.phase, this.pace]; } };
     this.clock.add('water', w); this.clock.add('moving parts', this.moving);
-    this.built('bridge', ['boat', 'stall', 'umbrella', 'goods', 'other']);      // the bridge stretch's builder has real shapes for these
+    this.built('bridge', ['boat', 'stall', 'umbrella', 'goods', 'other', 'cart']);      // the bridge stretch's builder has real shapes for these
   }
 
   build() {
@@ -105,8 +105,8 @@ export class World {
       if (!k.box) { const p = k.d.flatMap(q => [q.n, q.f]); k.box = [Math.min(...p.map(q => q[0])), Math.max(...p.map(q => q[0])), Math.min(...p.map(q => q[1])), Math.max(...p.map(q => q[1]))]; }      // asked many thousands of times: most decks are nowhere near
       if (X < k.box[0] || X > k.box[1] || Z < k.box[2] || Z > k.box[3]) continue; const { e, d, floor } = k; for (let i = 0; i < d.length - 1; i++) {
       const a = d[i], b = d[i + 1]; if (!inside([a.n, b.n, b.f, a.f], X, Z)) continue;
-      const ma = [(a.n[0] + a.f[0]) / 2, (a.n[1] + a.f[1]) / 2], mb = [(b.n[0] + b.f[0]) / 2, (b.n[1] + b.f[1]) / 2], l = (mb[0] - ma[0]) ** 2 + (mb[1] - ma[1]) ** 2 || 1;
-      const t = Math.min(1, Math.max(0, ((X - ma[0]) * (mb[0] - ma[0]) + (Z - ma[1]) * (mb[1] - ma[1])) / l)); return { Y: a.Y + t * (b.Y - a.Y), e, floor };
+      const far = c => Math.abs((c.f[0] - c.n[0]) * (Z - c.n[1]) - (c.f[1] - c.n[1]) * (X - c.n[0])) / (Math.hypot(c.f[0] - c.n[0], c.f[1] - c.n[1]) || 1), da = far(a), db = far(b), t = da + db ? da / (da + db) : 0;      // by the distance to the two cross lines, so that one piece runs into the next without a step
+      return { Y: a.Y + t * (b.Y - a.Y), e, floor };
       }
     }
     return null;

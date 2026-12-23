@@ -30,7 +30,7 @@ def check(ground):
 
 def figures():                                            # the people: what the page needs of the records and of the count, in one file
     S = os.path.join(W, 'data', 'sections', 'bridge'); f = json.load(open(os.path.join(S, 'figures.json'))); c = json.load(open(os.path.join(S, 'census.json'))); keep = {r['id'] for r in f['figures']}
-    out = {'figures': [{k: v for k, v in r.items() if k not in ('fit', 'pose_note', 'not_drawn')} for r in f['figures']],
+    out = {'figures': [{k: v for k, v in r.items() if k not in ('fit', 'pose_note', 'not_drawn', 'differs_from_count')} for r in f['figures']],
            'things': f['things'], 'count': {'entries': [{k: e[k] for k in ('id', 'box', 'doing', 'role', 'seen', 'size', 'wheels', 'load') if k in e} for e in c['entries'] if e['id'] in keep or e['kind'] == 'vehicle']}}
     json.dump(out, open(os.path.join(OUT, 'data', 'figures-bridge.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 
