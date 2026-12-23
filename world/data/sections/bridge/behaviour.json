@@ -5733,7 +5733,7 @@
 },
 {
 "id":"bridge-p-097",
-"group":"in the crowd",
+"group":"come to look",
 "role":{
 "en":"passer-by",
 "zh":"过路人",
@@ -5752,13 +5752,19 @@
 "then":[
 {
 "do":"keep",
-"en":"Waits in the press at the back of the crowd.",
-"zh":"在人群后面等着。",
-"because":"quiet",
+"en":"Turns to see what the shouting is about.",
+"zh":"转身看大家在喊什么。",
+"because":"neighbour",
 "for":[
-25,
-110
+3,
+14
 ]
+},
+{
+"do":"look",
+"en":"Goes to the rail to see what is happening to the boat.",
+"zh":"走到栏杆边，看船出了什么事。",
+"because":"help"
 },
 {
 "do":"leave",
@@ -5788,7 +5794,7 @@
 ]
 }
 ],
-"again":1,
+"again":2,
 "pace":1.0
 },
 {

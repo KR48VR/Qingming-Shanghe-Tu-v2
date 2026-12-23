@@ -4,6 +4,7 @@ import * as P from '../painter.js';
 import { qMul, qInv, qRot, qYaw } from '../kinds/figure/bones.js';
 const { sin, cos, atan2, abs, min, max, PI } = Math, hypot = (a, b) => Math.sqrt(a * a + b * b), wrap = a => atan2(sin(a), cos(a)), RAD = PI / 180;
 const OFF = [0, 10, -10, 22, -22, 36, -36, 54, -54, 75, -75, 100, -100].map(v => v * RAD), WIDE = { person: .165, beast: .20 }, ROOM = { rider: .42, chair: .5, barrow: .48, pack: .34 }, PACE = .62;
+const f0 = a => a.f.doing.startsWith('walk') && !a.f.home;
 const FIRM = /leaning|sitting|squatting|climbing/;
 
 export class People {
@@ -39,11 +40,11 @@ export class People {
 
   /* ---- going somewhere ---- */
   radius(a) { return a.c.heavy ? ROOM[a.c.heavy] : .16 * a.f.size; }
-  go(a, to, o = {}) { const t = a.trip = { to, o, done: false, i: 0, ask: null }; a.stuck = 0; this.plan(a, t); return t; }
+  go(a, to, o = {}) { const t = a.trip = { to, o, done: false, i: 0, ask: null }; a.stuck = 0; if (['rest', 'painted'].includes(a.f.doing)) a.inside = false; this.plan(a, t); return t; }
   plan(a, t) { const f = a.f; if (t.ask) this.map.drop(t.ask); const crowd = []; for (const b of this.list) if (b !== a && b.party !== a.party && !b.aboard && !b.f.mount && !b.trip && (b.firm || hypot(b.f.X - f.X, b.f.Z - f.Z) < 14)) crowd.push([b.f.X, b.f.Z, b.f.Y, b.wide * b.f.size + this.radius(a) * .5]); t.ask = this.map.ask({ X: f.X, Z: f.Z, Y: f.Y }, { X: t.to.X, Z: t.to.Z, Y: t.to.Y || 0 }, this.radius(a), crowd); }
   /** Rule 2 and 3: of a few headings, take the one that leads nearest to where one is going before anything is in the way, and go no faster than one can stop. */
   steer(a, tx, tz, want) {
-    const f = a.f, z = f.size, dx = tx - f.X, dz = tz - f.Z, D = hypot(dx, dz), base = atan2(dx, dz), H = min(1.7 * z, max(D, .5 * z)), heavy = !!a.c.heavy, ease = max(.5, 1 - .11 * a.stuck), mine = (f.kind === 'beast' ? .27 : a.wide) * z, near = this.about(f.X, f.Z, f.Y, H + .6 * z).filter(q => q.a !== a && (q.a.party !== a.party || (a.lead ? !a.how.trail : q.a.how?.trail))), here = this.map.free(f.X, f.Z, f.Y), wall = a.inside ? max(.05, min(.10 * z, here)) : min(.10 * z, here), v0 = max(want, .1); let best = 1e9, off = 0, room = 0, who = null;
+    const f = a.f, z = f.size, dx = tx - f.X, dz = tz - f.Z, D = hypot(dx, dz), base = atan2(dx, dz), H = min(1.7 * z, max(D, .5 * z)), heavy = !!a.c.heavy, ease = max(a.stuck > 12 ? .36 : .5, 1 - .11 * a.stuck), mine = (f.kind === 'beast' ? .27 : a.wide) * z, near = this.about(f.X, f.Z, f.Y, H + .6 * z).filter(q => q.a !== a && (q.a.party !== a.party || (a.lead ? !a.how.trail : q.a.how?.trail))), here = this.map.free(f.X, f.Z, f.Y), wall = a.inside ? max(.05, min(.10 * z, here)) : min(.10 * z, here), v0 = max(want, .1); let best = 1e9, off = 0, room = 0, who = null;
     for (const o of OFF) {
       const s = sin(base + o), c = cos(base + o); let go = H, by = null;
       for (const q of near) { const give = q.a.party === a.party ? .8 : q.a.c.heavy && !heavy ? 1.2 : heavy && !q.a.c.heavy ? .85 : 1, R = (mine + q.r) * ease * give, x = q.X - f.X, y = q.Z - f.Z, wx = s * v0 - q.vx, wz = c * v0 - q.vz, g = x * x + y * y - R * R, b = x * wx + y * wz; if (g <= 0) { if (b > 0) { go = 0; by = q.a; } continue; } const w = wx * wx + wz * wz, d = b * b - w * g; if (b <= 0 || d <= 0 || w < 1e-6) continue; const e = (b - Math.sqrt(d)) / w * v0; if (e < go) { go = e; by = q.a; } }
@@ -52,9 +53,13 @@ export class People {
     }
     a.side = off; a.by = who; if (heavy && who && room < 1.1 * z) this.askAside(a, who); return { a: base + off, v: min(want, max(0, room - .08 * z) / .7) };
   }
+  /** Rule 3: a path is followed a little to its right-hand side where there is room, so that those who meet pass each other */
+  keepRight(a, p) { const r = this.radius(a), off = .22 + .28 * a.f.size, out = []; let was = { X: a.f.X, Z: a.f.Z, Y: a.f.Y }; for (let i = 0; i < p.length; i++) { let q = p[i]; if (i < p.length - 1) { const n = p[i + 1], h = atan2(n.X - was.X, n.Z - was.Z); for (const k of [1, .6]) { const s = { X: q.X - cos(h) * off * k, Z: q.Z + sin(h) * off * k, Y: q.Y }, c = this.map.square(s.X, s.Z, q.Y); if (c < 0 || !this.map.open[c] || this.map.far[c] < r * 10 + 1 || abs(this.map.Y[c] - q.Y) > .7) continue; s.Y = this.map.Y[c]; if (this.map.clear(was, s, min(.2, r)) && this.map.clear(s, n, min(.2, r))) { q = s; break; } } } out.push(q); was = q; } return out; }
   /** one look ahead, ten times a second */
+  /** never through a body: whoever has come too near another is moved off by a finger's breadth at a time */
+  off(a) { const f = a.f; for (const q of this.about(f.X, f.Z, f.Y, .02)) { if (q.a === a || q.a.f.mount) continue; const g = q.a.f, x = f.X - g.X, y = f.Z - g.Z, d = hypot(x, y) || .01; if (d > .13 * (f.size + g.size) / 2) continue; const X = f.X + x / d * .025 * f.size, Z = f.Z + y / d * .025 * f.size, c = this.map.square(X, Z, f.Y); if (c >= 0 && this.map.open[c]) { f.X = X; f.Z = Z; } } }
   walk(a) {
-    const f = a.f, t = a.trip, z = f.size; if (t.ask) { if (!t.ask.done) return; if (!t.ask.path && !t.path) { t.done = t.lost = true; this.lost++; this.halt(a); a.trip = null; return; } if (t.ask.path) { t.path = t.ask.path; t.i = 0; } t.ask = null; }
+    const f = a.f, t = a.trip, z = f.size; if (t.ask) { if (!t.ask.done) return; if (!t.ask.path && !t.path) { t.done = t.lost = true; this.lost++; this.halt(a); a.trip = null; return; } if (t.ask.path) { t.path = this.keepRight(a, t.ask.path); t.i = 0; } t.ask = null; }
     if (t.last) { if (f.goal === null) { t.done = true; a.trip = null; a.stuck = 0; } return; }
     const p = t.path; while (t.i < p.length - 1 && (hypot(p[t.i].X - f.X, p[t.i].Z - f.Z) < .45 * z || this.map.clear({ X: f.X, Z: f.Z, Y: f.Y }, p[t.i + 1], min(.25, this.radius(a) * .8)))) t.i++;
     const q = p[t.i], end = t.i === p.length - 1, d = hypot(q.X - f.X, q.Z - f.Z); let v = PACE * z * a.c.pace * a.k; if (t.o.pace) v *= t.o.pace; this.meeting(a); if (a.meet) v = 0;
@@ -137,10 +142,11 @@ export class People {
     this.draw = draw; this.t = t; this.n++; const beat = this.n % 3; this.map.work(450);
     for (const a of this.list) { a.vx = (a.f.X - a.px) / dt; a.vz = (a.f.Z - a.pz) / dt; if (a.went && !a.sitting ) this.keepIn(a); a.px = a.f.X; a.pz = a.f.Z; a.py = a.f.Y; if (a.went || a.f.mount) this.sizeOf(a); }
     if (this.n % 30 === 0) { this.apart(); this.chatter(); this.eyes(); } if (beat === 0) this.look(); this.settle(); for (const h of this.things) this.thing(h);
-    this.list.forEach((a, i) => { if ((i + this.n) % 3) return; if (a.trip) this.walk(a); if (a.speak) { this.speak(a); return; } if (a.over) { if (this.asideStep(a)) a.over = null; return; } const s = a.c.then[a.i]; if (DO[s.do].call(this, a, s, a.s)) { a.i = a.i + 1 < a.c.then.length ? a.i + 1 : a.c.again; a.s = {}; } });
+    this.list.forEach((a, i) => { if ((i + this.n) % 3) return; if (a.trip) this.walk(a); if (a.went && !a.sitting && f0(a)) this.off(a); if (a.speak) { this.speak(a); return; } if (a.over) { if (this.asideStep(a)) a.over = null; return; } const s = a.c.then[a.i]; if (DO[s.do].call(this, a, s, a.s)) { a.i = a.i + 1 < a.c.then.length ? a.i + 1 : a.c.again; a.s = {}; } });
   }
   /** a walker does not go through a wall: a step that would is taken along it instead */
-  keepIn(a) { const f = a.f, m = this.map, open = (X, Z) => { const c = m.square(X, Z, f.Y); return c >= 0 && m.open[c] && abs(m.Y[c] - f.Y) < .9; }; if (open(f.X, f.Z)) { a.inside = true; return; } if (!a.inside || !open(a.px, a.pz) || a.trip?.last || a.f.home) return; f.Y = a.py; if (open(f.X, a.pz)) f.Z = a.pz; else if (open(a.px, f.Z)) f.X = a.px; else { f.X = a.px; f.Z = a.pz; } }
+  keepIn(a) { const f = a.f, m = this.map, open = (X, Z) => { const c = m.square(X, Z, f.Y); return c >= 0 && m.open[c] && abs(m.Y[c] - f.Y) < .9; }; if (open(f.X, f.Z)) { a.inside = true; return; } if (!a.inside || !open(a.px, a.pz) || a.trip?.last || a.f.home) return; f.Y = a.py; if (open(f.X, a.pz)) f.Z = a.pz; else if (open(a.px, f.Z)) f.X = a.px; else { f.X = a.px; f.Z = a.pz; f.v = 0; }
+    if (f.kind === 'beast') { f.v = min(f.v, .12 * f.size); if (f.goal) f.heading += max(-.035, min(.035, wrap(atan2(f.goal.X - f.X, f.goal.Z - f.Z) - f.heading))); } }      // an animal held up by a wall turns on its feet toward the way out
   /** Rule 8: the painter draws far people smaller, so whoever walks takes the size of the place, keeping their own share of it. */
   sizeOf(a) { const f = a.f, p = f.painted; if (f.mount) { f.size = a.size0 * f.mount.size / this.byId.get(f.mount.id).size0; return; } if (f.exact || hypot(f.X - p.X, f.Z - p.Z) < .06) { f.size = a.size0; return; } const want = a.ratio * P.sizeAt(f.X, f.Y, f.Z); f.size += max(-.006, min(.006, want - f.size)); }
   thing({ t, a, size0 }) { t.size = size0 * a.f.size / a.size0; const r = t.rel; if (a.f.v > .05) { r.h *= .985; const k = t.r.type === 'chair' ? .985 : 1; r.at = [r.at[0] * .985, r.at[1], r.at[2] * k]; } }
@@ -150,7 +156,7 @@ export class People {
   act(a, s, m) { if (m.till === undefined) { m.till = this.t + this.secs(s.for); a.f.play(s.move === 'talk' ? 'lead' : s.move, { over: 1 }); const to = this.target(s, a); if (to) a.f.face(to); } return this.t >= m.till; }
   home(a, s, m) {
     const f = a.f, p = f.painted; if (f.exact && f.doing === 'painted') { a.went = false; f.play('rest'); return true; } if (a.trip) return false; if (f.home || f.doing === 'painted') return false;
-    if (m.tried || hypot(f.X - p.X, f.Z - p.Z) < 1.2 * f.size) { m.tried = false; if (hypot(f.X - p.X, f.Z - p.Z) > 2.2) { this.go(a, { X: p.X, Z: p.Z, Y: p.Y }); m.tried = true; return false; } f.backToPainted({ speed: .4 * f.size }); return false; } this.go(a, { X: p.X, Z: p.Z, Y: p.Y }); m.tried = true; return false;
+    if (m.tried || hypot(f.X - p.X, f.Z - p.Z) < .8) { m.tried = false; if (hypot(f.X - p.X, f.Z - p.Z) > 2.2) { this.go(a, { X: p.X, Z: p.Z, Y: p.Y }); m.tried = true; return false; } f.backToPainted({ speed: .4 * f.size }); return false; } this.go(a, { X: p.X, Z: p.Z, Y: p.Y }); m.tried = true; return false;
   }
   /** a free spot about a named place */
   spot(a, k) { const p = this.places[k], r = max(.3, this.radius(a)); for (let i = 0; i < 14; i++) { const X = p.X + (2 * this.draw() - 1) * p.about[0], Z = p.Z + (2 * this.draw() - 1) * p.about[1], c = this.map.near(X, Z, 0, r, .5); if (c < 0) continue; const [x, z] = this.map.place(c), Y = this.map.Y[c]; if (!this.room(x, z, Y, r + .3, a)) continue; if (this.list.some(b => b !== a && b.trip && hypot(b.trip.to.X - x, b.trip.to.Z - z) < r + .5)) continue; return { X: x, Z: z, Y }; } return { X: p.X, Z: p.Z, Y: 0 }; }

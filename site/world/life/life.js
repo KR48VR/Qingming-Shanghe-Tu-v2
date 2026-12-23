@@ -6,6 +6,7 @@
      1  Do the next thing on your card. When it is done, do the one after.
      2  Keep to ground one can walk on, and keep a body's width from others.
      3  Look a few steps ahead. Take the heading that brings you nearest to where you are going, and go no faster than you can stop.
+        Keep a little to the right where there is room (our choice: no source speaks of it).
      4  Step aside for riders, chairs, barrows and loaded animals, and for anyone who cannot get past you.
      5  Whoever has waited long squeezes by; whoever still cannot pass looks for another way.
      6  When a chair and a rider, or two riders, come head to head on the bridge, both stop and their people speak for them. A numbered draw says who waits.
@@ -22,9 +23,9 @@ import { WalkMap } from './walkmap.js';
 import { Passage } from './boat.js';
 import { People } from './people.js';
 
-const CALM = { rest: 5, stand: 5, sit: 5, squat: 5, lean: 5, 'stand-pole': 5, pull: 2, push: 2, bend: 2, call: 2, point: 2, lead: 2 };
+const CALM = { rest: 6, stand: 6, sit: 6, squat: 6, lean: 6, 'stand-pole': 6, pull: 2, push: 2, bend: 2, call: 2, point: 2, lead: 2 };
 /** Someone who only breathes, or works slowly on the spot: nothing of theirs moves fast enough to need every step of the clock. */
-const calm = f => f.kind !== 'thing' && CALM[f.doing] && f.b >= 1 && !f.job.length && !f.lag && f.sink - f.need < 1e-4 && f.faceTo === null && !f.goal && f.v < 1e-6 && !(f.mount && (f.mount.v > 1e-6 || f.mount.goal || f.mount.doing.startsWith('walk'))) && (f.mount || f.feet.every(q => !q.swing)) ? CALM[f.doing] : 1;
+const calm = f => f.kind !== 'thing' && CALM[f.doing] && f.b >= 1 && !f.job.length && !f.lag && f.sink - f.need < 1e-4 && f.faceTo === null && !f.goal && f.v < 1e-6 && !(f.mount && (f.mount.v > 1e-6 || f.mount.goal || f.mount.doing.startsWith('walk'))) && (f.mount || f.feet.every(q => !q.swing)) ? CALM[f.doing] : 1, OUT = [180, 233];      // beyond the stretch by a few metres, people on foot are stepped every second time: they are far from whatever a visitor came to see
 
 /* No joint turns faster than a body can. The figures' walk straightens a knee by up to 27 degrees in one step of the clock; what is
    over the limit is made up in the next step or two. Nor does a body drop at once: on a slope an animal's back comes down as its legs do. (LIMIT is a little under the 12 degrees of the pass mark.) */
@@ -39,7 +40,7 @@ export function addLife(world, data, walk) {
   const crowd = world.figures, boat = new Passage(world), people = new People(world, data, new WalkMap(world, walk), boat); let n = 0;
   /* those who stand still take their steps a few at a time, in turn, so that one step of the clock stays short */
   const list = crowd.list.map(f => ({ f, a: people.byId.get(f.id), left: 0 }));
-  crowd.step = (dt, t, draw) => { n++; for (let i = 0; i < list.length; i++) { const q = list[i], f = q.f; if (f.exact && f.doing === 'painted' && !f.mount?.moved) { q.left = 0; continue; } q.left++; const every = q.a && Math.abs(q.a.wants - q.a.turned) > .03 && calm(f) > 1 ? 2 : f.mount ? (f.mount.stepped === n ? 1 : calm(f)) : calm(f); if (every > 1 && (n + i) % every) continue; const k = every > 1 ? q.left : 1; q.left = 0; f.stepped = n; if (f.kind === 'thing' || f.exact) { f.step(dt * k, t, draw); continue; } const was = f.pose; f.step(dt * k, t, draw); if (q.a && f.kind === 'person') people.head(q.a, dt * k); gently(f, was, k); } for (const h of crowd.after || []) h(dt, t); };
+  crowd.step = (dt, t, draw) => { n++; for (let i = 0; i < list.length; i++) { const q = list[i], f = q.f; if (f.exact && f.doing === 'painted' && !f.mount?.moved) { q.left = 0; continue; } q.left++; const every = q.a && Math.abs(q.a.wants - q.a.turned) > .03 && calm(f) > 1 ? 2 : f.mount ? (f.mount.stepped === n ? 1 : calm(f)) : Math.max(calm(f), f.kind === 'person' && (f.X < OUT[0] || f.X > OUT[1]) ? 2 : 1); if (every > 1 && (n + i) % every) continue; const k = every > 1 ? q.left : 1; q.left = 0; f.stepped = n; if (f.kind === 'thing' || f.exact) { f.step(dt * k, t, draw); continue; } const was = f.pose; f.step(dt * k, t, draw); if (q.a && f.kind === 'person') people.head(q.a, dt * k); gently(f, was, k); } for (const h of crowd.after || []) h(dt, t); };
   const life = {
     boat, people, speed: 1,
     reset(draw) { n = 0; for (const q of list) q.left = 0; for (const a of people.list) a.f.size = a.size0; people.reset(draw); for (const { t } of people.things) { t.reset(); t.heldBy(...t.by); } crowd.reset(); boat.reset(); },
