@@ -556,6 +556,16 @@
 "en":"No driver is seen with this animal, so it waits.",
 "zh":"画中看不到赶它的人，所以它等着。"
 },
+"pause":{
+"mark":"reading",
+"en":"The painting shows people leaning at both rails of the bridge. That those who pass over later stop there too is our reading.",
+"zh":"画中桥两侧栏杆边都倚着人。后来过桥的人也在那里停一停，是我们的解读。"
+},
+"traffic":{
+"mark":"reading",
+"en":"The painting shows the bridge full, with people, loads and animals going both ways. That it stays about as full for the next minutes is our reading; nobody counted.",
+"zh":"画中桥上人满，行人、货担、牲口两边都有。随后一阵子仍差不多这样热闹，是我们的解读，没有人数过。"
+},
 "neighbour":{
 "mark":"uncertain",
 "en":"A word to the person beside them: the smallest life, and a guess.",
@@ -569,54 +579,99 @@
 },
 "places":{
 "near-left":{
-"X":148,
-"Z":11,
+"X":141,
+"Z":17,
 "about":[
-17,
-9
+9,
+3.5
 ],
 "en":"the road into the city, along the near bank",
 "zh":"近岸往城里去的路"
 },
 "near-right":{
-"X":248.6,
-"Z":28.8,
+"X":246.5,
+"Z":28,
 "about":[
-2.6,
-1.9
+3,
+1.4
 ],
 "en":"the road along the near bank, away from the city",
 "zh":"近岸出城方向的路"
 },
 "far-right":{
-"X":256,
-"Z":-10.5,
+"X":251,
+"Z":-14.8,
 "about":[
-9,
-4.5
+4,
+1.4
 ],
 "en":"the road along the far bank, away from the city",
 "zh":"对岸出城方向的路"
 },
-"far-left":{
-"X":179.5,
-"Z":-11.6,
-"about":[
-2.6,
-1.6
-],
-"en":"the path along the far bank, toward the city",
-"zh":"对岸往城里去的小路"
-},
 "far-street":{
-"X":219.5,
-"Z":-12,
+"X":222,
+"Z":-18.6,
 "about":[
-7.5,
-2.8
+4.6,
+0.8
+],
+"en":"the street behind the shops on the far bank",
+"zh":"对岸店铺后的街",
+"within":true
+},
+"far-shops":{
+"X":207.5,
+"Z":-13.8,
+"about":[
+3.4,
+0.5
 ],
 "en":"the shops on the far bank",
 "zh":"对岸的店铺",
+"within":true
+},
+"far-sheds":{
+"X":209.5,
+"Z":-7.9,
+"about":[
+2,
+0.8
+],
+"en":"the far end of the bridge",
+"zh":"桥的对岸一头",
+"within":true
+},
+"landing":{
+"X":223,
+"Z":-6,
+"about":[
+1.1,
+1.1
+],
+"en":"the stone landing at the far foot of the bridge",
+"zh":"桥对岸脚下的石砌平台",
+"within":true
+},
+"near-market":{
+"X":203.5,
+"Z":21.8,
+"about":[
+5,
+1.6
+],
+"en":"the market at the near end of the bridge",
+"zh":"桥头近岸的市集",
+"within":true
+},
+"teahouse":{
+"X":213,
+"Z":19,
+"about":[
+1.6,
+0.4
+],
+"en":"the mat-roofed teahouse by the bridge",
+"zh":"桥边的席棚茶店",
 "within":true
 },
 "wineshop":{
@@ -627,139 +682,137 @@
 1
 ],
 "en":"the wineshop door",
-"zh":"脚店门前"
-},
-"far-sheds":{
-"X":212.5,
-"Z":-8.2,
-"about":[
-2.5,
-1.2
-],
-"en":"the far end of the bridge",
-"zh":"桥的对岸一头"
+"zh":"脚店门前",
+"within":true
 },
 "by-the-shed":{
-"X":196.4,
+"X":197.6,
 "Z":19.3,
 "about":[
 0.6,
 0.4
 ],
 "en":"the mat shed by the river",
-"zh":"河边的席棚"
+"zh":"河边的席棚",
+"within":true
 },
 "food-stall":{
-"X":204.2,
-"Z":9.7,
+"X":203.6,
+"Z":9.9,
 "about":[
 0.5,
 0.5
 ],
 "en":"the food stall on the bridge",
-"zh":"桥上的食摊"
+"zh":"桥上的食摊",
+"within":true,
+"Y":1.9
 },
 "drinks":{
-"X":202.8,
-"Z":25,
+"X":204,
+"Z":23.9,
 "about":[
-1,
-0.8
+1.2,
+0.4
 ],
 "en":"the drinks stand",
-"zh":"饮子摊"
+"zh":"饮子摊",
+"within":true
 },
 "umbrella":{
-"X":205.2,
-"Z":12.4,
+"X":204.6,
+"Z":12.9,
 "about":[
-0.4,
-0.4
+0.5,
+0.5
 ],
 "en":"the big umbrella at the bridge foot",
-"zh":"桥头的大伞下"
+"zh":"桥头的大伞下",
+"within":true,
+"Y":1.3
 },
 "tools":{
-"X":200.6,
-"Z":16.6,
+"X":199.9,
+"Z":16.5,
 "about":[
-0.4,
-0.4
+0.5,
+0.6
 ],
 "en":"the tools laid out for sale",
-"zh":"卖工具的地摊"
+"zh":"卖工具的地摊",
+"within":true
 }
 },
 "seats":[
 {
 "at":"s-06",
-"X":223.6,
-"Z":24.18,
+"X":223.45,
+"Z":25.72,
 "face":180,
-"high":0.54,
+"high":0.4,
 "en":"the open eating shop",
 "zh":"敞开的食店"
 },
 {
 "at":"s-06",
-"X":223.6,
-"Z":22.84,
+"X":223.45,
+"Z":24.72,
 "face":0,
-"high":0.54,
+"high":0.4,
 "en":"the open eating shop",
 "zh":"敞开的食店"
 },
 {
 "at":"s-06",
-"X":226.11,
-"Z":24.67,
+"X":225.32,
+"Z":26.09,
 "face":180,
-"high":0.54,
+"high":0.4,
 "en":"the open eating shop",
 "zh":"敞开的食店"
 },
 {
 "at":"s-06",
-"X":226.11,
-"Z":23.33,
+"X":225.32,
+"Z":25.09,
 "face":0,
-"high":0.54,
+"high":0.4,
 "en":"the open eating shop",
 "zh":"敞开的食店"
 },
 {
 "at":"s-15",
-"X":211.63,
-"Z":17.16,
+"X":211.88,
+"Z":16.87,
 "face":180,
-"high":0.53,
+"high":0.4,
 "en":"the mat shed by the bridge",
 "zh":"桥边的席棚"
 },
 {
 "at":"s-15",
-"X":211.63,
-"Z":15.83,
+"X":211.88,
+"Z":15.87,
 "face":0,
-"high":0.53,
+"high":0.4,
 "en":"the mat shed by the bridge",
 "zh":"桥边的席棚"
 },
 {
 "at":"s-36",
-"X":194.64,
-"Z":16.7,
+"X":194.65,
+"Z":16.38,
 "face":180,
-"high":0.53,
+"high":0.4,
 "en":"the shed by the river",
 "zh":"河边的棚子"
 },
 {
 "at":"s-36",
-"X":194.64,
-"Z":15.36,
+"X":194.65,
+"Z":15.37,
 "face":0,
-"high":0.53,
+"high":0.4,
 "en":"the shed by the river",
 "zh":"河边的棚子"
 }
@@ -785,25 +838,25 @@
 },
 "then":[
 {
-"do":"go",
-"to":"far-sheds",
-"wait":[
-60,
-90
+"do":"leave",
+"by":"far-right",
+"away":[
+40,
+80
 ],
-"en":"Pulls the barrow to the end of the bridge, where it rests.",
-"zh":"拉着串车到桥头，停下歇脚。",
+"en":"Walks off by the road along the far bank, away from the city.",
+"zh":"沿对岸出城方向的路走去。",
 "because":"barrow"
 },
 {
 "do":"leave",
 "by":"far-street",
 "away":[
-6,
-30
+40,
+80
 ],
-"en":"Goes over to the shops on the far bank.",
-"zh":"往对岸的店铺走去。",
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
 "because":"barrow"
 }
 ],
@@ -916,8 +969,8 @@
 6,
 30
 ],
-"en":"Goes over to the shops on the far bank.",
-"zh":"往对岸的店铺走去。",
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
 "because":"groom"
 }
 ],
@@ -962,8 +1015,8 @@
 6,
 30
 ],
-"en":"Goes over to the shops on the far bank.",
-"zh":"往对岸的店铺走去。",
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
 "because":"groom"
 }
 ],
@@ -1037,13 +1090,13 @@
 },
 {
 "do":"leave",
-"by":"far-street",
+"by":"far-right",
 "away":[
 6,
 30
 ],
-"en":"Goes over to the shops on the far bank.",
-"zh":"往对岸的店铺走去。",
+"en":"Walks off by the road along the far bank, away from the city.",
+"zh":"沿对岸出城方向的路走去。",
 "because":"donkey"
 }
 ],
@@ -1105,13 +1158,13 @@
 "then":[
 {
 "do":"leave",
-"by":"far-street",
+"by":"far-right",
 "away":[
 6,
 30
 ],
-"en":"Goes over to the shops on the far bank.",
-"zh":"往对岸的店铺走去。",
+"en":"Walks off by the road along the far bank, away from the city.",
+"zh":"沿对岸出城方向的路走去。",
 "because":"ridden"
 },
 {
@@ -1156,8 +1209,8 @@
 6,
 30
 ],
-"en":"Goes over to the shops on the far bank.",
-"zh":"往对岸的店铺走去。",
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
 "because":"flour"
 },
 {
@@ -2750,10 +2803,10 @@
 "because":"load"
 },
 {
-"do":"go",
-"to":"far-sheds",
-"wait":[
-15,
+"do":"leave",
+"by":"far-right",
+"away":[
+6,
 30
 ],
 "en":"Comes back along the far bank for the next load.",
@@ -2848,7 +2901,7 @@
 "do":"watch",
 "drift":[
 3,
-95
+70
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
@@ -2856,14 +2909,35 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
-"because":"onlook"
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"near-market",
+"away":[
+4,
+20
+],
+"en":"Goes over to the market at the near end of the bridge.",
+"zh":"往桥头近岸的市集走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -3280,10 +3354,10 @@
 "because":"load"
 },
 {
-"do":"go",
-"to":"far-sheds",
-"wait":[
-15,
+"do":"leave",
+"by":"far-right",
+"away":[
+6,
 30
 ],
 "en":"Comes back along the far bank for the next load.",
@@ -3317,7 +3391,7 @@
 "do":"watch",
 "drift":[
 3,
-95
+70
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
@@ -3325,14 +3399,35 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"near-market",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
-"because":"onlook"
+"en":"Goes over to the market at the near end of the bridge.",
+"zh":"往桥头近岸的市集走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"far-shops",
+"away":[
+4,
+20
+],
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -3495,7 +3590,7 @@
 "do":"watch",
 "drift":[
 3,
-95
+70
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
@@ -3506,11 +3601,32 @@
 "by":"near-left",
 "away":[
 4,
-24
+20
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
-"because":"onlook"
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"far-street",
+"away":[
+4,
+20
+],
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -3786,7 +3902,7 @@
 "do":"watch",
 "drift":[
 3,
-95
+70
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
@@ -3794,14 +3910,35 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
-"because":"onlook"
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"near-market",
+"away":[
+4,
+20
+],
+"en":"Goes over to the market at the near end of the bridge.",
+"zh":"往桥头近岸的市集走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -3971,18 +4108,60 @@
 {
 "do":"watch",
 "drift":[
-1,
-2
+3,
+70
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
 "because":"onlook"
 },
 {
+"do":"leave",
+"by":"near-market",
+"away":[
+4,
+20
+],
+"en":"Goes over to the market at the near end of the bridge.",
+"zh":"往桥头近岸的市集走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"far-shops",
+"away":[
+4,
+20
+],
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
+"because":"traffic"
+},
+{
+"do":"home",
+"en":"Comes back to the place where the painter saw them.",
+"zh":"回到画家看见他的地方。",
+"because":"back"
+},
+{
 "do":"keep",
-"en":"Stays, holding the rail; the boat has gone through.",
-"zh":"船已过去，仍扶着栏杆。",
-"because":"outside"
+"en":"Looks at the river for a while.",
+"zh":"看一会儿河水。",
+"because":"quiet",
+"for":[
+60,
+200
+]
 }
 ],
 "again":1,
@@ -4011,7 +4190,7 @@
 "do":"watch",
 "drift":[
 3,
-95
+70
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
@@ -4019,14 +4198,35 @@
 },
 {
 "do":"leave",
-"by":"near-right",
+"by":"landing",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road along the near bank, away from the city.",
-"zh":"沿近岸出城方向的路走去。",
-"because":"onlook"
+"en":"Goes over to the stone landing at the far foot of the bridge.",
+"zh":"往桥对岸脚下的石砌平台走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"drinks",
+"away":[
+4,
+20
+],
+"en":"Goes over to the drinks stand.",
+"zh":"往饮子摊走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -4163,7 +4363,7 @@
 "do":"watch",
 "drift":[
 3,
-95
+70
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
@@ -4171,14 +4371,35 @@
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"far-right",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"onlook"
+"en":"Walks off by the road along the far bank, away from the city.",
+"zh":"沿对岸出城方向的路走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"near-market",
+"away":[
+4,
+20
+],
+"en":"Goes over to the market at the near end of the bridge.",
+"zh":"往桥头近岸的市集走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -4395,18 +4616,46 @@
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
-"because":"onlook"
+"because":"onlook",
+"until":"under"
+},
+{
+"do":"cross",
+"en":"Crosses the deck to the far rail to see the boat come out.",
+"zh":"穿过桥面到另一侧栏杆，看船从桥下出来。",
+"because":"cross"
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"landing",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"onlook"
+"en":"Goes over to the stone landing at the far foot of the bridge.",
+"zh":"往桥对岸脚下的石砌平台走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"far-street",
+"away":[
+4,
+20
+],
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -4425,7 +4674,7 @@
 ]
 }
 ],
-"again":1,
+"again":2,
 "pace":1.0
 },
 {
@@ -4553,15 +4802,25 @@
 "because":"eat"
 },
 {
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
 "do":"leave",
-"by":"near-right",
+"by":"far-shops",
 "away":[
 4,
 24
 ],
-"en":"Walks off by the road along the near bank, away from the city.",
-"zh":"沿近岸出城方向的路走去。",
-"because":"off"
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -4713,14 +4972,35 @@
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"far-street",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"onlook"
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"landing",
+"away":[
+4,
+20
+],
+"en":"Goes over to the stone landing at the far foot of the bridge.",
+"zh":"往桥对岸脚下的石砌平台走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -4730,12 +5010,12 @@
 },
 {
 "do":"keep",
-"en":"Stays as they are.",
-"zh":"待在原处。",
+"en":"Looks at the river for a while.",
+"zh":"看一会儿河水。",
 "because":"quiet",
 "for":[
-50,
-160
+60,
+200
 ]
 }
 ],
@@ -4773,14 +5053,35 @@
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"far-street",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"onlook"
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"landing",
+"away":[
+4,
+20
+],
+"en":"Goes over to the stone landing at the far foot of the bridge.",
+"zh":"往桥对岸脚下的石砌平台走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -4790,12 +5091,12 @@
 },
 {
 "do":"keep",
-"en":"Stays as they are.",
-"zh":"待在原处。",
+"en":"Looks at the river for a while.",
+"zh":"看一会儿河水。",
 "because":"quiet",
 "for":[
-50,
-160
+60,
+200
 ]
 }
 ],
@@ -4854,7 +5155,7 @@
 "do":"watch",
 "drift":[
 3,
-95
+70
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
@@ -4862,14 +5163,35 @@
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"far-shops",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"onlook"
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"landing",
+"away":[
+4,
+20
+],
+"en":"Goes over to the stone landing at the far foot of the bridge.",
+"zh":"往桥对岸脚下的石砌平台走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -4914,17 +5236,59 @@
 "do":"watch",
 "drift":[
 5,
-30
+60
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
 "because":"onlook"
 },
 {
+"do":"leave",
+"by":"near-market",
+"away":[
+4,
+20
+],
+"en":"Goes over to the market at the near end of the bridge.",
+"zh":"往桥头近岸的市集走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"far-street",
+"away":[
+4,
+20
+],
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
+},
+{
+"do":"home",
+"en":"Comes back to the place where the painter saw them.",
+"zh":"回到画家看见他的地方。",
+"because":"back"
+},
+{
 "do":"keep",
-"en":"Goes on leaning at the rail, looking at the water.",
-"zh":"仍倚着栏杆看水。",
-"because":"quiet"
+"en":"Looks at the river for a while.",
+"zh":"看一会儿河水。",
+"because":"quiet",
+"for":[
+60,
+200
+]
 }
 ],
 "again":1,
@@ -4966,8 +5330,8 @@
 6,
 30
 ],
-"en":"Carries the load on, by way of the shops on the far bank.",
-"zh":"带着货往对岸的店铺走去。",
+"en":"Carries the load on, by way of the street behind the shops on the far bank.",
+"zh":"带着货往对岸店铺后的街走去。",
 "because":"load"
 },
 {
@@ -5052,14 +5416,35 @@
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"landing",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"onlook"
+"en":"Goes over to the stone landing at the far foot of the bridge.",
+"zh":"往桥对岸脚下的石砌平台走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"far-street",
+"away":[
+4,
+20
+],
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -5103,23 +5488,51 @@
 {
 "do":"watch",
 "drift":[
-6,
-60
+3,
+95
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
-"because":"onlook"
+"because":"onlook",
+"until":"under"
+},
+{
+"do":"cross",
+"en":"Crosses the deck to the far rail to see the boat come out.",
+"zh":"穿过桥面到另一侧栏杆，看船从桥下出来。",
+"because":"cross"
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"drinks",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"onlook"
+"en":"Goes over to the drinks stand.",
+"zh":"往饮子摊走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"landing",
+"away":[
+4,
+20
+],
+"en":"Goes over to the stone landing at the far foot of the bridge.",
+"zh":"往桥对岸脚下的石砌平台走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -5129,16 +5542,16 @@
 },
 {
 "do":"keep",
-"en":"Stays as they are.",
-"zh":"待在原处。",
+"en":"Looks at the river for a while.",
+"zh":"看一会儿河水。",
 "because":"quiet",
 "for":[
-50,
-160
+60,
+200
 ]
 }
 ],
-"again":1,
+"again":2,
 "pace":1.0
 },
 {
@@ -5213,15 +5626,25 @@
 "because":"pay"
 },
 {
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
 "do":"leave",
-"by":"near-left",
+"by":"far-street",
 "away":[
 4,
 24
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"off"
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -5358,34 +5781,44 @@
 {
 "do":"watch",
 "drift":[
-2,
-40
+10,
+60
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
 "because":"onlook"
 },
 {
-"do":"eat",
-"at":"s-15",
-"for":[
-70,
-130
-],
-"en":"Sits down to eat at the mat shed by the bridge, then pays and goes.",
-"zh":"在桥边的席棚坐下吃东西，付钱后离开。",
-"because":"eat"
-},
-{
 "do":"leave",
-"by":"near-right",
+"by":"landing",
 "away":[
 4,
 24
 ],
-"en":"Walks off by the road along the near bank, away from the city.",
-"zh":"沿近岸出城方向的路走去。",
-"because":"off"
+"en":"Goes over to the stone landing at the far foot of the bridge.",
+"zh":"往桥对岸脚下的石砌平台走去。",
+"because":"traffic"
+},
+{
+"do":"eat",
+"at":"s-36",
+"for":[
+70,
+130
+],
+"en":"Sits down to eat at the shed by the river, then pays and goes.",
+"zh":"在河边的棚子坐下吃东西，付钱后离开。",
+"because":"eat"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
 },
 {
 "do":"home",
@@ -5444,14 +5877,35 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
-"because":"off"
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"near-market",
+"away":[
+4,
+20
+],
+"en":"Goes over to the market at the near end of the bridge.",
+"zh":"往桥头近岸的市集走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -5461,11 +5915,11 @@
 },
 {
 "do":"keep",
-"en":"Stays as they are.",
-"zh":"待在原处。",
+"en":"Looks at the river for a while.",
+"zh":"看一会儿河水。",
 "because":"quiet",
 "for":[
-80,
+60,
 200
 ]
 }
@@ -5496,7 +5950,7 @@
 "do":"watch",
 "drift":[
 3,
-95
+70
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
@@ -5504,14 +5958,35 @@
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"far-shops",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"onlook"
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"landing",
+"away":[
+4,
+20
+],
+"en":"Goes over to the stone landing at the far foot of the bridge.",
+"zh":"往桥对岸脚下的石砌平台走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -5603,14 +6078,35 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
-"because":"off"
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"near-market",
+"away":[
+4,
+20
+],
+"en":"Goes over to the market at the near end of the bridge.",
+"zh":"往桥头近岸的市集走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -5620,11 +6116,11 @@
 },
 {
 "do":"keep",
-"en":"Stays as they are.",
-"zh":"待在原处。",
+"en":"Looks at the river for a while.",
+"zh":"看一会儿河水。",
 "because":"quiet",
 "for":[
-80,
+60,
 200
 ]
 }
@@ -5655,7 +6151,7 @@
 "do":"watch",
 "drift":[
 3,
-95
+70
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
@@ -5663,14 +6159,35 @@
 },
 {
 "do":"leave",
-"by":"near-right",
+"by":"far-street",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road along the near bank, away from the city.",
-"zh":"沿近岸出城方向的路走去。",
-"because":"onlook"
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"tools",
+"away":[
+4,
+20
+],
+"en":"Goes over to the tools laid out for sale.",
+"zh":"往卖工具的地摊走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -5768,14 +6285,35 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
-"because":"off"
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"near-market",
+"away":[
+4,
+20
+],
+"en":"Goes over to the market at the near end of the bridge.",
+"zh":"往桥头近岸的市集走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -5785,11 +6323,11 @@
 },
 {
 "do":"keep",
-"en":"Stays as they are.",
-"zh":"待在原处。",
+"en":"Looks at the river for a while.",
+"zh":"看一会儿河水。",
 "because":"quiet",
 "for":[
-80,
+60,
 200
 ]
 }
@@ -5820,7 +6358,7 @@
 "do":"watch",
 "drift":[
 3,
-95
+70
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
@@ -5828,14 +6366,35 @@
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"teahouse",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"onlook"
+"en":"Goes over to the mat-roofed teahouse by the bridge.",
+"zh":"往桥边的席棚茶店走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"landing",
+"away":[
+4,
+20
+],
+"en":"Goes over to the stone landing at the far foot of the bridge.",
+"zh":"往桥对岸脚下的石砌平台走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -5887,15 +6446,25 @@
 "because":"onlook"
 },
 {
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
 "do":"leave",
-"by":"near-right",
+"by":"far-shops",
 "away":[
 4,
 24
 ],
-"en":"Walks off by the road along the near bank, away from the city.",
-"zh":"沿近岸出城方向的路走去。",
-"because":"onlook"
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -5982,13 +6551,13 @@
 6,
 30
 ],
-"en":"Carries the load on, by way of the shops on the far bank.",
-"zh":"带着货往对岸的店铺走去。",
+"en":"Carries the load on, by way of the street behind the shops on the far bank.",
+"zh":"带着货往对岸店铺后的街走去。",
 "because":"sack"
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"near-market",
 "away":[
 6,
 30
@@ -6024,7 +6593,7 @@
 "do":"watch",
 "drift":[
 3,
-95
+70
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
@@ -6035,11 +6604,32 @@
 "by":"near-right",
 "away":[
 4,
-24
+20
 ],
 "en":"Walks off by the road along the near bank, away from the city.",
 "zh":"沿近岸出城方向的路走去。",
-"because":"onlook"
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"far-street",
+"away":[
+4,
+20
+],
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -6144,14 +6734,35 @@
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"landing",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"off"
+"en":"Goes over to the stone landing at the far foot of the bridge.",
+"zh":"往桥对岸脚下的石砌平台走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"near-market",
+"away":[
+4,
+20
+],
+"en":"Goes over to the market at the near end of the bridge.",
+"zh":"往桥头近岸的市集走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -6161,8 +6772,8 @@
 },
 {
 "do":"keep",
-"en":"Stays as they are.",
-"zh":"待在原处。",
+"en":"Looks at the river for a while.",
+"zh":"看一会儿河水。",
 "because":"quiet",
 "for":[
 60,
@@ -6209,8 +6820,8 @@
 6,
 30
 ],
-"en":"Carries the load on, by way of the shops on the far bank.",
-"zh":"带着货往对岸的店铺走去。",
+"en":"Carries the load on, by way of the street behind the shops on the far bank.",
+"zh":"带着货往对岸店铺后的街走去。",
 "because":"load"
 },
 {
@@ -6269,15 +6880,25 @@
 "because":"pay"
 },
 {
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
 "do":"leave",
-"by":"near-left",
+"by":"far-street",
 "away":[
 4,
 24
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"off"
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -6418,14 +7039,24 @@
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"far-street",
 "away":[
 4,
 24
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"onlook"
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
 },
 {
 "do":"home",
@@ -6470,17 +7101,59 @@
 "do":"watch",
 "drift":[
 5,
-30
+60
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
 "because":"onlook"
 },
 {
+"do":"leave",
+"by":"near-market",
+"away":[
+4,
+20
+],
+"en":"Goes over to the market at the near end of the bridge.",
+"zh":"往桥头近岸的市集走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"far-street",
+"away":[
+4,
+20
+],
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
+},
+{
+"do":"home",
+"en":"Comes back to the place where the painter saw them.",
+"zh":"回到画家看见他的地方。",
+"because":"back"
+},
+{
 "do":"keep",
-"en":"Goes on leaning at the rail, looking at the water.",
-"zh":"仍倚着栏杆看水。",
-"because":"quiet"
+"en":"Looks at the river for a while.",
+"zh":"看一会儿河水。",
+"because":"quiet",
+"for":[
+60,
+200
+]
 }
 ],
 "again":1,
@@ -6530,14 +7203,35 @@
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"landing",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"off"
+"en":"Goes over to the stone landing at the far foot of the bridge.",
+"zh":"往桥对岸脚下的石砌平台走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"near-market",
+"away":[
+4,
+20
+],
+"en":"Goes over to the market at the near end of the bridge.",
+"zh":"往桥头近岸的市集走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -6547,8 +7241,8 @@
 },
 {
 "do":"keep",
-"en":"Stays as they are.",
-"zh":"待在原处。",
+"en":"Looks at the river for a while.",
+"zh":"看一会儿河水。",
 "because":"quiet",
 "for":[
 60,
@@ -6589,15 +7283,25 @@
 "because":"onlook"
 },
 {
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
 "do":"leave",
-"by":"near-right",
+"by":"far-shops",
 "away":[
 4,
 24
 ],
-"en":"Walks off by the road along the near bank, away from the city.",
-"zh":"沿近岸出城方向的路走去。",
-"because":"onlook"
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -6663,14 +7367,35 @@
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"landing",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"off"
+"en":"Goes over to the stone landing at the far foot of the bridge.",
+"zh":"往桥对岸脚下的石砌平台走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"near-market",
+"away":[
+4,
+20
+],
+"en":"Goes over to the market at the near end of the bridge.",
+"zh":"往桥头近岸的市集走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -6680,8 +7405,8 @@
 },
 {
 "do":"keep",
-"en":"Stays as they are.",
-"zh":"待在原处。",
+"en":"Looks at the river for a while.",
+"zh":"看一会儿河水。",
 "because":"quiet",
 "for":[
 60,
@@ -6761,8 +7486,8 @@
 "id":"bridge-p-116",
 "group":"carriers on the bridge",
 "role":{
-"en":"passer-by",
-"zh":"过路人",
+"en":"porter",
+"zh":"脚夫",
 "mark":"uncertain",
 "why":"Our guess from where they are and what they do; the painting does not say."
 },
@@ -6788,13 +7513,13 @@
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"near-market",
 "away":[
 6,
 30
 ],
-"en":"Carries the load on, by way of the road into the city, along the near bank.",
-"zh":"带着货往近岸往城里去的路走去。",
+"en":"Carries the load on, by way of the market at the near end of the bridge.",
+"zh":"带着货往桥头近岸的市集走去。",
 "because":"load"
 },
 {
@@ -6843,14 +7568,24 @@
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"far-street",
 "away":[
 4,
 24
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"onlook"
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
 },
 {
 "do":"home",
@@ -6898,8 +7633,8 @@
 6,
 30
 ],
-"en":"Goes over to the shops on the far bank.",
-"zh":"往对岸的店铺走去。",
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
 "because":"chair"
 },
 {
@@ -6979,7 +7714,7 @@
 },
 {
 "do":"leave",
-"by":"far-street",
+"by":"far-shops",
 "away":[
 6,
 30
@@ -6990,7 +7725,7 @@
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"near-market",
 "away":[
 6,
 30
@@ -7083,15 +7818,14 @@
 "because":"eat"
 },
 {
-"do":"leave",
-"by":"near-left",
-"away":[
-4,
-24
+"do":"pause",
+"for":[
+45,
+130
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"off"
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
 },
 {
 "do":"home",
@@ -7206,20 +7940,41 @@
 "zh":"倚着另一侧栏杆望向上游，船将从那边出来。",
 "because":"quiet",
 "for":[
-95,
-230
+110,
+330
 ]
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
-"because":"off"
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"near-market",
+"away":[
+4,
+20
+],
+"en":"Goes over to the market at the near end of the bridge.",
+"zh":"往桥头近岸的市集走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -7229,11 +7984,11 @@
 },
 {
 "do":"keep",
-"en":"Stays as they are.",
-"zh":"待在原处。",
+"en":"Looks at the river for a while.",
+"zh":"看一会儿河水。",
 "because":"quiet",
 "for":[
-80,
+60,
 200
 ]
 }
@@ -7278,14 +8033,24 @@
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"teahouse",
 "away":[
 4,
 24
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"off"
+"en":"Goes over to the mat-roofed teahouse by the bridge.",
+"zh":"往桥边的席棚茶店走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
 },
 {
 "do":"home",
@@ -7419,20 +8184,41 @@
 "zh":"倚着另一侧栏杆望向上游，船将从那边出来。",
 "because":"quiet",
 "for":[
-95,
-230
+110,
+330
 ]
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"near-market",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
-"because":"off"
+"en":"Goes over to the market at the near end of the bridge.",
+"zh":"往桥头近岸的市集走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"landing",
+"away":[
+4,
+20
+],
+"en":"Goes over to the stone landing at the far foot of the bridge.",
+"zh":"往桥对岸脚下的石砌平台走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -7442,11 +8228,11 @@
 },
 {
 "do":"keep",
-"en":"Stays as they are.",
-"zh":"待在原处。",
+"en":"Looks at the river for a while.",
+"zh":"看一会儿河水。",
 "because":"quiet",
 "for":[
-80,
+60,
 200
 ]
 }
@@ -7485,14 +8271,14 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-shops",
 "away":[
 4,
 24
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
-"because":"off"
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -7558,8 +8344,8 @@
 "zh":"倚着另一侧栏杆望向上游，船将从那边出来。",
 "because":"quiet",
 "for":[
-95,
-230
+110,
+330
 ]
 },
 {
@@ -7567,11 +8353,32 @@
 "by":"near-left",
 "away":[
 4,
-24
+20
 ],
 "en":"Walks off by the road into the city, along the near bank.",
 "zh":"沿近岸往城里去的路走去。",
-"because":"off"
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"far-street",
+"away":[
+4,
+20
+],
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -7581,11 +8388,11 @@
 },
 {
 "do":"keep",
-"en":"Stays as they are.",
-"zh":"待在原处。",
+"en":"Looks at the river for a while.",
+"zh":"看一会儿河水。",
 "because":"quiet",
 "for":[
-80,
+60,
 200
 ]
 }
@@ -7614,29 +8421,8 @@
 "then":[
 {
 "do":"keep",
-"en":"Waits to be served.",
-"zh":"等着买吃的。",
-"because":"stall",
-"for":[
-30,
-100
-]
-},
-{
-"do":"leave",
-"by":"near-right",
-"away":[
-4,
-24
-],
-"en":"Has paid, and walks off along the near bank.",
-"zh":"付了钱，沿近岸走去。",
-"because":"pay"
-},
-{
-"do":"home",
-"en":"Comes back to the place where the painter saw them.",
-"zh":"回到画家看见他的地方。",
+"en":"Waits to be served, in the press behind the trays.",
+"zh":"挤在食盘后面，等着买吃的。",
 "because":"stall"
 }
 ],
@@ -7725,20 +8511,41 @@
 "zh":"倚着另一侧栏杆望向上游，船将从那边出来。",
 "because":"quiet",
 "for":[
-95,
-230
+110,
+330
 ]
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"far-shops",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"off"
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"tools",
+"away":[
+4,
+20
+],
+"en":"Goes over to the tools laid out for sale.",
+"zh":"往卖工具的地摊走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -7748,11 +8555,11 @@
 },
 {
 "do":"keep",
-"en":"Stays as they are.",
-"zh":"待在原处。",
+"en":"Looks at the river for a while.",
+"zh":"看一会儿河水。",
 "because":"quiet",
 "for":[
-80,
+60,
 200
 ]
 }
@@ -7829,14 +8636,24 @@
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"teahouse",
 "away":[
 4,
 24
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"off"
+"en":"Goes over to the mat-roofed teahouse by the bridge.",
+"zh":"往桥边的席棚茶店走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
 },
 {
 "do":"home",
@@ -7869,29 +8686,8 @@
 "then":[
 {
 "do":"keep",
-"en":"Waits to be served.",
-"zh":"等着买吃的。",
-"because":"stall",
-"for":[
-30,
-100
-]
-},
-{
-"do":"leave",
-"by":"near-right",
-"away":[
-4,
-24
-],
-"en":"Has paid, and walks off along the near bank.",
-"zh":"付了钱，沿近岸走去。",
-"because":"pay"
-},
-{
-"do":"home",
-"en":"Comes back to the place where the painter saw them.",
-"zh":"回到画家看见他的地方。",
+"en":"Waits to be served, in the press behind the trays.",
+"zh":"挤在食盘后面，等着买吃的。",
 "because":"stall"
 }
 ],
@@ -8074,20 +8870,41 @@
 "zh":"倚着另一侧栏杆望向上游，船将从那边出来。",
 "because":"quiet",
 "for":[
-95,
-230
+110,
+330
 ]
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"drinks",
 "away":[
 4,
-24
+20
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"off"
+"en":"Goes over to the drinks stand.",
+"zh":"往饮子摊走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"far-street",
+"away":[
+4,
+20
+],
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -8097,11 +8914,11 @@
 },
 {
 "do":"keep",
-"en":"Stays as they are.",
-"zh":"待在原处。",
+"en":"Looks at the river for a while.",
+"zh":"看一会儿河水。",
 "because":"quiet",
 "for":[
-80,
+60,
 200
 ]
 }
@@ -8165,14 +8982,35 @@
 },
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-street",
 "away":[
 4,
 24
 ],
-"en":"Walks off by the road along the far bank, away from the city.",
-"zh":"沿对岸出城方向的路走去。",
-"because":"off"
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
+"do":"leave",
+"by":"near-market",
+"away":[
+4,
+24
+],
+"en":"Goes over to the market at the near end of the bridge.",
+"zh":"往桥头近岸的市集走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -8391,14 +9229,24 @@
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"far-shops",
 "away":[
 4,
 24
 ],
-"en":"Has paid, and walks off along the near bank.",
-"zh":"付了钱，沿近岸走去。",
+"en":"Has paid, and goes over the bridge to the shops on the far bank.",
+"zh":"付了钱，过桥往对岸店铺去。",
 "because":"pay"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
 },
 {
 "do":"home",
@@ -8470,14 +9318,24 @@
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"far-shops",
 "away":[
 4,
 24
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"off"
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
 },
 {
 "do":"home",
@@ -8701,14 +9559,24 @@
 },
 {
 "do":"leave",
-"by":"near-left",
+"by":"far-shops",
 "away":[
 4,
 24
 ],
-"en":"Has paid, and walks off along the near bank.",
-"zh":"付了钱，沿近岸走去。",
+"en":"Has paid, and goes over the bridge to the shops on the far bank.",
+"zh":"付了钱，过桥往对岸店铺去。",
 "because":"pay"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
 },
 {
 "do":"home",
@@ -8996,13 +9864,13 @@
 },
 {
 "do":"leave",
-"by":"near-right",
+"by":"far-shops",
 "away":[
 6,
 30
 ],
-"en":"Goes on along the road with his two big baskets.",
-"zh":"挑着两只大筐沿路走去。",
+"en":"Carries his two big baskets over the bridge.",
+"zh":"挑着两只大筐过桥。",
 "because":"load"
 },
 {
@@ -9903,14 +10771,24 @@
 "then":[
 {
 "do":"leave",
-"by":"near-left",
+"by":"far-shops",
 "away":[
 4,
 24
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"off"
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
+"because":"traffic"
+},
+{
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
 },
 {
 "do":"home",
@@ -10013,15 +10891,25 @@
 "because":"peddle"
 },
 {
+"do":"pause",
+"for":[
+45,
+130
+],
+"en":"Goes on to the bridge, and stops at a rail to look at the river.",
+"zh":"走上桥，在栏杆边停下来看河。",
+"because":"pause"
+},
+{
 "do":"leave",
-"by":"near-right",
+"by":"far-shops",
 "away":[
 4,
 24
 ],
-"en":"Walks off by the road along the near bank, away from the city.",
-"zh":"沿近岸出城方向的路走去。",
-"because":"off"
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
+"because":"traffic"
 },
 {
 "do":"home",
@@ -10190,13 +11078,13 @@
 },
 {
 "do":"leave",
-"by":"far-left",
+"by":"far-shops",
 "away":[
-1,
-5
+5,
+15
 ],
-"en":"Walks off by the path along the far bank, toward the city.",
-"zh":"沿对岸往城里去的小路走去。",
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
 "because":"off"
 },
 {
@@ -10250,13 +11138,13 @@
 },
 {
 "do":"leave",
-"by":"far-left",
+"by":"far-shops",
 "away":[
-1,
-5
+5,
+15
 ],
-"en":"Walks off by the path along the far bank, toward the city.",
-"zh":"沿对岸往城里去的小路走去。",
+"en":"Goes over to the shops on the far bank.",
+"zh":"往对岸的店铺走去。",
 "because":"off"
 },
 {

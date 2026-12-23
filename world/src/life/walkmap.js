@@ -10,8 +10,8 @@ const NONE = 255;
 export class WalkMap {
   constructor(world, d) {
     this.cell = d.cell; this.x0 = d.x0; this.z0 = d.z0; this.w = d.wide; this.h = d.deep; const n = this.n = this.w * this.h; this.open = new Uint8Array(2 * n); this.Y = new Float32Array(2 * n);
-    const bits = s => { const b = atob(s), o = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) o[i] = b.charCodeAt(i); return o; }, g = bits(d.ground), k = bits(d.deck), high = bits(d.raised);
-    const deck = world.decks.filter(q => q.e.id === 'bridge-bridge-1'); for (let i = 0; i < n; i++) { this.open[i] = g[i >> 3] >> (i & 7) & 1; this.Y[i] = high[i >> 3] >> (i & 7) & 1 ? .4 : 0; if (k[i >> 3] >> (i & 7) & 1) { const [X, Z] = this.place(i), q = world.onDeck(deck, X, Z); if (q) { this.open[n + i] = 1; this.Y[n + i] = q.Y; } } else { this.Y[n + i] = -9; } }
+    const bits = s => { const b = atob(s), o = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) o[i] = b.charCodeAt(i); return o; }, g = bits(d.ground), k = bits(d.deck), high = bits(d.raised), low = bits(d.low);
+    const deck = world.decks.filter(q => q.e.id === 'bridge-bridge-1'); for (let i = 0; i < n; i++) { this.open[i] = g[i >> 3] >> (i & 7) & 1; this.Y[i] = high[i >> 3] >> (i & 7) & 1 ? .4 : low[i >> 3] >> (i & 7) & 1 ? -.32 : 0; if (k[i >> 3] >> (i & 7) & 1) { const [X, Z] = this.place(i), q = world.onDeck(deck, X, Z); if (q) { this.open[n + i] = 1; this.Y[n + i] = q.Y; } } else { this.Y[n + i] = -9; } }
     for (let i = 0; i < n; i++) if (this.Y[n + i] === -9) { const [X, Z] = this.place(i), q = world.onDeck(deck, X, Z); this.Y[n + i] = q ? q.Y : -9; }
     this.table(world, deck); this.next = new Int32Array(16 * n).fill(-1); const W = this.w; this.steps = [1, -1, W, -W, W + 1, W - 1, -W + 1, -W - 1];
     for (let l = 0; l < 2; l++) for (let i = 0; i < n; i++) { const c = l * n + i; if (!this.open[c]) continue; const x = i % W; this.steps.forEach((s, q) => { const m = i + s, a = m % W; if (m < 0 || m >= n || Math.abs(a - x) > 1) return; for (const t of [l * n + m, (1 - l) * n + m]) if (this.open[t] && Math.abs(this.Y[t] - this.Y[c]) < .35) { this.next[8 * c + q] = t; break; } }); }
@@ -49,7 +49,7 @@ export class WalkMap {
       const c = this.pop(); if (this.shut[c] === this.run) continue; this.shut[c] = this.run; n--; if (c === r.goal) { this.end(this.trace(r, c)); continue; }
       const need = r.radius * 10; for (let q = 0; q < 8; q++) {
         const t = this.next[8 * c + q]; if (t < 0 || this.shut[t] === this.run) continue; const far = this.far[t], tight = far < need; if (tight && far < need * .55) { const [x, z] = this.place(t); if (hypot(x - r.a.X, z - r.a.Z) > 1.3 && hypot(x - r.b.X, z - r.b.Z) > 1.3) continue; }
-        const go = (q < 4 ? 1 : 1.414) * this.cell * (1 + (tight ? 5 : far < need + 3 ? .5 : 0) + (this.crowd[t] ? 7 : 0)), v = this.cost[c] + go; if (this.seen[t] === this.run && v >= this.cost[t]) continue; this.seen[t] = this.run; this.cost[t] = v; this.from[t] = c; const [x, z] = this.place(t); this.push(t, v + 1.05 * hypot(x - r.gx, z - r.gz));
+        const go = (q < 4 ? 1 : 1.414) * this.cell * (1 + (tight ? 5 : far < need + 3 ? .5 : far < need + 7 ? .2 : 0) + (this.crowd[t] ? 7 : 0)), v = this.cost[c] + go; if (this.seen[t] === this.run && v >= this.cost[t]) continue; this.seen[t] = this.run; this.cost[t] = v; this.from[t] = c; const [x, z] = this.place(t); this.push(t, v + 1.05 * hypot(x - r.gx, z - r.gz));
       }
     }
   }

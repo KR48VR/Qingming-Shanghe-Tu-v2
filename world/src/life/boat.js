@@ -5,8 +5,8 @@
 const hypot = (a, b) => Math.sqrt(a * a + b * b);
 const ID = 'bridge-b-03', DOWN = -34, UP = 60, ease = t => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t), clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 /* the middle of the boat (x, z) and how far it has swung, in degrees from the painted moment */
-const WAY = [[222.76, -.78, 0], [221, .1, 0], [219.3, 1, -2], [217.3, 1.9, -14], [215.3, 2.1, -28], [213, 2, -37], [210.5, 1.9, -40], [208.5, 1.1, -40], [206.5, .1, -40], [204.8, -.65, -37], [203, -1, -33], [200, -1.1, -31], [195, -.7, -26], [191, 1.4, -8], [187, 4.6, 0], [183.4, 7.2, -16], [180.6, 7.95, -36]];      // the last of it, to the near bank: nothing tells where the boat went
-const CLEAR = 202.8, FAST = .42, SLOW = .24;             // the stern is out from under the bridge; metres a second under it, and after it
+const WAY = [[222.74, 4.04, 0], [221.7, 4.95, -2], [220.3, 5.9, -9], [218.5, 6.4, -20], [216.5, 6.55, -32], [214.6, 6.35, -42], [213, 5.65, -49], [211, 3.95, -51], [209, 2.15, -51], [207.3, .85, -48], [205.5, .4, -41], [203.5, .4, -35], [200.5, .4, -29], [197, .5, -25], [193, 1.1, -13], [190, 3.2, -2], [187.9, 6.2, -8], [186.6, 8.9, -22]];      // the last of it, to the near bank: nothing tells where the boat went
+const FAST = .42, SLOW = .24;             // metres a second under the bridge, and after it
 const along = (() => { const s = [0]; for (let i = 1; i < WAY.length; i++) s.push(s[i - 1] + hypot(WAY[i][0] - WAY[i - 1][0], WAY[i][1] - WAY[i - 1][1])); const n = WAY.length, m = [0, 1, 2].map(k => WAY.map((p, i) => i === 0 ? (WAY[1][k] - p[k]) / (s[1] - s[0]) : i === n - 1 ? 0 : (WAY[i + 1][k] - WAY[i - 1][k]) / (s[i + 1] - s[i - 1]))); m[2][0] = 0;
   const f = d => { d = clamp(d, 0, s[n - 1]); let i = 0; while (i < n - 2 && s[i + 1] < d) i++; const h = s[i + 1] - s[i], t = (d - s[i]) / h, a = 2 * t ** 3 - 3 * t * t + 1, b = t ** 3 - 2 * t * t + t, c = -2 * t ** 3 + 3 * t * t, e = t ** 3 - t * t; return [0, 1, 2].map(k => a * WAY[i][k] + b * h * m[k][i] + c * WAY[i + 1][k] + e * h * m[k][i + 1]); }; f.end = s[n - 1]; return f; })();
 
@@ -15,27 +15,29 @@ import { qBetween, qRot, unit } from '../kinds/figure/bones.js';
 export class Passage {
   constructor(world) {
     this.world = world; this.moving = world.moving; this.body = this.moving.bodies.get(ID); this.mast = this.moving.parts.get(ID + '/mast'); this.ropes = ['bridge-bridge/thrown-rope', 'bridge-bridge/hanging-rope'].map(i => this.moving.parts.get(i)).filter(Boolean);
-    this.hull = world.blocks.find(b => b.e.id === ID + '/hull'); this.plan = this.hull && this.hull.b; this.reset();
+    this.hull = world.blocks.find(b => b.e.id === ID + '/hull'); this.plan = this.hull && this.hull.b; const f = world.places.frame, c = f.near_foot.centre;
+    /** metres across the bridge from its middle line, plus on the side where the boat comes out */
+    this.across = (X, Z) => (X - c[0]) * f.across[0] + (Z - c[1]) * f.across[1]; this.half = f.width / 2; const front = this.plan ? this.plan.slice().sort((a, b) => a[0] - b[0]).slice(0, 2) : [[0, 0], [0, 0]]; this.front = [(front[0][0] + front[1][0]) / 2, 0, (front[0][1] + front[1][1]) / 2]; this.reset();
   }
-  reset() { this.gone = 0; this.v = 0; this.phase = 0; this.through = null; this.up = 0; this.swing = this.ropes.map(() => [0, 0]); this.dirty = false; this.haul = 0; this.hands = this.lowest = null; if (this.hull) this.shut(this.plan); this.spot = [WAY[0][0], WAY[0][1]]; }
+  reset() { this.gone = 0; this.v = 0; this.phase = 0; this.through = null; this.up = 0; this.swing = this.ropes.map(() => [0, 0]); this.dirty = false; this.haul = 0; this.hands = this.lowest = null; if (this.hull) this.shut(this.plan); this.spot = [WAY[0][0], WAY[0][1]]; this.deep = this.across(...this.spot); }
   /** 0 the mast comes down, 1 under the bridge, 2 the mast goes up, 3 on upstream, 4 made fast at the bank */
   get over() { return this.phase >= 2; }
   shut(b) { const xs = b.map(q => q[0]), zs = b.map(q => q[1]); Object.assign(this.hull, { b, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) }); }
   /** where the bow is now */
-  bow() { const p = this.moving.carry(ID, [218.2, 0, 1.9]); return { X: p[0], Z: p[2] }; }
+  bow() { const p = this.moving.carry(ID, this.front); return { X: p[0], Z: p[2] }; }
   step(dt, t) {
     if (this.phase === 4) { this.ropeStep(dt); return; } const down = ease((t - 3) / 23), m = this.mast;
     if (this.phase === 0) { m.by = DOWN * down; if (down >= 1) this.phase = 1; }
     if (this.phase === 2) { this.up += dt; m.by = DOWN + (UP - DOWN) * ease((this.up - 4) / 40); }
     /* held back until the mast is nearly down, then on through; easing once past */
     const left = along.end - this.gone, want = Math.min(this.phase === 0 ? .10 * ease((t - 6) / 6) + .2 * ease((t - 19) / 6) : this.phase === 1 ? FAST : SLOW, Math.sqrt(.04 * Math.max(0, left)) + .004); this.v += clamp(want - this.v, -.05 * dt, .05 * dt);
-    this.gone = Math.min(along.end, this.gone + this.v * dt); const [x, z, yaw] = along(this.gone), mid = this.body.middle; this.spot = [x, z];
+    this.gone = Math.min(along.end, this.gone + this.v * dt); const [x, z, yaw] = along(this.gone), mid = this.body.middle; this.spot = [x, z]; this.deep = this.across(x, z);
     if (this.gone > 0) this.body.pose = { x: x - mid[0], z: z - mid[2], up: 0, yaw }; if (this.phase === 2 && this.up > 44) this.phase = 3; if (this.phase === 3 && this.gone >= along.end) this.phase = 4;
-    if (this.phase === 1 && x < CLEAR) { this.phase = 2; this.through = t; }
     if (this.hull) this.shut(this.plan.map(([X, Z]) => { const p = this.moving.carry(ID, [X, 0, Z]); return [p[0], p[2]]; })); this.ropeStep(dt); this.dirty = true;
+    if (this.phase === 1 && this.hull && Math.min(...this.hull.b.map(q => this.across(...q))) > this.half + .7) { this.phase = 2; this.through = t; }
   }
   /* the two ropes hang from the bridge like pendulums; the passing boat's crew catch hold of them for a moment and draw them along */
-  ropeStep(dt) { const near = this.phase === 1 && this.spot[0] > 209 && this.spot[0] < 219; this.ropes.forEach((r, k) => { const s = this.swing[k], pull = near ? -14 - 5 * k : 0; if (!near && Math.abs(s[0]) < .01 && Math.abs(s[1]) < .01) { if (r.by) { r.by = s[0] = s[1] = 0; this.dirty = true; } return; } s[1] += ((pull - s[0]) * 3.2 - s[1] * .9) * dt; s[0] += s[1] * dt; r.by = clamp(s[0], ...r.move.range); this.dirty = true; }); }
+  ropeStep(dt) { const near = this.phase === 1 && this.deep > -8 && this.deep < -1; this.ropes.forEach((r, k) => { const s = this.swing[k], pull = near ? -14 - 5 * k : 0; if (!near && Math.abs(s[0]) < .01 && Math.abs(s[1]) < .01) { if (r.by) { r.by = s[0] = s[1] = 0; this.dirty = true; } return; } s[1] += ((pull - s[0]) * 3.2 - s[1] * .9) * dt; s[0] += s[1] * dt; r.by = clamp(s[0], ...r.move.range); this.dirty = true; }); }
   /** before a picture: let the drawn shapes follow the numbers */
   flush() { if (!this.dirty) return; this.dirty = false; this.moving.set(this.body); for (const b of new Set(this.ropes.map(r => r.body))) this.moving.set(b); if (this.haul) this.drawUp(); }
   /** Hand over hand: the thrown rope slides up along its own line, over the rail to the hands of the man who threw it, and lies there in loops. */

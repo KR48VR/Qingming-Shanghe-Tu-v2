@@ -8,14 +8,16 @@
      3  Look a few steps ahead. Take the heading that brings you nearest to where you are going, and go no faster than you can stop.
         Keep a little to the right where there is room (our choice: no source speaks of it).
      4  Step aside for riders, chairs, barrows and loaded animals, and for anyone who cannot get past you.
-     5  Whoever has waited long squeezes by; whoever still cannot pass looks for another way.
+     5  Whoever has waited long squeezes by; of two who block each other one steps back; whoever still cannot pass looks for another way.
      6  When a chair and a rider, or two riders, come head to head on the bridge, both stop and their people speak for them. A numbered draw says who waits.
      7  A boat in trouble draws the eye, and so do a chair and a rider who have stopped: heads turn, and those whose cards say so
         come to look. As the boat goes under, some cross to the other rail to see it come out. When it is through, each goes back to their day in their own time.
-     8  Whoever walks takes the size of the place they stand in, as the painter draws it.
+     8  Everyone keeps their own true size wherever they walk.
      9  Those who go together stay together: a file keeps its spaces, and its head waits for its tail.
     10  Nobody comes from nowhere or vanishes: whoever leaves walks on along the road into the next stretch.
     11  People who stand or sit together turn to each other now and then, for a word.
+    12  The bridge stays peopled by coming and going. Whoever walks off turns back before long, those who pass over stop a
+        while at a rail, and people of the market come over too. Nobody is counted in or out: the cards alone do it.
 
      walkmap.js  where one can walk, and the way there     boat.js    the boat's passage under the bridge
      people.js   the people, the animals and their cards   life.js    this: the rules, the clock, and what a visitor is told */
