@@ -378,9 +378,30 @@
   "bridge-o-10": "part of a boat: bridge-b-03/pole-4",
   "bridge-o-03": "part of a boat: bridge-b-03/pole-5"
  },
+ "drawn_with_the_figures": {
+  "why": "Held or carried by a person at the painted moment: the figures draw them (world/src/kinds/figure/carried.js), and the shapes recorded here are kept but not drawn.",
+  "ids": [
+   "bridge-o-01",
+   "bridge-o-12",
+   "bridge-o-15",
+   "bridge-o-17",
+   "bridge-o-18",
+   "bridge-o-19",
+   "bridge-o-29",
+   "bridge-o-31",
+   "bridge-o-32",
+   "bridge-o-34",
+   "bridge-o-36",
+   "bridge-o-39",
+   "bridge-b-03/pole-1",
+   "bridge-b-03/pole-2",
+   "bridge-b-03/pole-3",
+   "bridge-b-03/pole-4"
+  ]
+ },
  "not_built": {
   "trees": "The eight trees stand already, built with the ground.",
-  "vehicles": "The two wheelbarrows, the sedan chair and the cart were not in this brief."
+  "vehicles": "The wheelbarrows and the sedan chair are built with the figures; the empty cart, bridge-v-04, was in neither brief."
  },
  "things": [
   {
@@ -5466,12 +5487,12 @@
    "ground": [],
    "census_box": [17232, 856, 17504, 978],
    "fitted_dots": {
-    "shows": [17232, 848, 17504, 1068],
+    "shows": [17232, 848, 17504, 1066],
     "whole": [17234, 850, 17504, 1068]
    },
    "fit": {
     "cover": 1,
-    "outside": 0.038
+    "outside": 0.037
    },
    "parts": [
     {
@@ -10410,11 +10431,11 @@
    "ground": [],
    "census_box": [17265, 1040, 17425, 1175],
    "fitted_dots": {
-    "shows": [17268, 1038, 17432, 1174],
-    "whole": [17268, 1039, 17431, 1173]
+    "shows": [17268, 1036, 17432, 1172],
+    "whole": [17268, 1037, 17431, 1171]
    },
    "fit": {
-    "cover": 0.974,
+    "cover": 0.959,
     "outside": 0
    },
    "parts": [

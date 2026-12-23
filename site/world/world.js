@@ -41,7 +41,8 @@ export class World {
       if (k.deck && e.deck_near) this.decks.push({ e, d: k.deck(e, P) });
     });
     for (const w of this.made.walls) { const xs = w.b.map(q => q[0]), zs = w.b.map(q => q[1]); this.blocks.push({ e: w.e, b: w.b, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) }); }
-    this.decks.push(...this.made.floors); this.moving = new Moving(this.made, this.entries, this.look, this.washes, this.lines, o => this.addObject(o));
+    // the great bridge keeps its place in ground.json
+    this.floors = this.made.floors.filter(k => k.floor); this.decks.push(...this.made.floors.filter(k => !k.floor).map(k => ({ ...k, e: this.byId.get(k.e.thing.ground[0]) || k.e }))); this.moving = new Moving(this.made, this.entries, this.look, this.washes, this.lines, o => this.addObject(o));
     const W = P.waterLevel();
     for (const [a, b, e] of this.ground.nearEdges) { const p = pen(a.x); p.begin(e ? e.number : 0, e ? 'reading' : 'uncertain'); p.face([[a.p.X, 0, a.p.Z], [b.p.X, 0, b.p.Z], [b.p.X, W - .03, b.p.Z], [a.p.X, W - .03, a.p.Z]], { tone: 'earthShade', shade: .1 }); }
     for (const [a, b, e] of this.ground.edges) { const p = pen(a.x); p.begin(e ? e.number : 0, e ? e.mark : 'uncertain'); p.ink([[a.p.X, .015, a.p.Z], [b.p.X, .015, b.p.Z]], { width: .06, dark: .42 }); }
@@ -96,8 +97,8 @@ export class World {
 
   /** The deck above a world place, if there is one: { Y, e }. Given a height too, the surface nearest to it: a bridge, the walkway under it, a raised floor. */
   deckHeight(X, Z, near) {
-    if (near !== undefined) { let best = null; for (const k of this.decks) { const h = this.onDeck([k], X, Z); if (h && (!best || Math.abs(h.Y - near) < Math.abs(best.Y - near))) best = h; } return best; }
-    return this.onDeck(this.decks.filter(k => !k.floor), X, Z);
+    if (near !== undefined) { let best = null; for (const k of [...this.decks, ...this.floors]) { const h = this.onDeck([k], X, Z); if (h && (!best || Math.abs(h.Y - near) < Math.abs(best.Y - near))) best = h; } return best; }
+    return this.onDeck(this.decks, X, Z);
   }
   onDeck(decks, X, Z) {
     for (const k of decks) {
