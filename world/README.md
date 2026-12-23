@@ -43,8 +43,14 @@ not make it up, and do not cite anything you have not been given.
   what is lower in the painting is nearer and has larger Z.
 - **The painter's view.** `world/src/painter.js` is the only way between painting dots and the world, in
   both directions: `toGround(x, y)` gives the point on the ground that a painting dot shows, and
-  `toPainting(X, Y, Z)` gives where a world point falls in the painting. Nothing else converts. Its tilt and
-  scale, and the measurements they rest on, are recorded in `world/data/painter.json`.
+  `toPainting(X, Y, Z)` gives where a world point falls in the painting. Nothing else converts. The painter
+  does not look through a tilted camera: he draws uprights at their full height, as if seen from the side, and
+  lays the ground back behind them at a fraction of its true depth. That fraction, the scale, and the
+  measurements they rest on are recorded in `world/data/painter.json`.
+- **The painter's sizes are kept.** He draws far things smaller and people large beside their houses. The world
+  keeps his proportions and does not correct them to a surveyor's. A thing is as large in the world as it is
+  painted, in every direction alike; `P.localSize(x, g)` says how large the painter draws things at a place
+  against the middle of the picture, and a walker takes the size of the place they stand in.
 - **One clock.** Time `t` is seconds since the painted moment, and `t = 0` is the painting: everything stands
   exactly where and how the painter put it. The world steps in fixed steps from `t = 0`, with numbered random
   draws from a fixed seed. No `Math.random`, no wall-clock time in what happens. The same start always gives the
