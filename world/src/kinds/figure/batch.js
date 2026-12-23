@@ -57,7 +57,7 @@ export class Batch {
     const h = this.line = new THREE.InstancedBufferGeometry(); h.setAttribute('position', f32([0, -1, 0, 1, -1, 0, 1, 1, 0, 0, 1, 0], 3)); h.setIndex([0, 1, 2, 0, 2, 3]);
     h.setAttribute('aStroke', new THREE.InstancedBufferAttribute(new Float32Array(this.lines.reduce((s, L) => s + Math.max(...L.map(([a, b]) => b - a)), 0) || 1), 1));
     const m = figureMaterials({ bones: this.bones, strokes: this.strokes, strokesWide: WIDE });
-    this.meshes = [new THREE.Mesh(edge, m.outline), new THREE.Mesh(g, m.wash), new THREE.Mesh(h, m.stroke)]; this.meshes.forEach((o, i) => { o.frustumCulled = false; o.renderOrder = [-1, -1.5, 6][i]; });      // the skins first, near things before far ones: what they hide is then not worked out
+    this.meshes = [new THREE.Mesh(edge, m.outline), new THREE.Mesh(g, m.wash), new THREE.Mesh(h, m.stroke)]; this.meshes.forEach((o, i) => { o.frustumCulled = false; o.renderOrder = [-2.9, -3, 6][i]; });      // people before buildings, skins before outlines: what they hide is then not worked out
     this.list();
   }
   /** Write one figure's joints. where: { X, Y, Z } the ground under it, `size` metres to a body length, `now` its placed joints already turned to its heading. */

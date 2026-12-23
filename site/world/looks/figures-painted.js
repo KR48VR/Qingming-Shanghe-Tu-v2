@@ -60,9 +60,9 @@ export function figureMaterials({ bones, strokes, strokesWide }) {
       uniform float uClothed; varying vec3 vWorld; varying vec3 vColour, vHome; varying float vShade, vDist; varying vec3 vRest; flat varying vec2 vTag; varying vec2 vDot;
       void main(){
         if (uShow == 3) { gl_FragColor = vec4(0.); return; } bool saw = false; float mark = vTag.y;                              // picture 3, the painter's map, has a still copy of them all: see crowd.js
-        vec2 q = vec2(vRest.x + vRest.z * .8, vRest.y - vRest.z * .3); float near = 1. - smoothstep(4., 22., vDist * (1. - uLensOn));
+        vec2 q = vec2(vRest.x + vRest.z * .8, vRest.y - vRest.z * .3); float dots = max(length(dFdx(q)), length(dFdy(q))), near = (1. - smoothstep(4., 22., vDist * (1. - uLensOn))) * (1. - smoothstep(.004, .009, dots));      // dots: metres to one dot of the screen; threads finer than that only flicker
         vec3 c = vColour * (1.05 - .62 * vShade);
-        c *= .93 + .13 * noise(q * 9.) + .06 * (noise(q * 31.) - .5);                                   // the wash pools unevenly
+        c *= .93 + .13 * noise(q * 9.) + (dots < .016 ? .06 * (noise(q * 31.) - .5) : 0.);                                   // the wash pools unevenly
         if (near > 0.) c *= 1. + near * (.09 * (noise(q * vec2(40., 260.)) - .5) + .09 * (noise(q * vec2(260., 40.)) - .5));   // threads of the silk
         if (!gl_FrontFacing) c *= .76;
         float afar = uClothed * (uLensOn >= 1. ? 1. : smoothstep(.95, 1.9, max(length(dFdx(vDot)), length(dFdy(vDot)))));
@@ -70,7 +70,7 @@ export function figureMaterials({ bones, strokes, strokesWide }) {
         if (uClothed > 0. && uPaint > .5 && vTag.y < 1.5 && gl_FrontFacing) {                              // the painter saw this face: his own strokes
           vec3 rx = dFdx(vHome), ry = dFdy(vHome); vec2 dx = dFdx(vDot), dy = dFdy(vDot); float open = abs(dx.x * dy.y - dx.y * dy.x) / max(length(cross(rx, ry)) * 7000., 1e-9);
           float coarse = uLensOn >= 1. ? 2. : max(length(dx), length(dy)), much = smoothstep(.95, 1.9, coarse) * smoothstep(.10, .34, open); if (much > 0.) much *= brushAt(vWorld, 0.); if (much > 0. || uShow > 0) { float k = open > .07 ? painterSaw(vDot, vHome, vTag.x, .30) : 0.; much *= k; if (k <= .5) mark = 3.; }      // marked seen, but something stood before it: a reading, as in painted.js
-           saw = much * uClothed > .5; if (much > 0.) { vec4 t = tileColour(vDot); c = mix(c, t.rgb, much * t.a * uClothed); }
+           saw = much * uClothed > .5; if (much > 0.) { vec4 t = tileColour(vDot, coarse); c = mix(c, t.rgb, much * t.a * uClothed); }
         }
         if (uShow == 4) { vec2 g = floor(clamp(vDot, 0., 65535.) + .5); float x = mod(g.x, 4096.); gl_FragColor = vec4(floor(x / 16.), mod(x, 16.) * 16. + floor(g.y / 256.), mod(g.y, 256.), saw ? 255. : 0.) / 255.; return; }
         gl_FragColor = finish(c, mark, vTag.x, vDist, false);

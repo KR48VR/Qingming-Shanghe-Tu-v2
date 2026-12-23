@@ -83,6 +83,7 @@ export class World {
       const up = e.shape.map(([a, b]) => { const p = P.toLevel(a, foot); return [p.X, f.Y + P.raised(a, foot, Math.min(b, foot)), f.Z]; });
       for (const t of THREE.ShapeUtils.triangulateShape(e.shape.map(p => new THREE.Vector2(...p)), [])) pen.face(t.map(i => up[i]));
     }
+    for (const e of this.entries) if (e.kind === 'tree' && e.shape) { const [x, y] = e.at, Z = P.toLevel(x, y).Z; pen.begin(this.look.TREE_IN, 'reading'); const up = e.shape.map(([a, b]) => [P.toLevel(a, y).X, Math.max(0, P.raised(a, y, b)), Z]); for (const t of THREE.ShapeUtils.triangulateShape(e.shape.map(p => new THREE.Vector2(...p)), [])) pen.face(t.map(i => up[i])); }
     const [m] = pen.done(this.washes); this.standIns = m || null; if (m) { m.visible = false; this.scene.add(m); }
   }
   /** Real shapes now stand for these hand-drawn outlines (`of`: boat, people, person, animal, cart, ...): they no longer

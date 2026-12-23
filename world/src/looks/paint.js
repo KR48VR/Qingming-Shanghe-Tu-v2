@@ -14,6 +14,7 @@ import { lens } from './lens.js';
 const { w: W, h: H } = P.PAINTING, WIDE = 2048, CELL = 4, CW = WIDE / CELL, CH = 440, COLS = 4, CHUNKS = Math.ceil(W / WIDE), ROWS = Math.ceil(CHUNKS / COLS);
 const LAYERS = 40, TONES = 512, BLOCK = 16, BW = CHUNKS * WIDE / BLOCK, BH = CH * CELL / BLOCK;
 export const STAND_IN = 65535;                      // the number of a stand-in: an outline that hides, but is not drawn
+export const TREE_IN = 65534;                       // a painted tree's outline: what lies behind it does not wear its twigs, but in the painter's own view all shows as he drew it
 
 export const paint = { uTiles: { value: null }, uTileAt: { value: null }, uMap: { value: null }, uThingTone: { value: null }, uBeside: { value: null }, uPaint: { value: 1 } };
 
@@ -21,9 +22,9 @@ export const paint = { uTiles: { value: null }, uTileAt: { value: null }, uMap: 
 export const PAINT_GLSL = `
 precision highp sampler2DArray;
 uniform sampler2DArray uTiles; uniform sampler2D uTileAt, uMap, uThingTone, uBeside; uniform float uPaint;
-vec4 tileColour(vec2 at){                                    // the painting at a dot; alpha 0 if no tile has come yet
+vec4 tileColour(vec2 at, float fine){                        // the painting at a dot; alpha 0 if no tile has come yet. fine: dots of the painting to one of the screen: far off, a copy made smaller, or it would sparkle
   at = clamp(at, vec2(1.), vec2(${W - 26}., ${H - 9}.));
-  vec4 e = texelFetch(uTileAt, ivec2(at / 512.), 0) * 255.; if (e.r < .5) return vec4(0.);
+  vec4 e = texelFetch(uTileAt, ivec2(at / 512.), 0) * 255.; if (e.r < .5) return vec4(0.); if (fine > 2.8 && e.b > .5) e.rg = vec2(e.b, 2.); else if (fine > 1.4 && e.a > .5) e.rg = vec2(e.a, 1.);
   float s = 512. * exp2(floor(e.g + .5)); vec2 uv = clamp(fract(at / s), .5 / 512., 1. - .5 / 512.);
   return vec4(textureLod(uTiles, vec3(uv, floor(e.r - .5)), 0.).rgb, 1.);
 }
@@ -36,8 +37,10 @@ float nearness(vec3 w){ return w.z * uLensP.y + w.y * uLensP.x; }
 /* Whether the painter saw this very place of this entry. slack: how far, in metres, the face may lie behind the map. */
 float painterSaw(vec2 at, vec3 rest, float entry, float slack){      // 0 to 1: softened over the map's own grain
   if (at.x < 14. || at.x > ${W - 26}. || at.y < 9. || at.y > ${H - 9}.) return 0.;
-  float d = nearness(rest), sum = 0.; vec2 f = fract(at / ${CELL}. - .5);
-  for (int i = 0; i < 4; i++) { vec4 m = mapAt(at, ivec2(i & 1, i >> 1)); vec2 k = vec2((i & 1) == 1 ? f.x : 1. - f.x, i > 1 ? f.y : 1. - f.y); if (abs(m.z - entry) < .5 && m.x - d < slack) sum += k.x * k.y; }
+  float d = nearness(rest), sum = 0., c = clamp(floor(at.x / ${WIDE}.), 0., ${CHUNKS - 1}.); vec2 f = fract(at / ${CELL}. - .5);      // the sums of mapAt, those that all four places share done once
+  ivec2 q = ivec2(floor((at - vec2(c * ${WIDE}., 0.)) / ${CELL}. - .5)), o = ivec2(int(mod(c, ${COLS}.)) * ${CW}, int(c / ${COLS}.) * ${CH} + ${CH - 1});
+  for (int i = 0; i < 4; i++) { ivec2 g = clamp(q + ivec2(i & 1, i >> 1), ivec2(0), ivec2(${CW - 1}, ${CH - 1})); vec4 m = floor(texelFetch(uMap, ivec2(o.x + g.x, o.y - g.y), 0) * 255. + .5); float n = m.b * 256. + m.a;
+    if (abs(n - entry) < .5 ? floor((m.r * 256. + m.g) / 4.) / 16383. * 400. - 200. - d < slack : uLensOn >= 1. && n == ${TREE_IN}.) sum += ((i & 1) == 1 ? f.x : 1. - f.x) * (i > 1 ? f.y : 1. - f.y); }
   return smoothstep(.3, .7, sum);
 }
 /* The tone of the painting round about a dot, taken from this same entry only; alpha 0 where the entry does not show there. */
@@ -93,8 +96,8 @@ export class Paint {
     };
     im.src = `${this.tiles}${key}.jpg`;
   }
-  index() {                                        // for every 512-dot cell of the painting: the sharpest tile at hand
-    for (let r = 0; r < 4; r++) for (let c = 0; c < 72; c++) { const i = 4 * (r * 72 + c); this.atData[i] = 0; for (let L = 0; L < 3; L++) { const t = this.cells.get(`${L}/${c >> L}_${r >> L}`); if (t && t.layer !== undefined) { this.atData[i] = t.layer + 1; this.atData[i + 1] = L; break; } } }
+  index() {                                        // for every 512-dot cell of the painting: the sharpest tile at hand and its level, then the tiles of level 2 and 1 if they are at hand
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 72; c++) { const i = 4 * (r * 72 + c); this.atData.fill(0, i, i + 4); for (let L = 2; L >= 0; L--) { const t = this.cells.get(`${L}/${c >> L}_${r >> L}`); if (t && t.layer !== undefined) { this.atData[i] = t.layer + 1; this.atData[i + 1] = L; if (L) this.atData[i + (L === 2 ? 2 : 3)] = t.layer + 1; } } }
     this.at.needsUpdate = true;
   }
 
@@ -129,7 +132,7 @@ export class Paint {
     const px = this.pixels, n = WIDE / BLOCK, own = new Uint16Array(n * BH), rgb = new Uint8Array(n * BH * 3), by = BLOCK / CELL, out = this.besideData;
     for (let v = 0; v < BH; v++) for (let u = 0; u < n; u++) {      // who shows most in the block, and the block's lighter half there: the surface between the lines
       let a = 0, most = 0; for (const f of [0, 5, 10, 15, 6, 9]) { const g = 4 * ((CH - 1 - (v * by + (f >> 2))) * CW + u * by + (f & 3)), e = px[g + 2] * 256 + px[g + 3]; if (e === a) most++; else if (!most) { a = e; most = 1; } else most--; }
-      if (!a || !most || a === STAND_IN) continue; const got = [];
+      if (!a || !most || a >= TREE_IN) continue; const got = [];
       for (let e = 0; e < 4; e++) { const j = 4 * (Math.min(219, v * 2 + (e >> 1)) * 256 + u * 2 + (e & 1)); got.push([q[j] + 2 * q[j + 1] + q[j + 2], j]); } got.sort((s, t) => t[0] - s[0]); const [s, t] = got; own[v * n + u] = a; for (let e = 0; e < 3; e++) rgb[3 * (v * n + u) + e] = (q[s[1] + e] + q[t[1] + e]) / 2;
     }
     /* the tone is taken where the surface lies clear of whatever stands on it, if it does so anywhere near: beside our shapes a rim of the painted people is left */
@@ -144,11 +147,11 @@ export class Paint {
   }
   tone(c, im) {
     const k = document.createElement('canvas'); k.width = 256; k.height = 220; const g = k.getContext('2d', { willReadFrequently: true }); g.drawImage(im, -(c & 1) * 256, 0); const q = g.getImageData(0, 0, 256, 220).data, px = this.pixels, mine = new Map();
-    for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) { const i = 4 * ((CH - 1 - y) * CW + x), n = px[i + 2] * 256 + px[i + 3]; if (!n || n === STAND_IN) continue; const slot = n * 4 + (px[i + 1] & 3), j = 4 * (Math.min(219, y >> 1) * 256 + (x >> 1)); let s = mine.get(slot); if (!s) mine.set(slot, s = [0, 0, 0, 0]); s[0] += q[j]; s[1] += q[j + 1]; s[2] += q[j + 2]; s[3]++; }
+    for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) { const i = 4 * ((CH - 1 - y) * CW + x), n = px[i + 2] * 256 + px[i + 3]; if (!n || n >= TREE_IN) continue; const slot = n * 4 + (px[i + 1] & 3), j = 4 * (Math.min(219, y >> 1) * 256 + (x >> 1)); let s = mine.get(slot); if (!s) mine.set(slot, s = [0, 0, 0, 0]); s[0] += q[j]; s[1] += q[j + 1]; s[2] += q[j + 2]; s[3]++; }
     const upright = (x, y) => { const i = 4 * ((CH - 1 - y) * CW + x); return [px[i + 2] * 256 + px[i + 3], ((px[i] * 256 + px[i + 1]) >> 2) / 16383 * 400 - 200]; };
     const drew = (x, y, d, n) => { const X = Math.floor((x - c * WIDE) / CELL - .5), Y = Math.floor(y / CELL - .5); for (let k = 0; k < 9; k++) { const u = X + (k % 3) * 3 - 3, v = Y + Math.floor(k / 3) * 3 - 3; if (u < 0 || v < 0 || u >= CW || v >= CH) continue; const [m, e] = upright(u, v); if (m === n && e - d < .5) return true; } return false; };
     for (const p of this.world.pools) p.heed?.(c, drew);
-    this.world.ground.stood(c * WIDE, CELL, CW, CH, (x, y) => { const i = 4 * ((CH - 1 - y) * CW + x), n = px[i + 2] * 256 + px[i + 3]; return n > 0 && n < STAND_IN; });
+    this.world.ground.stood(c * WIDE, CELL, CW, CH, (x, y) => { const i = 4 * ((CH - 1 - y) * CW + x), n = px[i + 2] * 256 + px[i + 3]; return n > 0 && n < TREE_IN; });
     this.near(c, q);
     this.sums.set(c, mine); const all = new Map();
     for (const slot of mine.keys()) { const t = [0, 0, 0, 0]; for (const m of this.sums.values()) { const s = m.get(slot); if (s) for (let i = 0; i < 4; i++) t[i] += s[i]; } all.set(slot, t); }

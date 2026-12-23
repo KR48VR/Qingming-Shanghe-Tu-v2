@@ -448,12 +448,12 @@
    },
    "fit": {
     "cover": 0.996,
-    "outside": 0.08
+    "outside": 0.079
    },
    "notes": "Built at true size on world/data/sections/bridge/bridge-frame.json. It no longer lies on its painted places; each face keeps the place where the painter saw it.",
    "true_size": {
-    "moved_m": 2.267,
-    "higher_by_m": 0.159,
+    "moved_m": 2.246,
+    "higher_by_m": 0.177,
     "why": "one true size on bridge-frame.json; middle of the whole thing"
    },
    "parts": [
@@ -578,7 +578,7 @@
      "source": "nova-2000",
      "where": "transcript, narrator, on the ramps at each end of the 1999 bridge",
      "faces": {
-      "ramp": 23
+      "ramp": 92
      }
     },
     {
@@ -610,7 +610,7 @@
      "source": "nova-2000",
      "where": "transcript, narrator, on the ramps at each end of the 1999 bridge",
      "faces": {
-      "ramp": 23
+      "ramp": 92
      }
     },
     {
@@ -2148,12 +2148,12 @@
    ],
    "census_box": [17548, 20, 17890, 300],
    "fitted_dots": {
-    "shows": [17544, 0, 18188, 294],
-    "whole": [17545, 1, 18186, 294]
+    "shows": [17544, 0, 18110, 294],
+    "whole": [17545, 1, 18110, 294]
    },
    "fit": {
     "cover": 0.979,
-    "outside": 0.176
+    "outside": 0.166
    },
    "parts": [
     {
@@ -2215,8 +2215,8 @@
      "source": null,
      "where": "painting dots 17548 20 17890 300",
      "faces": {
-      "back": 40,
-      "seen": 30,
+      "back": 41,
+      "seen": 29,
       "hidden": 10
      }
     },
@@ -2472,12 +2472,12 @@
    ],
    "census_box": [17740, 0, 18370, 178],
    "fitted_dots": {
-    "shows": [17898, 0, 18390, 222],
-    "whole": [17855, -9, 18390, 228]
+    "shows": [17898, 0, 18458, 222],
+    "whole": [17855, -9, 18457, 228]
    },
    "fit": {
     "cover": 0.749,
-    "outside": 0.05
+    "outside": 0.051
    },
    "notes": "Covers less than four fifths of the count’s box, and must: the box begins at x 17740, where the painter shows the roof of the eating house in front (bridge-s-29). This roof first shows at about x 17870.",
    "parts": [
@@ -2493,9 +2493,9 @@
      "source": null,
      "where": "painting dots 17740 0 18370 178",
      "faces": {
-      "seen": 8,
+      "seen": 7,
       "under-roof": 10,
-      "hidden": 3
+      "hidden": 4
      }
     },
     {
@@ -2504,15 +2504,13 @@
       "en": "Tiled roof, far slope",
       "zh": "瓦屋顶背坡"
      },
-     "shown": "seen",
+     "shown": "back-roof",
      "not_shown": "back-roof",
-     "mark": "seen",
-     "source": null,
-     "where": "painting dots 17740 0 18370 178",
+     "mark": "reading",
+     "source": "yzfs-siku",
+     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is the director’s reading",
      "faces": {
-      "back-roof": 11,
-      "hidden": 3,
-      "seen": 7
+      "back-roof": 21
      }
     },
     {
@@ -2544,8 +2542,8 @@
      "where": "painting dots 17740 0 18370 178",
      "faces": {
       "back": 40,
-      "seen": 27,
-      "hidden": 13
+      "seen": 20,
+      "hidden": 20
      }
     },
     {
@@ -2617,14 +2615,13 @@
       "en": "Right end wall",
       "zh": "右山墙"
      },
-     "shown": "seen",
+     "shown": "back-wall",
      "not_shown": "back-wall",
-     "mark": "seen",
-     "source": null,
-     "where": "painting dots 17740 0 18370 178",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
      "faces": {
-      "seen": 2,
-      "back-wall": 2
+      "back-wall": 4
      }
     },
     {
@@ -3648,7 +3645,7 @@
    },
    "fit": {
     "cover": 0.921,
-    "outside": 0.091
+    "outside": 0.095
    },
    "parts": [
     {
@@ -3848,9 +3845,9 @@
      "source": null,
      "where": "painting dots 18640 1145 19700 1757",
      "faces": {
-      "seen": 42,
+      "seen": 40,
       "back": 105,
-      "hidden": 23
+      "hidden": 25
      }
     },
     {
@@ -3989,18 +3986,20 @@
    "census": "bridge-s-01",
    "kind": "house",
    "name": {
-    "en": "Corner of a tiled roof",
-    "zh": "瓦屋一角"
+    "en": "Large tiled house below the willow",
+    "zh": "柳下大瓦房"
    },
-   "ground": [],
+   "ground": [
+    "river-building-131"
+   ],
    "census_box": [19764, 1480, 19846, 1700],
    "fitted_dots": {
-    "shows": [19760, 1414, 19846, 1758],
-    "whole": [19761, 1158, 20017, 1991]
+    "shows": [19780, 1516, 19846, 1758],
+    "whole": [19780, 1282, 21150, 2004]
    },
    "fit": {
-    "cover": 1,
-    "outside": 0.104
+    "cover": 0.673,
+    "outside": 0.155
    },
    "parts": [
     {
@@ -4015,9 +4014,9 @@
      "source": null,
      "where": "painting dots 19764 1480 19846 1700",
      "faces": {
-      "seen": 10,
+      "off-picture": 6,
       "under-roof": 10,
-      "hidden": 1
+      "seen": 5
      }
     },
     {
@@ -4048,7 +4047,25 @@
      "where": "painting dots 19764 1480 19846 1700",
      "faces": {
       "ridge": 3,
-      "seen": 3
+      "off-picture": 3
+     }
+    },
+    {
+     "id": "gable-boards",
+     "name": {
+      "en": "Boards along the roof’s ends",
+      "zh": "搏风板"
+     },
+     "shown": "seen",
+     "not_shown": "back",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 19764 1480 19846 1700",
+     "faces": {
+      "back": 40,
+      "off-picture": 32,
+      "seen": 5,
+      "hidden": 3
      }
     },
     {
@@ -4063,7 +4080,7 @@
      "source": null,
      "where": "Beyond the edge of the painting; carried on by the plainest line.",
      "faces": {
-      "off-picture": 16
+      "off-picture": 26
      }
     },
     {
@@ -4078,11 +4095,27 @@
      "source": "yzfs-siku",
      "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
      "faces": {
-      "back-frame": 36
+      "back-frame": 56
      }
     },
     {
      "id": "front-0",
+     "name": {
+      "en": "Front wall",
+      "zh": "前墙"
+     },
+     "shown": "seen",
+     "not_shown": "back",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 19764 1480 19846 1700",
+     "faces": {
+      "seen": 1,
+      "back": 1
+     }
+    },
+    {
+     "id": "front-1",
      "name": {
       "en": "Front wall",
       "zh": "前墙"
@@ -4098,6 +4131,21 @@
      }
     },
     {
+     "id": "left-wall",
+     "name": {
+      "en": "Left end wall",
+      "zh": "左山墙"
+     },
+     "shown": "back-wall",
+     "not_shown": "back-wall",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
+     "faces": {
+      "back-wall": 16
+     }
+    },
+    {
      "id": "right-wall",
      "name": {
       "en": "Right end wall",
@@ -4110,6 +4158,36 @@
      "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
      "faces": {
       "back-wall": 4
+     }
+    },
+    {
+     "id": "back-wall",
+     "name": {
+      "en": "Back wall",
+      "zh": "后墙"
+     },
+     "shown": "back-wall",
+     "not_shown": "back-wall",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
+     "faces": {
+      "back-wall": 2
+     }
+    },
+    {
+     "id": "back-door",
+     "name": {
+      "en": "Back wall with a doorway",
+      "zh": "开有门洞的后墙"
+     },
+     "shown": "door",
+     "not_shown": "door",
+     "mark": "reading",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is the director’s reading",
+     "faces": {
+      "door": 14
      }
     }
    ],
@@ -4132,7 +4210,7 @@
    },
    "fit": {
     "cover": 0.985,
-    "outside": 0.052
+    "outside": 0.077
    },
    "parts": [
     {
@@ -4309,12 +4387,12 @@
    ],
    "census_box": [15926, 1118, 16546, 1757],
    "fitted_dots": {
-    "shows": [15928, 996, 16546, 1758],
-    "whole": [15929, 997, 16544, 1774]
+    "shows": [15992, 996, 16546, 1758],
+    "whole": [15992, 997, 16544, 1774]
    },
    "fit": {
-    "cover": 0.997,
-    "outside": 0.032
+    "cover": 0.894,
+    "outside": 0.033
    },
    "parts": [
     {
@@ -4998,7 +5076,7 @@
    },
    "fit": {
     "cover": 1,
-    "outside": 0.038
+    "outside": 0.044
    },
    "parts": [
     {
@@ -5062,9 +5140,9 @@
      "source": null,
      "where": "painting dots 18250 54 18446 130",
      "faces": {
-      "seen": 43,
+      "seen": 35,
       "under-umbrella": 24,
-      "hidden": 9,
+      "hidden": 17,
       "back": 4
      }
     },
@@ -5775,12 +5853,12 @@
    ],
    "census_box": [18758, 1236, 18992, 1440],
    "fitted_dots": {
-    "shows": [18776, 1246, 18976, 1584],
-    "whole": [18757, 1244, 18992, 1591]
+    "shows": [18776, 1246, 18990, 1556],
+    "whole": [18757, 1244, 18992, 1569]
    },
    "fit": {
-    "cover": 0.813,
-    "outside": 0.092
+    "cover": 0.87,
+    "outside": 0.105
    },
    "parts": [
     {
@@ -5795,9 +5873,9 @@
      "source": null,
      "where": "painting dots 18758 1236 18992 1440",
      "faces": {
-      "seen": 5,
+      "seen": 8,
       "mats": 10,
-      "hidden": 6
+      "hidden": 3
      }
     },
     {
@@ -9625,8 +9703,8 @@
      "where": "painting dots 18750 1445 19170 1600",
      "faces": {
       "back": 66,
-      "goods": 73,
-      "hidden": 25
+      "goods": 75,
+      "hidden": 23
      }
     }
    ],
