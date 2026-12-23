@@ -8,11 +8,13 @@
      3  Look a few steps ahead. Take the heading that brings you nearest to where you are going, and go no faster than you can stop.
      4  Step aside for riders, chairs, barrows and loaded animals, and for anyone who cannot get past you.
      5  Whoever has waited long squeezes by; whoever still cannot pass looks for another way.
-     6  When a chair and a rider come head to head, both stop and their people speak for them. A numbered draw says who waits.
-     7  A boat in trouble draws the eye: those whose cards say so come to look. When it is through, each goes back to their day in their own time.
+     6  When a chair and a rider, or two riders, come head to head on the bridge, both stop and their people speak for them. A numbered draw says who waits.
+     7  A boat in trouble draws the eye, and so do a chair and a rider who have stopped: heads turn, and those whose cards say so
+        come to look. As the boat goes under, some cross to the other rail to see it come out. When it is through, each goes back to their day in their own time.
      8  Whoever walks takes the size of the place they stand in, as the painter draws it.
      9  Those who go together stay together: a file keeps its spaces, and its head waits for its tail.
     10  Nobody comes from nowhere or vanishes: whoever leaves walks on along the road into the next stretch.
+    11  People who stand or sit together turn to each other now and then, for a word.
 
      walkmap.js  where one can walk, and the way there     boat.js    the boat's passage under the bridge
      people.js   the people, the animals and their cards   life.js    this: the rules, the clock, and what a visitor is told */
@@ -36,8 +38,8 @@ function gently(f, { at, q: was }, k) {
 export function addLife(world, data, walk) {
   const crowd = world.figures, boat = new Passage(world), people = new People(world, data, new WalkMap(world, walk), boat); let n = 0;
   /* those who stand still take their steps a few at a time, in turn, so that one step of the clock stays short */
-  const list = crowd.list.map(f => ({ f, left: 0 }));
-  crowd.step = (dt, t, draw) => { n++; for (let i = 0; i < list.length; i++) { const q = list[i], f = q.f; if (f.exact && f.doing === 'painted' && !f.mount?.moved) { q.left = 0; continue; } q.left++; const every = f.mount ? (f.mount.stepped === n ? 1 : calm(f)) : calm(f); if (every > 1 && (n + i) % every) continue; const k = every > 1 ? q.left : 1; q.left = 0; f.stepped = n; if (f.kind === 'thing' || f.exact) { f.step(dt * k, t, draw); continue; } const was = f.pose; f.step(dt * k, t, draw); gently(f, was, k); } for (const h of crowd.after || []) h(dt, t); };
+  const list = crowd.list.map(f => ({ f, a: people.byId.get(f.id), left: 0 }));
+  crowd.step = (dt, t, draw) => { n++; for (let i = 0; i < list.length; i++) { const q = list[i], f = q.f; if (f.exact && f.doing === 'painted' && !f.mount?.moved) { q.left = 0; continue; } q.left++; const every = q.a && Math.abs(q.a.wants - q.a.turned) > .03 && calm(f) > 1 ? 2 : f.mount ? (f.mount.stepped === n ? 1 : calm(f)) : calm(f); if (every > 1 && (n + i) % every) continue; const k = every > 1 ? q.left : 1; q.left = 0; f.stepped = n; if (f.kind === 'thing' || f.exact) { f.step(dt * k, t, draw); continue; } const was = f.pose; f.step(dt * k, t, draw); if (q.a && f.kind === 'person') people.head(q.a, dt * k); gently(f, was, k); } for (const h of crowd.after || []) h(dt, t); };
   const life = {
     boat, people, speed: 1,
     reset(draw) { n = 0; for (const q of list) q.left = 0; for (const a of people.list) a.f.size = a.size0; people.reset(draw); for (const { t } of people.things) { t.reset(); t.heldBy(...t.by); } crowd.reset(); boat.reset(); },
