@@ -1,0 +1,506 @@
+{
+ "about": {
+  "en": "What the evidence says about the carts, barrows, sedan chairs and animals of the painted city, for whoever builds and moves them. The painting comes first: where it shows a thing, build what it shows. `for_the_builder` says what to do with each rule. Each quotation says how it was read.",
+  "zh": "关于画中城市的车、独轮车、轿子和牲畜，证据说了什么，供建造与驱动者使用。画作优先：画中可见之处，照画建造。for_the_builder 说明每条规则该怎样用（英文）。每条引文都注明阅读方式。"
+ },
+ "for": "carts, barrows, sedan chairs and animals in every stretch",
+ "written_by": "Claude, 23 December 2026. Chinese by Claude, not yet checked by a Chinese reader.",
+ "how_read": {
+  "page picture": "Read by eye on a picture of the printed or handwritten page.",
+  "publisher's own page": "Read as text on the page of the holder, author’s publisher or issuing body itself.",
+  "typed copy, not yet checked against the printed page": "Read on a copy typed or reposted by someone else. Used for its meaning. The wording is not checked."
+ },
+ "rests_on": "Meng Yuanlao's memoir, chapter 3, for the kinds of cart; the building manual for loads; Hansen 1996, Liang 2015 and Yu Hui 2012 for what the painting shows. The names and make-up of the carts rest on the memoir alone.",
+ "rules": [
+  {
+   "id": "carts-taiping",
+   "mark": "documented",
+   "en": "The largest cart in the capital was the taiping cart (太平車). It has a box like a railing with flat boards, and no cover. Two beams, two or three feet long, stand out in front, and the driver walks between them holding whip and reins. Its two wheels are as high as the box. Behind are two slanting wooden feet that drag.",
+   "zh": "京师最大的货车叫“太平车”：有箱无盖，箱如勾栏而用平板壁；前出两木，长二三尺许，驾车人在两木中间，手执鞭绥。两轮与箱齐，车后有两斜木脚拖。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on carrying and hauling (般載雜賣): image 31, left page",
+     "words": "上有箱無蓋箱如构欄而平板壁前出兩木長二三尺許",
+     "read": "page picture",
+     "pinyin": "shàng yǒu xiāng wú gài, xiāng rú gōulán ér píng bǎn bì, qián chū liǎng mù cháng èr sān chǐ xǔ",
+     "translation": "on it is a box without a cover; the box is like a railing but with walls of flat boards; in front stand out two beams some two or three feet long",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on carrying and hauling (般載雜賣): image 31, left page",
+     "words": "車兩輪與箱齊後有兩斜木脚拖",
+     "read": "page picture",
+     "pinyin": "chē liǎng lún yǔ xiāng qí, hòu yǒu liǎng xié mùjiǎo tuō",
+     "translation": "the cart’s two wheels are level with the box; behind are two slanting wooden feet that drag",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "An open box on two big wheels, wheel tops level with the top of the box. Add the two short beams in front with the driver between them, and the two slanting props behind, just clear of the ground when moving; they catch the cart when it tips back or stops.",
+   "to_check": "How the slanting feet worked is Claude's reading. The second character of the pair for whip and reins is unclear in the print."
+  },
+  {
+   "id": "carts-taiping-team",
+   "mark": "documented",
+   "en": "Such a cart was drawn by up to twenty or more mules or donkeys in two lines, or by five to seven oxen, and carried several tens of shi. In the painting the teams are smaller.",
+   "zh": "太平车前列骡或驴二十余头，前后作两行，或用牛五七头拽之，可载数十石。画中的牲口较少。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on carrying and hauling (般載雜賣): image 31, left page",
+     "words": "前列騾或驢二十餘前後作兩行或牛五七頭拽之",
+     "read": "page picture",
+     "pinyin": "qián liè luó huò lǘ èrshí yú, qiánhòu zuò liǎng háng, huò niú wǔ qī tóu yè zhī",
+     "translation": "in front are ranged twenty or more mules or donkeys in two lines, one before the other, or five to seven oxen pull it",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 24, PDF page 57 of the booklet on the journal’s site",
+     "words": "four horses pull a wheeled cart",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "Use the painted number of animals. Two lines side by side, each animal on its own trace running back to the cart. Do not lengthen a team because the text allows it.",
+   "to_check": "Hansen sees horses in that team; others call them mules or donkeys. Look at the ears and tails."
+  },
+  {
+   "id": "carts-taiping-downhill",
+   "mark": "documented",
+   "en": "Two mules or donkeys were tied behind the big cart. On a steep bridge or slope the driver frightened them with the whip so that they sat back and held the cart to a slow pace.",
+   "zh": "车后系骡驴二头，遇下峻险桥路，以鞭吓之，使其倒坐拉住车子，令车缓行。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on carrying and hauling (般載雜賣): image 31 and 32",
+     "words": "車後繫騾驢二頭遇下峻險橋路以鞭諕之使倒坐綞車令緩行也",
+     "read": "page picture",
+     "pinyin": "chē hòu xì luó lǘ èr tóu, yù xià jùnxiǎn qiáo lù, yǐ biān xià zhī, shǐ dào zuò chuò chē, lìng huǎn xíng yě",
+     "translation": "behind the cart two mules or donkeys are tied; going down a steep, dangerous bridge or road, they are frightened with the whip so that they sit back and drag on the cart, making it go slowly",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "If a big cart comes down a steep bridge or bank, tie two animals behind it. On the way down they lean back with stiff legs, and the cart creeps. On the flat they simply follow on slack ropes. Only add them where they are painted or where a cart must go down a slope.",
+   "to_check": "The character read 綞 is unusual here; the sense, holding back, is plain from the sentence."
+  },
+  {
+   "id": "carts-bell",
+   "mark": "documented",
+   "en": "At night an iron bell hung in the middle of the big cart. It rang as the cart moved, so that carts coming from far off could keep out of its way.",
+   "zh": "夜间在车中间悬一铁铃，行即有声，使远来的车相避。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on carrying and hauling (般載雜賣): image 31, left page",
+     "words": "夜中間懸一鐵鈴行即有聲使遠來者車相避",
+     "read": "page picture",
+     "pinyin": "yè zhōngjiān xuán yì tiělíng, xíng jí yǒu shēng, shǐ yuǎn lái zhě chē xiāng bì",
+     "translation": "at night an iron bell is hung in the middle; it sounds as the cart moves, so that carts coming from afar keep clear",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Night view only: one low iron bell under each big cart, ringing with its step. Other carts pull aside when they hear it."
+  },
+  {
+   "id": "carts-pingtou",
+   "mark": "documented",
+   "en": "The flat-headed cart (平頭車) is like the big one but smaller. Two long shafts run forward with a crosspiece at the tips. A single ox stands between them with the crosspiece on its neck. The driver walks at one side, holding the rope through the ox's nose. Main wineshops used it to carry wine tubs.",
+   "zh": "“平头车”如太平车而小，两轮前出长木作辕，辕梢横一木；独牛在辕内，项负横木；人在一边，手牵牛鼻绳。酒正店多用它载酒梢桶。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on carrying and hauling (般載雜賣): image 32, right page",
+     "words": "次有平頭車亦如太平車而小兩輪前出長木作轅木梢橫一木以獨牛在轅內項負橫木",
+     "read": "page picture",
+     "pinyin": "cì yǒu píngtóuchē, yì rú tàipíngchē ér xiǎo, liǎng lún qián chū cháng mù zuò yuán, mùshāo héng yí mù, yǐ dú niú zài yuán nèi, xiàng fù héng mù",
+     "translation": "next is the flat-headed cart, like the taiping cart but small; before the two wheels long timbers stand out as shafts, with a crosspiece at the tips; a single ox stands inside the shafts and bears the crosspiece on its neck",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "One ox, two shafts, one crosspiece resting on the neck in front of the hump. The driver walks beside the ox's head, on the left or as painted, never riding."
+  },
+  {
+   "id": "carts-wine-tubs",
+   "mark": "documented",
+   "en": "Wine travelled in tubs like long water buckets with a stoppered mouth on the flat top, each holding about three dou.",
+   "zh": "酒装在“梢桶”里：形如长水桶，面上安靥口，每梢约三斗。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on carrying and hauling (般載雜賣): image 32, right page",
+     "words": "梢桶如長水桶面安靨口每梢三斗許",
+     "read": "page picture",
+     "pinyin": "shāotǒng rú cháng shuǐtǒng, miàn ān yèkǒu, měi shāo sān dǒu xǔ",
+     "translation": "a tub is like a long water bucket, with a dimpled mouth set in its top; each holds about three dou",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 25, PDF page 59 of the booklet on the journal’s site",
+     "words": "Donkeys pull a cart laden with two barrels—probably of wine.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "Tall narrow wooden tubs with hoops and a small plugged hole on top, standing or lying in the cart in a row. Outside the main wineshop men roll and lift them."
+  },
+  {
+   "id": "carts-ladies",
+   "mark": "documented",
+   "en": "The carts in which the women of a household rode were much like the flat-headed cart, but had a cover of palm fibre, railings and doors before and behind, and hanging blinds.",
+   "zh": "宅眷坐的车子与平头车大致相似，但用棕作盖，前后有勾栏门，垂帘。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on carrying and hauling (般載雜賣): image 32, right page",
+     "words": "宅眷坐車子與平頭車大抵相似但椶作蓋及前後有构欄門垂簾",
+     "read": "page picture",
+     "pinyin": "zháijuàn zuò chēzi yǔ píngtóuchē dàdǐ xiāngsì, dàn zōng zuò gài jí qiánhòu yǒu gōulán mén, chuí lián",
+     "translation": "the carts that ladies of a household ride in are mostly like the flat-headed cart, but palm fibre makes the cover, and before and behind are railed doors with hanging blinds",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 4, on the empress going out (皇后出乘輿): image 37, left page",
+     "words": "亦可容六人前後有小勾欄底下軸貫兩挾朱輪前出長轅約七八尺獨牛駕之",
+     "read": "page picture",
+     "pinyin": "yì kě róng liù rén, qiánhòu yǒu xiǎo gōulán, dǐxià zhóu guàn liǎng xié zhūlún, qián chū cháng yuán yuē qī bā chǐ, dú niú jià zhī",
+     "translation": "it can also hold six people; before and behind are small railings, below an axle runs through red wheels on both sides, in front stand out long shafts of some seven or eight feet, and a single ox draws it",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "A closed cart with a brown, shaggy palm-fibre roof, a small railing and a blind at front and back. Slow. Attendants walk beside. A larger kind, open to all and also for hire, held six people, with a small railing before and behind, an axle under the floor, red wheels, shafts of seven or eight feet and one ox. Build only where one is painted."
+  },
+  {
+   "id": "carts-covered-ox",
+   "mark": "seen",
+   "en": "Two covered ox carts near the city gate, three oxen to each. They have two wheels, a half-round roof of woven bamboo, plank sides, and a door at the back hinged at the floor. The draught ropes run out from under the floor. One carries a passenger.",
+   "zh": "城门附近有两辆带篷牛车，各用三牛。两轮，竹编半筒形车篷，两侧排木板，车尾门以车底为轴向下翻开；牵牛的绳索由车底伸出。其中一辆坐着乘客。",
+   "sources": [
+    {
+     "id": "liang-2015",
+     "where": "printed page 22",
+     "words": "兩輪，用竹編搭成半筒形的車頂",
+     "read": "page picture",
+     "pinyin": "liǎng lún, yòng zhúbiān dāchéng bàn tǒng xíng de chēdǐng",
+     "translation": "two wheels, with a half-cylinder roof made of woven bamboo",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "liang-2015",
+     "where": "printed page 28",
+     "words": "兩輛貨車各自用三頭牛拉動前行",
+     "read": "page picture",
+     "pinyin": "liǎng liàng huòchē gèzì yòng sān tóu niú lādòng qiánxíng",
+     "translation": "the two goods carts are each drawn forward by three oxen",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "liang-2015",
+     "where": "printed pages 46 and 48: doors, ropes and parts under the floor"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 20, PDF page 49 of the booklet on the journal’s site",
+     "words": "bullocks pull two large covered carts crammed full of household goods.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "Back and inside: hinge the rear door at its lower edge so that it drops to make a step or a loading board. Show bent ribs under the woven roof. Fill the box with goods as painted. Lead the ropes back under the floor to the axle."
+  },
+  {
+   "id": "carts-chuanche",
+   "mark": "documented",
+   "en": "The donkey barrow (串車) has one wheel. One man holds the shafts in front and one behind, two more steady it at the sides, and a donkey pulls ahead. It carried bamboo, timber, tiles and stone.",
+   "zh": "“串车”为独轮：前后二人把驾，两旁两人扶拐，前有驴拽，般载竹木瓦石。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on carrying and hauling (般載雜賣): image 32",
+     "words": "又有獨輪車前後二人把駕兩旁兩人扶拐前有驢拽謂之串車",
+     "read": "page picture",
+     "pinyin": "yòu yǒu dúlúnchē, qiánhòu èr rén bǎ jià, liǎng páng liǎng rén fú guǎi, qián yǒu lǘ yè, wèi zhī chuànchē",
+     "translation": "there is also a one-wheeled cart; two men, front and back, hold and drive it, two men at the sides support the handles, and a donkey pulls in front; it is called a chuan cart",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 14, PDF page 37 of the booklet on the journal’s site",
+     "words": "a man pushing a center-wheeled wheelbarrow is aided by a donkey and a man in front.",
+     "read": "page picture"
+    },
+    {
+     "id": "needham-1965",
+     "where": "pages 258 to 274, on the wheelbarrow: the big wheel in the middle in all but one of those in this painting"
+    }
+   ],
+   "for_the_builder": "The full crew is four men and a donkey. Use the painted number: most in the painting have two men and one animal. Front man and back man lift together to start, and sway in step. The donkey's traces run to the front of the frame. Stop by lowering two legs."
+  },
+  {
+   "id": "carts-barrow-load",
+   "mark": "documented",
+   "en": "The building manual reckons a one-wheeled barrow with two men at a load of 200 jin.",
+   "zh": "《营造法式》规定：独轮小车子，扶、驾二人，每车装物重二百斤。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 16, on hauling (般運功): part 06051721.cn, PDF page 42",
+     "words": "每車子裝物重二百斤",
+     "read": "page picture",
+     "pinyin": "měi chēzi zhuāng wù zhòng èrbǎi jīn",
+     "translation": "each barrow is loaded with goods weighing 200 jin",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "About 120 to 130 kg for a two-man barrow. It should look heavy: slow start, wide steps, a rest every so often. The load sits on both sides of the wheel, evenly.",
+   "to_check": "A Song jin is taken here as a little over 600 grams: Claude's working value, with no source yet."
+  },
+  {
+   "id": "carts-barrow-single",
+   "mark": "documented",
+   "en": "A lighter one-wheeled barrow has no front shafts and is pushed by one man or two. Cakes were often sold from it. It was no good for heavy goods.",
+   "zh": "另有无前辕的独轮车，止一人或两人推之，往往卖糕及餻麋之类，不中载物。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on carrying and hauling (般載雜賣): image 32, left page",
+     "words": "但無前轅止一人或兩人推之此車往往賣糕",
+     "read": "page picture",
+     "pinyin": "dàn wú qián yuán, zhǐ yì rén huò liǎng rén tuī zhī, cǐ chē wǎngwǎng mài gāo",
+     "translation": "but without front shafts, pushed by only one man or two; this cart is often used to sell cakes",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "For cake sellers and peddlers: one man behind, a small flat top with trays or steamers, a cloth over them. He stops, sets down two legs, and sells."
+  },
+  {
+   "id": "carts-langzi",
+   "mark": "documented",
+   "en": "The “wanderer's cart” (浪子車) is a flat tray on two wheels, pulled by men alone. The “fool's cart” (癡車), for huge stones and timbers, has only a short ladder-like tray and no wheels.",
+   "zh": "平盘两轮的叫“浪子车”，只用人拽；载巨石大木、只有短梯盘而无轮的叫“痴车”。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on carrying and hauling (般載雜賣): image 32, left page",
+     "words": "平盤兩輪謂之浪子車唯用人拽",
+     "read": "page picture",
+     "pinyin": "píngpán liǎng lún, wèi zhī làngzichē, wéi yòng rén yè",
+     "translation": "a flat tray on two wheels is called a wanderer’s cart; only men pull it",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Two-wheeled hand cart: a man between or before the shafts with a strap over the shoulder. The wheel-less one is a sledge; do not add it unless painted."
+  },
+  {
+   "id": "carts-donkey-cart",
+   "mark": "documented",
+   "en": "The manual reckons a donkey cart at 850 jin a trip. Government carts used donkeys only, and were a little smaller than the taiping cart.",
+   "zh": "《营造法式》规定驴拽车每车装物八百五十斤为一运。官中车只用驴，形制略小。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 16, on hauling: part 06051721.cn, PDF page 41",
+     "words": "每車裝物重八百五十斤為一運",
+     "read": "page picture",
+     "pinyin": "měi chē zhuāng wù zhòng bābǎi wǔshí jīn wéi yí yùn",
+     "translation": "each cart is loaded with goods weighing 850 jin, which makes one trip",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "About half a ton for a donkey cart. Use it to judge how full a cart may look.",
+   "to_check": "The number of donkeys to a cart is not given there."
+  },
+  {
+   "id": "carts-packs",
+   "mark": "documented",
+   "en": "Pack mules and donkeys carried two square, flat panniers of hide or bamboo, joined over the back. Grain went in cloth sacks laid across.",
+   "zh": "驮骡、驮驴用皮或竹编的方扁筐两只，搭在背上；粮食则用布袋驮之。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on carrying and hauling (般載雜賣): image 32, left page",
+     "words": "兩搭背上斛㪷則用布袋駞之",
+     "read": "page picture",
+     "pinyin": "liǎng dā bèi shàng, húdǒu zé yòng bùdài tuó zhī",
+     "translation": "two laid over the back; grain is carried in cloth sacks",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Two flat square baskets, one on each side, hanging from a pad on the back, level with each other. For grain, a long cloth sack folded across the back. The animal walks with its head low; a man walks behind or at its head.",
+   "to_check": "The words before the quotation describe the pannier with a rare character, bamboo above 差, that was not identified. “Basket” is the sense, not a checked reading."
+  },
+  {
+   "id": "carts-charcoal-donkeys",
+   "mark": "seen",
+   "en": "The scroll opens with a line of donkeys carrying fuel in baskets, led by one man and followed by another.",
+   "zh": "画卷开头是一队驮炭（柴）的驴，一人在前牵引，一人随后。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 1, PDF page 11 of the booklet on the journal’s site",
+     "words": "Led by one woodsman, and followed by another, the donkeys are just about to turn left so they can cross the bridge",
+     "read": "page picture"
+    },
+    {
+     "id": "yuhui-2014",
+     "where": "the list of scenes: 送碳驴队, the donkeys bringing charcoal"
+    }
+   ],
+   "for_the_builder": "Five or so donkeys in single file, tied head to tail or walking free as painted, at a slow even step. When the path narrows, for the small bridge, they pass one at a time."
+  },
+  {
+   "id": "carts-donkeys-ridden",
+   "mark": "seen",
+   "en": "Donkeys were the common riding animal. Women rode them, wearing hats with a veil, with a man on foot to lead or follow. Someone at the edge of poor and rich rode a donkey; the well-off had sedan chairs.",
+   "zh": "驴是最常见的坐骑。妇女骑驴，戴垂纱的帽子，有男子步行牵驴或随行。家境中等者骑驴，富人乘轿。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 6, PDF page 21 of the booklet on the journal’s site",
+     "words": "they are not well-off, as does the fact that they ride donkeys, and not in sedan-chairs",
+     "read": "page picture"
+    },
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 114",
+     "words": "策蹇妇女均头戴帷帽，在毡笠周围下垂薄纱",
+     "read": "page picture",
+     "pinyin": "cè jiǎn fùnǚ jūn tóu dài wéimào, zài zhānlì zhōuwéi xià chuí bóshā",
+     "translation": "the women riding donkeys all wear veiled hats, with thin gauze hanging down round a felt hat",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "A rider sits well back on a pad, feet hanging. The leader walks at the head with a slack rope. A short quick step, faster than a man's walk only by a little."
+  },
+  {
+   "id": "carts-horses",
+   "mark": "reading",
+   "en": "Horses were for people of rank. A rider had grooms on foot around him who cleared the way.",
+   "zh": "马为有身份者所乘，马前马后有随从步行开道。",
+   "sources": [
+    {
+     "id": "yuhui-2014",
+     "where": "the paragraph on the bridge: the officer on horseback and his grooms"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 14, PDF page 37 of the booklet on the journal’s site",
+     "words": "a man on horseback refuses to give way to a sedan-chair accompanied by several adamant servants.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "One groom at the bridle, one or two men ahead and behind. The horse walks; it does not trot in a crowd. Traffic opens in front of the group and closes behind it.",
+   "whose": "Yu Hui and Hansen, from the painting. On hire of horses and donkeys see street.json."
+  },
+  {
+   "id": "carts-sedan",
+   "mark": "seen",
+   "en": "A sedan chair is a tall box with a roof, on two long poles, carried by two men, one before and one behind. On the outing scene its roof is stuck all over with willow.",
+   "zh": "轿子是带顶的高箱，穿两根长杆，前后各一人抬。踏青队伍中的轿顶插满柳枝。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 5, PDF page 19 of the booklet on the journal’s site",
+     "words": "Two laborers in short leggings carry a sedan-chair, surrounded by willow brooms used for sweeping.",
+     "read": "page picture"
+    },
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 4, on a princess’s wedding (公主出降): a far grander chair, for six people and twelve bearers: image 37, right page",
+     "words": "檐子約高五尺許深八尺闊四尺許",
+     "read": "page picture",
+     "pinyin": "yánzi yuē gāo wǔ chǐ xǔ, shēn bā chǐ, kuò sì chǐ xǔ",
+     "translation": "the chair is some five feet high, eight feet deep and four feet wide",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Two bearers in step, the poles held at the sides in the hands with a strap over the shoulders where painted. The box sways very little. To set down, both bend their knees together. A window with a blind on each side, door in front.",
+   "to_check": "Hansen reads the green as willow brooms; the memoir speaks of willow and flowers used as decoration. See street.json."
+  },
+  {
+   "id": "carts-camels",
+   "mark": "disagree",
+   "en": "The camels at the gate. Hansen has them bound for the deserts of the north-west; many scholars take them for a foreign merchant's. Cheng Minsheng shows that the capital itself kept camels, by the thousand he reckons, for government transport, and that they were common in north China. He takes these for a small local or government team leaving the city.",
+   "zh": "城门口的骆驼。韩森说它们正往西北沙漠去；不少学者认为是胡商的驼队。程民生则指出，开封本是官方驼坊所在，骆驼数以千计，北方民间也常用；画中应是本地小商或微型官方驼队，正在出城。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 22, PDF page 53 of the booklet on the journal’s site",
+     "words": "laden camels proceed on their way to distant points in the deserts of northwest China.",
+     "read": "page picture"
+    },
+    {
+     "id": "cheng-camels",
+     "where": "the last section",
+     "words": "应是本地小商或微型官方驼队",
+     "read": "typed copy, not yet checked against the printed page",
+     "pinyin": "yīng shì běndì xiǎoshāng huò wēixíng guānfāng tuóduì",
+     "translation": "they should be those of a small local trader, or a tiny government team",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Two-humped camels in file, nose ropes from one to the next, one man leading on foot, loads on both sides. They are going out. Say nothing on screen about foreign merchants as fact. People do not stop to stare: Cheng notes that no one near looks at them.",
+   "to_check": "Two humps: look at the painting. Neither text read says so."
+  },
+  {
+   "id": "carts-pigs",
+   "mark": "documented",
+   "en": "Pigs for the butchers came into the capital through the south gate every day until evening, in herds of ten thousand, driven by only some ten men, and none ran loose. In the painting five or six black pigs wander under the willows.",
+   "zh": "民间所宰猪每日至晚从南薰门入京，每群万数，止十数人驱逐，无有乱行者。画中有五六头黑猪在柳树下。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 2, on the street outside the Vermilion Bird Gate (朱雀門外街巷): image 19, right page",
+     "words": "每日至晚每群萬數止十數人驅逐無有亂行者",
+     "read": "page picture",
+     "pinyin": "měi rì zhì wǎn, měi qún wàn shù, zhǐ shí shù rén qūzhú, wú yǒu luàn xíng zhě",
+     "translation": "every day until evening, each herd counted in ten thousands, only some ten men driving them, and none going astray",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 20, PDF page 49 of the booklet on the journal’s site",
+     "words": "a group of five or six black pigs wanders.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "The painted pigs are black. Let them root about slowly, near one another. If a herd is ever shown, it flows as one close mass with a few drivers at the back and sides.",
+   "to_check": "Ten thousand to a herd is the memoir's figure and may be a way of saying “very many”."
+  },
+  {
+   "id": "carts-jam",
+   "mark": "documented",
+   "en": "Straw carts brought in winter fodder and blocked the road, tail to tail, by the thousand.",
+   "zh": "冬月诸乡纳粟秆草，牛车塞满道路，车尾相衔，数千万量不绝。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 1, on the outer offices (外諸司): image 15, right page",
+     "words": "牛車闐塞道路車尾相啣",
+     "read": "page picture",
+     "pinyin": "niúchē tiánsè dàolù, chēwěi xiāng xián",
+     "translation": "ox carts choke the roads, each touching the tail of the next",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Slow carts bunch up. When one stops, those behind stop close to its tail and wait; they do not pass. Use this for carts at the gate and at the foot of the bridge."
+  }
+ ],
+ "not_yet_read": [
+  {
+   "what": "Sun Ji (孫機) on Song carts and sedan chairs, and studies of the vehicles in the painting (in the Liaoning Museum's collected studies, 2007).",
+   "why_not": "In copyright; not found in an open form.",
+   "zh": "孙机论宋代车舆，以及辽宁省博物馆编《〈清明上河图〉研究文献汇编》所收车辆研究：未见公开全文。"
+  },
+  {
+   "what": "Harness, piece by piece: collars, breast straps, pack saddles.",
+   "why_not": "No text read so far describes them. Build from the painting. Needham 1965 speaks of a collar with traces on the barrow animals.",
+   "zh": "挽具细部（套包、胸带、驮鞍）：所读文献未述，须据画。"
+  },
+  {
+   "what": "Whether there are horse-drawn goods carts, and how many of each vehicle there are.",
+   "why_not": "This is a matter of counting in the painting, for the count builder.",
+   "zh": "画中各类车辆的数目：由清点者据画统计。"
+  }
+ ]
+}

@@ -1,0 +1,705 @@
+{
+ "about": {
+  "en": "What the evidence says about the ordinary buildings of the painted city, for whoever builds their backs, insides and undersides. The painting comes first: where it shows a thing, build what it shows. `for_the_builder` says what to do with each rule. Each quotation says how it was read.",
+  "zh": "关于画中城市的普通房屋，证据说了什么，供建造房屋背面、内部与底面者使用。画作优先：画中可见之处，照画建造。for_the_builder 说明每条规则该怎样用（英文）。每条引文都注明阅读方式。"
+ },
+ "for": "shops, houses, wineshops, stalls and sheds in every stretch, the bridge stretch first",
+ "written_by": "Claude, 23 December 2026. Chinese by Claude, not yet checked by a Chinese reader.",
+ "how_read": {
+  "page picture": "Read by eye on a picture of the printed or handwritten page.",
+  "publisher's own page": "Read as text on the page of the holder, author’s publisher or issuing body itself.",
+  "typed copy, not yet checked against the printed page": "Read on a copy typed or reposted by someone else. Used for its meaning. The wording is not checked."
+ },
+ "rests_on": "The building manual of 1103, Meng Yuanlao's memoir, Hansen 1996 and Yu Hui 2012. How buildings were put together rests on one source, the manual, which was written for government work.",
+ "rules": [
+  {
+   "id": "buildings-manual-limits",
+   "mark": "reading",
+   "en": "The building manual of 1103 was written for government work. It does describe plain buildings, under names such as “ordinary scattered houses” (常行散屋) and “the remaining houses” (餘屋), and those are the parts to use. It is not a record of what any shopkeeper built.",
+   "zh": "《营造法式》为官府工程而作，但其中也讲到普通房屋，称“常行散屋”“餘屋”等，可用的正是这些条文。它并不是民间店铺的实录。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 13, “ridges” (壘屋脊): part 06051720.cn, PDF page 105",
+     "words": "常行散屋若六椽用大當溝瓦者正脊高七層",
+     "read": "page picture",
+     "pinyin": "chángxíng sǎnwū ruò liù chuán, yòng dà dānggōu wǎ zhě, zhèngjǐ gāo qī céng",
+     "translation": "for an ordinary scattered house six rafters deep, using large ridge-trough tiles, the main ridge is seven courses high",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "liudiyu-2015",
+     "where": "the answer on whether the painting shows real city life"
+    }
+   ],
+   "for_the_builder": "Use the smallest, plainest size the manual gives. Never put palace features on shops: no bracket clusters, no ridge dragons, no glazed tiles, unless painted.",
+   "whose": "Claude, on how far the manual reaches."
+  },
+  {
+   "id": "buildings-frame",
+   "mark": "seen",
+   "en": "Posts and beams carry the roof. Walls only fill the gaps, so a shop can stand quite open to the street.",
+   "zh": "柱与梁承托屋顶，墙只是填充，所以店铺可以整面向街敞开。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 2, PDF page 13 of the booklet on the journal’s site",
+     "words": "an open shed, whose simple wooden benches remain unoccupied",
+     "read": "page picture"
+    },
+    {
+     "id": "dpm-record",
+     "where": "the paragraph on the last section: small shops are only an open shed",
+     "words": "小店铺只是一个敞棚",
+     "read": "publisher's own page",
+     "pinyin": "xiǎo diànpù zhǐ shì yí gè chǎngpéng",
+     "translation": "a small shop is only an open shed",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Build every house as a frame first: rows of round posts, beams across the depth, purlins along the length, rafters over them. Then hang the walls, or leave a bay open. Where the front is painted open, you should see the frame of the back wall through it."
+  },
+  {
+   "id": "buildings-posts-lean",
+   "mark": "documented",
+   "en": "Posts lean slightly inward: on the front of the building, one part in a hundred.",
+   "zh": "柱子微向内倾：房屋正面，每高一尺侧脚一分，即百分之一。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "words": "每屋正面隨柱之長每一尺即側脚一分",
+     "read": "page picture",
+     "pinyin": "měi wū zhèngmiàn, suí zhù zhī cháng, měi yì chǐ jí cèjiǎo yì fēn",
+     "translation": "on the front of each building, for every foot of the post’s length, lean it one hundredth of a foot",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Lean outer posts inward by about 1 in 100. On a post of 3 metres that is 3 cm. It should be felt, not noticed. Leave it out where the painting shows a post plainly upright or crooked.",
+   "to_check": "The manual says this of buildings in general; whether shop builders did it is not known."
+  },
+  {
+   "id": "buildings-roof-slope",
+   "mark": "documented",
+   "en": "The slope of a tiled roof starts from a rise of one quarter of its depth. Flat-tiled side buildings add three hundredths of that rise; a house only two rafters deep adds nothing. The slope is not straight: it is steeper at the ridge and flatter toward the eaves.",
+   "zh": "瓦屋顶的坡度，以进深的四分之一为基本举高；瓪瓦廊屋在此举高上每尺再加三分，只有两椽深的小屋不加。屋面不是直坡，近脊处陡，近檐处缓。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29",
+     "words": "即四分中舉起一分",
+     "read": "page picture",
+     "pinyin": "jí sì fēn zhōng jǔqǐ yì fēn",
+     "translation": "that is, raise one part in four",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "yzfs-siku",
+     "where": "the same, small print: part 06051719.cn, PDF page 29",
+     "words": "若兩椽屋不加",
+     "read": "page picture",
+     "pinyin": "ruò liǎng chuán wū bù jiā",
+     "translation": "for a house two rafters deep, add nothing",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Ridge height above the eaves is one quarter of the distance between front and back eaves for small houses, and about 26 parts in 100 for larger flat-tiled ones. Give the slope a gentle hollow, by drawing each purlin a little below the straight line. Check against the gable ends in the painting and follow the painting.",
+   "to_check": "The manual gives these figures for halls and side buildings; using them for shops is Claude's reading."
+  },
+  {
+   "id": "buildings-roof-kinds",
+   "mark": "seen",
+   "en": "Roofs are of grey tile or of thatch. Most are plain two-slope roofs. The tall wineshops and the gate have richer ones, with the slopes broken at the gable.",
+   "zh": "屋顶有灰瓦与草顶两类。多数为简单的两坡顶；高大的酒楼和城门用较讲究的歇山一类屋顶。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 2, PDF page 13 of the booklet on the journal’s site",
+     "words": "a house with a tiled roof",
+     "read": "page picture"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 3, PDF page 15 of the booklet on the journal’s site",
+     "words": "another farm with thatched roofs",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "Take the kind of each roof from the painting. Continue the back slope as a mirror of the front one. A thatched roof is thicker at the eaves, with a rounded edge and a tied ridge.",
+   "to_check": "Nothing was found that tells how a Song thatched roof was tied. The ridge detail is Claude's: mark it uncertain."
+  },
+  {
+   "id": "buildings-tiles",
+   "mark": "documented",
+   "en": "Ordinary houses were roofed with flat, slightly curved tiles alone (瓪瓦), laid hollow side up in rows and covered by the same tiles hollow side down. Tile for a scattered house was 1.2 feet long and 0.65 feet wide.",
+   "zh": "普通房屋只用瓪瓦（板瓦）：仰铺成行，再以同样的瓦覆盖接缝。散屋所用瓪瓦长一尺二寸，宽六寸五分。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 13, “laying tiles” (結瓦): part 06051720.cn, PDF page 99",
+     "words": "二曰瓪瓦施之於廳堂及常行屋舍等",
+     "read": "page picture",
+     "pinyin": "èr yuē bǎnwǎ, shī zhī yú tīngtáng jí chángxíng wūshè děng",
+     "translation": "the second is flat tile, used on halls and on ordinary houses",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 13, “tile sizes” (用瓦): part 06051720.cn, PDF page 102",
+     "words": "散屋用瓪瓦長一尺二寸廣六寸五分",
+     "read": "page picture",
+     "pinyin": "sǎnwū yòng bǎnwǎ cháng yì chǐ èr cùn, guǎng liù cùn wǔ fēn",
+     "translation": "for scattered houses use flat tiles 1.2 feet long and 0.65 feet wide",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Rows of shallow troughs and covers running from ridge to eaves, no round barrel tiles, no patterned end discs. A tile is about 37 by 20 cm. The eaves edge shows a plain wavy line.",
+   "to_check": "Lengths are in Song feet (尺). Take one as about 31 cm for now: that figure is Claude's working value and still needs a source. The manual also gives a small barrel tile for scattered houses, so a few may have had them."
+  },
+  {
+   "id": "buildings-under-tiles",
+   "mark": "documented",
+   "en": "Under the tiles of a scattered house lie two or three layers of reed matting, then clay. No boards are needed.",
+   "zh": "散屋瓦下铺苇箔两重或三重，其上抹泥，不必用望板。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 13, “tile sizes”: part 06051720.cn, PDF page 103",
+     "words": "散屋用葦箔三重或兩重",
+     "read": "page picture",
+     "pinyin": "sǎnwū yòng wěibó sān chóng huò liǎng chóng",
+     "translation": "scattered houses use three or two layers of reed matting",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Seen from inside an open shop, the underside of the roof is round rafters with reed matting between them, straw-brown and smoky near the stove."
+  },
+  {
+   "id": "buildings-ridge",
+   "mark": "documented",
+   "en": "The ridge is a low wall of stacked flat tiles bedded in clay: five or seven courses on an ordinary house, three on a two-rafter barrack row.",
+   "zh": "正脊以瓦片层层垒成：常行散屋五层或七层，两椽的营房只三层。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 13, “ridges”: part 06051720.cn, PDF page 105",
+     "words": "營房屋若兩椽脊高三層",
+     "read": "page picture",
+     "pinyin": "yíngfáng wū ruò liǎng chuán, jǐ gāo sān céng",
+     "translation": "for barrack houses two rafters deep, the ridge is three courses high",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "A plain stacked ridge, about 15 to 25 cm high, straight, with lime at the joints. No animals. Small gable ridges a little lower.",
+   "to_check": "The height in centimetres is Claude's estimate from the number of courses."
+  },
+  {
+   "id": "buildings-gable-boards",
+   "mark": "reading",
+   "en": "At a gable the purlins run out past the wall and long boards are fixed over their ends, one along each slope.",
+   "zh": "两山处檩条伸出墙外，端头外侧沿两坡各钉一道长板（搏风板）。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 5, “gable boards” (搏風版): part 06051719.cn, PDF page 22",
+     "words": "於屋兩際出槫頭之外安搏風版",
+     "read": "page picture",
+     "pinyin": "yú wū liǎng jì chū tuántóu zhī wài ān bófēngbǎn",
+     "translation": "at the two ends of the house, beyond the projecting purlin ends, fix gable boards",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Let the roof stand out past the gable wall by about half a metre to a metre. Close the purlin ends with a pair of slanting boards that meet under the ridge. A small hanging piece may cover the joint where painted.",
+   "whose": "Claude for ordinary shops: the manual's boards belong to better buildings. The size of the overhang is an estimate."
+  },
+  {
+   "id": "buildings-walls-wattle",
+   "mark": "documented",
+   "en": "Walls between posts were often bamboo woven in a wooden frame and plastered over. Split bamboo runs across, and thinner strips weave up and down.",
+   "zh": "柱间的墙常以木框内编竹为骨，再抹泥。竹片横向为经，竖向以细竹片编织。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92",
+     "words": "並橫經縱緯相交織之",
+     "read": "page picture",
+     "pinyin": "bìng héng jīng zòng wěi xiāng jiāozhī zhī",
+     "translation": "weave them together, the main strips across and the cross strips upright",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Thin walls, 5 to 8 cm, set back from the face of the posts so that every post and rail shows. Off-white or earth-coloured panels between dark wood. Where plaster has fallen, the weave shows.",
+   "to_check": "The thickness is Claude's estimate."
+  },
+  {
+   "id": "buildings-walls-plaster",
+   "mark": "documented",
+   "en": "The walls of scattered houses, inside and out, had one coat of coarse clay with chaff and one of fine, rubbed smooth twice.",
+   "zh": "散屋内外墙面先抹粗泥，再抹细泥，收压两遍；泥中和入麦糠一类。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 13, plaster work, “mixing plaster” (用泥): part 06051720.cn, PDF page 117",
+     "words": "散屋內外先用麤泥次用細泥",
+     "read": "page picture",
+     "pinyin": "sǎnwū nèiwài xiān yòng cūní, cì yòng xìní",
+     "translation": "scattered houses, inside and outside: first use coarse clay, then fine clay",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "A matt, slightly uneven earth plaster with flecks of straw. Use white lime only on better houses and where the painting shows a bright wall."
+  },
+  {
+   "id": "buildings-walls-brick",
+   "mark": "documented",
+   "en": "Yard walls and end walls were built of sun-dried mud brick, with a mat of bamboo laid in after every three courses. They are thick and lean in slightly as they rise.",
+   "zh": "院墙和山墙可用土坯垒砌，每三层坯铺一层竹作拉结；墙身厚，向上略收。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 13, plaster work, “building walls” (壘牆): part 06051720.cn, PDF page 115",
+     "words": "每牆高四尺則厚一尺",
+     "read": "page picture",
+     "pinyin": "měi qiáng gāo sì chǐ zé hòu yì chǐ",
+     "translation": "for every four feet of height the wall is one foot thick",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Yard walls: a 4-foot wall is 1 foot thick. Narrow it a little toward the top, plaster it, and give it a small tile or mud coping.",
+   "to_check": "This copy goes on to say that each further foot of height adds “2.5 feet” of thickness, which cannot be right and is probably a copyist's slip. Do not use it."
+  },
+  {
+   "id": "buildings-windows",
+   "mark": "documented",
+   "en": "Windows were filled with upright wooden bars and did not open. For a bay 10 feet wide the manual sets 17 bars of three-cornered section, or 21 flat ones, an inch apart.",
+   "zh": "窗多为直棂窗，不能开启。一间宽一丈，用破子棂十七根，或板棂二十一根，棂间空一寸。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
+     "words": "如間廣一丈用一十七欞",
+     "read": "page picture",
+     "pinyin": "rú jiān guǎng yí zhàng, yòng yīshíqī líng",
+     "translation": "if the bay is ten feet wide, use seventeen bars",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 6, “flat-bar windows” (版欞窗): part 06051719.cn, PDF page 49"
+    }
+   ],
+   "for_the_builder": "Fixed windows of upright bars at chest height above a plastered or boarded panel. Let light and shapes through. Paper behind them is an addition: mark it uncertain. Finer lattice only where painted."
+  },
+  {
+   "id": "buildings-doors",
+   "mark": "reading",
+   "en": "House doors were heavy leaves of upright planks turning on wooden pins at top and bottom, barred from inside.",
+   "zh": "宅门用竖拼厚板门扇，上下以木轴转动，内用门关。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38"
+    },
+    {
+     "id": "yuhui-2012",
+     "where": "the part on flaws of detail",
+     "words": "他所画的房屋大多没有基座，也没有门槛",
+     "read": "publisher's own page",
+     "pinyin": "tā suǒ huà de fángwū dàduō méiyǒu jīzuò, yě méiyǒu ménkǎn",
+     "translation": "most of the houses he painted have no base platform and no doorsill",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Two plank leaves opening inward, with a wooden bar behind. No metal hinges. A raised sill where the painting shows one: Yu Hui notes that the painter leaves most sills and base platforms out.",
+   "whose": "Claude for ordinary houses; Yu Hui on the missing sills.",
+   "to_check": "Yu Hui calls the missing sills a slip of the painter. Build what is painted all the same."
+  },
+  {
+   "id": "buildings-shop-front-closing",
+   "mark": "uncertain",
+   "en": "How an open shop front was closed at night has not been found in a source. The plainest form is loose upright boards dropped into grooves in the sill and the lintel, taken out one by one in the morning.",
+   "zh": "敞开的店面夜间如何关闭，尚未找到记载。最简单的做法是活动竖板，嵌入上下槛的槽内，早晨逐块取下。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 6, “panelled partitions” (截間版帳): part 06051719.cn, PDF page 51, read only to see that walls of upright boards were known"
+    }
+   ],
+   "for_the_builder": "If a shop must be shown shut, use plain upright boards and mark them uncertain. By day show no boards unless painted; a stack leaning inside the side wall is allowed as an addition."
+  },
+  {
+   "id": "buildings-upstairs",
+   "mark": "documented",
+   "en": "Wineshops had upper floors with private rooms. The greatest, Fanlou, had five towers of three floors, joined by bridges in the air with open railings and with strings of beads and embroidered bands at the doors.",
+   "zh": "酒店有楼，楼上设小阁子。最大的白矾楼（丰乐楼）三层相高，五楼相向，以飞桥栏槛相通，挂珠帘绣额。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 2, on wine towers (酒樓): image 22",
+     "words": "三層相高五樓相向各有飛橋欄檻明暗相通",
+     "read": "page picture",
+     "pinyin": "sān céng xiāng gāo, wǔ lóu xiāng xiàng, gè yǒu fēiqiáo lánjiàn, míng’àn xiāng tōng",
+     "translation": "three floors high, five towers facing one another, each with bridges in the air and railings, open and hidden ways joining them",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 16, PDF page 41 of the booklet on the journal’s site",
+     "words": "the customers who sit around a table in second-floor room of the branch wineshop.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "The wineshop by the bridge is a branch shop with an upper room: tables by the railing, small rooms divided by screens. Keep the splendour of Fanlou for no building in this painting."
+  },
+  {
+   "id": "buildings-stairs",
+   "mark": "documented",
+   "en": "Inside stairs were steep wooden flights, almost a ladder: for 10 feet of height, 10 feet of run, 3 feet wide, twelve steps, with upright and flat boards and a railing on both sides.",
+   "zh": "室内木楼梯（胡梯）很陡：高一丈，脚步拽出一丈，宽三尺，分十二级，有立板（促版）和踏板，两侧设栏杆。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 7, “stairs” (胡梯): part 06051719.cn, PDF page 92",
+     "words": "造胡梯之制高一丈拽脚長隨高廣三尺分作十二級",
+     "read": "page picture",
+     "pinyin": "zào hútī zhī zhì: gāo yí zhàng, zhuàijiǎo cháng suí gāo, guǎng sān chǐ, fēn zuò shí’èr jí",
+     "translation": "to make stairs: ten feet high, the run as long as the height, three feet wide, divided into twelve steps",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "A straight wooden flight at 45 degrees, about 0.9 metre wide, twelve steps for 3 metres, closed risers, a rail each side. Put it at the back or the side of the ground floor. Waiters go up and down it with trays.",
+   "to_check": "Lengths are in Song feet (尺). Take one as about 31 cm for now: that figure is Claude's working value and still needs a source."
+  },
+  {
+   "id": "buildings-railings",
+   "mark": "documented",
+   "en": "The plain kind of railing stood 3 to 3.6 feet high, with a round handrail on short posts and panels or bars below.",
+   "zh": "普通单钩阑高三尺至三尺六寸，圆形寻杖架在短柱上，下设栏板或棂条。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 8, “railings” (鉤闌): part 06051719.cn, PDF page 116",
+     "words": "二曰單鉤闌高三尺至三尺六寸",
+     "read": "page picture",
+     "pinyin": "èr yuē dān gōulán, gāo sān chǐ zhì sān chǐ liù cùn",
+     "translation": "the second is the single railing, three feet to three feet six inches high",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Upper-floor and waterside railings about 0.9 to 1.1 metres high. At a painted railing keep the painted height against the people beside it.",
+   "to_check": "Lengths are in Song feet (尺). Take one as about 31 cm for now: that figure is Claude's working value and still needs a source."
+  },
+  {
+   "id": "buildings-decorated-frame",
+   "mark": "documented",
+   "en": "Every wineshop of the capital tied up a tall frame dressed with coloured cloth over its door, the “coloured tower and gate of welcome” (綵樓歡門). It was a scaffold of poles, bound together, not a building.",
+   "zh": "京师酒店门首都扎缚“彩楼欢门”：以杆木捆扎成高架，再饰以彩帛，并非房屋。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 2, on wine towers (酒樓): image 22, right page",
+     "words": "凡京師酒店門首皆縛綵樓歡門",
+     "read": "page picture",
+     "pinyin": "fán jīngshī jiǔdiàn ménshǒu jiē fù cǎilóu huānmén",
+     "translation": "all the wineshops of the capital bind up a coloured tower and gate of welcome before their doors",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 10, PDF page 29 of the booklet on the journal’s site",
+     "words": "an ornate bamboo trellis decked with a three-strip hanging flag, a characteristic feature of wine shops at the time.",
+     "read": "page picture"
+    },
+    {
+     "id": "zhang-linsheng-2015",
+     "where": "the part on the five-star hotels of the Song: cranes twisted into S shapes on the great wineshop’s frame"
+    }
+   ],
+   "for_the_builder": "Bare poles lashed with cord, standing in front of the shop and rising above its roof, with ribbons, balls of cloth and flower shapes. From behind it is open: you see the poles, the knots and the back of the cloth. Cloth moves in the wind; poles do not.",
+   "to_check": "Hansen says bamboo; the poles may be wood. Look at the joints in the painting."
+  },
+  {
+   "id": "buildings-banners",
+   "mark": "seen",
+   "en": "A wineshop hung out a banner of three upright strips on a long pole. One in the painting has “new wine” on its middle strip. In busy streets embroidered banners hid the sky.",
+   "zh": "酒店挑出三幅竖条的酒旗，画中一面中幅写“新酒”。繁华街市上绣旗相招，遮蔽天日。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 15, PDF page 39 of the booklet on the journal’s site",
+     "words": "From the gate, a pole extends horizontally bearing the three-strip flag marking a tavern.",
+     "read": "page picture"
+    },
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 2, on wine towers: image 23, right page",
+     "words": "綵樓相對繡旆相招掩翳天日",
+     "read": "page picture",
+     "pinyin": "cǎilóu xiāng duì, xiùpèi xiāng zhāo, yǎnyì tiānrì",
+     "translation": "coloured towers face each other, embroidered banners beckon to one another and hide the sun",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Three strips of cloth side by side, hung from a long pole that stands straight out from the frame, as painted. Words only on the strip where they are painted. The strips swing separately."
+  },
+  {
+   "id": "buildings-box-signs",
+   "mark": "reading",
+   "en": "The upright box signs before wineshops had wooden frames covered in white paper with the shop's name on it. At night a candle inside lit the name.",
+   "zh": "酒店门前的方柱形招牌以木为框，外蒙白纸，写上店名，夜间在箱内点烛照亮。",
+   "sources": [
+    {
+     "id": "yuhui-2012",
+     "where": "the part on shop names",
+     "words": "外面蒙上白纸，写上店名，晚上在箱内点上蜡烛",
+     "read": "publisher's own page",
+     "pinyin": "wàimiàn méngshàng báizhǐ, xiě shàng diànmíng, wǎnshang zài xiāng nèi diǎnshàng làzhú",
+     "translation": "cover the outside with white paper, write the shop’s name on it, and at night light a candle inside the box",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "A square standing box, four sides of white paper on a thin wooden frame, on a foot, writing on the seen faces only. The back face is blank or carries the same words, marked as an addition. By day unlit.",
+   "whose": "Yu Hui."
+  },
+  {
+   "id": "buildings-awnings-umbrellas",
+   "mark": "documented",
+   "en": "Sun screens were mats of split bamboo, green strips woven with white. Stalls stand under big umbrellas.",
+   "zh": "遮阳用竹席：青篾、白篾相间编成。摊子撑大伞。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 12, bamboo work, “sun-screen mats” (障日䈴等簟): part 06051720.cn, PDF page 95",
+     "words": "以青白篾相雜用",
+     "read": "page picture",
+     "pinyin": "yǐ qīng bái miè xiāng zá yòng",
+     "translation": "use green and white strips mixed",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 14, PDF page 37 of the booklet on the journal’s site",
+     "words": "three lightly clad workmen put their loads down as they buy refreshments from a stand",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "Two kinds of shade. Mats: woven bamboo in a light frame, on two poles in front, tied to the eaves behind, with a soft check pattern. Umbrellas: a pole, many ribs and a cloth or oiled-paper cover, about 2 to 3 metres across; from below show the ribs. Take shape and colour from the painting first."
+  },
+  {
+   "id": "buildings-colours",
+   "mark": "reading",
+   "en": "The simplest painted finish in the manual is red earth brushed on the wood, with white lines along the edges. Whether shops had even that is not told. The painter shows wood as plain brown.",
+   "zh": "《营造法式》中最简单的彩饰是土朱通刷木面、白粉勾边（丹粉刷饰）。店铺是否用此，未见记载；画中木构多为素色。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 14, painting, “houses finished in red and white” (丹粉刷飾屋舍): part 06051720.cn, PDF page 151",
+     "words": "應材木之類面上用土朱通刷",
+     "read": "page picture",
+     "pinyin": "yīng cáimù zhī lèi, miàn shàng yòng tǔzhū tōng shuā",
+     "translation": "on all the timbers, brush the faces throughout with red earth",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 2, on the Imperial Way (御街): image 16: black-lacquered and red-lacquered barriers stood along it"
+    }
+   ],
+   "for_the_builder": "Default: bare wood, brown to grey. Use red earth with thin white edges only on the grand wineshop, the temple and official buildings, and mark it a reading. Do not use blue and green patterns or gold anywhere on shops.",
+   "whose": "Claude."
+  },
+  {
+   "id": "buildings-furniture",
+   "mark": "reading",
+   "en": "Tables were high, and people sat on stools and long benches, not on the floor. The long bench was a fairly new thing. Folding stands held goods for sale.",
+   "zh": "桌子是高的，人坐凳子和长条凳，不席地而坐。长条凳在当时较新。货摊用折叠架。",
+   "sources": [
+    {
+     "id": "yuhui-2012",
+     "where": "the part on customs and craft",
+     "words": "为了适应商业发展的需求，还出现了长条凳",
+     "read": "publisher's own page",
+     "pinyin": "wèile shìyìng shāngyè fāzhǎn de xūqiú, hái chūxiànle chángtiáodèng",
+     "translation": "to meet the needs of growing trade, the long bench had appeared too",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "yuhui-2012",
+     "where": "the same: folding stands for stalls",
+     "words": "像用折叠架来摆摊",
+     "read": "publisher's own page",
+     "pinyin": "xiàng yòng zhédiéjià lái bǎitān",
+     "translation": "such as using a folding stand to set up a stall",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Eating shops: square or long tables with a bench on each side, legs with cross rails. Repeat the painted table inside the unseen part of the shop, in rows with a way between. Vendors open a crossed folding stand and set a tray on it.",
+   "whose": "Yu Hui, who says stools came into fashion in the middle of the Northern Song."
+  },
+  {
+   "id": "buildings-stove",
+   "mark": "documented",
+   "en": "A kitchen stove was a block of brick or clay plastered with lime, 2.5 feet high with its base for a one-foot pot, with a fire hole in front and a chimney behind. The chimney stood 3 feet clear of the roof. For short use outdoors the chimney was 3 feet high with a bent top.",
+   "zh": "立灶以砖或泥垒成，外抹石灰泥；锅口径一尺者，连台高二尺五寸，前有灶门，后有烟突。烟突高出屋外三尺；临时露天用的，突高三尺，上作弯头。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 13, plaster work, “standing stoves” (立竈): part 06051720.cn, PDF page 119",
+     "words": "造立竈之制并臺共高二尺五寸",
+     "read": "page picture",
+     "pinyin": "zào lìzào zhī zhì: bìng tái gòng gāo èr chǐ wǔ cùn",
+     "translation": "to make a standing stove: with its base, two feet five inches high in all",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "yzfs-siku",
+     "where": "the same: part 06051720.cn, PDF page 121",
+     "words": "凡竈突高視屋身出屋外三尺",
+     "read": "page picture",
+     "pinyin": "fán zàotū gāo shì wūshēn, chū wū wài sān chǐ",
+     "translation": "the height of a stove’s chimney follows the house: it stands three feet clear of it",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Set the stove at the front corner or the side of an eating shop where the cook can serve the street. One, two or three pots in a row. White-grey lime face, black at the mouth. Smoke leaves by the chimney, not through the shop.",
+   "to_check": "Lengths are in Song feet (尺). Take one as about 31 cm for now: that figure is Claude's working value and still needs a source."
+  },
+  {
+   "id": "buildings-tea-stove",
+   "mark": "documented",
+   "en": "A tea stove was a small square block 1.5 feet high with a round mouth for one pot and iron bars for a grate.",
+   "zh": "茶炉方形，高一尺五寸，圆口，内用铁燎杖作炉箅。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 13, plaster work, “tea stoves” (茶鑪): part 06051720.cn, PDF pages 124 and 125",
+     "words": "造茶鑪之制高一尺五寸",
+     "read": "page picture",
+     "pinyin": "zào chálú zhī zhì: gāo yì chǐ wǔ cùn",
+     "translation": "to make a tea stove: one foot five inches high",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Give each tea shop one or two of these, knee-high, with a spouted kettle on top and a thin steam.",
+   "to_check": "Three pages of the same kind describe large cauldron stoves; use them for steamers and wine-warming only where painted."
+  },
+  {
+   "id": "buildings-inside-wineshop",
+   "mark": "documented",
+   "en": "Every wineshop had a hall, courts and galleries, with small private rooms ranged along them, hung windows, flowers and bamboo, and curtains let down before each room. In one great wineshop a long main passage led in from the door, with open courts to north and south, and small private rooms along the galleries on both sides.",
+   "zh": "各酒店都有厅院廊庑，两旁排列小阁子，设吊窗，种花竹，各垂帘幕。其中一家大店入门有一直主廊，约百余步，南北有天井，两廊都是小阁子。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 2, on food and drink (飲食果子): image 25, left page",
+     "words": "諸酒店必有廳院廊廡掩映排列小閣子弔窗花竹各垂簾幙",
+     "read": "page picture",
+     "pinyin": "zhū jiǔdiàn bì yǒu tīngyuàn lángwǔ, yǎnyìng páiliè xiǎo gézi, diàochuāng huāzhú, gè chuí liánmù",
+     "translation": "all wineshops have halls, courts and galleries, with small rooms ranged half hidden along them, hung windows, flowers and bamboo, each with its curtain let down",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 2, on wine towers: image 22, right page",
+     "words": "入其門一直主廊約百餘步南北天井兩廊皆小閤子",
+     "read": "page picture",
+     "pinyin": "rù qí mén, yì zhí zhǔláng yuē bǎi yú bù, nánběi tiānjǐng, liǎng láng jiē xiǎo gézi",
+     "translation": "inside its door a main gallery runs straight for a hundred paces or more, with open courts north and south; the galleries on both sides are all small rooms",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Behind the front of a wineshop: an open court with bamboo in a pot, and a gallery with small rooms; for the grand one a straight passage and two courts, each with a table, benches and a door curtain. A visitor who walks in finds rooms, not one great hall. Reduce the length to fit the plot.",
+   "to_check": "The long passage is told of one shop, the Ren shop (任店), as its special feature."
+  },
+  {
+   "id": "buildings-inside-shops",
+   "mark": "reading",
+   "en": "What stood inside other shops is known only from the open fronts the painter shows: a counter or table near the street, goods on shelves or hung up, a seat for the keeper, and in the better ones a screen with writing behind him.",
+   "zh": "其他店铺的内部，只能从画中敞开的门面得知：临街有柜台或桌子，货物放在架上或悬挂，掌柜有座，讲究的在身后立一面书法屏风。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 26, PDF page 61 of the booklet on the journal’s site",
+     "words": "an armchair placed in front of a calligraphic screen",
+     "read": "page picture"
+    },
+    {
+     "id": "zhang-linsheng-2015",
+     "where": "the part on the tax office: a screen with a famous hand behind the officer"
+    }
+   ],
+   "for_the_builder": "Repeat what the front shows, one row deeper, and stop. A plain back wall with one door to a yard. Mark everything behind the painted part as an addition.",
+   "whose": "Claude, from Hansen's and Zhang's descriptions."
+  },
+  {
+   "id": "buildings-into-the-street",
+   "mark": "documented",
+   "en": "Shops and stalls pushed out into the roadway, and vendors even into the middle of the bridge. Officials complained, because it blocked traffic and the men going to fires.",
+   "zh": "店铺和摊贩向街心侵占，甚至挤到桥中间。大臣上书反对，因其阻碍交通，也妨碍救火。",
+   "sources": [
+    {
+     "id": "yuhui-2012",
+     "where": "the part on the city seen from the air",
+     "words": "摊贩甚至往桥中间挤，占道经营在当时是很严重的",
+     "read": "publisher's own page",
+     "pinyin": "tānfàn shènzhì wǎng qiáo zhōngjiān jǐ, zhàndào jīngyíng zài dāngshí shì hěn yánzhòng de",
+     "translation": "stallkeepers even pushed into the middle of the bridge; trading in the roadway was a serious matter then",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 14, PDF page 37 of the booklet on the journal’s site",
+     "words": "Food stands run along the two sides of the bridge, leaving little room for traffic.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "Do not straighten the shop line. Awnings, stands and benches stand in front of the posts. Leave the painted width for traffic, no more."
+  },
+  {
+   "id": "buildings-drains",
+   "mark": "reading",
+   "en": "Rain water ran in open ditches beside the street and from them to the river.",
+   "zh": "雨水由街边明沟排入渠，再由渠排入河。",
+   "sources": [
+    {
+     "id": "yuhui-2012",
+     "where": "the part on the city seen from the air",
+     "words": "当时是用明渠排水，雨水由沟排到渠里，再由渠排到河里",
+     "read": "publisher's own page",
+     "pinyin": "dāngshí shì yòng míngqú páishuǐ, yǔshuǐ yóu gōu pái dào qú lǐ, zài yóu qú pái dào hé lǐ",
+     "translation": "at that time open channels carried off the water; rain went from ditches into channels and from channels into the river",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "A shallow open ditch along each side of the main street, crossed by a plank or a flat stone at shop doors, falling toward the river. Draw it only where the painting leaves room for it.",
+   "whose": "Yu Hui, from the painting seen as if from the air."
+  }
+ ],
+ "not_yet_read": [
+  {
+   "what": "Liu Diyu (劉滌宇), Cities and Buildings in the Qingming Scrolls (歷代清明上河圖——城市與建築, Tongji University Press, 2014), the study closest to this subject.",
+   "why_not": "A book in copyright. Only an interview with the author was read.",
+   "zh": "刘涤宇《历代〈清明上河图〉——城市与建筑》（2014）：版权书，仅读到作者访谈。"
+  },
+  {
+   "what": "Fu Xinian (傅熹年) on the buildings in Song paintings, and Guo Daiheng's (郭黛姮) volume on Song buildings.",
+   "why_not": "Not found in an open form.",
+   "zh": "傅熹年论宋画中的建筑，以及郭黛姮主编宋代建筑史一卷：未见公开全文。"
+  },
+  {
+   "what": "Articles on shop fittings and on hip-and-gable roofs in the painting, in Chinese journals (2016 to 2024).",
+   "why_not": "Only their summaries are open.",
+   "zh": "近年中文期刊中论画中店铺陈设与歇山顶的文章：仅能见到摘要。"
+  },
+  {
+   "what": "How shop fronts were shut at night, how thatch was tied, and what a shop's back rooms held.",
+   "why_not": "Looked for in the building manual and the memoir; not told there, so far as read.",
+   "zh": "店面夜间如何关闭、草顶如何捆扎、后间放什么：在《营造法式》与《东京梦华录》已读部分中未见记载。"
+  },
+  {
+   "what": "The drawings at the end of the building manual (chapters 29 to 34), and the Song-print fragments.",
+   "why_not": "The scan of the drawings was fetched but not studied: they show palace buildings.",
+   "zh": "《营造法式》卷二十九至三十四图样：已取得扫描，内容多为殿阁，未细读。"
+  }
+ ]
+}
