@@ -10,6 +10,8 @@ import { Figure, Thing } from './mover.js';
 import { vehicle } from './things.js';
 
 /* colours where the painting shows none of a part: the undyed cloth, ink and wood of its neighbours */
+/* Metres at the shoulder within which each kind of animal is kept, whatever the brush made of it: plain limits of ours, a reading. */
+const HIGH = { horse: [1.25, 1.45], donkey: [.9, 1.15], mule: [1.1, 1.35], ox: [1.15, 1.4], pig: [.5, .8], dog: [.4, .65] };
 const FINE = 8, PLAINS = 16;                              // at most so many figures at once in the fine shape, and in the plain one
 const PLAIN = { skin: '#a68a68', top: '#ab9069', legs: '#ab9069', hips: '#7a6551', head: '#544b40', body: '#8a7050', mane: '#55493c', load: '#937549', cloth: '#6e5c50', wood: '#8a6d47', shoe: '#5b5044' };
 const MARKS = ['none', 'seen', 'documented', 'reading', 'uncertain', 'disagree'], LIFT = 1.05;    // the silk's dark threads are drawn by the look, so the wash itself is a little lighter
@@ -66,7 +68,7 @@ export class Crowd {
       is kept between 1.45 and 1.75 m: his brush is not a measuring rod. A size set in place.json goes before both. */
   sizeOf(r, lay) {
     if (this.placed) return P.heightOf(r.foot[0], r.foot[1], r.dots); const drawn = lay.size, own = this.world.places.sizes[r.id]; if (own) return own;
-    const v = drawn / P.localSize(...P.toPainting(lay.X, lay.on === 'deck' ? lay.Y : 0, lay.Z)); if (r.kind === 'person' && r.build?.age !== 'child') return Math.min(1.75, Math.max(1.45, v)); return r.kind === 'person' ? Math.min(1.4, Math.max(.8, v)) : v;
+    const v = drawn / P.localSize(...P.toPainting(lay.X, lay.on === 'deck' ? lay.Y : 0, lay.Z)); if (r.kind === 'person' && r.build?.age !== 'child') return Math.min(1.75, Math.max(1.45, v)); if (r.kind === 'person') return Math.min(1.4, Math.max(.8, v)); const h = HIGH[r.animal] || (r.kind === 'animal' ? [.9, 1.4] : [1.5, 1.8]); return Math.min(h[1], Math.max(h[0], v));
   }
   /** Where a record stands in the place (place.js), from where it stands in the layout. */
   placeOf(r, lay) {

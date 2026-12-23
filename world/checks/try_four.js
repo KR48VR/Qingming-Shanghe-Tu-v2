@@ -105,7 +105,7 @@ const pick = process.argv.slice(2).filter(a => /^P\d|^(JUMP|DECK|SMOOTH|OPEN)$/.
   };
 
   /* The opening place at the bridge, at a phone's size: in the first ten seconds nothing stands within four body lengths in front.
-     The picture is drawn only as deep as that; whatever shows in it besides ground and water is too near. */
+     The picture is drawn only as deep as that; whatever shows in it besides the ground, the water and the line between them is too near. */
   const OPEN = async () => {
     const near = async (viewport, touch) => {
       const p = await open({ viewport, hasTouch: touch, isMobile: touch, deviceScaleFactor: 1 }); await p.evaluate(settle); const r = await p.evaluate(async () => {
@@ -113,7 +113,7 @@ const pick = process.argv.slice(2).filter(a => /^P\d|^(JUMP|DECK|SMOOTH|OPEN)$/.
         const g = w.data.starts.bridge[0], at = A.P.toLevel(...g), put = Math.hypot(at.X - A.mover.X, at.Z - A.mover.Z) < .3;
         for (const s of [0, 3, 10]) {
           while (t < s * 30) { A.clock.step(); t++; } await settle(); A.draw(); const cam = A.camera, far = cam.far, st = document.getElementById('stage'), W = 300, H = Math.round(W * st.clientHeight / st.clientWidth), all = w.count(A.renderer, cam, W, H, 2); let bridge = 0; const who = {}; for (let i = 0; i < all.length; i += 4) { const e = w.entries[all[i + 1] + 256 * all[i + 2] - 1]; if (e && e.id.startsWith('bridge-bridge/')) bridge++; }
-          cam.far = L; cam.updateProjectionMatrix(); const px = w.count(A.renderer, cam, W, H, 2); let n = 0; for (let i = 0; i < px.length; i += 4) { const e = w.entries[px[i + 1] + 256 * px[i + 2] - 1]; if (e) { n++; who[e.id] = (who[e.id] || 0) + 1; } } cam.far = far; cam.updateProjectionMatrix(); out.push({ s, n: n / W / H * 100, who: Object.keys(who).sort((a, b) => who[b] - who[a]).slice(0, 4), bridge: bridge / W / H * 100 });
+          cam.far = L; cam.updateProjectionMatrix(); const px = w.count(A.renderer, cam, W, H, 2); let n = 0; for (let i = 0; i < px.length; i += 4) { const e = w.entries[px[i + 1] + 256 * px[i + 2] - 1]; if (e && e.kind !== 'bank') { n++; who[e.id] = (who[e.id] || 0) + 1; } } cam.far = far; cam.updateProjectionMatrix(); out.push({ s, n: n / W / H * 100, who: Object.keys(who).sort((a, b) => who[b] - who[a]).slice(0, 4), bridge: bridge / W / H * 100 });
         } return { out, L, put };
       }); await p.context().close(); return r;
     };
