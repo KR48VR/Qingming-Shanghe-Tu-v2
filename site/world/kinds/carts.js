@@ -1,0 +1,31 @@
+/* The loaded cart that stands empty of its animals in the market (bridge-v-04). The barrows and the sedan chair go with
+   their people: see figure/. Places are painted; x, y and `far`, 0 on the near side of the cart to 1 on the far side. */
+import { V } from './craft.js';
+const { add, sub, mul, mix, unit, cross } = V;
+
+export function build(c) {
+  const T = c.begin('bridge-v-04', 'cart', { name: ['Loaded cart with no animals before it', '卸了牲口的货车'], box: [16632, 1278, 17030, 1552] }), s = c.m(16830, 1510);
+  const at = (x, y, far = 0) => c.at(x, y, 1532 - .177 * (x - 58 * far - 16835) - 42 * far), foot = (x, far = 0) => { const p = at(x, 1, far); return [p[0], 0, p[2]]; }, part = (k, n, r = 'cart', b = 'cart-back', o) => c.as(k, n, r, b, o), bar = (a, b, w, h, o = {}) => c.timber(at(...a), at(...b), w, h, { s, tone: 'timber', ...o });
+  part('frame', ['Floor and side beams of the cart', '车底板与两侧车辕']); const A = at(16684, 1456), B = at(16905, 1417), b2 = at(16963, 1382, 1), a2 = at(16742, 1421, 1); const lo = p => [p[0], p[1] - .09 * s, p[2]], mid = lo(mix(A, b2, .5));
+  c.face([A, B, b2, a2], { tone: 'plank', shade: .1, out: mid }); c.face([lo(A), lo(B), lo(b2), lo(a2)], { tone: 'plank', shade: .4, out: add(mid, [0, 9, 0]) }); for (const [p, q] of [[A, B], [B, b2], [b2, a2], [a2, A]]) c.face([lo(p), lo(q), q, p], { tone: 'plank', shade: .16, out: mid });
+  part('shafts', ['Long shafts', '长车辕']); bar([16664, 1462], [16986, 1386], .1, .1); bar([16722, 1427, 1], [17028, 1303, 1], .09, .09); part('beds', ['Cross-bars under the floor', '底板下的横木'], 'cart-back', 'cart-back'); for (const x of [16700, 16800, 16890]) bar([x, 1458 - (x - 16684) * .177 + 6], [x + 58, 1423 - (x - 16684) * .177 + 6, 1], .08, .08);
+  const along = unit(sub(foot(16900), foot(16770)));
+  for (const [far, key, name] of [[0, 'wheel-near', ['Near wheel', '近侧车轮']], [1, 'wheel-far', ['Far wheel', '远侧车轮']]]) {
+    const x = 16835 + 58 * far, h = at(x, 1532 - 42 * far - 54, far), R = h[1], ax = unit(cross(along, [0, 1, 0])), n = 20, w = .05 * s, rim = (r, i, k) => add(add(h, mul(ax, k * w)), add(mul(along, r * Math.cos(i / n * 6.28318)), [0, r * Math.sin(i / n * 6.28318), 0]));
+    part(key, name, 'cart', 'cart-back', { move: { kind: 'turn', at: h, axis: ax, range: [-360, 360], en: 'Turns about its axle.', zh: '绕车轴转动。' } });
+    for (let i = 0; i < n; i++) { const m = rim(R * .88, i + .5, 0); for (const k of [-1, 1]) c.face([rim(R * .78, i, k), rim(R * .78, i + 1, k), rim(R, i + 1, k), rim(R, i, k)], { tone: 'pale', out: m }); c.face([rim(R, i, -1), rim(R, i + 1, -1), rim(R, i + 1, 1), rim(R, i, 1)], { tone: 'pale', out: m }); c.face([rim(R * .78, i, -1), rim(R * .78, i + 1, -1), rim(R * .78, i + 1, 1), rim(R * .78, i, 1)], { tone: 'pale', out: m }); for (const r of [R, R * .78]) c.ink([rim(r, i, -1), rim(r, i + 1, -1)], { width: .03 * s, dark: .75 }); }
+    for (let i = 0; i < 12; i++) c.timber(h, add(h, add(mul(along, R * .8 * Math.cos(i * .5236)), [0, R * .8 * Math.sin(i * .5236), 0])), .045, .045, { s, few: true, ends: false, tone: 'timber', r: 'cart-back', side: ax }); c.log(add(h, mul(ax, -.12 * s)), add(h, mul(ax, .12 * s)), .09, { s, n: 8, tone: 'timber' });
+  }
+  part('axle', ['Axle', '车轴'], 'cart-back', 'cart-back'); c.log(at(16835, 1478), at(16893, 1436, 1), .05, { s, tone: 'timber' });
+  // the load: a heap of mats and basketwork, and over it an arched frame hung with mats
+  const arch = (key, name, xs, base, rise, o = {}) => { part(key, name, 'cart', 'cart-load-back'); const n = 8, sec = xs.map((x, i) => Array.from({ length: n + 1 }, (_, k) => { const t = k / n, far = (1 - Math.cos(Math.PI * t)) / 2, p = at(x + 58 * far, base[i] - 35 * far, far); return add(p, [0, c.P.heightOf(x, 1500, rise[i]) * Math.sin(Math.PI * t), 0]); })), inn = mix(sec[0][0], sec.at(-1)[n], .5);
+    for (let i = 0; i + 1 < sec.length; i++) { for (let k = 0; k < n; k++) c.face([sec[i][k], sec[i + 1][k], sec[i + 1][k + 1], sec[i][k + 1]], { tone: 'mat', shade: .06 + .03 * k, out: inn }); c.ink(sec[i], { width: .04 * s, dark: .75 }); } c.ink(sec.at(-1), { width: .04 * s, dark: .75 }); for (let k = 1; k < n; k += 2) c.ink(sec.map(q => q[k]), { width: .022 * s, dark: .55 }); for (const q of [sec[0], sec.at(-1)]) c.face(q, { tone: 'mat', shade: .24, out: inn }); void o; };
+  arch('heap', ['Heap of mats, ropes and basketwork', '成堆的席、绳与编物'], [16684, 16730, 16780, 16850, 16900], [1452, 1442, 1430, 1418, 1410], [8, 46, 76, 86, 54]);
+  part('frame-posts', ['Uprights of the arched frame', '拱架的立柱']); for (const [x, y0, y1, f] of [[16757, 1375, 1452, 0], [16776, 1350, 1450, 0], [16788, 1350, 1450, 0], [16900, 1330, 1416, 0], [16842, 1320, 1400, 1], [16955, 1322, 1382, 1]]) bar([x, y1, f], [x, y0, f], .06, .06, { few: true });
+  arch('canopy', ['Arched mat cover on the frame', '架上的拱形席篷'], [16752, 16800, 16850, 16902], [1360, 1350, 1341, 1332], [22, 32, 32, 22]);
+  part('front-mat', ['Fine mat hanging at the front', '车前垂挂的细席'], 'cart', 'cart-load-back'); { const q = [at(16905, 1382, .1), at(16950, 1396, .9), at(16956, 1346, .9), at(16908, 1338, .1)]; c.sheet(q, { tone: 'pale', shade: .08 }); for (let i = 1; i < 12; i++) c.ink([mix(q[0], q[1], i / 12), mix(q[3], q[2], i / 12)], { width: .018 * s, dark: .5 }); } bar([16912, 1318, .2], [16975, 1328, .9], .05, .05);
+  // standing without its animals: props, legs, and the neck gear hanging from the shafts
+  part('props', ['Slanting props and legs that hold it up', '支车的斜木与立脚'], 'cart-props', 'cart-back'); bar([16700, 1467], [16634, 1509], .07, .09); bar([16778, 1500], [16756, 1534], .07, .08); for (const [x, y0, y1] of [[16710, 1462, 1532], [16812, 1440, 1545]]) bar([x, y1], [x, y0], .11, .1);
+  part('yokes', ['Neck gear hanging empty', '空挂着的牲口颈具']); c.through([[17004, 1303, 1], [17009, 1325, 1], [17006, 1350, 1], [16994, 1368, 1], [16972, 1368, 1]].map(p => at(...p)), { width: .07, dark: .75 }); c.through([[16982, 1390, 0], [16984, 1420, 0], [16983, 1455, 0]].map(p => at(...p)), { width: .035 }); bar([16986, 1456], [16960, 1498], .06, .06); c.through([[16948, 1412], [16942, 1450], [16948, 1486], [16952, 1450], [16950, 1412]].map(p => at(...p)), { width: .035 });
+  const q = [foot(16690), foot(16900), foot(16958, 1), foot(16748, 1)]; c.wall(...q); return T;
+}

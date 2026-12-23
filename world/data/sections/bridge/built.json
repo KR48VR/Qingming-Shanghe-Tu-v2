@@ -196,6 +196,34 @@
    "where": "printed page 43, with figures 2-12 and 2-13",
    "rule": "bridge-two-sets"
   },
+  "underside": {
+   "mark": "disagree",
+   "source": "yang-2018",
+   "where": "printed page 43, with figures 2-12 and 2-13",
+   "rule": "bridge-two-sets"
+  },
+  "cart": {
+   "mark": "seen",
+   "source": null,
+   "where": null
+  },
+  "cart-props": {
+   "mark": "seen",
+   "source": "dongjing-meng-hua-lu",
+   "where": "chapter 3, on carrying and hauling (般載雜賣): image 31, left page",
+   "rule": "carts-taiping"
+  },
+  "cart-back": {
+   "mark": "reading",
+   "source": "dongjing-meng-hua-lu",
+   "where": "chapter 3, on carrying and hauling (般載雜賣): image 32, right page",
+   "rule": "carts-pingtou"
+  },
+  "cart-load-back": {
+   "mark": "reading",
+   "source": null,
+   "where": "The far side of the load is not painted; it repeats the near side."
+  },
   "cross-logs": {
    "mark": "reading",
    "source": "yang-2018",
@@ -401,7 +429,7 @@
  },
  "not_built": {
   "trees": "The eight trees stand already, built with the ground.",
-  "vehicles": "The wheelbarrows and the sedan chair are built with the figures; the empty cart, bridge-v-04, was in neither brief."
+  "vehicles": "The wheelbarrows and the sedan chair are built with the figures. The loaded cart, bridge-v-04, is here."
  },
  "things": [
   {
@@ -431,13 +459,13 @@
       "zh": "桥拱最外侧的拱木"
      },
      "shown": "seen-bridge",
-     "not_shown": "two-sets",
+     "not_shown": "underside",
      "mark": "seen",
      "source": null,
      "where": "painting dots 17480 150 19420 1230",
      "faces": {
       "seen-bridge": 28,
-      "two-sets": 54,
+      "underside": 54,
       "hidden": 24
      }
     },
@@ -447,13 +475,13 @@
       "en": "Ribs of four logs (eleven)",
       "zh": "四根一榀的拱肋（十一榀）"
      },
-     "shown": "two-sets",
-     "not_shown": "two-sets",
-     "mark": "reading",
+     "shown": "underside",
+     "not_shown": "underside",
+     "mark": "disagree",
      "source": "yang-2018",
      "where": "printed page 43, with figures 2-12 and 2-13",
      "faces": {
-      "two-sets": 560
+      "underside": 560
      }
     },
     {
@@ -462,13 +490,13 @@
       "en": "Ribs of three logs (ten)",
       "zh": "三根一榀的拱肋（十榀）"
      },
-     "shown": "two-sets",
-     "not_shown": "two-sets",
-     "mark": "reading",
+     "shown": "underside",
+     "not_shown": "underside",
+     "mark": "disagree",
      "source": "yang-2018",
      "where": "printed page 43, with figures 2-12 and 2-13",
      "faces": {
-      "two-sets": 450
+      "underside": 450
      }
     },
     {
@@ -698,11 +726,14 @@
       "zh": "从桥上抛下的绳"
      },
      "shown": "tow-rope",
-     "not_shown": "tow-rope",
+     "not_shown": "back",
      "mark": "seen",
      "source": "hansen-1996",
      "where": "section 13, PDF page 35 of the booklet on the journal’s site",
-     "faces": {}
+     "faces": {
+      "tow-rope": 232,
+      "back": 232
+     }
     },
     {
      "id": "hanging-rope",
@@ -715,7 +746,10 @@
      "mark": "seen",
      "source": null,
      "where": "painting dots 17480 150 19420 1230",
-     "faces": {}
+     "faces": {
+      "goods": 32,
+      "back": 32
+     }
     }
    ],
    "moving": [
@@ -2391,6 +2425,7 @@
     "cover": 0.749,
     "outside": 0.04
    },
+   "notes": "Covers less than four fifths of the count’s box, and must: the box begins at x 17740, where the painter shows the roof of the eating house in front (bridge-s-29). This roof first shows at about x 17870.",
    "parts": [
     {
      "id": "roof",
@@ -2771,6 +2806,7 @@
     "cover": 1,
     "outside": 0.407
    },
+   "notes": "More than a quarter lies outside the count’s box, and must: the box ends at x 19566, but the painter carries the house on behind the willow, with posts and tables seen as far as x 19735.",
    "parts": [
     {
      "id": "roof",
@@ -3324,12 +3360,12 @@
    ],
    "census_box": [18200, 1160, 18860, 1757],
    "fitted_dots": {
-    "shows": [17678, 1120, 18854, 1758],
-    "whole": [17679, 1120, 18852, 1940]
+    "shows": [17678, 1120, 18850, 1758],
+    "whole": [17679, 1120, 18850, 1940]
    },
    "fit": {
-    "cover": 0.991,
-    "outside": 0.111
+    "cover": 0.985,
+    "outside": 0.112
    },
    "parts": [
     {
@@ -3377,8 +3413,8 @@
      "source": null,
      "where": "painting dots 18200 1160 18860 1757",
      "faces": {
-      "back": 28,
-      "seen": 28
+      "back": 26,
+      "seen": 26
      }
     },
     {
@@ -3554,11 +3590,11 @@
    "census_box": [18640, 1145, 19700, 1757],
    "fitted_dots": {
     "shows": [18724, 1138, 19846, 1758],
-    "whole": [18666, 1138, 19934, 2073]
+    "whole": [18666, 1138, 19930, 2073]
    },
    "fit": {
     "cover": 0.921,
-    "outside": 0.092
+    "outside": 0.091
    },
    "parts": [
     {
@@ -3606,23 +3642,6 @@
      "faces": {
       "ridge": 3,
       "seen": 3
-     }
-    },
-    {
-     "id": "gable-boards",
-     "name": {
-      "en": "Boards along the roof’s ends",
-      "zh": "搏风板"
-     },
-     "shown": "seen",
-     "not_shown": "back",
-     "mark": "seen",
-     "source": null,
-     "where": "painting dots 18640 1145 19700 1757",
-     "faces": {
-      "back": 40,
-      "seen": 26,
-      "hidden": 14
      }
     },
     {
@@ -4710,7 +4729,7 @@
    "ground": [],
    "census_box": [18874, 1148, 19012, 1236],
    "fitted_dots": {
-    "shows": [18874, 1144, 19020, 1238],
+    "shows": [18874, 1144, 19022, 1238],
     "whole": [18876, 1144, 19134, 1332]
    },
    "fit": {
@@ -4730,9 +4749,9 @@
      "source": null,
      "where": "painting dots 18874 1148 19012 1236",
      "faces": {
-      "hidden": 38,
+      "hidden": 36,
       "under-umbrella": 36,
-      "seen": 30,
+      "seen": 32,
       "back": 8
      }
     },
@@ -5697,12 +5716,12 @@
    ],
    "census_box": [18758, 1236, 18992, 1440],
    "fitted_dots": {
-    "shows": [18782, 1248, 18970, 1584],
+    "shows": [18776, 1246, 18976, 1584],
     "whole": [18757, 1244, 18992, 1591]
    },
    "fit": {
-    "cover": 0.756,
-    "outside": 0.102
+    "cover": 0.813,
+    "outside": 0.092
    },
    "parts": [
     {
@@ -5717,9 +5736,9 @@
      "source": null,
      "where": "painting dots 18758 1236 18992 1440",
      "faces": {
-      "seen": 4,
+      "seen": 5,
       "mats": 10,
-      "hidden": 7
+      "hidden": 6
      }
     },
     {
@@ -6347,12 +6366,12 @@
    "ground": [],
    "census_box": [16768, 656, 16860, 1300],
    "fitted_dots": {
-    "shows": [16760, 658, 16866, 1350],
+    "shows": [16760, 658, 16866, 1300],
     "whole": [16761, 659, 16864, 1350]
    },
    "fit": {
     "cover": 0.997,
-    "outside": 0.039
+    "outside": 0
    },
    "parts": [
     {
@@ -8810,7 +8829,7 @@
    },
    "fit": {
     "cover": 1,
-    "outside": 0.069
+    "outside": 0.074
    },
    "parts": [
     {
@@ -9110,6 +9129,7 @@
     "cover": 0.704,
     "outside": 0.03
    },
+   "notes": "Covers less than four fifths of the count’s box, and must: the box runs up to y 652 to take in the crew standing at the bow. The boat itself begins at about y 740.",
    "parts": [
     {
      "id": "hull",
@@ -10683,6 +10703,242 @@
     }
    ],
    "moving": []
+  },
+  {
+   "census": "bridge-v-04",
+   "kind": "cart",
+   "name": {
+    "en": "Loaded cart with no animals before it",
+    "zh": "卸了牲口的货车"
+   },
+   "ground": [],
+   "census_box": [16632, 1278, 17030, 1552],
+   "fitted_dots": {
+    "shows": [16630, 1286, 17032, 1548],
+    "whole": [16631, 1287, 17031, 1548]
+   },
+   "fit": {
+    "cover": 0.956,
+    "outside": 0
+   },
+   "parts": [
+    {
+     "id": "frame",
+     "name": {
+      "en": "Floor and side beams of the cart",
+      "zh": "车底板与两侧车辕"
+     },
+     "shown": "cart",
+     "not_shown": "cart-back",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 16632 1278 17030 1552",
+     "faces": {
+      "hidden": 1,
+      "cart-back": 3,
+      "cart": 2
+     }
+    },
+    {
+     "id": "shafts",
+     "name": {
+      "en": "Long shafts",
+      "zh": "长车辕"
+     },
+     "shown": "cart",
+     "not_shown": "cart-back",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 16632 1278 17030 1552",
+     "faces": {
+      "cart-back": 6,
+      "cart": 4,
+      "hidden": 2
+     }
+    },
+    {
+     "id": "beds",
+     "name": {
+      "en": "Cross-bars under the floor",
+      "zh": "底板下的横木"
+     },
+     "shown": "cart-back",
+     "not_shown": "cart-back",
+     "mark": "reading",
+     "source": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on carrying and hauling (般載雜賣): image 32, right page",
+     "faces": {
+      "cart-back": 18
+     }
+    },
+    {
+     "id": "wheel-near",
+     "name": {
+      "en": "Near wheel",
+      "zh": "近侧车轮"
+     },
+     "shown": "cart",
+     "not_shown": "cart-back",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 16632 1278 17030 1552",
+     "faces": {
+      "cart-back": 93,
+      "cart": 44,
+      "hidden": 1
+     }
+    },
+    {
+     "id": "wheel-far",
+     "name": {
+      "en": "Far wheel",
+      "zh": "远侧车轮"
+     },
+     "shown": "cart",
+     "not_shown": "cart-back",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 16632 1278 17030 1552",
+     "faces": {
+      "cart-back": 93,
+      "cart": 23,
+      "hidden": 22
+     }
+    },
+    {
+     "id": "axle",
+     "name": {
+      "en": "Axle",
+      "zh": "车轴"
+     },
+     "shown": "cart-back",
+     "not_shown": "cart-back",
+     "mark": "reading",
+     "source": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on carrying and hauling (般載雜賣): image 32, right page",
+     "faces": {
+      "cart-back": 8
+     }
+    },
+    {
+     "id": "heap",
+     "name": {
+      "en": "Heap of mats, ropes and basketwork",
+      "zh": "成堆的席、绳与编物"
+     },
+     "shown": "cart",
+     "not_shown": "cart-load-back",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 16632 1278 17030 1552",
+     "faces": {
+      "cart": 15,
+      "cart-load-back": 17,
+      "hidden": 2
+     }
+    },
+    {
+     "id": "frame-posts",
+     "name": {
+      "en": "Uprights of the arched frame",
+      "zh": "拱架的立柱"
+     },
+     "shown": "cart",
+     "not_shown": "cart-back",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 16632 1278 17030 1552",
+     "faces": {
+      "cart-back": 24,
+      "cart": 10,
+      "hidden": 2
+     }
+    },
+    {
+     "id": "canopy",
+     "name": {
+      "en": "Arched mat cover on the frame",
+      "zh": "架上的拱形席篷"
+     },
+     "shown": "cart",
+     "not_shown": "cart-load-back",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 16632 1278 17030 1552",
+     "faces": {
+      "cart": 15,
+      "cart-load-back": 11
+     }
+    },
+    {
+     "id": "front-mat",
+     "name": {
+      "en": "Fine mat hanging at the front",
+      "zh": "车前垂挂的细席"
+     },
+     "shown": "cart",
+     "not_shown": "cart-load-back",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 16632 1278 17030 1552",
+     "faces": {
+      "cart": 4,
+      "cart-load-back": 4
+     }
+    },
+    {
+     "id": "props",
+     "name": {
+      "en": "Slanting props and legs that hold it up",
+      "zh": "支车的斜木与立脚"
+     },
+     "shown": "cart-props",
+     "not_shown": "cart-back",
+     "mark": "seen",
+     "source": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on carrying and hauling (般載雜賣): image 31, left page",
+     "faces": {
+      "cart-back": 14,
+      "cart-props": 10
+     }
+    },
+    {
+     "id": "yokes",
+     "name": {
+      "en": "Neck gear hanging empty",
+      "zh": "空挂着的牲口颈具"
+     },
+     "shown": "cart",
+     "not_shown": "cart-back",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 16632 1278 17030 1552",
+     "faces": {
+      "cart-back": 3,
+      "cart": 3
+     }
+    }
+   ],
+   "moving": [
+    {
+     "part": "bridge-v-04/wheel-near",
+     "kind": "turn",
+     "pivot": [16835, 1478, 1532],
+     "axis": [0.357, 0, 0.934],
+     "range": [-360, 360],
+     "rest": 0,
+     "how": "Turns about its axle."
+    },
+    {
+     "part": "bridge-v-04/wheel-far",
+     "kind": "turn",
+     "pivot": [16893, 1436, 1490],
+     "axis": [0.357, 0, 0.934],
+     "range": [-360, 360],
+     "rest": 0,
+     "how": "Turns about its axle."
+    }
+   ]
   }
  ]
 }
