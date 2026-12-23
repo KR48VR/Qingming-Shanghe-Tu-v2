@@ -39,9 +39,12 @@ export const spot = (x, g) => { const p = P.toLevel(x, g), [X, Z] = go(p.X, p.Z)
 
 /** One thing taken whole. at: its anchor in the layout [X, Y, Z]; k: its true-size factor; to: where the anchor is set down. */
 export class Placing {
-  constructor(at, k, to) { this.at = at; this.k = k; this.to = to; }
-  point(p) { const { at, k, to } = this; return [to[0] + (p[0] - at[0]) * k, to[1] + (p[1] - at[1]) * k, to[2] + (p[2] - at[2]) * k]; }
-  flat(p) { const { at, k, to } = this; return [to[0] + (p[0] - at[0]) * k, to[2] + (p[1] - at[2]) * k]; }       // [X, Z]
+  constructor(at, k, to) { this.at = at; this.k = k; this.to = to; this.m = null; }
+  point(p) { const { at, k, to } = this, [x, z] = this.turn(p[0] - at[0], p[2] - at[2]); return [to[0] + x * k, to[1] + (p[1] - at[1]) * k, to[2] + z * k]; }
+  turn(x, z) { const m = this.m; return m ? [m[0] * x + m[1] * z, m[2] * x + m[3] * z] : [x, z]; }
+  /** A house drawn aslant gets square corners: every slice of it along the ridge (d) slides along until its slopes (q) stand square to the ridge. It covers as much ground as before. */
+  square({ d, q }) { const l = Math.hypot(...d), a = d[0] / l, b = d[1] / l, along = q[0] * a + q[1] * b, off = q[1] * a - q[0] * b, g = -along / off; this.m = [1 - g * a * b, g * a * a, -g * b * b, 1 + g * a * b]; return this; }
+  flat(p) { const { at, k, to } = this, [x, z] = this.turn(p[0] - at[0], p[1] - at[2]); return [to[0] + x * k, to[2] + z * k]; }       // [X, Z]
 }
 
 /* ---- who stands where ---- */
@@ -76,7 +79,7 @@ export class Places {
     for (const p of t.parts) for (const f of p.faces) for (const q of f.p) if (q[1] < lo + .35 || t.boat) { d.x0 = Math.min(d.x0, q[0]); d.x1 = Math.max(d.x1, q[0]); d.z0 = Math.min(d.z0, q[2]); d.z1 = Math.max(d.z1, q[2]); }
     const h = t.hullPlan, X = h ? h.reduce((s, q) => s + q[0] / h.length, 0) : (d.x0 + d.x1) / 2, Z = h ? h.reduce((s, q) => s + q[2] / h.length, 0) : (d.z0 + d.z1) / 2, deck = this.onDeck(X, Z); let l;
     if (!t.boat && lo > .12 && deck.inside) { const g = P.toPainting(X, lo, Z), m = this.move(t.id), to = this.onFrame(deck.s + m[0], deck.u + m[1]); l = new Placing([X, lo, Z], this.sizes[t.id] || 1 / P.localSize(...g), to); l.deck = deck; } else l = this.still(t.id, [X, t.boat ? P.waterLevel() : Math.min(lo, 0) < -.1 ? P.waterLevel() : 0, Z]);
-    this.kept.set(t.id, l); return l;
+    if (t.square) l.square(t.square); this.kept.set(t.id, l); return l;
   }
   /** Placing of a thing from ground.json. */
   entry(e) { if (e.stretch !== 'bridge') { const at = e.at || e.footprint?.[0] || e.line?.[0]; if (!at) return null; const p = P.toLevel(...at), [X, Z] = go(p.X, p.Z); return X === p.X && Z === p.Z ? null : new Placing([p.X, 0, p.Z], 1, [X, 0, Z]); } const l = e.footprint || (e.at ? [e.at] : e.line); if (!l) return null; const m = l.map(q => P.toLevel(...q)).reduce((s, p) => [s[0] + p.X / l.length, s[1] + p.Z / l.length], [0, 0]); return this.still(e.id, [m[0], 0, m[1]]); }
