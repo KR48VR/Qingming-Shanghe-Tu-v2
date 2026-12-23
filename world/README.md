@@ -34,8 +34,9 @@ not make it up, and do not cite anything you have not been given.
 ## One world
 
 - **Painting dots.** `[x, y]` on the whole scroll at full size, 36,824 by 1,757 dots, x from the left edge,
-  y from the top. The full-size picture is in `picture/` and, cut to 512-dot tiles, in `site/tiles/painting/0/`
-  (`<column>_<row>.jpg`). The six stretches are in `content/scroll.json`; in dots: opening 28600 to 36824,
+  y from the top. The whole scroll at full size, already joined and in these dots, is in `site/tiles/painting/0/`,
+  cut to 512-dot tiles named `<column>_<row>.jpg`: join the tiles you need. (`picture/` holds the five parts as
+  they were downloaded, in their own dots; do not measure from those.) The six stretches are in `content/scroll.json`; in dots: opening 28600 to 36824,
   river 19846 to 28600, bridge 15926 to 19846, street 8520 to 15926, gate 5040 to 8520, city 0 to 5040.
   The flat atlas writes places as shares `[along, down]`, where `along = 1 - x / 36824` and `down = y / 1757`.
 - **World.** Metres. X runs along the scroll and grows with painting x. Y is up. Z comes toward the painter:
