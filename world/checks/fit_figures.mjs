@@ -101,7 +101,7 @@ export function fitBeast(m, e) {
 
 /* ---- what they carry, laid out from the marked ends and boxes ---- */
 function carried(m, f) {
-  const H = f.H, D = f.view.deep, g = f.ground, loads = [], left = [], carry = {}, turn = {}, at3 = ([u, v], Z) => [(u - g[0]) / H, -(v - g[1]) / H + Z * D, Z], front = [Math.sin(f.facing * RAD), 0, Math.cos(f.facing * RAD)], home = p => qRot(qTurn([0, -f.facing, 0]), p), r3 = p => p.map(v => +v.toFixed(4)), all = m.loads || [];
+  const H = f.H, D = f.view.deep, g = f.ground, loads = [], left = [], carry = {}, turn = {}, at3 = ([u, v], Z) => [(u - g[0]) / H, -(v - g[1]) / H + Z * D, Z], front = [Math.sin(f.facing * RAD), 0, Math.cos(f.facing * RAD)], home = p => qRot(qTurn([0, -f.facing, 0]), p), r3 = p => p.map(v => +v.toFixed(4)), all = m.setDown ? [] : m.loads || []; if (m.setDown) left.push({ type: 'shoulder-pole', why: 'Looked at again at six times its size: the pole lies in the ropes of a load that stands on the ground, his arm is laid over it, and no pole shows beyond his body. It is set down beside him, not carried (bridge-o-34).' });
   const pole = all.find(l => l.type === 'shoulder-pole'); let ends = null;
   if (pole) {
     const side = /L$/.test(pole.held_by) ? 'L' : 'R', S = add(f.now.P[I['arm' + side]], [0, .050, 0]), low = m.dress && pole.held_by === 'L' ? f.now.P[I['hand' + side]] : S;
