@@ -1,21 +1,23 @@
 /* What gives shade or stands alone: umbrellas, mat awnings, tall posts, the banner and the tall frame of poles before
    the wineshop. */
 import { V } from './craft.js';
-import { surface } from './rainbow.js';
+import { surface, between } from './rainbow.js';
 const { add, sub, mul, mix, unit } = V;
 
-/** The place where something painted with its foot at (x, y) stands: on the bridge if the line of sight meets its deck, else on the ground. Gives { g, Y }. */
-export function foot(c, x, y) {
-  const S = surface(c), high = (X, Z) => { let lo = S.FROM, hi = 1.03; const f = (t, u) => S.at(t, u); let t = .2, u = .5; for (let k = 0; k < 40; k++) { const p = f(t, u), a = sub(f(t + .001, u), p), b = sub(f(t, u + .001), p), dX = X - p[0], dZ = Z - p[2], D = a[0] * b[2] - a[2] * b[0]; t += (dX * b[2] - dZ * b[0]) / D * .001; u += (a[0] * dZ - a[2] * dX) / D * .001; } return t > lo && t < hi && u > 0 && u < 1 ? S.Y(t) : null; };
+/** The place where something painted with its foot at (x, y) stands: on the bridge if the line of sight meets its deck, else on the ground. Gives { g, Y }.
+    What is built after this call, until the next, is set down on the true bridge (craft.js, plant). */
+export function foot(c, x, y, o = {}) {
+  if (o.bank) { c.plant = null; return { g: y, Y: 0 }; }
+  const S = surface(c), B = between(c), high = (X, Z) => { const [t, u] = B.inv(X, Z); return t > S.FROM && t < 1.03 && u > 0 && u < 1 ? S.Y(t) : null; };
   let best = null; for (let Y = 0; Y < 7; Y += .03) { const p = c.high(x, y, Y), h = high(p[0], p[2]); if (h != null && (!best || Math.abs(h - Y) < best.off)) best = { off: Math.abs(h - Y), Y: h, p }; }
-  if (!best || best.off > .12) return { g: y, Y: 0 }; const p = c.high(x, y, best.Y); return { g: c.P.toPainting(p[0], 0, p[2])[1], Y: best.Y, deck: true };
+  c.plant = null; if (!best || best.off > .12) return { g: y, Y: 0 }; const p = c.high(x, y, best.Y); c.plant = B.planter(...B.inv(p[0], p[2]), o.half); c.thing.placed = true; return { g: c.P.toPainting(p[0], 0, p[2])[1], Y: best.Y, deck: true };
 }
 const post4 = (c, p, r = .07) => c.wall([p[0] - r, 0, p[2] - r], [p[0] + r, 0, p[2] - r], [p[0] + r, 0, p[2] + r], [p[0] - r, 0, p[2] + r]);
 
 function umbrella(c, id, name, box, list, o = {}) {
   const T = c.begin(id, 'umbrella', { name, box, ground: o.ground });
   for (const [i, u] of list.entries()) {
-    const [x0, x1, y0, y1, fy, more = {}] = u, k = i ? '-' + (i + 1) : '', f = foot(c, (x0 + x1) / 2, fy);
+    const [x0, x1, y0, y1, fy, more = {}] = u, k = i ? '-' + (i + 1) : '', f = foot(c, (x0 + x1) / 2, fy, { half: 1 });
     c.as('cover' + k, ['Umbrella cover', '伞面'], more.r || 'seen', 'back'); const e = c.umbrella(x0, x1, y0, y1, f.g, { tone: o.tone, ...more });
     c.as('pole' + k, ['Umbrella pole', '伞杆'], o.pole || 'hidden-pole', 'hidden-pole'); const p = [e.C[0], f.Y, e.C[2]]; c.log(p, [e.C[0], e.top - .02, e.C[2]], .05); if (!f.deck) post4(c, p);
     c.as('hub' + k, ['Ring at the top', '伞顶'], more.cut ? 'hidden' : 'seen', 'back'); c.round([e.C[0], e.top - .02, e.C[2]], [[.12, 0], [.1, .04], [0, .06]], { n: 10, tone: o.tone || 'cloth' });
@@ -25,11 +27,11 @@ function umbrella(c, id, name, box, list, o = {}) {
 function awning(c, id, name, box, ground, list, o = {}) {
   const T = c.begin(id, 'awning', { name, box, ground });
   for (const [i, a] of list.entries()) {
-    const k = i ? '-' + (i + 1) : '', [e0, e1, r1, r0, fy, more = {}] = a, mid = foot(c, (e0[0] + e1[0]) / 2, fy), dg = mid.g - (e0[1] + e1[1]) / 2, E = [[...e0, e0[1] + dg], [...e1, e1[1] + dg]], P = E.map(p => c.at(...p)); const Y = (P[0][1] + P[1][1]) / 2, L = E.map(p => c.high(p[0], p[1], Y));   // the front edge is taken level
+    const k = i ? '-' + (i + 1) : '', [e0, e1, r1, r0, fy, more = {}] = a, mid = foot(c, (e0[0] + e1[0]) / 2, fy, { half: 1.15, bank: more.bank }), dg = mid.g - (e0[1] + e1[1]) / 2, E = [[...e0, e0[1] + dg], [...e1, e1[1] + dg]], P = E.map(p => c.at(...p)); const Y = (P[0][1] + P[1][1]) / 2, L = E.map(p => c.high(p[0], p[1], Y));   // the front edge is taken level
     const E2 = L.map((p, j) => [E[j][0], E[j][1], c.P.toPainting(p[0], 0, p[2])[1]]), R = c.ridgeOver([r0, r1], E2, more.k ?? .42);
     c.as('mat' + k, ['Mat of woven bamboo', '竹席'], more.r || 'seen', 'mats'); c.slope(R[0], R[1], L[0], L[1], { kind: 'mat', sag: .03, ...more.slope });
     if (more.cross !== false) { const up = p => add(p, [0, .03, 0]), q = (u, t) => up(mix(mix(R[0], R[1], u), mix(L[0], L[1], u), t)); c.ink([q(.05, 0), q(.95, 1)], { width: .05, dark: .6 }); c.ink([q(.95, 0), q(.3, 1)], { width: .05, dark: .6 }); }
-    const floorAt = p => { if (!mid.deck) return 0; const S = surface(c); let t = .2, u = .5; for (let j = 0; j < 40; j++) { const q = S.at(t, u), a1 = sub(S.at(t + .001, u), q), b1 = sub(S.at(t, u + .001), q), dX = p[0] - q[0], dZ = p[2] - q[2], D = a1[0] * b1[2] - a1[2] * b1[0]; t += (dX * b1[2] - dZ * b1[0]) / D * .001; u += (a1[0] * dZ - a1[2] * dX) / D * .001; } return u > -.05 && u < 1.05 ? S.Y(t) : mid.Y; };
+    const floorAt = p => { if (!mid.deck) return 0; const S = surface(c), [t, u] = between(c).inv(p[0], p[2]); return u > -.05 && u < 1.05 ? S.Y(t) : mid.Y; };
     const corners = [mix(L[0], L[1], .06), mix(L[0], L[1], .94), mix(R[0], R[1], .94), mix(R[0], R[1], .06)]; corners.forEach((p, j) => { const front = j < 2 && (more.seenPost || []).includes(j); c.as(front ? 'posts' + k : 'poles' + k, ['Pole under the mat', '席下的撑杆'], front ? 'seen' : 'hidden-pole', 'hidden-pole'); const b = [p[0], Math.max(0, floorAt(p)), p[2]]; if (p[1] - b[1] > .3) c.log(b, [p[0], p[1] - .03, p[2]], .045); if (!mid.deck) post4(c, b); });
     c.as('poles' + k, ['Pole under the mat', '席下的撑杆'], 'hidden-pole', 'hidden-pole'); for (const [a1, b1] of [[0, 1], [3, 2], [0, 3], [1, 2]]) c.log(add(corners[a1], [0, -.05, 0]), add(corners[b1], [0, -.05, 0]), .035, { n: 5 });
   }
@@ -70,7 +72,7 @@ export function build(c) {
   awning(c, 'bridge-s-20', ['Mat awning by the bridge rail', '桥栏边的席棚'], [17930, 598, 18170, 728], ['bridge-building-16'], [[[17938, 704], [18108, 728], [18171, 633], [17986, 598], 812]]);
   awning(c, 'bridge-s-27', ['Mat awning over a stall on the bridge', '桥上食摊的席棚'], [17504, 488, 17804, 606], ['bridge-building-15'], [[[17506, 582], [17690, 604], [17803, 502], [17630, 488], 735, { seenPost: [1], cross: false }]]);
   awning(c, 'bridge-s-33', ['Mat awning beside the laid-out tools', '摆放工具旁的席棚'], [17044, 908, 17362, 1092], ['bridge-building-13'], [[[17044, 1011], [17226, 1089], [17362, 979], [17165, 908], 1200, { k: .3 }]]);
-  awning(c, 'bridge-s-34', ['Two mat awnings by the river edge', '河边两座席棚'], [17150, 716, 17536, 868], ['bridge-building-14'], [[[17222, 853], [17424, 866], [17536, 795], [17345, 768], 962], [[17162, 787], [17340, 790], [17402, 738], [17298, 718], 916, { k: .3 }]]);
+  awning(c, 'bridge-s-34', ['Two mat awnings by the river edge', '河边两座席棚'], [17150, 716, 17536, 868], ['bridge-building-14'], [[[17222, 853], [17424, 866], [17536, 795], [17345, 768], 962, { bank: true }], [[17162, 787], [17340, 790], [17402, 738], [17298, 718], 916, { k: .3, bank: true }]]);
 
   tallPost(c, 'bridge-s-05', ['Tall post on the far bank', '对岸高柱'], [19212, 0, 19278, 262], { top: [19246, -26], shown: [19260, 326], foot: [19260, 328], r: .1, ties: [36, 120], boards: [[[19218, 9], [19272, 32]], [[19220, 31], [19274, 7]]], stake: [19280, 288] });
   tallPost(c, 'bridge-s-17', ['Tall post beside the bridge end', '桥头旁高柱'], [18362, 0, 18382, 190], { top: [18367, -40], shown: [18377, 190], foot: [18377, 206], r: .09, ties: [30] });
