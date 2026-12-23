@@ -1,7 +1,7 @@
 /* The figures of a stretch in the world: made from their records, put in their places, marked part by part, drawn in one
    batch, and moved on the world's clock. */
 import * as P from '../../painter.js';
-import { person as FP, beast as FB } from './bones.js';
+import { qYaw, qRot, qMul, RAD } from './bones.js';
 import { person } from './body.js';
 import { beast } from './beast.js';
 import { Batch, skinned, hexRgb } from './batch.js';
@@ -65,9 +65,25 @@ export class Crowd {
     const [x, y] = r.foot, w = this.world;
     if (r.rides) { const a = this.byId.get(r.rides), Z = a.Z + (a.now.P[a.f.index.load][2]) * a.size, g = P.toPainting(P.toLevel(x, 0).X, 0, Z)[1]; return { X: P.toLevel(x, y).X, Y: P.raised(x, g, y), Z }; }
     if (r.on === 'ground') return P.toLevel(x, y);
+    if (/^(boat|roof):/.test(r.on)) { const q = this.aboard(r.on.split(':')[1], x, y, r.on.startsWith('roof')); if (q) return q; }
     const p = w.deckPoint(x, y, [[x, y]])[0], h = w.deckHeight(p.X, p.Z); if (h && Math.abs(P.toPainting(p.X, p.Y, p.Z)[1] - y) < 3) return p;
     if (r.on === 'bridge') { const q = this.nearDeck(x, y); if (q) return q; }
     return r.on === 'bridge' ? P.toLevel(x, y) : (({ X, Y, Z }) => ({ X, Y, Z }))(P.toGround(x, y));
+  }
+  /** On a boat: the level part of its own shape that the painter's line of sight meets at the foot, or the nearest such. */
+  aboard(boat, x, y) {
+    const all = this.boats ||= new Map(); if (!all.has(boat)) {
+      const mine = new Set(this.world.entries.map((e, i) => e.id === boat || e.id.startsWith(boat + '/') ? i + 1 : 0).filter(Boolean)), list = [];
+      for (const o of this.world.parts) o.traverse?.(m => { const g = m.geometry, a = g?.attributes; if (!a?.position || !a.aTag || !a.aTone) return; const ix = g.index, n = ix ? ix.count : a.position.count, at = i => { const v = new Vector3().fromBufferAttribute(a.position, ix ? ix.getX(i) : i); return m.localToWorld(v); };
+        for (let i = 0; i + 2 < n; i += 3) { if (!mine.has(Math.round(a.aTag.getX(ix ? ix.getX(i) : i)))) continue; const q = [at(i), at(i + 1), at(i + 2)], u = q[1].clone().sub(q[0]).cross(q[2].clone().sub(q[0])), l = u.length(); if (l > .004 && Math.abs(u.y) / l > .55) list.push({ q, d: q.map(v => P.toPainting(v.x, v.y, v.z)) }); } });
+      all.set(boat, list);
+    }
+    let best = null; for (const { q, d } of all.get(boat)) {
+      const [A, B, C] = d, s = (B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0]); if (Math.abs(s) < 1e-3) continue; const u = ((B[0] - x) * (C[1] - y) - (B[1] - y) * (C[0] - x)) / s, v = ((C[0] - x) * (A[1] - y) - (C[1] - y) * (A[0] - x)) / s, t = 1 - u - v, hit = u >= 0 && v >= 0 && t >= 0;
+      let off = 0, Y, Z; if (hit) { Y = u * q[0].y + v * q[1].y + t * q[2].y; Z = u * q[0].z + v * q[1].z + t * q[2].z; } else { const m = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3]; off = Math.min(...d.map(e => Math.hypot(e[0] - x, e[1] - y)), Math.hypot(m[0] - x, m[1] - y)); if (off > 70) continue; Y = (q[0].y + q[1].y + q[2].y) / 3; Z = (q[0].z + q[1].z + q[2].z) / 3; }
+      const rank = off * 10 - Z * .1; if (!best || rank < best.rank) best = { rank, Y };
+    }
+    return best && P.atHeight(x, y, best.Y);
   }
   /** Painted on the bridge, but its foot falls just past the deck's drawn edge: the height of the deck nearest to where it is seen. */
   nearDeck(x, y) {
@@ -95,7 +111,14 @@ export class Crowd {
   }
   /** Put a new shape on a figure (after figure.hold): the batch is made again. */
   remake(f) { this.items[this.list.indexOf(f)] = this.item(f); this.make(); }
-  write() { this.list.forEach((f, i) => { if (!f.changed) return; f.changed = false; this.batch.pose(i, f.now, f.f.rest, f, f.size); }); }
+  write() {
+    this.list.forEach((f, i) => {
+      const b = f.r.on && /^(boat|roof):/.test(f.r.on) && this.world.moving?.bodies.get(f.r.on.split(':')[1]), away = b && (b.pose.x || b.pose.z || b.pose.up || b.pose.yaw); if (!f.changed && !away && !f.away) return; f.changed = false; f.away = !!away;
+      if (!away) { this.batch.pose(i, f.now, f.f.rest, f, f.size); return; }
+      /* the boat has moved: whoever is aboard goes with it, and keeps their own place on it */
+      const [X, Y, Z] = this.world.moving.carry(b, [f.X, f.Y, f.Z]), t = qYaw(b.pose.yaw * RAD); this.batch.pose(i, { P: f.now.P.map(p => qRot(t, p)), Q: f.now.Q.map(q => qMul(t, q)) }, f.f.rest, { X, Y, Z }, f.size);
+    });
+  }
 
   /* ---- on the clock ---- */
   reset() { for (const f of this.list) { f.reset(); if (!this.still) f.play('rest'); } this.write(); }
