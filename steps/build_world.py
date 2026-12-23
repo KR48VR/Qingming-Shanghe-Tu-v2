@@ -28,6 +28,12 @@ def check(ground):
             if not h.get('why'): wrong.append(f'{i}: a hidden edge with no reason')
     return wrong
 
+def figures():                                            # the people: what the page needs of the records and of the count, in one file
+    S = os.path.join(W, 'data', 'sections', 'bridge'); f = json.load(open(os.path.join(S, 'figures.json'))); c = json.load(open(os.path.join(S, 'census.json'))); keep = {r['id'] for r in f['figures']}
+    out = {'figures': [{k: v for k, v in r.items() if k not in ('fit', 'pose_note', 'not_drawn', 'posture')} for r in f['figures']],
+           'count': {'entries': [{k: e[k] for k in ('id', 'box', 'doing', 'role', 'seen', 'size') if k in e} for e in c['entries'] if e['id'] in keep]}}
+    json.dump(out, open(os.path.join(OUT, 'data', 'figures-bridge.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+
 def main():
     ground = json.load(open(os.path.join(W, 'data', 'ground.json'))); wrong = check(ground)
     if wrong: sys.exit('ground.json:\n  ' + '\n  '.join(wrong))
@@ -36,6 +42,7 @@ def main():
         d = json.load(open(os.path.join(W, 'data', n + '.json')))
         if n == 'painter': d.pop('measurements')          # the page needs the result, not the working; that stays in world/data
         json.dump(d, open(os.path.join(OUT, 'data', n + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    figures()
     print(f'site/world built: {len(ground["entries"])} entries, every one with its id, kind, place, mark and reason')
 
 if __name__ == '__main__': main()

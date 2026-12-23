@@ -56,7 +56,7 @@ export class Craft {
     const part = this.part, i = part.faces.length, front = this.faces(n), k = part.covered;
     let r = o.r || part.r; if (RULES[r].mark === 'seen') { if (!front || o.back) r = o.b || part.b; else if (k && k.f.has(i)) r = 'hidden'; else if (k && k.o.has(i)) r = 'off-picture'; }
     if (o.back && !o.r) r = o.b || part.b;
-    part.faces.push({ p, n, r, front, tone: o.tone || 'wood', shade: o.shade ?? (n[1] > .7 ? .03 : n[1] < -.3 ? .42 : front ? .1 + .14 * Math.abs(n[0]) : .28) });
+    part.faces.push({ p, n, r, front, tone: o.tone || 'plank', shade: o.shade ?? (n[1] > .7 ? .03 : n[1] < -.3 ? .42 : front ? .1 + .14 * Math.abs(n[0]) : .28) });
     return this;
   }
   ink(p, o = {}) { let r = o.r || this.part.r; const k = this.part.covered, i = this.part.inks.length; if (RULES[r].mark === 'seen') { if (o.back) r = o.b || this.part.b; else if (k && k.i.has(i)) r = 'hidden'; else if (k && k.p.has(i)) r = 'off-picture'; } this.part.inks.push({ p, r, width: o.width || .03, dark: o.dark ?? .75, taper: o.taper || 0 }); return this; }
@@ -73,8 +73,8 @@ export class Craft {
   timber(p, q, w, h, o = {}) {
     const s = o.s || this.size(p), d = unit(sub(q, p)); let a = Math.abs(d[1]) > .985 ? (o.side || [1, 0, 0]) : unit(cross(d, [0, 1, 0])); const b = unit(cross(a, d)); a = unit(cross(d, b));
     const c = (e, i, j) => add(e, add(mul(a, i * w * s / 2), mul(b, j * h * s / 2))), A = [c(p, -1, -1), c(p, 1, -1), c(p, 1, 1), c(p, -1, 1)], B = [c(q, -1, -1), c(q, 1, -1), c(q, 1, 1), c(q, -1, 1)], mid = mix(p, q, .5), front = [];
-    for (let i = 0; i < 4; i++) { const j = (i + 1) % 4, f = [A[i], A[j], B[j], B[i]]; this.face(f, { tone: 'wood', ...o, out: mid }); front.push(this.faces(this.part.faces.at(-1).n)); }
-    if (o.ends !== false) { this.face(A, { tone: 'wood', ...o, out: mid }); this.face(B, { tone: 'wood', ...o, out: mid }); }
+    for (let i = 0; i < 4; i++) { const j = (i + 1) % 4, f = [A[i], A[j], B[j], B[i]]; this.face(f, { tone: 'plank', ...o, out: mid }); front.push(this.faces(this.part.faces.at(-1).n)); }
+    if (o.ends !== false) { this.face(A, { tone: 'plank', ...o, out: mid }); this.face(B, { tone: 'plank', ...o, out: mid }); }
     const W = (o.line || .022) * s; if (W) for (let i = 0; i < 4; i++) { const f = front[i] || front[(i + 3) % 4]; if (o.few && !f) continue; this.ink([A[i], B[i]], { width: W, dark: o.dark ?? .75, back: !f, r: o.r }); }
     if (W && o.ends !== false && !o.few) { this.ink([...A, A[0]], { width: W, dark: .6, r: o.r, back: !this.faces(mul(d, -1)) }); this.ink([...B, B[0]], { width: W, dark: .6, r: o.r, back: !this.faces(d) }); }
     return this;
@@ -83,7 +83,7 @@ export class Craft {
   log(p, q, r, o = {}) {
     const n = o.n || 6, s = o.s || this.size(p), d = unit(sub(q, p)), a = unit(cross(d, Math.abs(d[1]) > .98 ? [1, 0, 0] : [0, 1, 0])), b = cross(a, d), R = (o.r2 ?? r) * s, mid = mix(p, q, .5); r *= s;
     const ring = (e, k) => Array.from({ length: n }, (_, i) => add(e, add(mul(a, k * Math.cos(i / n * 6.2832)), mul(b, k * Math.sin(i / n * 6.2832))))), A = ring(p, r), B = ring(q, R);
-    for (let i = 0; i < n; i++) { const j = (i + 1) % n; this.face([A[i], A[j], B[j], B[i]], { tone: 'wood', ...o, r: o.rule, out: mid }); }
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n; this.face([A[i], A[j], B[j], B[i]], { tone: 'plank', ...o, r: o.rule, out: mid }); }
     if (o.ends !== false) { this.face(A, { tone: 'woodShade', r: o.rule, b: o.b, out: mid }); this.face(B, { tone: 'woodShade', r: o.rule, b: o.b, out: mid }); }
     const side = unit(cross(d, this.eye)), W = (o.line || .02) * s; if (o.line !== 0) for (const k of [-1, 1]) this.ink([add(p, mul(side, k * r * .96)), add(q, mul(side, k * R * .96))], { width: W, dark: o.dark ?? .75, r: o.rule });
     return this;
@@ -111,7 +111,7 @@ export class Craft {
   /** One slope of a roof between a ridge line and an eave line (world places), hanging a little between them.
       kind: tile, mat, thatch, plank, cloth. */
   slope(r0, r1, e0, e1, o = {}) {
-    const s = o.s || this.size(e0), kind = o.kind || 'tile', sag = (o.sag ?? .1) * s, n = o.strips || (sag ? 5 : 1), th = (o.thick ?? (kind === 'thatch' ? .16 : kind === 'tile' ? .09 : .03)) * s, tone = o.tone || { tile: 'roof', mat: 'mat', thatch: 'thatch', plank: 'wood', cloth: 'cloth' }[kind];
+    const s = o.s || this.size(e0), kind = o.kind || 'tile', sag = (o.sag ?? .1) * s, n = o.strips || (sag ? 5 : 1), th = (o.thick ?? (kind === 'thatch' ? .16 : kind === 'tile' ? .09 : .03)) * s, tone = o.tone || { tile: 'roof', mat: 'mat', thatch: 'thatch', plank: 'plank', cloth: 'cloth' }[kind];
     const p = (u, t) => { const v = mix(mix(r0, r1, u), mix(e0, e1, u), t); v[1] -= sag * Math.sin(Math.PI * t) * (1 - .25 * t); return v; }, inside = add(mix(mix(r0, r1, .5), mix(e0, e1, .5), .5), [0, -9 * s, 0]);
     for (let i = 0; i < n; i++) { const a = i / n, b = (i + 1) / n, top = [p(0, a), p(1, a), p(1, b), p(0, b)]; this.face(top, { tone, shade: (o.shade ?? .06) + .04 * (i % 2), out: inside, b: o.b }); this.face(top.map(v => [v[0], v[1] - th, v[2]]), { tone: o.under || (kind === 'tile' ? 'reed' : tone), shade: .38, out: add(inside, [0, 30 * s, 0]), b: o.ub || o.b }); }
     const front = this.faces(normalUp(p)), low = [p(0, 1), p(1, 1)]; this.face([low[0], low[1], [low[1][0], low[1][1] - th, low[1][2]], [low[0][0], low[0][1] - th, low[0][2]]], { tone, shade: .3, out: mix(r0, r1, .5), b: o.b });
@@ -165,7 +165,7 @@ export class Craft {
   /** A table or bench: its near-left foot at (x, g); w dots along, d dots back, slant dots its far side is shifted along; h dots high. */
   table(x, g, w, d, h, slant = 0, o = {}) {
     const Y = this.P.heightOf(x, g, h) + (o.up || 0), q = [[x, g], [x + w, g], [x + w + slant, g - d], [x + slant, g - d]].map(p => this.on(p[0], p[1])), s = this.m(x, g), t = (o.thick || .05) * s, b = o.up || 0;
-    this.block(q, Y - t, Y, { tone: o.tone || 'wood', s, topShade: 0, r: o.r }); const c = mul(q.reduce(add), .25), leg = o.leg || .055;
+    this.block(q, Y - t, Y, { tone: o.tone || 'plank', s, topShade: 0, r: o.r }); const c = mul(q.reduce(add), .25), leg = o.leg || .055;
     for (const v of q) { const p = mix(v, c, .08); this.timber([p[0], b, p[2]], [p[0], Y - t, p[2]], leg, leg, { ends: false, few: true, s, r: o.r }); }
     if (o.rail !== false) for (const [i, j] of [[0, 3], [1, 2], [0, 1]]) { const a = mix(q[i], c, .08), e = mix(q[j], c, .08), y = b + (Y - b) * (o.rail || .45); this.timber([a[0], y, a[2]], [e[0], y, e[2]], leg * .7, leg * .8, { ends: false, few: true, s, r: o.r }); }
     if (o.wall !== false) this.wall(...q);

@@ -117,7 +117,7 @@ export function build(c) {
   };
   c.as('near-fence', ['Fence of posts and rails, near side', '近侧栏杆'], 'seen-rail', 'far-rail'); fence(RU, true);
   c.as('far-fence', ['Fence, far side', '远侧栏杆'], 'far-rail', 'far-rail'); fence(.955, false);
-  c.as('end-post', ['Carved post at the end of the fence', '栏杆尽头的望柱'], 'seen-bridge', 'back'); { const g = 384, p = c.on(19229, g), h = c.at(19229, 325, g)[1], z = c.at(19229, 306, g)[1]; c.timber(p, [p[0], h, p[2]], .19, .19, { s: c.m(19229, g), tone: 'pale' }); const S = c.m(19229, g); c.round([p[0], h, p[2]], [[.09, 0], [.12, .04], [.08, .09], [.11, .13], [.06, (z - h) / S - .03], [0, (z - h) / S]], { tone: 'wood', n: 8, rings: [1, 3], s: S }); }
+  c.as('end-post', ['Carved post at the end of the fence', '栏杆尽头的望柱'], 'seen-bridge', 'back'); { const g = 384, p = c.on(19229, g), h = c.at(19229, 325, g)[1], z = c.at(19229, 306, g)[1]; c.timber(p, [p[0], h, p[2]], .19, .19, { s: c.m(19229, g), tone: 'pale' }); const S = c.m(19229, g); c.round([p[0], h, p[2]], [[.09, 0], [.12, .04], [.08, .09], [.11, .13], [.06, (z - h) / S - .03], [0, (z - h) / S]], { tone: 'plank', n: 8, rings: [1, 3], s: S }); }
 
   /* the near foot */
   const low = c.P.waterLevel();

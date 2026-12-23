@@ -40,7 +40,7 @@ export const MIST = '#dccba4';                       // bare silk, a little pale
 export const tones = {                               // fallbacks: washes, by name. Kinds name a tone; only a look knows its colour
   plain: '#b9a27a', wall: '#bda77f', wallShade: '#a8926b', roof: '#8d7a58', roofLight: '#a08b66', earth: '#a68d60', earthShade: '#8d754c',
   wood: '#a5834f', woodShade: '#86683d', brick: '#a59069', brickShade: '#8c7852', bark: '#5d4c33',
-  timber: '#a57c52', plank: '#b39768', pale: '#c4ab7c', mat: '#80694a', thatch: '#7d6646', reed: '#94805a', cloth: '#a48b60', clothDark: '#58503f', valance: '#b5774c', redwood: '#8f5f42', stone: '#9c8562', clay: '#7f6a4d', basket: '#8f7547', hull: '#94754d', paper: '#d8c8a0', dark: '#4a3d2b',      // what the bridge stretch is built of, read from the painting
+  timber: '#94775a', plank: '#a08a66', pale: '#b5a27c', mat: '#80694a', thatch: '#7d6646', reed: '#94805a', cloth: '#a08d6a', clothDark: '#58503f', valance: '#a3765a', redwood: '#8f5f42', stone: '#9c8562', clay: '#7f6a4d', basket: '#8f7547', hull: '#8d7553', paper: '#d8c8a0', dark: '#4a3d2b',      // what the bridge stretch is built of, read from the painting
 };
 const names = Object.keys(tones);
 /** The number of a tone for aTone. fixed: always this tone, whatever the painting shows. Add a shade from 0 to 0.9. */
