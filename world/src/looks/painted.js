@@ -77,7 +77,7 @@ vec4 finish(vec3 c, float mark, float entry, float dist){
 /* BRUSHWORK BY ANGLE. The painter's own pixels belong to his side. He looks along the level and a little down (his ground
    is laid back at .45 of its depth: 24 degrees). Within 20 degrees of that way his brush shows fully, beyond 50 not at
    all, and never from steeply above. turn: how far the thing itself has turned since the painted moment. */
-const BRUSH = `
+export const BRUSH = `
 uniform vec3 uEye;
 float brushAt(vec3 w, float turn){
   if (uLensOn >= 1.) return 1.; vec3 v = normalize(uEye - w); float s = sin(-turn), c = cos(-turn); v.xz = vec2(c * v.x + s * v.z, -s * v.x + c * v.z);
@@ -100,7 +100,7 @@ float drawnInk(int t, vec3 p, vec3 n){
   else if (t == BRICK || t == BRICKSHADE) { float r = floor(b / .085); k = .34 * inkLine(b, .085, .008) + .30 * inkLine(a + mod(r, 2.) * .15, .30, .008) * step(.0, 1.); }
   else if (t == STONE) { float r = floor(b / .34); k = .40 * inkLine(b + wob, .34, .02) + .36 * inkLine(a + hash(vec2(r, 3.)) * .7, .78, .02); }
   else if (t == CLOTH || t == VALANCE || t == CLOTHDARK) k = .34 * smoothstep(.62, .9, noise(vec2(a * 6.5 + .8 * noise(vec2(b * 1.4, a)), b * .7)));
-  else if (t == PLANK || t == PALE || t == TIMBER || t == WOOD || t == WOODSHADE || t == REDWOOD) { float f = 1. - smoothstep(.4, 1.4, max(fwidth(a), fwidth(b)) * 26.); k = f * .20 * smoothstep(.60, .84, max(noise(vec2(a * 1.6, b * 26.)), noise(vec2(a * 26. + 5., b * 1.6)) * step(.5, float(t == TIMBER)))); }
+  else if (t == PLANK || t == PALE || t == TIMBER || t == WOOD || t == WOODSHADE || t == REDWOOD) { float f = 1. - smoothstep(.4, 1.4, max(fwidth(a), fwidth(b)) * 64.); k = f * .20 * smoothstep(.60, .84, max(noise(vec2(a * 2.1, b * 64.)), noise(vec2(a * 64. + 5., b * 2.1)) * step(.5, float(t == TIMBER)))); }
   else if (t == WALL || t == WALLSHADE) k = .12 * smoothstep(.58, .85, noise(vec2(a * 1.1, b * .7))) + .10 * smoothstep(.7, .9, noise(vec2(a * 9., b * 2.)));
   return clamp(k * dry, 0., .62);
 }
@@ -193,7 +193,7 @@ export function inkMaterial() {
         vec4 c = position.x < .5 ? a : b;
         vec2 sa = a.xy / a.w * uSize, sb = b.xy / b.w * uSize, d = sb - sa; float n = length(d); d = n > 1e-4 ? d / n : vec2(1., 0.);
         float perMetre = uLensOn >= 1. ? length(d) * n / max(distance(aA, aB), 1e-3) : projectionMatrix[1][1] * uSize.y / c.w;
-        float px = aW.x * perMetre * .5; vThin = clamp(px / (uMinInk * .5), .25, 1.); px = max(px, uMinInk * .5) + .5;
+        float px = aW.x * perMetre * .5; vThin = clamp(px / (uMinInk * .5), .25, 1.); px = clamp(px, uMinInk * .5, uMinInk * 2.6) + .5;      // a line drawn by hand: it does not grow into a slab as one walks up to it
         float w = aW.w > 0. ? mix(1., 1. - aW.w, position.x) : 1.;
         c.xy += vec2(-d.y, d.x) * position.y * px * w / uSize * c.w; c.z -= uLensOn > 0. ? .0004 * c.w : -projectionMatrix[3][2] * .08 / c.w;      // 8 centimetres nearer the eye, however far off: lines indoors must not show through a roof from high up
         vLong = n / max(px, 1.); gl_Position = c; }`,

@@ -7,7 +7,7 @@
    a face marked `seen` finds the painting dot it covered then and wears it (paint.js), and it stays on as it bends.  */
 import * as THREE from 'three';
 import { lens, LENS_GLSL } from './lens.js';
-import { shared } from './painted.js';
+import { shared, BRUSH } from './painted.js';
 import { paint, PAINT_GLSL, DOT_GLSL } from './paint.js';
 /** How far the figures wear the painting itself on every face the painter saw: 0 not at all, 1 fully. Only at a distance:
     where the screen shows fewer dots than the painting has, the painter's own strokes make the person; closer than that
@@ -52,12 +52,12 @@ export function figureMaterials({ bones, strokes, strokesWide }) {
     name: 'figure wash', uniforms: u(), side: THREE.DoubleSide,
     vertexShader: LENS_GLSL + DOT_GLSL + POSE + `
       attribute vec4 aBone; attribute vec4 aColour; attribute vec2 aTag; attribute float aHang; attribute vec3 aHome;
-      varying vec3 vColour, vHome; varying float vShade, vDist; varying vec3 vRest; flat varying vec2 vTag; varying vec2 vDot;
+      varying vec3 vColour, vHome, vWorld; varying float vShade, vDist; varying vec3 vRest; flat varying vec2 vTag; varying vec2 vDot;
       void main(){ mat4 m = posed(aBone.xyz, aBone.w); vec3 w = (m * vec4(position, 1.)).xyz; float z = size(m); vec3 n = normalize(mat3(m) * normal);
         w.y -= aHang * z * smoothstep(-.1, 1., -n.y);
-        vColour = aColour.rgb; vShade = aColour.a; vRest = position + aBone.w * .37; vTag = aTag; vHome = aHome; vDot = dotOf(aHome); vDist = distance(w, uEye); gl_Position = seeWorld(w); }`,
-    fragmentShader: SHOW + NOISE + PAINT_GLSL + `
-      uniform float uClothed; varying vec3 vColour, vHome; varying float vShade, vDist; varying vec3 vRest; flat varying vec2 vTag; varying vec2 vDot;
+        vColour = aColour.rgb; vShade = aColour.a; vRest = position + aBone.w * .37; vTag = aTag; vHome = aHome; vDot = dotOf(aHome); vDist = distance(w, uEye); vWorld = w; gl_Position = seeWorld(w); }`,
+    fragmentShader: SHOW + NOISE + PAINT_GLSL + BRUSH + `
+      uniform float uClothed; varying vec3 vWorld; varying vec3 vColour, vHome; varying float vShade, vDist; varying vec3 vRest; flat varying vec2 vTag; varying vec2 vDot;
       void main(){
         if (uShow == 3) { gl_FragColor = vec4(0.); return; } bool saw = false; float mark = vTag.y;                              // picture 3, the painter's map, has a still copy of them all: see crowd.js
         vec2 q = vec2(vRest.x + vRest.z * .8, vRest.y - vRest.z * .3); float near = 1. - smoothstep(4., 22., vDist * (1. - uLensOn));
@@ -69,7 +69,7 @@ export function figureMaterials({ bones, strokes, strokesWide }) {
         if (afar > 0. && uPaint > .5) { vec4 k = thingTone(vTag.x, 0.); if (k.a > .5) c = mix(c, k.rgb * (1.04 - .5 * vShade), .6 * afar); }      // what the painter does not show of a figure leans to the tone of what he does, ink and all, so that it does not stand out beside the painted parts
         if (uClothed > 0. && uPaint > .5 && vTag.y < 1.5 && gl_FrontFacing) {                              // the painter saw this face: his own strokes
           vec3 rx = dFdx(vHome), ry = dFdy(vHome); vec2 dx = dFdx(vDot), dy = dFdy(vDot); float open = abs(dx.x * dy.y - dx.y * dy.x) / max(length(cross(rx, ry)) * 7000., 1e-9);
-          float coarse = uLensOn >= 1. ? 2. : max(length(dx), length(dy)), much = smoothstep(.95, 1.9, coarse) * smoothstep(.10, .34, open); if (much > 0. || uShow > 0) { float k = open > .07 ? painterSaw(vDot, vHome, vTag.x, .30) : 0.; much *= k; if (k <= .5) mark = 3.; }      // marked seen, but something stood before it: a reading, as in painted.js
+          float coarse = uLensOn >= 1. ? 2. : max(length(dx), length(dy)), much = smoothstep(.95, 1.9, coarse) * smoothstep(.10, .34, open); if (much > 0. || uShow > 0) { float k = open > .07 ? painterSaw(vDot, vHome, vTag.x, .30) : 0.; much *= k * brushAt(vWorld, 0.); if (k <= .5) mark = 3.; }      // marked seen, but something stood before it: a reading, as in painted.js
            saw = much * uClothed > .5; if (much > 0.) { vec4 t = tileColour(vDot); c = mix(c, t.rgb, much * t.a * uClothed); }
         }
         if (uShow == 4) { vec2 g = floor(clamp(vDot, 0., 65535.) + .5); float x = mod(g.x, 4096.); gl_FragColor = vec4(floor(x / 16.), mod(x, 16.) * 16. + floor(g.y / 256.), mod(g.y, 256.), saw ? 255. : 0.) / 255.; return; }
@@ -79,15 +79,15 @@ export function figureMaterials({ bones, strokes, strokesWide }) {
   /* the outline: the same skin a little fatter, only its far side drawn, in ink */
   const outline = new THREE.ShaderMaterial({
     name: 'figure outline', uniforms: u(), side: THREE.BackSide,
-    vertexShader: LENS_GLSL + POSE + NOISE + `
+    vertexShader: LENS_GLSL + POSE + NOISE + BRUSH.replace('uniform vec3 uEye;', '') + `
       uniform float uClothed;
       attribute vec4 aBone; attribute vec4 aColour; attribute vec2 aTag; attribute float aHang;
       varying float vDist, vThin; flat varying vec2 vTag; varying vec3 vColour;
       void main(){ mat4 m = posed(aBone.xyz, aBone.w); vec3 w = (m * vec4(position, 1.)).xyz; float z = size(m); vec3 n = normalize(mat3(m) * normal);
         w.y -= aHang * z * smoothstep(-.1, 1., -n.y);
         float d = dotAt(w), line = .0064 * z * (.55 + .9 * noise(vec2(position.x + position.z, position.y) * 17. + aBone.w)), least = .62 * uMinInk * d;
-        float worn = uClothed * (uLensOn >= 1. ? 1. : smoothstep(1.1, 1.85, d * 82.) * smoothstep(.5, .9, (uEye.z - w.z) / max(.01, distance(uEye, w))));      // where the figure wears the painting, the painter's own outline is on it
-        vThin = clamp(line / least, .30, 1.); w += n * max(line, least) * (1. - worn);
+        float worn = uClothed * (uLensOn >= 1. ? 1. : smoothstep(1.1, 1.85, d * 82.) * brushAt(w, 0.));      // where the figure wears the painting, the painter's own outline is on it
+        vThin = clamp(line / least, .30, 1.); w += n * min(max(line, least), 3.4 * uMinInk * d) * (1. - worn);
         vTag = aTag; vColour = aColour.rgb; vDist = distance(w, uEye); gl_Position = seeWorld(w); }`,
     fragmentShader: SHOW + `
       varying float vDist, vThin; flat varying vec2 vTag; varying vec3 vColour;
