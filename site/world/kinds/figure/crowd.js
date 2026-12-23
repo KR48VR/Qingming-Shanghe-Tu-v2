@@ -1,6 +1,7 @@
 /* The figures of a stretch in the world: made from their records, put in their places, marked part by part, drawn in one
    batch, and moved on the world's clock. */
 import * as P from '../../painter.js';
+import * as Q from '../../place.js';
 import { qYaw, qRot, qMul, RAD } from './bones.js';
 import { person } from './body.js';
 import { beast } from './beast.js';
@@ -52,31 +53,45 @@ export class Crowd {
     this.world = world; this.placed = place; this.list = []; this.byId = new Map(); this.census = new Map(census.entries.map(e => [e.id, e])); this.running = true;
     const order = [...figures].sort((a, b) => (a.kind === 'animal' ? 0 : 1) - (b.kind === 'animal' ? 0 : 1));
     for (const r of order) {
-      const f = new Figure(r, this.placeOf(r), P.heightOf(r.foot[0], r.foot[1], r.dots), null); f.floor = this.floorFor(f); f.reset(); this.list.push(f); this.byId.set(r.id, f);
+      const lay = this.layoutOf(r), f = new Figure(r, this.placeOf(r, lay), this.sizeOf(r, lay), null); f.layout = lay; f.floor = this.floorFor(f); f.reset(); this.list.push(f); this.byId.set(r.id, f);
       const c = this.census.get(r.id), b = c.box, e = { id: r.id, kind: 'figure', figure: f, count: c, mark: 'seen', shape: [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], at: r.foot }; e.name = nameOf(r, c); world.entries.push(e); e.number = world.entries.length; world.byId.set(e.id, e); f.entry = e;
     }
     for (const r of things) if (!world.byId.has(r.id)) {      // chair and barrows, unless someone has built them already
-      const t = new Thing(r, this.placeOf(r), P.heightOf(r.foot[0], r.foot[1], r.dots)), c = this.census.get(r.id), b = c.box; this.list.push(t); this.byId.set(r.id, t); const e = { id: r.id, kind: 'figure', figure: t, count: c, mark: 'seen', shape: [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], at: r.foot, name: { en: r.name[0], zh: r.name[1] } }; world.entries.push(e); e.number = world.entries.length; world.byId.set(e.id, e); t.entry = e; t.heldBy(...r.by.map(i => this.byId.get(i)));
+      const lay = this.layoutOf(r), t = new Thing(r, this.placeOf(r, lay), this.sizeOf(r, lay)), c = this.census.get(r.id), b = c.box; t.layout = lay; this.list.push(t); this.byId.set(r.id, t); const e = { id: r.id, kind: 'figure', figure: t, count: c, mark: 'seen', shape: [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], at: r.foot, name: { en: r.name[0], zh: r.name[1] } }; world.entries.push(e); e.number = world.entries.length; world.byId.set(e.id, e); t.entry = e; t.heldBy(...r.by.map(i => this.byId.get(i)));
     }
     for (const f of this.list) if (f.r.rides) f.ride(this.byId.get(f.r.rides));
     this.items = this.list.map(f => this.item(f)); this.make(); if (world.rememberPlaces) this.stillCopy();
   }
-  /** The place a record stands on. */
-  placeOf(r) {
-    if (this.placed) return this.placed(r);
+  /** Metres to a body length, at true size: what the painter drew, over the size at which he draws people there. An adult
+      is kept between 1.45 and 1.75 m: his brush is not a measuring rod. A size set in place.json goes before both. */
+  sizeOf(r, lay) {
+    if (this.placed) return P.heightOf(r.foot[0], r.foot[1], r.dots); const drawn = lay.size, own = this.world.places.sizes[r.id]; if (own) return own;
+    const v = drawn / P.localSize(...P.toPainting(lay.X, lay.on === 'deck' ? lay.Y : 0, lay.Z)); if (r.kind === 'person' && r.build?.age !== 'child') return Math.min(1.75, Math.max(1.45, v)); return r.kind === 'person' ? Math.min(1.4, Math.max(.8, v)) : v;
+  }
+  /** Where a record stands in the place (place.js), from where it stands in the layout. */
+  placeOf(r, lay) {
+    if (this.placed) return this.placed(r); const W = this.world.places, m = W.move(r.id); if (r.rides) { const a = this.byId.get(r.rides); return { X: a.X, Y: a.Y + a.size * .8, Z: a.Z }; }
+    if (lay.on === 'deck') { const [X, Y, Z] = W.onFrame(lay.s + m[0], lay.u + m[1]); return { X, Y, Z }; }
+    if (lay.on === 'boat') { const [X, Y, Z] = W.built(this.world.made.things.find(t => t.id === lay.boat)).point([lay.X, lay.Y, lay.Z]); return { X: X + m[0], Y, Z: Z + m[1] }; }
+    const [X, Z] = Q.go(lay.X, lay.Z); return { X: X + m[0], Y: lay.Y, Z: Z + m[1] };
+  }
+  /** Where a record stands in the painter's layout: there his pixels are looked up. */
+  layoutOf(r) {
+    if (this.placed) return { ...this.placed(r), size: P.heightOf(r.foot[0], r.foot[1], r.dots) }; const at = this.painted(r); return { size: P.heightOf(r.foot[0], r.foot[1], r.dots), ...at };
+  }
+  painted(r) {
     const [x, y] = r.foot, w = this.world;
-    if (r.rides) { const a = this.byId.get(r.rides), Z = a.Z + (a.now.P[a.f.index.load][2]) * a.size, g = P.toPainting(P.toLevel(x, 0).X, 0, Z)[1]; return { X: P.toLevel(x, y).X, Y: P.raised(x, g, y), Z }; }
+    if (r.rides) { const a = this.byId.get(r.rides), Z = a.layout.Z + (a.now.P[a.f.index.load][2]) * a.layout.size, g = P.toPainting(P.toLevel(x, 0).X, 0, Z)[1]; return { X: P.toLevel(x, y).X, Y: P.raised(x, g, y), Z }; }
     if (r.on === 'ground') return P.toLevel(x, y);
-    if (/^(boat|roof):/.test(r.on)) { const q = this.aboard(r.on.split(':')[1], x, y, r.on.startsWith('roof')); if (q) return q; }
-    const p = w.deckPoint(x, y, [[x, y]])[0], h = w.deckHeight(p.X, p.Z); if (h && Math.abs(P.toPainting(p.X, p.Y, p.Z)[1] - y) < 3) return p;
-    if (r.on === 'bridge') { const q = this.nearDeck(x, y); if (q) return q; }
-    return r.on === 'bridge' ? P.toLevel(x, y) : (({ X, Y, Z }) => ({ X, Y, Z }))(P.toGround(x, y));
+    if (/^(boat|roof):/.test(r.on)) { const q = this.aboard(r.on.split(':')[1], x, y, r.on.startsWith('roof')); if (q) return { ...q, on: 'boat', boat: r.on.split(':')[1] }; }
+    if (r.on === 'bridge') { const q = w.places.seenOnDeck(x, y), hw = w.places.frame.width / 2 - .3; return { ...q.p, on: 'deck', s: q.q.s, u: Math.min(hw, Math.max(-hw, q.q.u)) }; }
+    return  (({ X, Y, Z }) => ({ X, Y, Z }))(P.toGround(x, y));
   }
   /** On a boat: the level part of its own shape that the painter's line of sight meets at the foot, or the nearest such. */
   aboard(boat, x, y) {
     const all = this.boats ||= new Map(); if (!all.has(boat)) {
       const mine = new Set(this.world.entries.map((e, i) => e.id === boat || e.id.startsWith(boat + '/') ? i + 1 : 0).filter(Boolean)), list = [];
-      for (const o of this.world.parts) o.traverse?.(m => { const g = m.geometry, a = g?.attributes; if (!a?.position || !a.aTag || !a.aTone) return; const ix = g.index, n = ix ? ix.count : a.position.count, at = i => { const v = new Vector3().fromBufferAttribute(a.position, ix ? ix.getX(i) : i); return m.localToWorld(v); };
+      for (const o of this.world.parts) o.traverse?.(m => { const g = m.geometry, a = g?.attributes; if (!a?.position || !a.aTag || !a.aTone || !a.aRest) return; const ix = g.index, n = ix ? ix.count : a.position.count, at = i => new Vector3().fromBufferAttribute(a.aRest, ix ? ix.getX(i) : i);
         for (let i = 0; i + 2 < n; i += 3) { if (!mine.has(Math.round(a.aTag.getX(ix ? ix.getX(i) : i)))) continue; const q = [at(i), at(i + 1), at(i + 2)], u = q[1].clone().sub(q[0]).cross(q[2].clone().sub(q[0])), l = u.length(); if (l > .004 && Math.abs(u.y) / l > .55) list.push({ q, d: q.map(v => P.toPainting(v.x, v.y, v.z)) }); } });
       all.set(boat, list);
     }
@@ -88,6 +103,7 @@ export class Crowd {
     return best && P.atHeight(x, y, best.Y);
   }
   /** Painted on the bridge, but its foot falls just past the deck's drawn edge: the height of the deck nearest to where it is seen. */
+  /* (not used by the bridge any more: see seenOnDeck in place.js) */
   nearDeck(x, y) {
     let best = null; for (let Y = 0; Y < 8; Y += .06) { const p = P.atHeight(x, y, Y); for (const [a, b] of [[0, 0], [0, .6], [0, -.6], [0, 1.4], [0, -1.4], [.7, 0], [-.7, 0], [1.5, 0], [-1.5, 0], [0, 2.4], [0, -2.4], [2.6, 0], [-2.6, 0]]) { const h = this.world.deckHeight(p.X + a, p.Z + b); if (!h) continue; const off = Math.abs(h.Y - Y) * 3 + Math.hypot(a, b); if (!best || off < best.off) best = { off, p }; } }
     return best && best.off < 3.5 ? best.p : null;
@@ -95,8 +111,8 @@ export class Crowd {
   /* what a figure's foot finds under it: its own painted footing near its own place, the world's floor elsewhere */
   floorFor(f) { return (X, Z, Y) => { const p = f.painted, s = this.world.standAt(X, Z, Y).Y; if (Math.hypot(X - p.X, Z - p.Z) < 1.1 * f.size && (f.r.on !== 'ground' && f.r.on !== 'bridge' || Math.abs(s - p.Y) > .3 * f.size)) return p.Y; return s; }; }
   item(f) {
-    const r = f.r, c = this.census.get(r.id), shapes = shapesOf(r), marked = new Map(), rest = f.f.rest, was = { ...f }; f.reset();
-    const mk = s => { if (!marked.has(s)) marked.set(s, markShape(r, c?.box, s, skinned(s, f.now, rest).map(p => [f.X + p[0] * f.size, f.Y + p[1] * f.size, f.Z + p[2] * f.size]))); return marked.get(s); };
+    const r = f.r, c = this.census.get(r.id), shapes = shapesOf(r), marked = new Map(), rest = f.f.rest, was = { ...f }, lay = f.layout; f.reset();
+    const mk = s => { if (!marked.has(s)) marked.set(s, markShape(r, c?.box, s, skinned(s, f.now, rest).map(p => [lay.X + p[0] * lay.size, lay.Y + p[1] * lay.size, lay.Z + p[2] * lay.size]))); return marked.get(s); };
     shapes.forEach(mk); Object.assign(f, was, { painted: f.painted, changed: true });      // whatever it was doing, it goes on doing
     return { number: f.entry.number, frame: f.f, shapes, colours: coloursOf(r), marks: mk, homes: s => mk(s).homes };
   }

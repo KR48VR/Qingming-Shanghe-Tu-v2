@@ -4,6 +4,7 @@
    way the ground shows plain silk. */
 import * as THREE from 'three';
 import * as P from './painter.js';
+import { go } from './place.js';
 
 const { w: W, h: H } = P.PAINTING;
 const CELL = 12, BOX = { x: -1500, y: -500, nx: 3319, ny: 250 };        // the mask: one cell every 12 dots
@@ -85,7 +86,7 @@ export class Ground {
     const pos = [], dot = [], lev = [], idx = [];
     for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
       const x = b.x0 + (b.x1 - b.x0) * i / nx, y = b.y0 + (b.y1 - b.y0) * j / ny, p = P.atHeight(x, y, Y);
-      pos.push(p.X, Y, p.Z); dot.push(x, y); lev.push(x, P.groundAt(p.X, p.Z).g);
+      const q = go(p.X, p.Z); pos.push(q[0], Y, q[1]); dot.push(x, y); lev.push(x, P.groundAt(p.X, p.Z).g);
       if (i < nx && j < ny) { const a = j * (nx + 1) + i; idx.push(a, a + nx + 1, a + 1, a + 1, a + nx + 1, a + nx + 2); }
     }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aDot', new THREE.Float32BufferAttribute(dot, 2)); g.setAttribute('aLevel', new THREE.Float32BufferAttribute(lev, 2)); g.setIndex(idx); g.computeBoundingBox();
@@ -121,7 +122,7 @@ export class Ground {
     }
     for (const [c, list] of far) {
       const pos = [], at = [];
-      for (const [a, b] of list) for (const [p, low] of [[a, 0], [b, 0], [b, 1], [a, 0], [b, 1], [a, 1]]) { pos.push(p.p.X, low ? W0 - .03 : 0, p.p.Z); at.push(p.x, low ? p.y : p.g); }
+      for (const [a, b] of list) for (const [p, low] of [[a, 0], [b, 0], [b, 1], [a, 0], [b, 1], [a, 1]]) { const q = go(p.p.X, p.p.Z); pos.push(q[0], low ? W0 - .03 : 0, q[1]); at.push(p.x, low ? p.y : p.g); }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('aDot', new THREE.Float32BufferAttribute(at, 2)); g.setAttribute('aLevel', new THREE.Float32BufferAttribute(at, 2)); g.computeBoundingBox();
       const m = this.object(g, 'bank', `${TOP}/${c}_0`, box(TOP, c, 0)); m.userData.root = `${TOP}/${c}_0`; this.group.add(m);
     }

@@ -9,7 +9,7 @@
      seconds  after the painted moment. The world is run there step by step and then held still.
    `atlas.link()` in the page's console gives the link to what is on the screen. */
 import * as THREE from 'three';
-import { World, P, lens, inside } from './world.js';
+import { World, P, Q, lens, inside } from './world.js';
 import { Mover } from './move.js';
 import { kinds } from './kinds/index.js';
 import * as painted from './looks/painted.js';
@@ -55,10 +55,10 @@ function tellTime() { const n = world ? Math.round(world.clock.t) : 0, s = !n ? 
 /* ---------- starting ---------- */
 async function start() {
   sayAll();
-  const [painter, ground] = await Promise.all(['painter', 'ground'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })));
+  const [painter, ground, place] = await Promise.all(['painter', 'ground', 'place-bridge'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })));
   renderer = new THREE.WebGLRenderer({ canvas: stage, antialias: false, powerPreference: 'high-performance' });
   renderer.info.autoReset = false; renderer.setClearColor(mist, 1);
-  world = new World({ painter, ground, look: painted, tiles: TILES, onLoad: redraw, renderer });
+  world = new World({ painter, ground, place, look: painted, tiles: TILES, onLoad: redraw, renderer });
   const people = await fetch('data/figures-bridge.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); addFigures(world, people, people.count);
   addLife(world, ...await Promise.all(['behaviour-bridge', 'walk-bridge'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })))); addDoubtful(world, people.doubtful); world.built('bridge', ['people', 'person', 'animal']);
   mover = new Mover(world); camera = new THREE.PerspectiveCamera(60, 1, .12, 400);
@@ -78,10 +78,10 @@ function linkTo() { const m = mover, f = (q, k = 2) => +q.toFixed(k); return `${
 function placeOf(s, mode, n = 0) {
   const [a, b] = world.data.starts[s], [l, r] = P.STRETCHES[s];
   let from = a, to = b; if (n) { const x = r - (r - l) * [0, .5, .85][n]; from = [x, 1300]; to = [x - 900, 1150]; }
-  const p = P.toLevel(...from), q = P.toLevel(...to), yaw = Math.atan2(q.X - p.X, -(q.Z - p.Z));
+  const p = Q.spot(...from), q = Q.spot(...to), yaw = Math.atan2(q.X - p.X, -(q.Z - p.Z));
   if (mode === 'walk') return { X: p.X, Z: p.Z, yaw };
-  if (mode === 'fly') { const X = p.X + 5, Z = P.toLevel(from[0], 1757).Z + 5; return { X, Z, yaw: Math.atan2(q.X - X, Z - q.Z), Y: 12, pitch: -.36 }; }
-  const m = P.toLevel(from[0] - 900, 1757); return { X: m.X, Z: m.Z + 20, yaw: -.12, Y: 58, pitch: -.98 };
+  if (mode === 'fly') { const X = p.X + 5, Z = Q.spot(from[0], 1757).Z + 5; return { X, Z, yaw: Math.atan2(q.X - X, Z - q.Z), Y: 12, pitch: -.36 }; }
+  const m = Q.spot(from[0] - 900, 1757); return { X: m.X, Z: m.Z + 20, yaw: -.12, Y: 58, pitch: -.98 };
 }
 function goTo(s, mode = mover.mode, n = 0) {
   here = s; spot = n; const put = () => { if (paint) { const a = world.data.starts[s][0]; paint.cx = a[0] - 300; keepPaint(); } mover.put(mode, placeOf(s, mode, n)); redraw(); state(); };
@@ -100,7 +100,7 @@ const clampAngle = a => Math.atan2(Math.sin(a), Math.cos(a));
 
 /* ---------- the painter's view ---------- */
 function enterPaint() {
-  const go = () => { const x = P.toPainting(mover.X, 0, mover.Z)[0], ahead = mover.mode === 'walk' ? Math.sin(mover.yaw) * 700 : 0; paint = { cx: x + ahead, cy: 878, h: 1757 }; keepPaint(); over.style.opacity = $('strength').value / 100; state(); redraw(); };
+  const go = () => { const x = Q.dotsOf(mover.X, mover.Z)[0], ahead = mover.mode === 'walk' ? Math.sin(mover.yaw) * 700 : 0; paint = { cx: x + ahead, cy: 878, h: 1757 }; keepPaint(); over.style.opacity = $('strength').value / 100; state(); redraw(); };
   $('card').hidden = true; if (still) go(); else veil(go);
 }
 function leavePaint() { const p = P.toLevel(paint.cx, Math.min(1500, Math.max(300, paint.cy))); paint = null; over.style.opacity = 0; over.style.transition = 'none'; if (Math.abs(p.X - mover.X) > 14) { mover.X = p.X; mover.Z = p.Z; if (mover.mode === 'walk') mover.put('walk', { X: p.X, Z: p.Z, yaw: mover.yaw }); } redraw(); state(); }
@@ -128,7 +128,7 @@ addEventListener('resize', () => renderer && resize());
 
 const cell = new THREE.Box3(), level = each => Math.floor(Math.log2(Math.max(1, each * 1.25)));
 const frustum = new THREE.Frustum(), M = new THREE.Matrix4(), eye = new THREE.Vector3(), corner = new THREE.Vector3();
-function boxDots(b) { if (!b.dots) { const d = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 }; for (let i = 0; i < 8; i++) { const [x, y] = P.toPainting(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z); d.x0 = Math.min(d.x0, x); d.x1 = Math.max(d.x1, x); d.y0 = Math.min(d.y0, y); d.y1 = Math.max(d.y1, y); } b.dots = d; } return b.dots; }
+function boxDots(b) { if (!b.dots) { const d = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 }; for (let i = 0; i < 8; i++) { const [x, y] = Q.seenAt(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z); d.x0 = Math.min(d.x0, x); d.x1 = Math.max(d.x1, x); d.y0 = Math.min(d.y0, y); d.y1 = Math.max(d.y1, y); } b.dots = d; } return b.dots; }
 function look() {                                         // what this picture can see, and how sharp its ground must be
   const s = painted.shared, w = stage.clientWidth, h = stage.clientHeight; s.uSize.value.set(w * ratio, h * ratio); s.uMinInk.value = 1.1 * ratio;
   if (paint) {
@@ -140,7 +140,7 @@ function look() {                                         // what this picture c
   frustum.setFromProjectionMatrix(M.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)); const far = MISTS[mover.mode][1], per = 2 * Math.tan(camera.fov * Math.PI / 360) / (h * ratio);
   const cells = (d, box) => {                              // a thing standing where it was painted, or one that has moved: judged by where it is now
     const out = [], still = d.x1 - d.x0 > 600; if (!still) return [[d, level(Math.max(.4, box.distanceToPoint(eye)) * per * 82)]];
-    for (let x = Math.max(0, Math.floor(d.x0 / 512)) * 512; x < Math.min(d.x1, P.PAINTING.w); x += 512) for (let y = 0; y < P.PAINTING.h; y += 512) { const a = P.toLevel(x, y), c = P.toLevel(x + 512, y + 700); cell.min.set(a.X, 0, a.Z); cell.max.set(c.X, 7, c.Z); if (cell.distanceToPoint(eye) < far && frustum.intersectsBox(cell)) out.push([{ x0: x, x1: x + 511, y0: y, y1: y + 511 }, level(Math.max(.4, cell.distanceToPoint(eye)) * per * 82)]); }
+    for (let x = Math.max(0, Math.floor(d.x0 / 512)) * 512; x < Math.min(d.x1, P.PAINTING.w); x += 512) for (let y = 0; y < P.PAINTING.h; y += 512) { const a = Q.spot(x, y), c = Q.spot(x + 512, y + 700); cell.min.set(a.X - 3, 0, a.Z - 3); cell.max.set(c.X + 3, 7, c.Z + 3); if (cell.distanceToPoint(eye) < far && frustum.intersectsBox(cell)) out.push([{ x0: x, x1: x + 511, y0: y, y1: y + 511 }, level(Math.max(.4, cell.distanceToPoint(eye)) * per * 82)]); }
     return out; };
   return { eye, cells, dotsOf: boxDots, sees: box => box.distanceToPoint(eye) < far && frustum.intersectsBox(box), dotsPerPixel: box => Math.max(.4, box.distanceToPoint(eye)) * per * 88 };
 }
@@ -159,7 +159,7 @@ function frame(now) {
     else { const a = [mover.X, mover.Y, mover.Z, mover.yaw, mover.pitch]; mover.step(dt, want); if (Math.abs(mover.X - a[0]) + Math.abs(mover.Y - a[1]) + Math.abs(mover.Z - a[2]) > 1e-4 || Math.abs(mover.yaw - a[3]) + Math.abs(mover.pitch - a[4]) > 1e-5) redraw(); }
     if (world.clock.running) redraw(); tellTime();
   }
-  const s = paint ? here : P.stretchAt(P.toPainting(mover.X, 0, mover.Z)[0]); if (s !== $('stretch').value && document.activeElement !== $('stretch')) { here = s; $('stretch').value = s; }
+  const s = paint ? here : P.stretchAt(Q.dotsOf(mover.X, mover.Z)[0]); if (s !== $('stretch').value && document.activeElement !== $('stretch')) { here = s; $('stretch').value = s; }
   if (dirty > 0 || world.waiting) {
     const moved = dirty > 0; dirty = Math.max(0, dirty - 1); if (ran && !world.waiting && !evidence && smooth.note(gap)) redraw(); draw(); drew = !world.waiting;
     if (!$('wait').hidden && world.waiting === 0) { $('wait').style.opacity = 0; setTimeout(() => { $('wait').hidden = true; }, 850); }
@@ -242,7 +242,7 @@ function what(sx, sy) {                                   // read the counting p
   if (number) { const e = world.entries[number - 1]; const s = e.shape || e.footprint || e.line || e.outline, m = s ? s.reduce((a, p) => [a[0] + p[0] / s.length, a[1] + p[1] / s.length], [0, 0]) : e.at; return { e, mark, dot: m }; }
   let dot;
   if (paint) { const b = paintBox(); dot = [b.x0 + (b.x1 - b.x0) * sx / stage.clientWidth, b.y0 + (b.y1 - b.y0) * sy / stage.clientHeight]; }
-  else { corner.set(sx / stage.clientWidth * 2 - 1, 1 - sy / stage.clientHeight * 2, .5).unproject(camera).sub(eye).normalize(); if (corner.y > -1e-3) return { mark: 'none' }; const hit = Y => { const k = (Y - eye.y) / corner.y; return [eye.x + corner.x * k, Y, eye.z + corner.z * k]; }; let q = hit(0); if (P.groundAt(q[0], q[2]).on === 'water') q = hit(P.waterLevel()); dot = P.toPainting(...q); }
+  else { corner.set(sx / stage.clientWidth * 2 - 1, 1 - sy / stage.clientHeight * 2, .5).unproject(camera).sub(eye).normalize(); if (corner.y > -1e-3) return { mark: 'none' }; const hit = Y => { const k = (Y - eye.y) / corner.y; return [eye.x + corner.x * k, Y, eye.z + corner.z * k]; }; let q = hit(0); if (Q.groundAt(q[0], q[2]).on === 'water') q = hit(P.waterLevel()); dot = Q.seenAt(...q); }
   if (mark === 'none' || dot[0] < 0 || dot[0] > P.PAINTING.w || dot[1] < 0 || dot[1] > P.PAINTING.h) return { mark: 'uncertain', dot, off: true };
   const g = P.toGround(...dot), cover = world.entries.filter(e => e.kind === 'cover' && inside(e.shape, ...dot)).sort((a, b) => area(a.shape) - area(b.shape))[0];
   return { e: world.groundEntry(dot[0], dot[1], g.on === 'water'), mark, dot, ground: true, cover };

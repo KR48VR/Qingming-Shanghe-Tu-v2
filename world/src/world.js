@@ -9,13 +9,14 @@ import { Pen } from './make.js';
 import { kinds } from './kinds/index.js';
 import { make } from './kinds/built.js';
 import { Moving } from './kinds/moving.js';
+import * as Q from './place.js';
 
 const inside = (poly, x, z) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [a, b] = poly[i], [d, e] = poly[j]; if ((b > z) !== (e > z) && x < (d - a) * (z - b) / (e - b) + a) c = !c; } return c; };
 
 export class World {
-  constructor({ painter, ground, look, tiles, onLoad, renderer }) {
+  constructor({ painter, ground, look, tiles, onLoad, renderer, place }) {      // place: { moves, sizes, frame, deck }, see place.js
     this.onLoad = onLoad || (() => {}); this.anyCamera = new THREE.PerspectiveCamera();
-    P.start(painter, ground); startLens();
+    P.start(painter, ground); this.places = new Q.Places(place, place.frame, place.deck); startLens();
     this.look = look; this.scene = new THREE.Scene(); this.clock = new Clock();
     this.data = ground; this.made = make(P); this.entries = [...ground.entries, ...this.made.entries]; this.byId = new Map(this.entries.map(e => [e.id, e]));
     this.ground = new Ground({ entries: this.entries, look, tiles, onLoad }); this.scene.add(this.ground.group);
@@ -35,17 +36,18 @@ export class World {
       const pts = e.footprint || e.shape || (e.at ? [e.at] : e.line || e.outline || [[0, 0]]), x = pts.reduce((s, p) => s + p[0], 0) / pts.length, p = pen(x);
       let n = 0; for (const c of e.id) n = (Math.imul(n, 31) + c.codePointAt(0)) >>> 0;
       const draws = () => { n = (n + 0x6D2B79F5) >>> 0; let t = Math.imul(n ^ (n >>> 15), n | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-      p.begin(e.number, 'reading'); k.draw(e, { P, pen: p, draws, deckPoint: (x, y, points) => this.deckPoint(x, y, points) });
-      for (const b of [k.walls && k.walls(e, P)].flatMap(b => !b ? [] : Array.isArray(b[0][0]) ? b : [b])) { const xs = b.map(q => q[0]), zs = b.map(q => q[1]); this.blocks.push({ e, b, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) }); }
-      if (k.deck && e.deck_near) this.decks.push({ e, d: k.deck(e, P) });
-    });
-    for (const w of this.made.walls) { const xs = w.b.map(q => q[0]), zs = w.b.map(q => q[1]); this.blocks.push({ e: w.e, b: w.b, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) }); }
+      const t = e.thing, l = t ? (t.boat || e.part.move ? null : this.places.built(t)) : this.places.entry(e); p.at(l, !!t?.placed); p.begin(e.number, 'reading'); k.draw(e, { P, pen: p, draws, deckPoint: (x, y, points) => this.deckPoint(x, y, points) });
+      for (const b0 of [k.walls && k.walls(e, P)].flatMap(b => !b ? [] : Array.isArray(b[0][0]) ? b : [b])) { const b = l ? b0.map(q => l.flat(q)) : b0; const xs = b.map(q => q[0]), zs = b.map(q => q[1]); this.blocks.push({ e, b, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) }); }
+      if (k.deck && e.deck_near) this.decks.push({ e, d: k.deck(e, P).map(q => (l ? { n: l.flat(q.n), f: l.flat(q.f), Y: q.Y * l.k } : q)) });
+    }); all.at(null);
+    for (const w0 of this.made.walls) { const l = this.places.built(w0.e.thing), w = l ? { e: w0.e, b: w0.b.map(q => l.flat(q)) } : w0, xs = w.b.map(q => q[0]), zs = w.b.map(q => q[1]); this.blocks.push({ e: w.e, b: w.b, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) }); }
     // the great bridge keeps its place in ground.json
-    this.floors = this.made.floors.filter(k => k.floor); this.decks.push(...this.made.floors.filter(k => !k.floor).map(k => ({ ...k, e: this.byId.get(k.e.thing.ground[0]) || k.e }))); this.moving = new Moving(this.made, this.entries, this.look, this.washes, this.lines, o => this.addObject(o));
+    const set = this.made.floors.map(k => { const l = this.places.built(k.e.thing); return l ? { ...k, d: k.d.map(q => ({ n: l.flat(q.n), f: l.flat(q.f), Y: l.to[1] + (q.Y - l.at[1]) * l.k })) } : k; });
+    this.floors = set.filter(k => k.floor); this.decks.push(...set.filter(k => !k.floor).map(k => ({ ...k, e: this.byId.get(k.e.thing.ground[0]) || k.e }))); this.moving = new Moving(this.made, this.entries, this.look, this.washes, this.lines, o => this.addObject(o), this.places);
     const W = P.waterLevel();
     const bank = l => [...l].sort((p, q) => (p[2]?.number || 0) - (q[2]?.number || 0) || Math.floor(p[0].x / 256) - Math.floor(q[0].x / 256)); let at = null; const along = (p, a, e, mark) => { const k = (e ? e.number : 0) + '/' + Math.floor(a.x / 256) + mark; if (k !== at) p.begin(e ? e.number : 0, mark); at = k; };      // a bank is many short clusters, not one long one
-    for (const [a, b, e] of bank(this.ground.nearEdges)) { const p = all; along(p, a, e, e ? 'reading' : 'uncertain'); p.face([[a.p.X, 0, a.p.Z], [b.p.X, 0, b.p.Z], [b.p.X, W - .03, b.p.Z], [a.p.X, W - .03, a.p.Z]], { tone: 'earthShade', shade: .1 }); }
-    at = null; for (const [a, b, e] of bank(this.ground.edges)) { const p = all; along(p, a, e, e ? e.mark : 'uncertain'); p.ink([[a.p.X, .015, a.p.Z], [b.p.X, .015, b.p.Z]], { width: .06, dark: .42 }); }
+    for (const [a, b, e] of bank(this.ground.nearEdges)) { const p = all; along(p, a, e, e ? 'reading' : 'uncertain'); const [c, d] = [Q.go(a.p.X, a.p.Z), Q.go(b.p.X, b.p.Z)], u = [[a.p.X, 0, a.p.Z], [b.p.X, 0, b.p.Z], [b.p.X, W - .03, b.p.Z], [a.p.X, W - .03, a.p.Z]]; p.face([[c[0], 0, c[1]], [d[0], 0, d[1]], [d[0], W - .03, d[1]], [c[0], W - .03, c[1]]], { tone: 'earthShade', shade: .1, rest: u }); }
+    at = null; for (const [a, b, e] of bank(this.ground.edges)) { const p = all; along(p, a, e, e ? e.mark : 'uncertain'); const [c, d] = [Q.go(a.p.X, a.p.Z), Q.go(b.p.X, b.p.Z)]; p.ink([[c[0], .015, c[1]], [d[0], .015, d[1]]], { width: .06, dark: .42 }); }
     for (const o of all.done(this.washes, this.lines, this.cuts, true)) this.addObject(o);
   }
 
@@ -64,7 +66,7 @@ export class World {
       if (c.isInstancedMesh) {
         for (let k = 0; k < 4; k++) { const a = new Float32Array(c.instanceMatrix.count * 4); for (let i = 0; i < c.instanceMatrix.count; i++) for (let j = 0; j < 4; j++) a[4 * i + j] = c.instanceMatrix.array[16 * i + 4 * k + j]; g.setAttribute('aRest' + k, new THREE.InstancedBufferAttribute(a, 4)); }
         for (let i = 0; i < c.count; i++) { c.getMatrixAt(i, m); take(g, m.premultiply(rest)); }
-      } else if (g.attributes.aRest) { const a = g.attributes.aRest; for (let i = 0; i < a.count; i++) { const [x, y] = P.toPainting(a.getX(i), a.getY(i), a.getZ(i)); d.x0 = Math.min(d.x0, x); d.x1 = Math.max(d.x1, x); d.y0 = Math.min(d.y0, y); d.y1 = Math.max(d.y1, y); } } else take(g, rest);
+      } else if (g.attributes.aRest) { const a = g.attributes.aRest; for (let i = 0; i < a.count; i++) { if (a.itemSize > 3 && a.getW(i) >= 4) continue; const [x, y] = P.toPainting(a.getX(i), a.getY(i), a.getZ(i)); d.x0 = Math.min(d.x0, x); d.x1 = Math.max(d.x1, x); d.y0 = Math.min(d.y0, y); d.y1 = Math.max(d.y1, y); } } else take(g, rest);
       const before = c.onBeforeRender; c.onBeforeRender = function (r, s, cam, geo, material, group) { if (before) before.call(this, r, s, cam, geo, material, group); material.uniforms.uRest.value.copy(c.userData.rest); material.uniformsNeedUpdate = true; };
     });
     if (any) { o.userData.restDots = d; this.paint?.refresh(d); }
@@ -77,7 +79,7 @@ export class World {
     if (this.standIns) this.scene.remove(this.standIns); const pen = new Pen(this.look);
     for (const e of this.entries) {
       if (e.kind !== 'cover' || e.of === 'seal' || this.gone.some(g => e.stretch === g.stretch && g.of.includes(e.of))) continue;
-      const foot = Math.max(...e.shape.map(p => p[1])) - 6, x = e.shape.reduce((s, p) => s + p[0], 0) / e.shape.length, [f] = this.deckPoint(x, foot, [[x, foot]]); pen.begin(this.look.STAND_IN, 'reading');
+      const foot = Math.max(...e.shape.map(p => p[1])) - 6, x = e.shape.reduce((s, p) => s + p[0], 0) / e.shape.length, f = e.stretch === 'bridge' ? P.toLevel(x, foot) : this.deckPoint(x, foot, [[x, foot]])[0]; pen.begin(this.look.STAND_IN, 'reading');
       const up = e.shape.map(([a, b]) => { const p = P.toLevel(a, foot); return [p.X, f.Y + P.raised(a, foot, Math.min(b, foot)), f.Z]; });
       for (const t of THREE.ShapeUtils.triangulateShape(e.shape.map(p => new THREE.Vector2(...p)), [])) pen.face(t.map(i => up[i]));
     }
@@ -116,7 +118,7 @@ export class World {
 
   /** The surface a walker at (X, Z), now at height Y, would stand on: { Y, on, e }. */
   standAt(X, Z, Y = 0) {
-    const g = P.groundAt(X, Z);
+    const g = Q.groundAt(X, Z);
     const h = this.deckHeight(X, Z, Y);
     if (h && (Math.abs(h.Y - Y) < .9 || (g.on === 'water' && h.Y - Y < .9))) return { Y: h.Y, on: h.floor ? 'floor' : 'bridge', e: h.e, x: g.x, g: g.g };
     return g;
@@ -172,4 +174,4 @@ export class World {
     return Object.fromEntries(this.look.MARKS.map((m, i) => [m, out[i]]).slice(1));
   }
 }
-export { P, lens, inside };
+export { P, Q, lens, inside };

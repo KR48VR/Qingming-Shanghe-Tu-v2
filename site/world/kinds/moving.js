@@ -23,15 +23,15 @@ class Body {
 }
 export class Moving {
   /** made: what built.make gave. look, washes, lines: as in world.js. add(object) puts a drawn object in the world. */
-  constructor(made, entries, look, washes, lines, add) {
+  constructor(made, entries, look, washes, lines, add, places) {
     this.bodies = new Map(); this.parts = new Map(); const pens = new Map();
     for (const e of entries) {
       const t = e.thing, p = e.part; if (!t || !(t.boat || p.move)) continue; const id = t.boat ? t.id : 'hung';
-      if (!this.bodies.has(id)) { const h = t.hullPlan, mid = h ? h.reduce((s, q) => s.map((v, i) => v + q[i] / h.length), [0, 0, 0]) : [0, 0, 0]; this.bodies.set(id, new Body(id, mid)); pens.set(id, new Pen(look)); }
-      const b = this.bodies.get(id), pen = pens.get(id), a0 = pen.pos.length, i0 = pen.a.length; pen.begin(e.number, 'reading'); put(p, pen);
-      const part = { id: p.id, move: p.move, body: b, by: 0, wash: [a0, pen.pos.length], ink: [i0, pen.a.length], weight: null }; b.parts.push(part); if (p.move) this.parts.set(p.id, part);
+      if (!this.bodies.has(id)) { const h = t.hullPlan, l0 = places && t.boat ? places.built(t) : null, mid0 = h ? h.reduce((s, q) => s.map((v, i) => v + q[i] / h.length), [0, 0, 0]) : [0, 0, 0], mid = l0 ? l0.point(mid0) : mid0; this.bodies.set(id, new Body(id, mid)); this.bodies.get(id).placing = l0; pens.set(id, new Pen(look)); }
+      const b = this.bodies.get(id), pen = pens.get(id), a0 = pen.pos.length, i0 = pen.a.length; const l = places ? places.built(t) : null; pen.at(l, !!t.placed); pen.begin(e.number, 'reading'); put(p, pen);
+      const move = p.move && l ? { ...p.move, at: p.move.at && l.point(p.move.at), ...(p.move.kind === 'slide' ? { range: p.move.range.map(v => v * l.k) } : {}) } : p.move, part = { id: p.id, move, body: b, by: 0, wash: [a0, pen.pos.length], ink: [i0, pen.a.length], weight: null }; b.parts.push(part); if (p.move) this.parts.set(p.id, part);
     }
-    for (const [id, b] of this.bodies) for (const o of pens.get(id).done(washes, lines)) { const g = o.geometry, pool = o.userData.pool; if (pool) { for (const [k, v] of [['aA', pool.a], ['aB', pool.b]]) { b.rest[k] = Float32Array.from(v); b.live[k] = { array: Float32Array.from(v) }; } b.lines = pool; } else for (const k of ['position']) { b.rest[k] = g.attributes[k].array.slice(); b.live[k] = g.attributes[k]; g.attributes[k].setUsage(THREE.DynamicDrawUsage); } if (!pool) { const r = b.rest.position, n = r.length / 3, a = new Float32Array(n * 4); for (let i = 0; i < n; i++) a.set([r[3 * i], r[3 * i + 1], r[3 * i + 2], 2], 4 * i); g.setAttribute('aRest', new THREE.BufferAttribute(a, 4)); } add(o); (b.drawn ||= []).push(o); }      // aRest: where the painter saw each corner, so that the paint stays on (see looks/painted.js)
+    for (const [id, b] of this.bodies) for (const o of pens.get(id).done(washes, lines)) { const g = o.geometry, pool = o.userData.pool; if (pool) { for (const [k, v] of [['aA', pool.a], ['aB', pool.b]]) { b.rest[k] = Float32Array.from(v); b.live[k] = { array: Float32Array.from(v) }; } b.lines = pool; } else for (const k of ['position']) { b.rest[k] = g.attributes[k].array.slice(); b.live[k] = g.attributes[k]; g.attributes[k].setUsage(THREE.DynamicDrawUsage); } add(o); (b.drawn ||= []).push(o); }      // aRest: where the painter saw each corner, so that the paint stays on (see looks/painted.js)
     for (const p of this.parts.values()) if (p.move.kind === 'stay') this.weigh(p);
   }
   /** how much of each point of a rope goes with its moving end: 1 there, 0 at the end that stays */

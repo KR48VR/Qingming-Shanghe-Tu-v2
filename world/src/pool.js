@@ -22,12 +22,12 @@ function near(c, view) { return view.sees(c.box, c.box.dots) ? step(86 / view.do
 export class FacePool {
   constructor(pen, material) {
     const n = pen.pos.length / 9, g = new THREE.BufferGeometry(), f = (x, k) => new THREE.BufferAttribute(new Float32Array(x), k);
-    g.setAttribute('position', f(pen.pos, 3)); g.setAttribute('aTone', f(pen.tone, 1)); g.setAttribute('aTag', f(pen.tag, 3)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(n * 3), 1)); g.index.setUsage(THREE.DynamicDrawUsage);
+    g.setAttribute('position', f(pen.pos, 3)); g.setAttribute('aTone', f(pen.tone, 1)); g.setAttribute('aTag', f(pen.tag, 3)); g.setAttribute('aRest', f(pen.rest, 4)); g.setIndex(new THREE.BufferAttribute(new Uint32Array(n * 3), 1)); g.index.setUsage(THREE.DynamicDrawUsage);
     this.list = clusters(pen).filter(c => c.faces[1] > c.faces[0]); this.eye = new THREE.Vector3(1e9, 0, 0);
     this.plane = new Float32Array(n * 4); for (let i = 0; i < n; i++) { const o = pen.out, p = pen.pos; this.plane.set([o[3 * i], o[3 * i + 1], o[3 * i + 2], o[3 * i] * p[9 * i] + o[3 * i + 1] * p[9 * i + 1] + o[3 * i + 2] * p[9 * i + 2]], 4 * i); }      // each closed thing's faces: the plane they lie in
     for (const c of this.list) {                          // each cluster's faces from the largest to the smallest
       const size = []; for (let i = c.faces[0]; i < c.faces[1]; i++) { let m = 0; for (let k = 0; k < 3; k++) { const a = i * 9 + k * 3, b = i * 9 + (k + 1) % 3 * 3; m = Math.max(m, Math.hypot(pen.pos[a] - pen.pos[b], pen.pos[a + 1] - pen.pos[b + 1], pen.pos[a + 2] - pen.pos[b + 2])); } size.push([m, i]); }
-      size.sort((a, b) => b[0] - a[0]); c.size = Float32Array.from(size, s => s[0]); c.order = Uint32Array.from(size, s => s[1]); c.dots = dotsOf(c.box);
+      size.sort((a, b) => b[0] - a[0]); c.size = Float32Array.from(size, s => s[0]); c.order = Uint32Array.from(size, s => s[1]); c.dots = restOf(pen.rest, c.faces);
     }
     this.mesh = new THREE.Mesh(g, material); this.mesh.frustumCulled = false; this.mesh.renderOrder = -2; this.mesh.userData.pool = this; this.write(this.list.map(c => [c, c.order.length]));
   }
@@ -51,7 +51,7 @@ export class FacePool {
 export class LinePool {
   constructor(pen, material) {
     const n = this.n = pen.a.length / 3, tall = Math.max(1, Math.ceil(n * 4 / WIDE)), d = this.data = new Float32Array(WIDE * tall * 4);
-    this.a = pen.a; this.b = pen.b; this.back = Uint8Array.from(pen.backs); this.over = Uint8Array.from(pen.over);      // over: it runs across faces the painter did not show, so his own line cannot be there
+    this.a = pen.a; this.b = pen.b; const ra = pen.ra, rb = pen.rb; this.back = Uint8Array.from(pen.backs); this.over = Uint8Array.from(pen.over);      // over: it runs across faces the painter did not show, so his own line cannot be there
     this.saw = new Uint8Array(n);
     for (let i = 0; i < n; i++) { const o = i * 16; d[o + 3] = pen.w[4 * i]; d[o + 7] = pen.w[4 * i + 1]; d[o + 8] = pen.w[4 * i + 2]; d[o + 9] = pen.w[4 * i + 3]; d[o + 10] = pen.itag[2 * i]; d[o + 11] = pen.itag[2 * i + 1]; }
     this.places(pen.a, pen.b);
@@ -62,7 +62,7 @@ export class LinePool {
     m.onBeforeRender = (r, sc, cam, geo, mat) => { mat.uniforms.uLines.value = this.table; mat.uniformsNeedUpdate = true; };
     /* where the painter saw each end of each line: [x, y, nearness] twice, kept from the painted moment */
     this.rest = new Float32Array(n * 6); this.byChunk = new Map(); const sh = P.shares();
-    for (let i = 0; i < n; i++) for (let e = 0; e < 2; e++) { const q = e ? pen.b : pen.a, X = q[3 * i], Y = q[3 * i + 1], Z = q[3 * i + 2], [x, y] = P.toPainting(X, Y, Z); this.rest.set([x, y, Z * sh.upright + Y * sh.depth], 6 * i + 3 * e); const c = Math.max(0, Math.min(17, Math.floor(x / 2048))); if (!this.byChunk.has(c)) this.byChunk.set(c, []); this.byChunk.get(c).push(2 * i + e); }
+    for (let i = 0; i < n; i++) for (let e = 0; e < 2; e++) { const q = e ? rb : ra, X = q[3 * i], Y = q[3 * i + 1], Z = q[3 * i + 2], [x, y] = P.toPainting(X, Y, Z); this.rest.set([x, y, Z * sh.upright + Y * sh.depth], 6 * i + 3 * e); const c = Math.max(0, Math.min(17, Math.floor(x / 2048))); if (!this.byChunk.has(c)) this.byChunk.set(c, []); this.byChunk.get(c).push(2 * i + e); }
     this.tree = Uint8Array.from({ length: n }, (_, i) => pen.w[4 * i + 1] >= 5 ? 1 : 0); this.width = Float32Array.from({ length: n }, (_, i) => pen.w[4 * i]);
     this.list = clusters(pen).filter(c => c.lines[1] > c.lines[0]); this.sort(this.list);
   }
@@ -91,4 +91,6 @@ export class LinePool {
     s.clearUpdateRanges(); s.addUpdateRange(0, n); s.needsUpdate = true; this.mesh.geometry.instanceCount = this.drawn = n; this.sign = sign;
   }
 }
-const dotsOf = b => { const d = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 }; for (let i = 0; i < 8; i++) { const [x, y] = P.toPainting(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z); d.x0 = Math.min(d.x0, x); d.x1 = Math.max(d.x1, x); d.y0 = Math.min(d.y0, y); d.y1 = Math.max(d.y1, y); } return d; };
+/** Where the painter drew the faces of a cluster. */
+const restOf = (r, [a, b]) => { const d = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 }; for (let i = a * 3; i < b * 3; i++) if (r[4 * i + 3] < 4) { const [x, y] = P.toPainting(r[4 * i], r[4 * i + 1], r[4 * i + 2]); d.x0 = Math.min(d.x0, x); d.x1 = Math.max(d.x1, x); d.y0 = Math.min(d.y0, y); d.y1 = Math.max(d.y1, y); } return d; };
+export const dotsOf = b => { const d = { x0: 1e9, x1: -1e9, y0: 1e9, y1: -1e9 }; for (let i = 0; i < 8; i++) { const [x, y] = P.toPainting(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z); d.x0 = Math.min(d.x0, x); d.x1 = Math.max(d.x1, x); d.y0 = Math.min(d.y0, y); d.y1 = Math.max(d.y1, y); } return d; };
