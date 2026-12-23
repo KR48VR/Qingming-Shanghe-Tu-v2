@@ -25,7 +25,7 @@ export function deck(e, P) {
   cache.set(e.id, out); return out;
 }
 export function draw(e, { P, pen }) {
-  const d = deck(e, P), at = (p, Y) => [p[0], Y, p[1]], big = Math.max(...d.map(s => s.Y)) > 2, th = big ? .55 : .22, rail = big ? 1.0 : e.rails === false ? 0 : .8;
+  const d = deck(e, P), at = (p, Y) => [p[0], Y, p[1]], big = Math.max(...d.map(s => s.Y)) > 2, th = big ? .55 : .22, mid = d[d.length >> 1], rail = (big ? 1.0 : e.rails === false ? 0 : .8) * P.sizeAt(mid.n[0], mid.Y, mid.n[1]);
   for (let i = 0; i < d.length - 1; i++) {
     const a = d[i], b = d[i + 1];
     pen.face([at(a.n, a.Y), at(b.n, b.Y), at(b.f, b.Y), at(a.f, a.Y)], { tone: 'wood', shade: .03 });

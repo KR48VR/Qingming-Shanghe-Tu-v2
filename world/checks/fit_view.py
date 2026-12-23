@@ -1,4 +1,4 @@
-"""Works out the painter's tilt and scale from the measurements kept in world/data/painter.json, and writes them back
+"""Works out the painter's scale, and how far he lays back the ground, from the measurements kept in world/data/painter.json, and writes them back
 there. Run it again after adding or correcting a measurement:  python3 -I world/checks/fit_view.py
 Needs numpy. The curves are fitted to the logarithm of each figure's height, so that a miss of a tenth counts the
 same for a small far figure and a tall near one; a few far-off figures are turned down, not thrown away."""
@@ -29,20 +29,40 @@ def solve(w):
 w = S.copy()
 for _ in range(10):
     a, g = solve(w); r = L - A @ a - C @ g; spread = 1.48 * np.median(abs(r)); w = S / np.maximum(1, abs(r) / (1.5 * spread))
-ratio = np.array([q['drop_over_half_width'] for q in rounds]); s = float(np.median(ratio)); tilt = np.degrees(np.arcsin(s))
+G = np.maximum.accumulate(np.exp(g)); al = np.exp(a) / MAN
+size = lambda y: float(np.interp(y, GK, G))
+def length(p, q, y): return np.array([abs(q[0] - p[0]), abs(q[1] - p[1])]) / size(y)
+lay = d['layout']; along = float(np.median([np.hypot(*length(*q['places'], q['at'])) for q in lay if q['how'] == 'along']))
+for q in lay:
+    P, v = q['places'], None
+    if q['how'] == 'into': x, y = length(*P, q['at']); v = y / np.sqrt(along ** 2 - x ** 2)
+    if q['how'] == 'ring': v = (P[3][1] - P[2][1]) / (P[1][0] - P[0][0])
+    if q['how'] == 'corner': (ax, ay), (bx, by), (cx, cy) = P; v = np.sqrt(-(ay - by) * (cy - by) / ((ax - bx) * (cx - bx)))
+    if q['how'] == 'square': wide = P[1][0] - P[0][0]; v = abs(P[2][1] - P[1][1]) / np.sqrt(wide ** 2 - (P[2][0] - P[1][0]) ** 2)
+    if q['how'] == 'boat': x, y = length(*P, q['at']); l = np.hypot(*length(*q['like'], q['like_at'])); v = y / np.sqrt(l ** 2 - x ** 2)
+    if v is not None: q['depth'] = round(float(v), 3)
+# Benches and rings compare lengths directly, so they count double; the others lean on a further guess (a true corner, a square, boats alike).
+WEIGHT = {'like benches': 2, 'rings of people': 2, 'a square platform': 1, 'corners of things set askew': 1, 'like boats': 1}
+alone = {k: round(float(np.median([q['depth'] for q in lay if q['kind'] == k and 'depth' in q])), 3) for k in WEIGHT}
+depth = round(float(np.median([v for k, v in alone.items() for _ in range(WEIGHT[k])])), 2); plain = round(float(np.median(list(alone.values()))), 2)
+flat = np.array([q['drop_over_half_width'] for q in rounds])
 rng = np.random.default_rng(1); boot = [np.concatenate(solve(w * np.sqrt(rng.exponential(1, len(w))))) for _ in range(300)]
-b2 = [np.median(rng.choice(ratio, len(ratio))) for _ in range(2000)]; deg = lambda v: round(float(np.degrees(np.arcsin(v))), 1)
-sd = np.std(boot, 0); G = np.maximum.accumulate(np.exp(g)); cos = np.cos(np.radians(tilt)); al = np.exp(a) / (MAN * cos)
+
+sd = np.std(boot, 0)
 low = G[0] - .30 * (G[1] - G[0]) / 250 * 400
-d['view'] = {'tilt_degrees': round(float(tilt), 2), 'ref': REF, 'water_level_m': WATER,
+d['view'] = {'upright': 1, 'depth': depth, 'ref': REF, 'water_level_m': WATER,
   'along': [{'x': int(x), 'a': round(float(v), 2)} for x, v in zip(XK, al)],
   'up': [{'g': -1600, 's': round(float(low * .8), 4)}, {'g': -400, 's': round(float(low), 4)}] + [{'g': int(y), 's': round(float(v), 4)} for y, v in zip(GK, G)] + [{'g': 3600, 's': round(float(G[-1]), 4)}]}
 d['uncertainty'] = {
-  'tilt': {'most_likely_degrees': deg(s), 'nine_times_in_ten_between': [deg(np.quantile(b2, .05)), deg(np.quantile(b2, .95))], 'single_things_range_10_to_90_percent': [deg(np.quantile(ratio, .1)), deg(np.quantile(ratio, .9))], 'things_measured': len(rounds),
-           'in_words': 'The round things do not agree with one another: umbrellas look flatter, trays on tables look rounder. One tilt for the whole scroll is our simplification.'},
+  'depth': {'used': depth, 'range': [min(alone.values()), max(alone.values())], 'each_kind_alone': alone, 'weights': WEIGHT, 'without_weights': plain, 'things': sum('depth' in q for q in lay),
+            'in_words': 'The kinds of evidence do not agree. The value used is the weighted middle one; any depth inside the range can be defended, so distances into the picture may be out by a third either way.'},
   'scale': {'figures_used': len(people), 'figures_measured': sum(q['of'] == 'standing figure' for q in M), 'one_figure_off_the_curve_percent': round(float(100 * np.std(r)), 1), 'curve_along_percent': [round(float(100 * v), 1) for v in sd[:n]], 'curve_up_percent': [round(float(100 * v), 1) for v in sd[n:]],
             'in_words': 'Within a stretch the curve is good to about 3 or 4 parts in 100, before the reading that a standing grown person is 1.6 m; if people were 1.5 or 1.7 m, every length in the world changes by about 6 parts in 100.'}}
-rows = {k: v for k, v in d.items() if k != 'measurements'}
+d['disagreements'] = [{'mark': 'disagree', 'matter': 'how much the ground is laid back', 'sides': [
+  {'evidence': 'how things are laid out on the ground', 'depth': depth, 'range': d['uncertainty']['depth']['range']},
+  {'evidence': 'small round things lying level (umbrellas, trays, tubs, a cart wheel)', 'depth': round(float(np.median(flat)), 2), 'range': [round(float(np.quantile(flat, .1)), 2), round(float(np.quantile(flat, .9)), 2)], 'things': len(flat)}],
+  'settled_as': 'The world follows the layout. Level round things are built level and round, so in the painter\'s view they look rounder than he painted them.'}]
+rows = {k: v for k, v in d.items() if k not in ('measurements', 'layout')}
 with open(FILE, 'w') as f:
-    f.write(json.dumps(rows, ensure_ascii=False, indent=1)[:-2] + ',\n "measurements": [\n  ' + ',\n  '.join(json.dumps(q, ensure_ascii=False) for q in M) + '\n ]\n}\n')
-print('tilt', d['uncertainty']['tilt']); print('scale at mid picture', [k['a'] for k in d['view']['along']]); print('up the picture', [(k['g'], k['s']) for k in d['view']['up']]); print(d['uncertainty']['scale'])
+    f.write(json.dumps(rows, ensure_ascii=False, indent=1)[:-2] + ',\n "layout": [\n  ' + ',\n  '.join(json.dumps(q, ensure_ascii=False) for q in lay) + '\n ],\n "measurements": [\n  ' + ',\n  '.join(json.dumps(q, ensure_ascii=False) for q in M) + '\n ]\n}\n')
+print('depth', d['uncertainty']['depth'], d['disagreements'][0]['sides'][1]); print('scale at mid picture', [k['a'] for k in d['view']['along']]); print('up the picture', [(k['g'], k['s']) for k in d['view']['up']]); print(d['uncertainty']['scale'])

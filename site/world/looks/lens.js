@@ -8,8 +8,8 @@ import { lensTable } from '../painter.js';
 export const lens = {
   uLensOn: { value: 0 },                          // 0 the ordinary camera, 1 the painter's view, between: a blend
   uLensTab: { value: null },
-  uLensT: { value: new THREE.Vector4() },         // lengths of the two tables, first X, step of X
-  uLensP: { value: new THREE.Vector4() },         // sin, cos, first depth, step of depth
+  uLensT: { value: new THREE.Vector4() },         // length of the table, spare, first X, step of X
+  uLensP: { value: new THREE.Vector4() },         // depth, upright, reference height
   uLensV: { value: new THREE.Vector4() },         // the box in view: middle x, middle y, 2 / width, 2 / height, in dots
 };
 export const withLens = shader => { Object.assign(shader.uniforms, lens); };
@@ -19,8 +19,8 @@ uniform float uLensOn; uniform highp sampler2D uLensTab; uniform vec4 uLensT, uL
 vec4 lensAt(float i, float n){ i = clamp(i, 0., n - 1.001); float j = floor(i);
   return mix(texelFetch(uLensTab, ivec2(int(j), 0), 0), texelFetch(uLensTab, ivec2(int(j) + 1, 0), 0), i - j); }
 vec4 lensClip(vec3 w){
-  vec4 p = lensAt((w.x - uLensT.z) / uLensT.w, uLensT.x), q = lensAt((w.z * p.y * uLensP.x - uLensP.z) / uLensP.w, uLensT.y);
-  float y = q.z - w.y * p.y * q.w * uLensP.y;
+  vec4 p = lensAt((w.x - uLensT.z) / uLensT.w, uLensT.x);
+  float y = uLensP.z + w.z * p.y * uLensP.x - w.y * p.y * uLensP.y;
   return vec4((p.x - uLensV.x) * uLensV.z, (uLensV.y - y) * uLensV.w, clamp(-(w.z * uLensP.y + w.y * uLensP.x) / 400., -1., 1.), 1.);
 }
 vec4 seeWorld(vec3 w){
@@ -36,7 +36,7 @@ export function startLens() {
   const t = lensTable();
   const tex = new THREE.DataTexture(t.data, t.n, 1, THREE.RGBAFormat, THREE.FloatType); tex.needsUpdate = true;
   lens.uLensTab.value = tex;
-  lens.uLensT.value.set(t.along, t.up, t.X0, t.step); lens.uLensP.value.set(t.sin, t.cos, t.u0, t.ustep);
+  lens.uLensT.value.set(t.n, 0, t.X0, t.step); lens.uLensP.value.set(t.back, t.upright, t.ref, 0);
   if (done) return; done = true;
   THREE.ShaderChunk.project_vertex = `
     vec4 mvPosition = vec4( transformed, 1.0 );

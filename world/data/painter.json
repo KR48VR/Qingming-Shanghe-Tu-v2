@@ -1,10 +1,12 @@
 {
- "about": "The painter's view: a camera with no perspective, tilted down by one angle, whose scale changes smoothly along the scroll and up the picture. world/src/painter.js turns this into the one mapping between painting and world.",
+ "about": "The painter's view: a drawing with no vanishing point, in which upright things are drawn at their full height as if seen from the side, and the ground is laid back behind them at a fixed fraction of its true depth. Its scale changes smoothly along the scroll. world/src/painter.js turns this into the one mapping between painting and world.",
  "how_to_read": {
-  "view.along": "dots per metre at painting height `ref`, at places x along the scroll; a smooth curve runs between them",
-  "view.up": "how the scale changes with the height g in the picture at which a thing stands: 1 at `ref`; far things (small g) are painted smaller, and below about g = 1000 figures stop growing",
-  "tilt": "read from things that are round and lie level: half their painted height over half their width is the sine of the tilt",
-  "scale": "read from standing figures: painted height = 1.6 m x scale x cos(tilt)"
+  "view.along": "dots per metre at places x along the scroll; a smooth curve runs between them. It holds at every height in the picture",
+  "view.upright": "the fraction of its true height at which an upright thing is drawn",
+  "view.depth": "the fraction of its true depth at which the ground is drawn",
+  "view.up": "the size at which the painter draws things standing at height g in the picture, against the reference height `ref`: 1 at `ref`, smaller toward the top. It moves nothing; painter.js gives it as localSize",
+  "scale": "read from standing figures: painted height = 1.6 m x scale x localSize",
+  "layout": "how each depth is found: a bench lying into the picture is as long as like benches lying along it; a ring of listeners is as deep as it is wide; two edges of a table that meet at a corner meet squarely; a boat lying across is as long as one of its kind lying along. Lengths are first divided by localSize"
  },
  "readings": [
   {
@@ -14,75 +16,81 @@
   },
   {
    "mark": "reading",
-   "what": "The water lies 1 m below the land.",
-   "rests_on": "the bank faces drawn below the quays; not measured, and the same everywhere for simplicity"
+   "what": "upright = 1: figures, posts and walls are drawn at their full height.",
+   "rests_on": "figures and posts are drawn as if seen from the side, not from above: faces, coats and feet are shown level, with no shortening. No camera tilted down could draw both uprights and ground depth as large as this painter does."
   },
   {
    "mark": "reading",
-   "what": "Lengths along the scroll use the scale at height `ref` everywhere up the picture.",
-   "rests_on": "the road and the river run on through the whole scroll, so distance along it cannot depend on how high in the picture one looks. A thing far up the picture is therefore narrower in the world, against its own height, than the painter made it, and one low in the picture wider: painter.js widthStretch gives by how much."
+   "what": "The world keeps the sizes the painter gave things. People, houses and boats far up the picture are simply smaller in the world, in every direction alike; nothing is enlarged to make them true to life.",
+   "rests_on": "the painter's own proportions are the evidence; to correct them would stretch far things in some directions and not in others. The walker takes the size of the place instead."
+  },
+  {
+   "mark": "reading",
+   "what": "The water lies 1 m below the land.",
+   "rests_on": "the bank faces drawn below the quays; not measured, and the same everywhere for simplicity"
   }
  ],
  "view": {
-  "tilt_degrees": 16.62,
+  "upright": 1,
+  "depth": 0.45,
   "ref": 600,
   "water_level_m": -1.0,
   "along": [
    {
     "x": 0,
-    "a": 92.76
+    "a": 88.89
    },
    {
     "x": 2500,
-    "a": 92.75
+    "a": 88.87
    },
    {
     "x": 5000,
-    "a": 92.23
+    "a": 88.37
    },
    {
     "x": 7500,
-    "a": 91.4
+    "a": 87.58
    },
    {
     "x": 10000,
-    "a": 90.62
+    "a": 86.84
    },
    {
     "x": 12500,
-    "a": 89.47
+    "a": 85.73
    },
    {
     "x": 15000,
-    "a": 88.15
+    "a": 84.47
    },
    {
     "x": 17500,
-    "a": 86.94
+    "a": 83.31
    },
    {
     "x": 20000,
-    "a": 85.85
+    "a": 82.26
    },
    {
     "x": 23000,
-    "a": 84.82
+    "a": 81.28
    },
    {
     "x": 26000,
-    "a": 83.76
+    "a": 80.26
    },
    {
     "x": 29500,
-    "a": 82.78
+    "a": 79.32
    },
    {
     "x": 33000,
-    "a": 81.74
+    "a": 78.33
    },
    {
     "x": 36824,
-    "a": 80.78
+    "a": 77.4
    }
   ],
   "up": [
@@ -129,18 +137,29 @@
   ]
  },
  "uncertainty": {
-  "tilt": {
-   "most_likely_degrees": 16.6,
-   "nine_times_in_ten_between": [
-    14.5,
-    19.5
+  "depth": {
+   "used": 0.45,
+   "range": [
+    0.3,
+    0.47
    ],
-   "single_things_range_10_to_90_percent": [
-    9.2,
-    25.8
-   ],
-   "things_measured": 29,
-   "in_words": "The round things do not agree with one another: umbrellas look flatter, trays on tables look rounder. One tilt for the whole scroll is our simplification."
+   "each_kind_alone": {
+    "like benches": 0.47,
+    "rings of people": 0.454,
+    "a square platform": 0.377,
+    "corners of things set askew": 0.36,
+    "like boats": 0.3
+   },
+   "weights": {
+    "like benches": 2,
+    "rings of people": 2,
+    "a square platform": 1,
+    "corners of things set askew": 1,
+    "like boats": 1
+   },
+   "without_weights": 0.38,
+   "things": 15,
+   "in_words": "The kinds of evidence do not agree. The value used is the weighted middle one; any depth inside the range can be defended, so distances into the picture may be out by a third either way."
   },
   "scale": {
    "figures_used": 83,
@@ -174,6 +193,65 @@
    "in_words": "Within a stretch the curve is good to about 3 or 4 parts in 100, before the reading that a standing grown person is 1.6 m; if people were 1.5 or 1.7 m, every length in the world changes by about 6 parts in 100."
   }
  },
+ "layout_left_out": [
+  {
+   "what": "People leaning on the rails of the rainbow bridge, in rows running along and up the picture",
+   "places_from": "world/data/sections/bridge/census.json, posture leaning, on bridge",
+   "why": "The deck climbs. Its rise at any place can be found without knowing the depth, because the straight line from foot to foot is known in dots. For the steep rows a step is about 10 dots along and 37 up; about 6 of the 37 are ground and 31 are climb. On the crown neighbours are about 40 dots apart along. Once the climb is taken out, no depth between 0 and 1 makes the two gaps equal, so these rows say nothing about depth."
+  },
+  {
+   "what": "Nearest neighbours among all people standing on the ground of the bridge stretch",
+   "why": "Tried and dropped: people one behind another are often hidden, so most neighbours found stand side by side."
+  }
+ ],
+ "disagreements": [
+  {
+   "mark": "disagree",
+   "matter": "how much the ground is laid back",
+   "sides": [
+    {
+     "evidence": "how things are laid out on the ground",
+     "depth": 0.45,
+     "range": [
+      0.3,
+      0.47
+     ]
+    },
+    {
+     "evidence": "small round things lying level (umbrellas, trays, tubs, a cart wheel)",
+     "depth": 0.29,
+     "range": [
+      0.16,
+      0.43
+     ],
+     "things": 29
+    }
+   ],
+   "settled_as": "The world follows the layout. Level round things are built level and round, so in the painter's view they look rounder than he painted them."
+  }
+ ],
+ "layout": [
+  {"id": "d1", "kind": "like benches", "how": "along", "what": "front bench of the tavern canopy", "places": [[26866, 794], [26966, 794]], "mark": "reading", "at": 794},
+  {"id": "d2", "kind": "like benches", "how": "along", "what": "bench before the shop with benches", "places": [[27260, 485], [27331, 484]], "mark": "reading", "at": 485},
+  {"id": "d3", "kind": "like benches", "how": "along", "what": "bench under the thatched eating shed", "places": [[23260, 210], [23335, 210]], "mark": "reading", "at": 230},
+  {"id": "d4", "kind": "like benches", "how": "along", "what": "bench at the front of the thatched eating shed", "places": [[22899, 366], [22953, 370]], "mark": "reading", "at": 390},
+  {"id": "d5", "kind": "like benches", "how": "along", "what": "near edge of a serving table, taken as long as its bench", "places": [[12426, 938], [12528, 938]], "mark": "reading", "at": 1005},
+  {"id": "d6", "kind": "like benches", "how": "into", "what": "long bench by the open corner of the wine shop", "places": [[13355, 951], [13403, 999]], "mark": "reading", "at": 1030, "depth": 0.531},
+  {"id": "d7", "kind": "like benches", "how": "into", "what": "second bench by the open corner of the wine shop", "places": [[13470, 1033], [13508, 1077]], "mark": "reading", "at": 1110, "depth": 0.457},
+  {"id": "d8", "kind": "like benches", "how": "into", "what": "bench inside the wine shop", "places": [[13833, 1085], [13868, 1125]], "mark": "reading", "at": 1160, "depth": 0.407},
+  {"id": "d9", "kind": "like benches", "how": "into", "what": "bench in the eating house at the lower edge", "places": [[10558, 1587], [10588, 1539]], "mark": "reading", "at": 1625, "depth": 0.47},
+  {"id": "d10", "kind": "like benches", "how": "into", "what": "bench in the eating house by the bridge; its near end is cut off by the sill, so it is at least this long", "places": [[18821, 1593], [18850, 1542]], "mark": "reading", "at": 1660, "depth": 0.498},
+  {"id": "d11", "kind": "rings of people", "how": "ring", "what": "listeners round the speaker in the street: the ring they stand in, by their feet", "places": [[12345, 570], [12650, 570], [12480, 500], [12580, 640]], "mark": "reading", "note": "Its left side is partly under a roof.", "depth": 0.459},
+  {"id": "d12", "kind": "rings of people", "how": "ring", "what": "listeners round the storyteller in the mat shed: the ring, by their heads", "places": [[1230, 1430], [1520, 1430], [1370, 1370], [1445, 1500]], "mark": "reading", "note": "Heads used because the feet are hidden; all are standing grown people.", "depth": 0.448},
+  {"id": "d13", "kind": "corners of things set askew", "how": "corner", "what": "table under the thatched eating shed, front right", "places": [[23037, 311], [23110, 325], [23127, 311]], "mark": "reading", "depth": 0.397},
+  {"id": "d14", "kind": "corners of things set askew", "how": "corner", "what": "its bench", "places": [[23012, 331], [23069, 345], [23088, 335]], "mark": "reading", "depth": 0.36},
+  {"id": "d15", "kind": "corners of things set askew", "how": "corner", "what": "table under the thatched eating shed, middle", "places": [[22927, 291], [22992, 300], [23013, 285]], "mark": "reading", "depth": 0.314},
+  {"id": "d16", "kind": "corners of things set askew", "how": "corner", "what": "table under the thatched eating shed, front left", "places": [[22915, 349], [22975, 355], [23004, 347]], "mark": "reading", "depth": 0.166},
+  {"id": "d17", "kind": "corners of things set askew", "how": "corner", "what": "the deck of the rainbow bridge at its near foot: its end against its length, foot to foot", "places": [[17370, 900], [18030, 1065], [19230, 385]], "mark": "reading", "depth": 0.376},
+  {"id": "d18", "kind": "a square platform", "how": "square", "what": "the paved platform of the well, taken as square", "places": [[1100, 975], [1435, 977], [1498, 853]], "mark": "reading", "note": "That it is square is our reading.", "depth": 0.377},
+  {"id": "d19", "kind": "like boats", "how": "boat", "what": "river boat driven by a long stern oar, lying across, against the laden round-sided boat lying along", "places": [[14785, 300], [15155, 480]], "mark": "reading", "like": [[24330, 780], [25205, 740]], "at": 430, "like_at": 1000, "depth": 0.404},
+  {"id": "d20", "kind": "like boats", "how": "boat", "what": "passenger boat at the landing, lying a little across, against the great passenger boat lying along", "places": [[14095, 590], [14975, 740]], "mark": "reading", "like": [[22740, 1000], [24050, 1000]], "at": 800, "like_at": 1150, "depth": 0.196}
+ ],
  "measurements": [
   {"id": "m1", "of": "standing figure", "what": "donkey driver walking behind the last donkey, twigs partly cross the head", "head": [35454, 658], "feet": [35448, 746], "dots": 88, "stretch": "opening", "sure": "fair", "mark": "seen", "used": true},
   {"id": "m2", "of": "standing figure", "what": "boy leading the donkeys, walking and leaning forward, hair or cap included", "head": [36001, 814], "feet": [36002, 909], "dots": 95, "stretch": "opening", "sure": "fair", "mark": "seen", "used": false, "left_out_because": "bent, or perhaps not a grown person"},

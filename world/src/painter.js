@@ -3,21 +3,16 @@
    Painting dots [x, y]: the whole scroll at full size, 36,824 by 1,757, x from the left, y from the top.
    World: metres. X along the scroll, growing with x. Y up. Z toward the painter.
 
-   The painter's view is a camera with no perspective, tilted down by one angle, whose scale (dots per metre)
-   changes smoothly along the scroll and up the picture:
+   The painter draws upright things at their full height, as if seen from the side, and lays the ground back behind
+   them at a fixed fraction of its true depth. There is no vanishing point. With a(x) dots per metre at place x:
 
-       scale(x, g) = a(x) * S(g)
+       along the scroll:   dX = dx / a(x)
+       into the ground:    dZ = dg / (a(x) * depth)       g: the height in the picture of a place on level ground
+       upward:             a height Y shows as Y * a(x) * upright dots above where the thing stands
 
-   where g is the height in the picture at which a thing stands on level ground, S(g) is 1 at g = `ref`, and both
-   curves come from the measurements in world/data/painter.json (figures shrink toward the top of the picture and
-   stop growing below its middle). Then
-
-       along the ground:   dX = dx / a(x)            (the same X all the way up the picture)
-       into the ground:    dZ = dg / (scale * sin(tilt))
-       upward:             a height Y shows as Y * scale * cos(tilt) dots above where the thing stands.
-
-   So a standing figure is as tall as the painter made figures at that place. Lengths ALONG the scroll are only
-   exact at the picture height `ref`: see `widthStretch`.
+   The world keeps the painter's own sizes everywhere: far things, which he drew smaller, ARE smaller here, in every
+   direction alike. `localSize` says how much smaller; it moves nothing. a(x), depth, upright and the sizes come from
+   the measurements in world/data/painter.json.
 
    Nothing here needs three.js or a browser, so the try-outs can run it alone. */
 
@@ -30,9 +25,8 @@ export const ORDER = Object.keys(STRETCHES);
 export const stretchAt = x => ORDER.find(s => x >= STRETCHES[s][0]) || 'city';
 
 const STEP = 0.25, X_LEFT = -3000, X_RIGHT = 39800;     // the table along: one entry every quarter metre
-const G_TOP = -1600, G_END = 3600, UP = 4;             // the table up the picture: one entry every 4 even steps of depth
-let T = null, D = null;                                  // {x, a, n, X0} and {g, s, n, u0} once started
-let sin = 0, cos = 1, REF = 0, H = PAINTING.h, WATER = 0;
+let T = null, size = null;                               // {x, a, n, X0}, and the curve of sizes, once started
+let back = .5, upright = 1, REF = 0, H = PAINTING.h, WATER = 0;
 let edges = null;                                        // the water's outline, sorted into columns
 
 /* ---- starting ---- */
@@ -53,14 +47,12 @@ function smooth(knots, by, key) {      // a curve through the knots with no jump
 
 /** Start the view from painter.json, and (for where water lies) ground.json. Call once, before anything else. */
 export function start(painter, ground) {
-  const v = painter.view, a = smooth(v.along, 'x', 'a'), S = smooth(v.up, 'g', 's');
-  sin = Math.sin(v.tilt_degrees * Math.PI / 180); cos = Math.cos(v.tilt_degrees * Math.PI / 180);
+  const v = painter.view, a = smooth(v.along, 'x', 'a'), up = smooth(v.up, 'g', 's'); size = up;
+  back = v.depth; upright = v.upright;
   REF = v.ref; WATER = v.water_level_m;
   const xs = walk(X_LEFT, a, STEP, x => x < X_RIGHT);    // dx/dX = a(x), walked in small even steps
   T = { n: xs.length, x: xs, a: xs.map(a), X0: 0 };
   T.X0 = -indexOf(0) * STEP;                             // X = 0 is the scroll's left edge
-  const down = walk(REF, S, UP, g => g < G_END), up = walk(REF, S, -UP, g => g > G_TOP), gs = [...up.slice(1).reverse(), ...down];
-  D = { n: gs.length, g: gs, s: gs.map(S), u0: -(up.length - 1) * UP };                  // dg/du = S(g): u is depth in even dots
   edges = null;
   if (ground) setWater(ground.entries.filter(e => e.kind === 'water').map(e => e.outline));
 }
@@ -81,19 +73,22 @@ const iOfX = X => Math.min(Math.max((X - T.X0) / STEP, 0), T.n - 1);
 
 /* ---- the level ground (height 0): g is painting height on level ground ---- */
 
-const S = g => at(D.s, find(D.g, g));                    // the scale's change up the picture
-const depth = (a, g) => (D.u0 + find(D.g, g) * UP) / (a * sin);
-const undepth = (a, Z) => at(D.g, Math.min(Math.max((Z * a * sin - D.u0) / UP, 0), D.n - 1));
+const depth = (a, g) => (g - REF) / (a * back);
+const undepth = (a, Z) => REF + Z * a * back;
 
-/** Dots per metre for a thing standing at painting place (x, y), measured square to the painter's sight. */
-export function scaleAt(x, y) { return at(T.a, indexOf(x)) * S(y); }
-/** The painter's tilt, in degrees below level. */
-export const tilt = () => Math.asin(sin) * 180 / Math.PI;
-/** How much wider than its own scale x
-/** Metres of upright height for `dots` of painted height, for a thing standing at (x, y). */
-export const heightOf = (x, y, dots) => dots / (scaleAt(x, y) * cos);
+/** Dots per metre at x, the same at every height in the picture. Along the scroll and upright alike. */
+export const scaleAt = x => at(T.a, indexOf(x));
+/** How large the painter draws things that stand at painting height g: 1 at the reference height, about half at the
+    very top, a third more low down. A person of the place is 1.6 * localSize metres tall in the world. */
+export const localSize = (x, g) => size(g);
+/** The same for a place in the world, by where it is seen in the painting (so on a bridge, by the painted deck). */
+export const sizeAt = (X, Y, Z) => { const p = toPainting(X, Y, Z); return size(p[1]); };
+/** The fractions of true size at which the ground's depth, and upright things, are drawn. */
+export const shares = () => ({ depth: back, upright });
+/** Metres of upright height for `dots` of painted height, for a thing at x. */
+export const heightOf = (x, y, dots) => dots / (scaleAt(x) * upright);
 /** Metres above the ground of a thing painted at height y, standing over ground painted at height g, at x. */
-export const raised = (x, g, y) => (g - y) / (scaleAt(x, g) * cos);
+export const raised = (x, g, y) => (g - y) / (scaleAt(x) * upright);
 export const waterLevel = () => WATER;
 
 /** The world point on LEVEL ground (Y = 0) shown at painting dot (x, y), whatever is there. */
@@ -102,7 +97,7 @@ export function toLevel(x, y) { const i = indexOf(x); return { X: T.X0 + i * STE
 /** Any world point to painting dots. */
 export function toPainting(X, Y, Z) {
   const i = iOfX(X), a = at(T.a, i), g = undepth(a, Z);
-  return [at(T.x, i), g - Y * a * S(g) * cos];
+  return [at(T.x, i), g - Y * a * upright];
 }
 
 /* ---- water: its painted outline, and the vertical bank between it and the land ---- */
@@ -128,7 +123,7 @@ export function waterColumn(x) {
   return out;
 }
 /* A point at height Y seen at painted height y: the level-ground height g it stands over. */
-const levelOf = (a, y, Y) => { let g = y; if (Y) for (let n = 0; n < 60; n++) { const q = y + Y * a * cos * S(g); if (Math.abs(q - g) < 1e-9) break; g = q; } return g; };
+const levelOf = (a, y, Y) => y + Y * a * upright;
 
 /** The world point at a KNOWN height Y (metres) that is painted at dot (x, y): a ridge, a table top, the water. */
 export function atHeight(x, y, Y) {
@@ -153,7 +148,7 @@ export function toGround(x, y) {
     if (y >= t && y <= b) return { X, Y: WATER, Z: depth(a, levelOf(a, y, WATER)), on: 'water' };
     if (y < t) {
       const g = levelOf(a, t, WATER);
-      if (y > g) return { X, Y: -(y - g) / (a * S(g) * cos), Z: depth(a, g), on: 'bank' };
+      if (y > g) return { X, Y: -(y - g) / (a * upright), Z: depth(a, g), on: 'bank' };
       break;
     }
   }
@@ -175,6 +170,7 @@ export function groundAt(X, Z) {
     `lens` below bends the last part and is exact. Returns the box used. */
 export function setCamera(camera, view, far = 4000) {
   const s = typeof view === 'string' ? { x0: STRETCHES[view][0], x1: STRETCHES[view][1], y0: 0, y1: H } : view;
+  const l = Math.hypot(back, upright), sin = back / l, cos = upright / l;    // a camera tilted by this much, its picture stretched upward by l, draws just as the painter did
   const n = 12; let N = 0, sX = 0, sx = 0, sXX = 0, sXx = 0, sv = 0, sy = 0, svv = 0, svy = 0;
   for (let i = 0; i <= n; i++) for (let j = 0; j <= n; j++) {
     const x = s.x0 + (s.x1 - s.x0) * i / n, y = s.y0 + (s.y1 - s.y0) * j / n, p = toLevel(x, y), v = -p.Z * sin;
@@ -185,8 +181,8 @@ export function setCamera(camera, view, far = 4000) {
   const X = ((s.x0 + s.x1) / 2 - bx) / mx, v = ((s.y0 + s.y1) / 2 - by) / my, w = (s.x1 - s.x0) / mx, h = (s.y1 - s.y0) / -my;
   const Z = -v / sin;                                    // the ground point in the middle of the box
   camera.up.set(0, 1, 0);
-  const back = camera.isOrthographicCamera ? 300 : far;
-  camera.position.set(X, back * sin, Z + back * cos);
+  const off = camera.isOrthographicCamera ? 300 : far;
+  camera.position.set(X, off * sin, Z + off * cos);
   camera.lookAt(X, 0, Z);
   if (camera.isOrthographicCamera) { camera.left = -w / 2; camera.right = w / 2; camera.top = h / 2; camera.bottom = -h / 2; camera.near = 1; camera.far = 700; camera.zoom = 1; }
   else { camera.fov = 2 * Math.atan(h / 2 / far) * 180 / Math.PI; camera.aspect = w / h; camera.near = far - 300; camera.far = far + 500; }
@@ -196,9 +192,9 @@ export function setCamera(camera, view, far = 4000) {
 
 /** For drawing exactly as the painter saw: the same sums as toPainting, for the graphics card (see looks/lens.js). */
 export function lensTable() {
-  const n = Math.max(T.n, D.n), d = new Float32Array(n * 4);
-  for (let i = 0; i < n; i++) { const t = Math.min(i, T.n - 1), g = Math.min(i, D.n - 1); d.set([T.x[t], T.a[t], D.g[g], D.s[g]], 4 * i); }
-  return { data: d, n, along: T.n, up: D.n, X0: T.X0, step: STEP, u0: D.u0, ustep: UP, sin, cos };
+  const d = new Float32Array(T.n * 4);
+  for (let i = 0; i < T.n; i++) d.set([T.x[i], T.a[i], 0, 0], 4 * i);
+  return { data: d, n: T.n, X0: T.X0, step: STEP, ref: REF, back, upright };
 }
 /** Limits of the painted ground, in metres along X. */
 export const reach = () => ({ left: toLevel(0, REF).X, right: toLevel(PAINTING.w, REF).X });
