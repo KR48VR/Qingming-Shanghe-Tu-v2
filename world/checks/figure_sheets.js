@@ -9,6 +9,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
   const browser = await chromium.launch(), p = await browser.newPage({ viewport: { width: 900, height: 900 }, reducedMotion: 'reduce' }); p.on('pageerror', e => console.log(String(e)));
   await p.goto(`http://localhost:${server.address().port}/world/?at=bridge`); await p.waitForFunction('window.atlas && atlas.ready', null, { timeout: 40000 }); await p.click('#painter'); await p.waitForFunction('!!atlas.paint');
   const ids = process.argv.slice(2).filter(a => /^[pa]-/.test(a)), all = await p.evaluate(() => atlas.world.figures.list.map(f => f.id.slice(7)).sort()), list = ids.length ? ids : all, N = 12; fs.mkdirSync(DIR, { recursive: true });
+  await p.evaluate(f => { window.facing = f; }, Object.fromEntries(JSON.parse(fs.readFileSync(path.join(ROOT, 'world/data/sections/bridge/census.json'))).entries.map(e => [e.id.slice(7), e.facing])));
   const make = async some => p.evaluate(async some => {
     const { world, P, renderer } = atlas, c = world.figures, K = 4, cells = [], hidden = world.scene.children.filter(o => !o.userData.figures), keep = c.prepare; hidden.forEach(o => { o.visible = false; });
     const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
@@ -21,7 +22,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '
     }
     c.prepare = keep; hidden.forEach(o => { o.visible = true; });
     const W = 3400, o = document.createElement('canvas'), rows = []; let row = [], x = 0; for (const q of cells) { if (x + q.w > W && row.length) { rows.push(row); row = []; x = 0; } q.x = x; x += q.w + 14; row.push(q); } rows.push(row); let y = 0; for (const r of rows) { for (const q of r) q.y = y; y += Math.max(...r.map(q => q.h)) + 10; }
-    o.width = W; o.height = y; const g = o.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, y); g.font = '17px sans-serif'; for (const q of cells) { g.fillStyle = '#000'; g.fillText(`${q.id}  ${(q.r.posture || q.r.animal)}, ${q.e.facing || ''}`.slice(0, Math.floor(q.w / 9)), q.x + 2, q.y + 16); g.drawImage(q.a, q.x, q.y + 22); g.drawImage(q.B, q.x + q.a.width + 6, q.y + 22); }
+    o.width = W; o.height = y; const g = o.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, W, y); g.font = '17px sans-serif'; for (const q of cells) { g.fillStyle = '#000'; g.fillText(`${q.id}  ${(q.r.posture || q.r.animal)}, ${(window.facing ||= {})[q.id] || ''}`.slice(0, Math.floor(q.w / 9)), q.x + 2, q.y + 16); g.drawImage(q.a, q.x, q.y + 22); g.drawImage(q.B, q.x + q.a.width + 6, q.y + 22); }
     const s = document.createElement('canvas'), k = Math.min(1, 2400 / Math.max(W, y)); s.width = W * k; s.height = y * k; const sg = s.getContext('2d'); sg.imageSmoothingQuality = 'high'; sg.drawImage(o, 0, 0, s.width, s.height); return s.toDataURL('image/jpeg', .72);
   }, some);
   const save = (f, d) => fs.writeFileSync(f, Buffer.from(d.split(',')[1], 'base64'));

@@ -29,6 +29,7 @@
                                  those who hold them go. thing.heldBy(front, back) or thing.heldBy(pusher), called while the holders stand
                                  to it as they should, gives them other hands. For the pair: front.play('walk-chair'), back.follow(front,
                                  { behind, move: 'walk-chair' }); for a barrow: pusher.play('walk-barrow').
+     People on a boat or its roof go with it when world.moving.boat() moves it; their X, Y, Z stay as on the boat at rest.
      f.X, f.Y, f.Z, f.heading (radians), f.size (metres to a body length), f.v (metres a second), f.doing, f.exact (as painted now)
      f.now.P[i], f.now.Q[i]      every joint's place (body lengths from the foot) and turn, by f.f.index[name]
 

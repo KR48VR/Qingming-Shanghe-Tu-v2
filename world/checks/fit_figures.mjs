@@ -52,6 +52,7 @@ export function fitOne(m, e, { child = false } = {}) {
     const f = qRot(now.Q[I.head], [0, 0, 1]), up = qRot(now.Q[I.head], [1, 0, 0]), c = qRot(now.Q[I.chest], [0, 0, 1]), cl = Math.hypot(c[0], c[2]) || 1;
     r.push((f[0] - faceF[0]) / .16, (f[1] - faceF[1]) / .15, (f[2] - faceF[2]) / .16, (up[1] + Math.sin((m.head.roll || 0) * RAD) * (Math.cos(m.head.yaw * RAD) >= 0 ? 1 : -1)) / .2, (c[0] / cl - chestF[0]) / .22, (c[2] / cl - chestF[2]) / .22);
     const turnOff = ((v[3] - m.hips_yaw + 540) % 360) - 180; r.push(turnOff / 16);
+    { const to = { leaning: .17, bending: .24, 'carrying-back': .10, pulling: .10, pushing: .13 }[e.posture]; if (to) { const h = [Math.sin(v[3] * RAD), 0, Math.cos(v[3] * RAD)], l = dot(sub(now.P[I.neck], now.P[I.pelvis]), h); r.push(Math.min(0, l - to) / .035); } }      // the count says bent: the neck goes well ahead of the hips
     if (!seat) { const y = ['R', 'L'].map(x => { const a = now.P[I['foot' + x]], t = add(a, qRot(now.Q[I['foot' + x]], [0, -.032, .10])); return Math.min(a[1] - .042, t[1] - .010); }), lo = y[0] < y[1] ? 0 : 1; r.push(y[lo] / .006, (y[1 - lo] < 0 ? y[1 - lo] / .006 : y[1 - lo] / (seenLow.length ? .06 : .02)));
       const w = ['R', 'L'].map(x => { const o = qRot(now.Q[I['foot' + x]], [0, 0, 1]); return o[1]; }); r.push(w[0] / .18, w[1] / .18); const mid = (now.P[I.footR][2] + now.P[I.footL][2]) / 2; r.push(mid / .05); if (!sit) r.push((now.P[I.pelvis][2] - mid) / .09, (now.P[I.pelvis][0] - (now.P[I.footR][0] + now.P[I.footL][0]) / 2) / .16); } else r.push((v[0]) / .05, (v[1] - .06) / .02, v[2] / .04);
     for (let i = 0; i < N; i++) { const [, , w, a, b] = PARAM[i], s = prior[i]; if (i === 3) continue; r.push((v[i] - (seat && i < 3 ? start[i] : s)) / w * (i < 3 ? .3 : .55)); if (a !== undefined) r.push(v[i] < a ? (v[i] - a) / (i < 3 ? .01 : 4) : v[i] > b ? (v[i] - b) / (i < 3 ? .01 : 4) : 0); }
@@ -110,12 +111,12 @@ function carried(m, f) {
     ends = { A: add(c, mul(d, ahead - .02)), B: add(c, mul(d, -back + .02)) };
   }
   for (const l of all) {
-    if (l === pole) continue; const hand = { R: 'R', L: 'L', both: 'R', shoulderR: 'R', shoulderL: 'L' }[l.held_by], w = l.box && (l.box[2] - l.box[0]) / H, h = l.box && (l.box[3] - l.box[1]) / H;
+    if (l === pole) continue; if (m.withBridge && l.type === 'rope') { left.push({ type: 'rope', why: 'made with the bridge, from which it hangs' }); continue; } const hand = { R: 'R', L: 'L', both: 'R', shoulderR: 'R', shoulderL: 'L' }[l.held_by], w = l.box && (l.box[2] - l.box[0]) / H, h = l.box && (l.box[3] - l.box[1]) / H;
     if (l.type === 'chair-pole') { left.push({ type: l.type, why: 'drawn once, with the sedan chair (bridge-v-02), which both bearers share' }); continue; }
     if (l.type === 'pack' || l.held_by === 'back') { loads.push({ type: 'pack', on: 'chest', size: [+w.toFixed(3), +h.toFixed(3)], at: [0, +(.80 + Math.max(0, h * .5 - .14)).toFixed(3), -.13] }); continue; }
     if (ends && l.box && !['stick'].includes(l.type) && l.held_by !== 'L') {
       const mid = (l.box[0] + l.box[2]) / 2, x = k => g[0] + ends[k][0] * H, k = carry.loadA ? 'B' : carry.loadB ? 'A' : Math.abs(mid - x('A')) < Math.abs(mid - x('B')) ? 'A' : 'B'; if (carry['load' + k]) { left.push({ type: l.type, why: 'a third thing on the same pole; two are drawn' }); continue; }
-      const top = g[1] + (-ends[k][1] + ends[k][2] * D) * H, whole = Math.max(.10, (l.box[3] - top) / H), size = [Math.max(.07, w), Math.max(.06, Math.min(whole, l.type === 'tray' ? .09 : l.type === 'sack' || l.type === 'bundle' ? Math.max(h, .1) : w * .95))];
+      const top = g[1] + (-ends[k][1] + ends[k][2] * D) * H, whole = Math.max(.10, (l.box[3] - top) / H), size = [Math.max(.07, w), Math.max(.06, Math.min(whole, l.type === 'tray' ? .09 : l.type === 'basket' ? w * .66 : l.type === 'sack' || l.type === 'bundle' ? Math.max(h, .1) : w * .95))];
       loads.push({ type: l.type, on: 'load' + k, size: size.map(v => +v.toFixed(3)), drop: +Math.max(.01, whole - size[1]).toFixed(3) }); carry['load' + k] = { at: r3(home(ends[k])), turn: [0, 0, 0] }; continue;
     }
     if (!hand) { left.push({ type: l.type, why: 'painted near this person but held by no one: ' + (l.note || 'no hand on it') }); continue; }

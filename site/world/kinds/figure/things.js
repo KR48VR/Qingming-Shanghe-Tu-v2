@@ -27,6 +27,7 @@ const MAKE = {
   basket(s, l, j, o) {
     const [w, h] = l.size, r = w / 2, d = l.drop || 0; if (d > .03) hang(s, j, o, d, r * .95); s.as('load', 'load'); const y = -d;
     const k = round(s, j, o, [[y + h * .10, r * .55, r * .55, { shade: .15 }], [y + h * .02, r * .93, r * .93, { shade: .1 }], [y, r * 1.02], [y - h * .12, r], [y - h * .55, r * .92], [y - h * .92, r * .68], [y - h, r * .52]]);
+    for (let i = 0; i < 6; i++) { const a = TAU * i / 6, R = i ? r * .52 : 0; s.as('load', 'load', .04); round(s, j, [o[0] + Math.sin(a) * R, o[1], o[2] + Math.cos(a) * R], [[y + h * .30, r * .12], [y + h * .22, r * .30], [y - h * .02, r * .34]], { n: 6, caps: 't' }); } s.as('load', 'load');
     ringInk(s, k, o[1] + y, { far: true, width: .012 }); ringInk(s, k, o[1] + y - h * .10); for (const q of [.25, .4, .55, .7, .85]) ringInk(s, k, o[1] + y - h * q, { width: .006, dark: .5 });
     for (let i = 0; i < 16; i++) { const a = i / 16; for (let q = i % 2 ? .13 : .27; q < .9; q += .29) s.ink(k, [[a, o[1] + y - h * q], [a + .004, o[1] + y - h * (q + .13)]], { width: .007, dark: .6 }); }
   },

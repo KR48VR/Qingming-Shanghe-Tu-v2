@@ -30,7 +30,7 @@ const round = v => +v.toFixed(2);
 for (const e of census.entries) {
   if (e.kind !== 'person' && e.kind !== 'animal') continue; if (only.length && !only.includes(e.id.slice(7))) continue;
   if (e.clear === 'doubtful') { left.push({ id: e.id, why: 'Marked doubtful in the count: not built until someone decides.', zh: '清点中标为存疑，未定之前不做。' }); continue; }
-  const m = marks[e.id]; if (!m) throw new Error('no marks for ' + e.id);
+  const m = marks[e.id]; if (['bridge-p-065', 'bridge-p-067'].includes(e.id)) m.withBridge = true; if (e.id === 'bridge-p-069') m.dress.head = 'headcloth-pale'; /* the count: a soft light cap */ if (!m) throw new Error('no marks for ' + e.id);
   if (e.kind === 'person') {
     const child = e.size === 'child' || e.id === 'bridge-p-057', f = fitOne(m, e, { child }), c = carried(m, f), { parts, legs, arms } = dressOf(m, e), rec = toRecord(F, { at: f.pose.at, q: f.pose.q });
     const home = [f.pose.at[0], f.pose.at[2]], a = -f.facing * Math.PI / 180, x = Math.cos(a) * home[0] + Math.sin(a) * home[1], z = -Math.sin(a) * home[0] + Math.cos(a) * home[1]; rec.at = [x, f.pose.at[1], z].map(v => +v.toFixed(4)); { const t = f.v, q = [t[4], 0, t[5]]; if (q.some(v => Math.abs(v) > .05)) rec.turn.pelvis = q.map(v => +v.toFixed(1)); else delete rec.turn.pelvis; }

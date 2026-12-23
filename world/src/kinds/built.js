@@ -8,6 +8,7 @@ import * as boats from './boats.js';
 import * as houses from './houses.js';
 import * as shades from './shades.js';
 import * as goods from './goods.js';
+import { isCarried } from './figure/carried.js';
 
 export const name = { en: 'Part of a building', zh: '建筑的一部分' };
 let made = null;
@@ -30,6 +31,7 @@ export function draw(e, { pen }) {
   put(e.part, pen);
 }
 export function put(p, pen) {
+  if (isCarried(p.id)) return;                           // in the hands of one of the figures, and drawn with them
   for (const f of p.faces) pen.face(f.p, { tone: f.tone, shade: f.shade, mark: RULES[f.r].mark });
   for (const l of p.inks) pen.ink(l.p, { width: l.width, dark: l.dark, taper: l.taper, mark: RULES[l.r].mark });
 }
