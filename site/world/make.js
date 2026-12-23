@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import { FacePool, LinePool } from './pool.js';
 
 export class Pen {
-  constructor(look) { this.look = look; this.pos = []; this.tone = []; this.tag = []; this.a = []; this.b = []; this.w = []; this.itag = []; this.backs = []; this.out = []; this.starts = []; this.cut = []; this.cutTag = []; this.foot = []; this.entry = 0; this.mark = 'reading'; this.seed = 0; }
+  constructor(look) { this.look = look; this.pos = []; this.tone = []; this.tag = []; this.a = []; this.b = []; this.w = []; this.itag = []; this.backs = []; this.over = []; this.out = []; this.starts = []; this.cut = []; this.cutTag = []; this.foot = []; this.entry = 0; this.mark = 'reading'; this.seed = 0; }
   begin(number, mark) { this.entry = number; this.mark = mark; this.starts.push([this.pos.length / 9, this.a.length / 3]); }
   tagOf(o) { const m = this.look.MARKS.indexOf(o.mark || this.mark); if (m < 1) throw new Error('no such mark: ' + (o.mark || this.mark)); return [this.entry, m]; }
 
@@ -24,7 +24,7 @@ export class Pen {
     for (let i = 0; i + 1 < p.length; i++) {
       const a = p[i], b = p[i + 1], n = o.tree ? 1 : Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 1.6));      // a long line is several short ones, so that part of it can give way to the painter's
       this.seed = (this.seed * 0.754877 + 0.569840) % 1;
-      for (let k = 0; k < n; k++) { const u = k / n, v = (k + 1) / n; this.a.push(...a.map((q, m) => q + (b[m] - q) * u)); this.b.push(...a.map((q, m) => q + (b[m] - q) * v)); this.w.push(o.width || 0.05, this.seed + (o.tree ? 10 : 0), o.dark ?? 0.85, k === n - 1 ? o.taper || 0 : 0); this.itag.push(...g); this.backs.push(o.back ? 1 : 0); }
+      for (let k = 0; k < n; k++) { const u = k / n, v = (k + 1) / n; this.a.push(...a.map((q, m) => q + (b[m] - q) * u)); this.b.push(...a.map((q, m) => q + (b[m] - q) * v)); this.w.push(o.width || 0.05, this.seed + (o.tree ? 10 : 0), o.dark ?? 0.85, k === n - 1 ? o.taper || 0 : 0); this.itag.push(...g); this.backs.push(o.back ? 1 : 0); this.over.push(o.over ? 1 : 0); }
     }
   }
   /** A painted outline stood up where it is painted: points in world metres, triangles in threes; foot [X, Z]. */

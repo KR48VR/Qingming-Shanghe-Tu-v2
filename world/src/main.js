@@ -5,6 +5,7 @@ import { Mover } from './move.js';
 import { kinds } from './kinds/index.js';
 import * as painted from './looks/painted.js';
 import { addFigures } from './kinds/figure.js';
+import { Smooth } from './smooth.js';
 import { addLife } from './life/life.js';
 import { addDoubtful } from './kinds/doubtful.js';
 import { words, t, setLang, lang } from './words.js';
@@ -46,9 +47,8 @@ function tellTime() { const n = world ? Math.round(world.clock.t) : 0, s = !n ? 
 async function start() {
   sayAll();
   const [painter, ground] = await Promise.all(['painter', 'ground'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })));
-  renderer = new THREE.WebGLRenderer({ canvas: stage, antialias: !matchMedia('(pointer: coarse)').matches,      // smoothing every edge costs a phone a third of its speed; its dots are small, and the ink lines soften their own edges
-    powerPreference: 'high-performance' });
-  renderer.info.autoReset = false; renderer.setClearColor(new THREE.Color(painted.MIST), 1);
+  renderer = new THREE.WebGLRenderer({ canvas: stage, antialias: false, powerPreference: 'high-performance' });
+  renderer.info.autoReset = false; renderer.setClearColor(mist, 1);
   world = new World({ painter, ground, look: painted, tiles: TILES, onLoad: redraw, renderer });
   const people = await fetch('data/figures-bridge.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); addFigures(world, people, people.count);
   addLife(world, ...await Promise.all(['behaviour-bridge', 'walk-bridge'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })))); addDoubtful(world, people.doubtful); world.built('bridge', ['people', 'person', 'animal']);
@@ -128,12 +128,12 @@ function look() {                                         // what this picture c
   return { eye, cells, dotsOf: boxDots, sees: box => box.distanceToPoint(eye) < far && frustum.intersectsBox(box), dotsPerPixel: box => Math.max(.4, box.distanceToPoint(eye)) * per * 88 };
 }
 function draw() {
-  painted.shared.uShow.value = evidence ? 1 : 0; const v = look(); world.prepare(v); renderer.info.reset(); renderer.render(world.scene, camera); last = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
+  painted.shared.uShow.value = evidence ? 1 : 0; const v = look(); world.prepare(v); renderer.info.reset(); smooth.render(renderer, world.scene, camera, mist); last = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
   if (paint) { const g = over.getContext('2d'); g.clearRect(0, 0, over.width, over.height); drawPainting(g, paintBox(), over.width, over.height); }
 }
-let before = 0, last = {}, slow = 0, sharesDue = 0;
+const smooth = new Smooth(), mist = new THREE.Color(painted.MIST); let before = 0, last = {}, slow = 0, sharesDue = 0, drew = false;
 function frame(now) {
-  requestAnimationFrame(frame); const dt = Math.min(.1, (now - before) / 1000 || 0); before = now; if (!ready || document.hidden) return;
+  requestAnimationFrame(frame); const gap = (now - before) / 1000, dt = Math.min(.1, gap || 0), ran = drew; before = now; drew = false; if (!ready || document.hidden) return;
   if (!still) {
     for (let i = 0, end = performance.now() + 24; i < pace && performance.now() < end; i++) world.clock.tick(dt); hands();      // a slow machine falls behind; it never takes a different path
     if (glide && (want.ahead || want.side || want.turn || want.climb || want.tilt || touches.size)) glide = null;      // the visitor's own hands come first
@@ -144,10 +144,10 @@ function frame(now) {
   }
   const s = paint ? here : P.stretchAt(P.toPainting(mover.X, 0, mover.Z)[0]); if (s !== $('stretch').value && document.activeElement !== $('stretch')) { here = s; $('stretch').value = s; }
   if (dirty > 0 || world.waiting) {
-    const moved = dirty > 0; dirty = Math.max(0, dirty - 1); draw();
+    const moved = dirty > 0; dirty = Math.max(0, dirty - 1); if (ran && !world.waiting && !evidence && smooth.note(gap)) redraw(); draw(); drew = !world.waiting;
     if (!$('wait').hidden && world.waiting === 0) { $('wait').style.opacity = 0; setTimeout(() => { $('wait').hidden = true; }, 850); }
     if (evidence && moved && now > sharesDue) { sharesDue = now + 700; showShares(); }
-    if (dt > .045 && dt < .1 && ratio > 1.2 && !still) { if (++slow > 45) { ratio = 1.2; resize(); } } else slow = Math.max(0, slow - 1);     // a slower phone draws fewer dots
+    if (dt > .045 && dt < .1 && ratio > 1.2 && !still && (smooth.done || !smooth.on)) { if (++slow > 45) { ratio = 1.2; resize(); } } else slow = Math.max(0, slow - 1);     // a slower phone draws fewer dots
   }
 }
 
@@ -252,4 +252,4 @@ const shade = m => ({ uncertain: '#6b655c', reading: '#8a5d08' })[m] || painted.
 
 start().catch(e => { console.error(e); $('wait').innerHTML = ''; const a = document.createElement('a'); a.href = '../'; a.textContent = t('back'); $('wait').append(t('failed') + ' ', a); });
 /** For the try-outs, and for a builder looking about in the browser's console. */
-window.atlas = { get world() { return world; }, get mover() { return mover; }, get clock() { return world.clock; }, P, lens, painted, get camera() { return camera; }, get renderer() { return renderer; }, get last() { return last; }, get paint() { return paint; }, get ready() { return ready && world.waiting === 0; }, get still() { return still; }, get gliding() { return !!glide; }, setPaint(o) { Object.assign(paint, o); keepPaint(); redraw(); }, draw, what, words, goTo, redraw };
+window.atlas = { get world() { return world; }, get mover() { return mover; }, get clock() { return world.clock; }, P, lens, painted, get camera() { return camera; }, get renderer() { return renderer; }, get last() { return last; }, get paint() { return paint; }, get ready() { return ready && world.waiting === 0; }, get still() { return still; }, smooth, get gliding() { return !!glide; }, setPaint(o) { Object.assign(paint, o); keepPaint(); redraw(); }, draw, what, words, goTo, redraw };
