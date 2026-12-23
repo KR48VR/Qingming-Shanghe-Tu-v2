@@ -222,7 +222,7 @@ function ask(sx, sy) {
     const e = a.e, k = kinds[e.kind], name = e.name || k.name; panel(box, lang === 'zh' ? name.zh : name.en); box.dataset.entry = e.id;
     if (a.ground) line(a.mark, ...(a.mark === 'reading' ? words.hidden : words.brush));
     if (a.cover && a.mark === 'reading') { const n = words[a.cover.of] || words.other; line('seen', words.stood[0].replace('{thing}', n[0]), words.stood[1].replace('{thing}', n[1])); }
-    for (const s of k.says(e)) line(s.mark, s.en, s.zh || s.en);
+    for (const s of k.says(e, a.mark)) line(s.mark, s.en, s.zh || s.en);
     const c = document.createElement('canvas'), pts = a.ground || !(e.shape || e.footprint) ? null : e.shape || e.footprint, xs = pts && pts.map(p => p[0]), ys = pts && pts.map(p => p[1]);
     let b = pts ? { x0: Math.min(...xs) - 40, x1: Math.max(...xs) + 40, y0: Math.min(...ys) - 40, y1: Math.max(...ys) + 40 } : { x0: a.dot[0] - 260, x1: a.dot[0] + 260, y0: a.dot[1] - 170, y1: a.dot[1] + 170 };
     b.x0 = Math.max(0, b.x0); b.x1 = Math.min(P.PAINTING.w, b.x1); b.y0 = Math.max(0, b.y0); b.y1 = Math.min(P.PAINTING.h, b.y1); if (b.y1 - b.y0 < 40) b.y0 = b.y1 - 200;
