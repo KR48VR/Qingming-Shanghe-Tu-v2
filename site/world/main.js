@@ -219,7 +219,9 @@ $('help').onclick = () => { if ($('helpbox').hidden) { showHelp(); $('helpbox').
 const area = o => { let s = 0; for (let i = 0; i < o.length; i++) { const p = o[i], q = o[(i + 1) % o.length]; s += p[0] * q[1] - q[0] * p[1]; } return Math.abs(s); };
 function what(sx, sy) {                                   // read the counting picture under the finger
   const v = look(); world.prepare(v); const [w, h] = small(1600), px = world.count(renderer, camera, w, h); redraw();
-  const x = Math.min(w - 1, Math.floor(sx / stage.clientWidth * w)), y = Math.min(h - 1, Math.floor((1 - sy / stage.clientHeight) * h)); const i = 4 * (y * w + x), mark = painted.MARKS[px[i]], number = px[i + 1] + 256 * px[i + 2];
+  const x = Math.min(w - 1, Math.floor(sx / stage.clientWidth * w)), y = Math.min(h - 1, Math.floor((1 - sy / stage.clientHeight) * h)); let i = 4 * (y * w + x);
+  if (!px[i + 1] && !px[i + 2]) { let best = 17; for (let b = -4; b <= 4; b++) for (let a = -4; a <= 4; a++) { const X = x + a, Y = y + b, d = a * a + b * b, k = 4 * (Y * w + X); if (d < best && X >= 0 && Y >= 0 && X < w && Y < h && (px[k + 1] || px[k + 2])) { best = d; i = k; } } }      // a finger just beside a thin thing means the thing
+  const mark = painted.MARKS[px[i]], number = px[i + 1] + 256 * px[i + 2];
   if (number) { const e = world.entries[number - 1]; const s = e.shape || e.footprint || e.line || e.outline, m = s ? s.reduce((a, p) => [a[0] + p[0] / s.length, a[1] + p[1] / s.length], [0, 0]) : e.at; return { e, mark, dot: m }; }
   let dot;
   if (paint) { const b = paintBox(); dot = [b.x0 + (b.x1 - b.x0) * sx / stage.clientWidth, b.y0 + (b.y1 - b.y0) * sy / stage.clientHeight]; }

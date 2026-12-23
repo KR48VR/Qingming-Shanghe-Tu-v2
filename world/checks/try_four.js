@@ -41,8 +41,8 @@ const pick = process.argv.slice(2).filter(a => /^P\d|^JUMP/.test(a)), out = (pro
         const f = A.P.toPainting(e.place.X, e.place.Y, e.place.Z), Z = new Set(pts.map(q => q[2].toFixed(4)));
         out.push({ id: e.id, tris: pts.length / 3, flat: Z.size === 1 && Math.abs(pts[0][2] - e.place.Z) < .001, foot: Math.hypot(f[0] - e.doubt.foot[0], f[1] - Math.max(e.doubt.foot[1], y1)), box: Math.max(Math.abs(Math.min(...dots.map(q => q[0])) - x0), Math.abs(Math.max(...dots.map(q => q[0])) - x1), Math.abs(Math.min(...dots.map(q => q[1])) - y0), Math.abs(Math.max(...dots.map(q => q[1])) - y1)), shows: n / whole, painted: n ? painted / n : 0, mark: [...mark], card: null });
       }
-      document.getElementById('painter').click(); await new Promise(q => setTimeout(q, 900)); A.clock.paintedMoment(); for (let i = 0; i < 600; i++) A.clock.step ? A.clock.step(.1) : 0; const still = pos.array.every((v, i) => v === was[i]) && !A.clock.movers?.some?.(q => /doubt/.test(q.name)); void cam; void L; void S;
-      return { out, still, t: A.clock.t };
+      document.getElementById('painter').click(); await new Promise(q => setTimeout(q, 900)); A.clock.paintedMoment(); for (let i = 0; i < 600; i++) A.clock.step ? A.clock.step(.1) : 0; const still = pos.array.every((v, i) => v === was[i]) && !A.clock.movers?.some?.(q => /doubt/.test(q.name)), run = A.clock.t; A.clock.paintedMoment(); void cam; void L; void S;
+      return { out, still, t: run };
     });
     // the taps: real ones, from the painter's view, on a dot where the cut-out shows
     const cards = {}; await p.click('#painter'); await p.waitForFunction('!!atlas.paint'); await p.waitForTimeout(900);
