@@ -6,6 +6,7 @@
      1  Do the next thing on your card. When it is done, do the one after.
      2  Keep to ground one can walk on, and keep a body's width from others.
      3  Look a few steps ahead. Take the heading that brings you nearest to where you are going, and go no faster than you can stop.
+        Keep a little to the right where there is room (our choice: no source speaks of it).
      4  Step aside for riders, chairs, barrows and loaded animals, and for anyone who cannot get past you.
      5  Whoever has waited long squeezes by; whoever still cannot pass looks for another way.
      6  When a chair and a rider, or two riders, come head to head on the bridge, both stop and their people speak for them. A numbered draw says who waits.
