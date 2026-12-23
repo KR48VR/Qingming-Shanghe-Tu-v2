@@ -69,8 +69,8 @@ export function build(c) {
   /* the squared ends seen in a row under the arch: where the short logs of the four-log ribs start, along the last cross log */
   c.as('log-ends', ['Squared log ends under the arch', '拱下的方形木端'], 'seen-bridge', 'two-sets');
   for (const [x, y] of [[18660, 383], [18718, 385], [18770, 383], [18818, 380], [18878, 378], [18935, 372], [18980, 370], [19055, 365]]) {
-    const t5 = tOf(PLATES[4][0], 0) - .012; let u = 0; for (let k = 0; k < 30; k++) { const d = c.dots(at(t5, u))[0] - x; u += d / 600; }
-    const g = c.dots(at(t5, u))[1], Yc = c.at(x, y, g)[1], h = dotsUp(x, g, 9), a = at(t5 - .014, u - .012, 0), b = at(t5 - .014, u + .018, 0), e = at(t5 + .03, u + .018, 0), f = at(t5 + .03, u - .012, 0);
+    const t5 = tOf(PLATES[4][0], 0) - .026; let u = 0; for (let k = 0; k < 30; k++) { const d = c.dots(at(t5, u))[0] - x; u += d / 600; }
+    const g = c.dots(at(t5, u))[1], Yc = c.at(x, y, g)[1], h = dotsUp(x, g, 9), a = at(t5, u - .015, 0), b = at(t5, u + .015, 0), e = at(t5 + .044, u + .015, 0), f = at(t5 + .044, u - .015, 0);
     c.block([a, b, e, f], Yc - h, Yc + h, { tone: 'timber', shade: x === 18770 ? .3 : .22, r: x === 18770 ? 'hidden' : undefined, s });
   }
 
@@ -119,27 +119,8 @@ export function build(c) {
   c.as('far-fence', ['Fence, far side', '远侧栏杆'], 'far-rail', 'far-rail'); fence(.955, false);
   c.as('end-post', ['Carved post at the end of the fence', '栏杆尽头的望柱'], 'seen-bridge', 'back'); { const g = 384, p = c.on(19229, g), h = c.at(19229, 325, g)[1], z = c.at(19229, 306, g)[1]; c.timber(p, [p[0], h, p[2]], .19, .19, { s: c.m(19229, g), tone: 'pale' }); const S = c.m(19229, g); c.round([p[0], h, p[2]], [[.09, 0], [.12, .04], [.08, .09], [.11, .13], [.06, (z - h) / S - .03], [0, (z - h) / S]], { tone: 'wood', n: 8, rings: [1, 3], s: S }); }
 
-  /* the far foot: a stone face over the water, the walkway along it, a log beam behind, and the posts that carry the bridge */
-  const gw = 447, gf = 505, wx = [18455, 19400], lip = x => along([[18455, 500], [18486, 509], [18700, 506], [18900, 502], [19400, 500]], x);
-  const low = c.P.waterLevel(), stone = [18486, 19400];
-  c.as('stone-face', ['Bank wall of squared stone blocks', '方石砌成的岸墙'], 'seen-far-foot', 'near-foot');
-  { const step = 57, xs2 = []; for (let x = stone[0]; x < stone[1]; x += step) xs2.push(x); xs2.push(stone[1]);
-    for (let i = 0; i + 1 < xs2.length; i++) { const a = c.on(xs2[i], lip(xs2[i])), b = c.on(xs2[i + 1], lip(xs2[i + 1])), ya = c.at(xs2[i], 561, lip(xs2[i]))[1], yb = c.at(xs2[i + 1], 561, lip(xs2[i + 1]))[1], yd = Math.min(low - .4, ya - .02), inn = [a[0], -2, a[2] - 5];
-      c.face([[a[0], ya, a[2]], [b[0], yb, b[2]], b, a], { tone: 'stone', shade: .1 + .03 * (i % 2), out: inn }); c.face([[a[0], yd, a[2]], [b[0], yd, b[2]], [b[0], yb, b[2]], [a[0], ya, a[2]]], { tone: 'stone', shade: .2, out: inn, r: 'hidden' });
-      c.ink([a, b], { width: .035 * c.m(xs2[i], 505), dark: .75 }); for (const k of [.36, .7, 1]) c.ink([mix(a, [a[0], ya, a[2]], k), mix(b, [b[0], yb, b[2]], k)], { width: .024 * s, dark: k === 1 ? .8 : .6 });
-      [[.3, 0, .36], [.75, .36, .7], [.15, .7, 1]].forEach(([f, k0, k1]) => { const p = mix(a, b, f), q = [p[0], mix(a, [a[0], ya, a[2]], 1)[1], p[2]]; c.ink([mix(p, q, k0), mix(p, q, k1)], { width: .022 * s, dark: .55 }); }); } 
-    const a = c.on(stone[0], lip(stone[0])), b = c.on(stone[0], gw), y = c.at(stone[0], 562, lip(stone[0]))[1]; c.face([a, b, [b[0], y, b[2]], [a[0], y, a[2]]], { tone: 'stone', shade: .3, out: c.on(18800, 470, -.5) }); c.ink([a, [a[0], y, a[2]]], { width: .04 * s, dark: .85 }); }
-  c.as('walkway', ['Walkway under the bridge', '桥下走道'], 'seen-far-foot', 'walkway-end');
-  { const n = 18; for (let i = 0; i < n; i++) { const a = wx[0] + (wx[1] - wx[0]) * i / n, b = wx[0] + (wx[1] - wx[0]) * (i + 1) / n, q = [c.on(a, lip(a), .02), c.on(b, lip(b), .02), c.on(b, gw, .02), c.on(a, gw, .02)]; c.face(q, { tone: 'plank', shade: .1 + .03 * (i % 2), out: [q[0][0], -9, q[0][2]] }); c.ink([q[0], q[3]], { width: .015, dark: .35 }); T.floors.push([{ n: [q[0][0], q[0][2]], f: [q[3][0], q[3][2]], Y: .02 }, { n: [q[1][0], q[1][2]], f: [q[2][0], q[2][2]], Y: .02 }]); } }
-  c.as('wall-beam', ['Heavy beam behind the walkway, on which the arch stands', '走道后承托桥拱的大木'], 'seen-far-foot', 'near-foot');
-  { const top = [[18455, 432], [18650, 428], [18850, 423], [18950, 418], [19160, 416], [19400, 414]]; for (let x = 18455; x < 19165; x += 71) { const a = c.on(x, gw), b = c.on(x + 71, gw), a2 = c.on(x, gw - 10), b2 = c.on(x + 71, gw - 10), h = c.at(x, along(top, x), gw)[1]; c.block([a, b, b2, a2], 0, h, { tone: 'timber', shade: .16, s: c.m(x, gw), bottom: false }); for (const k of [.3, .55, .8]) c.ink([[a[0], h * k, a[2] + .01], [b[0], h * k, b[2] + .01]], { width: .02 * s, dark: .5 }); } const a = c.on(18455, gw - 5), b = c.on(19165, gw - 5); c.bar(a, b, .24); }
-  c.as('walkway-fence', ['Fence along the walkway', '走道边的栏杆'], 'seen-far-foot', 'back');
-  { const rails = [[.96, .08], [.78, .035], [.62, .035], [.46, .035], [.3, .06], [.14, .03]], xs3 = [18460, 18517, 18569, 18615, 18662, 18718, 18785, 18845, 18905, 18967, 19035, 19098, 19160], gx = x => lip(x) - 4, h = x => c.at(x, 455, gx(x))[1];
-    for (let i = 0; i < xs3.length; i++) { const x = xs3[i], p = c.on(x, gx(x)); c.timber(p, [p[0], h(x), p[2]], .07, .07, { s: c.m(x, 500), tone: 'pale' }); if (i) { const x0 = xs3[i - 1], q = c.on(x0, gx(x0)); for (const [k, w] of rails) c.timber([q[0], h(x0) * k, q[2]], [p[0], h(x) * k, p[2]], w * .8, w, { s: c.m(x, 500), tone: 'timber', ends: false, few: true, line: .016 }); } } }
-  c.as('bridge-posts', ['Posts on the walkway that hold the bridge', '走道上支撑桥身的立柱'], 'seen-far-foot', 'back');
-  for (const [x, y] of [[18517, 440], [18718, 398], [18967, 380], [19160, 393]]) { const g = lip(x) - 6, p = c.on(x, g), h = c.at(x, y, g)[1]; c.timber(p, [p[0], h, p[2]], .15, .15, { s: c.m(x, g), tone: 'timber' }); }
-
   /* the near foot */
+  const low = c.P.waterLevel();
   c.as('near-foot', ['Stone face at the near foot', '近岸桥脚的石面'], 'near-foot', 'near-foot');
   { const a = at(.03, -.01), b = at(.03, 1), d = at(-.01, 1), e = at(-.01, -.01), H = .5 * s; c.block([a, b, d, e], low - .4, Math.min(H, .5), { tone: 'stone', shade: .2, s }); c.bar(at(.035, .0), at(.035, 1), .3); }
   c.as('banks', ['Stone face behind the far foot', '对岸桥脚后的石面'], 'near-foot', 'near-foot'); { const a = at(.985, .05), b = at(.985, .97), h = Y(.985) - .1; if (h > .1) c.sheet([[a[0], 0, a[2]], [b[0], 0, b[2]], [b[0], h, b[2]], [a[0], h, a[2]]], { tone: 'stone', shade: .25 }); }
@@ -151,5 +132,27 @@ export function build(c) {
   { const g = gRope(18694); c.through([...tow, ...tail.slice(1)].map(([x, y]) => c.at(x, y, g)), { width: .05, dark: .7 }); }
   c.as('hanging-rope', ['Thin rope hanging to the walkway', '垂到走道的细绳'], 'goods', 'back', { move: { kind: 'hang', at: seen(18602, 292, -.02), axis: [0, 0, 1], range: [-25, 25], en: 'Hangs from the bridge fence; swings from its top end.', zh: '从桥栏垂下，可绕上端摆动。' } });
   { const g = gRope(18602); c.through([[18602, 292], [18606, 340], [18609, 420], [18611, 500], [18613, 556]].map(([x, y]) => c.at(x, y, g)), { width: .035, dark: .7 }); }
+  /* the far foot: a stone face over the water, the walkway along it, a log beam behind, and the posts that carry the bridge */
+  const K = c.begin('bridge-s-07', 'walkway', { name: ['Walkway and bank wall under the bridge', '桥下的走道与岸墙'], box: [18430, 420, 19400, 566] });
+  const gw = 447, gf = 505, wx = [18430, 19400], lip = x => along([[18430, 496], [18486, 509], [18700, 506], [18900, 502], [19400, 500]], x);
+  const stone = [18486, 19400];
+  c.as('stone-face', ['Bank wall of squared stone blocks', '方石砌成的岸墙'], 'seen-far-foot', 'near-foot');
+  { const step = 57, xs2 = []; for (let x = stone[0]; x < stone[1]; x += step) xs2.push(x); xs2.push(stone[1]);
+    for (let i = 0; i + 1 < xs2.length; i++) { const a = c.on(xs2[i], lip(xs2[i])), b = c.on(xs2[i + 1], lip(xs2[i + 1])), ya = c.at(xs2[i], 561, lip(xs2[i]))[1], yb = c.at(xs2[i + 1], 561, lip(xs2[i + 1]))[1], yd = Math.min(low - .4, ya - .02), inn = [a[0], -2, a[2] - 5];
+      c.face([[a[0], ya, a[2]], [b[0], yb, b[2]], b, a], { tone: 'stone', shade: .1 + .03 * (i % 2), out: inn }); c.face([[a[0], yd, a[2]], [b[0], yd, b[2]], [b[0], yb, b[2]], [a[0], ya, a[2]]], { tone: 'stone', shade: .2, out: inn, r: 'hidden' });
+      c.ink([a, b], { width: .035 * c.m(xs2[i], 505), dark: .75 }); for (const k of [.36, .7, 1]) c.ink([mix(a, [a[0], ya, a[2]], k), mix(b, [b[0], yb, b[2]], k)], { width: .024 * s, dark: k === 1 ? .8 : .6 });
+      [[.3, 0, .36], [.75, .36, .7], [.15, .7, 1]].forEach(([f, k0, k1]) => { const p = mix(a, b, f), q = [p[0], mix(a, [a[0], ya, a[2]], 1)[1], p[2]]; c.ink([mix(p, q, k0), mix(p, q, k1)], { width: .022 * s, dark: .55 }); }); } 
+    const a = c.on(stone[0], lip(stone[0])), b = c.on(stone[0], gw), y = c.at(stone[0], 562, lip(stone[0]))[1]; c.face([a, b, [b[0], y, b[2]], [a[0], y, a[2]]], { tone: 'stone', shade: .3, out: c.on(18800, 470, -.5) }); c.ink([a, [a[0], y, a[2]]], { width: .04 * s, dark: .85 }); }
+  c.as('stone-return', ['Bank wall going on behind, to the left', '岸墙向左延伸的一段'], 'seen-far-foot', 'near-foot'); { const g0 = 474, a = c.on(18380, g0), b = c.on(18486, g0), y0 = c.at(18430, 500, g0)[1], y1 = Math.max(low + .01, c.at(18430, 552, g0)[1]); c.sheet([[a[0], y1, a[2]], [b[0], y1, b[2]], [b[0], y0, b[2]], [a[0], y0, a[2]]], { tone: 'stone', shade: .2 }); for (const k of [.3, .62]) c.ink([[a[0], y0 + (y1 - y0) * k, a[2] + .01], [b[0], y0 + (y1 - y0) * k, b[2] + .01]], { width: .022 * s, dark: .55 }); }
+  c.as('walkway', ['Walkway under the bridge', '桥下走道'], 'seen-far-foot', 'walkway-end');
+  { const n = 18; for (let i = 0; i < n; i++) { const a = wx[0] + (wx[1] - wx[0]) * i / n, b = wx[0] + (wx[1] - wx[0]) * (i + 1) / n, q = [c.on(a, lip(a), .02), c.on(b, lip(b), .02), c.on(b, gw, .02), c.on(a, gw, .02)]; c.face(q, { tone: 'plank', shade: .1 + .03 * (i % 2), out: [q[0][0], -9, q[0][2]] }); c.ink([q[0], q[3]], { width: .015, dark: .35 }); K.floors.push([{ n: [q[0][0], q[0][2]], f: [q[3][0], q[3][2]], Y: .02 }, { n: [q[1][0], q[1][2]], f: [q[2][0], q[2][2]], Y: .02 }]); } }
+  c.as('wall-beam', ['Heavy beam behind the walkway, on which the arch stands', '走道后承托桥拱的大木'], 'seen-far-foot', 'near-foot');
+  { const top = [[18430, 433], [18650, 428], [18850, 423], [18950, 418], [19160, 416], [19400, 414]]; for (let x = 18430; x < 19165; x += 73.4) { const a = c.on(x, gw), b = c.on(x + 73.4, gw), a2 = c.on(x, gw - 10), b2 = c.on(x + 73.4, gw - 10), h = c.at(x, along(top, x), gw)[1]; c.block([a, b, b2, a2], 0, h, { tone: 'timber', shade: .16, s: c.m(x, gw), bottom: false }); for (const k of [.3, .55, .8]) c.ink([[a[0], h * k, a[2] + .01], [b[0], h * k, b[2] + .01]], { width: .02 * s, dark: .5 }); } const a = c.on(18430, gw - 5), b = c.on(19165, gw - 5); c.bar(a, b, .24); }
+  c.as('walkway-fence', ['Fence along the walkway', '走道边的栏杆'], 'seen-far-foot', 'back');
+  { const rails = [[.96, .08], [.78, .035], [.62, .035], [.46, .035], [.3, .06], [.14, .03]], xs3 = [18436, 18478, 18517, 18569, 18615, 18662, 18718, 18785, 18845, 18905, 18967, 19035, 19098, 19160], gx = x => lip(x) - 4, h = x => c.at(x, 455, gx(x))[1];
+    for (let i = 0; i < xs3.length; i++) { const x = xs3[i], p = c.on(x, gx(x)); c.timber(p, [p[0], h(x), p[2]], .07, .07, { s: c.m(x, 500), tone: 'pale' }); if (i) { const x0 = xs3[i - 1], q = c.on(x0, gx(x0)); for (const [k, w] of rails) c.timber([q[0], h(x0) * k, q[2]], [p[0], h(x) * k, p[2]], w * .8, w, { s: c.m(x, 500), tone: 'timber', ends: false, few: true, line: .016 }); } } }
+  c.as('bridge-posts', ['Posts on the walkway that hold the bridge', '走道上支撑桥身的立柱'], 'seen-far-foot', 'back');
+  for (const [x, y] of [[18517, 440], [18718, 398], [18967, 380], [19160, 393]]) { const g = lip(x) - 6, p = c.on(x, g), h = c.at(x, y, g)[1]; c.timber(p, [p[0], h, p[2]], .15, .15, { s: c.m(x, g), tone: 'timber' }); }
+
   return T;
 }

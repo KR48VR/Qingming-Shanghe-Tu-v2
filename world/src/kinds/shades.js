@@ -53,7 +53,7 @@ function bird(c, at, [x, y, w, way], s) {
 
 export function build(c) {
   const U = ['Big umbrella', '大伞'];
-  umbrella(c, 'bridge-s-03', ['Two big umbrellas over a table', '桌上的两把大伞'], [19366, 1424, 19638, 1522], [[19364, 19574, 1434, 1523, 1660], [19478, 19640, 1425, 1494, 1590]]);
+  umbrella(c, 'bridge-s-03', ['Two big umbrellas over a table', '桌上的两把大伞'], [19366, 1424, 19638, 1522], [[19364, 19574, 1434, 1523, 1722], [19478, 19640, 1425, 1494, 1706]]);
   umbrella(c, 'bridge-s-08', U, [18874, 1148, 19012, 1236], [[18876, 19134, 1150, 1236, 1330]]); umbrella(c, 'bridge-s-12', U, [18570, 1054, 18828, 1116], [[18572, 18827, 1056, 1117, 1236]]);
   umbrella(c, 'bridge-s-13', ['Big umbrella over a stall', '摊上的大伞'], [18606, 0, 18706, 48], [[18606, 18707, -3, 48, 104, { ribs: 20, cut: true }]]); umbrella(c, 'bridge-s-18', ['Two umbrellas behind a gable end', '山墙后的两把伞'], [18250, 54, 18446, 130], [[18328, 18446, 83, 131, 212, { ribs: 20, lean: -10 }], [18248, 18376, 54, 94, 176, { ribs: 20, lean: -10 }]], { tone: 'cloth' });
   umbrella(c, 'bridge-s-21', ['Very large umbrella at the bridge foot', '桥脚的特大伞'], [17844, 858, 18106, 986], [[17845, 18106, 860, 986, 1090, { ribs: 34, lean: -34 }]]);

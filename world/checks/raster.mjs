@@ -6,6 +6,7 @@ import * as P from '../src/painter.js';
 export const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '../..'), read = f => JSON.parse(fs.readFileSync(path.join(ROOT, f)));
 export const STEP = 2, X0 = 15800, X1 = 19980, W = (X1 - X0) / STEP, H = Math.ceil(1757 / STEP);
 P.start(read('world/data/painter.json'), read('world/data/ground.json'));
+if (process.env.UNCOVERED) { const { covered } = await import('../src/kinds/covered.js'); for (const k in covered) delete covered[k]; }
 const { make } = await import('../src/kinds/built.js'), { RULES } = await import('../src/kinds/evidence.js');
 export { P, RULES }; export const built = make(P);
 const see = p => { const [x, y] = P.toPainting(...p); return [(x - X0) / STEP, y / STEP, p[1] * built.craft.eye[1] + p[2] * built.craft.eye[2]]; };

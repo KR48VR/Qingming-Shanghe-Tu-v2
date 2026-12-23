@@ -7,6 +7,8 @@ import { Clock } from './clock.js';
 import { Ground } from './ground.js';
 import { Pen } from './make.js';
 import { kinds } from './kinds/index.js';
+import { make } from './kinds/built.js';
+import { Moving } from './kinds/moving.js';
 
 const PART = 2048;                                       // things are joined into parts of the scroll this many dots long
 const inside = (poly, x, z) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [a, b] = poly[i], [d, e] = poly[j]; if ((b > z) !== (e > z) && x < (d - a) * (z - b) / (e - b) + a) c = !c; } return c; };
@@ -15,19 +17,19 @@ export class World {
   constructor({ painter, ground, look, tiles, onLoad }) {
     P.start(painter, ground); startLens();
     this.look = look; this.scene = new THREE.Scene(); this.clock = new Clock();
-    this.data = ground; this.entries = ground.entries; this.byId = new Map(this.entries.map(e => [e.id, e]));
+    this.data = ground; this.built = make(P); this.entries = [...ground.entries, ...this.built.entries]; this.byId = new Map(this.entries.map(e => [e.id, e]));
     this.ground = new Ground({ entries: this.entries, look, tiles, onLoad }); this.scene.add(this.ground.group);
     this.washes = look.washMaterial(); this.lines = look.inkMaterial(); this.parts = []; this.decks = []; this.blocks = [];
     this.build();
     // The water's drift: a slow breath whose strength wanders by numbered draws. At t = 0 the water lies as painted.
     const w = this.water = { phase: 0, pace: 1, reset() { this.phase = 0; this.pace = 1; }, step(dt, t, draw) { this.pace = Math.min(1.5, Math.max(.6, this.pace + (draw() - .5) * .04)); this.phase += dt * this.pace; }, state() { return [this.phase, this.pace]; } };
-    this.clock.add('water', w);
+    this.clock.add('water', w); this.clock.add('moving parts', this.moving);
   }
 
   build() {
     const pens = new Map(), pen = x => { const c = Math.max(0, Math.min(17, Math.floor(x / PART))); if (!pens.has(c)) pens.set(c, new Pen(this.look)); return pens.get(c); };
     this.entries.forEach((e, i) => {
-      e.number = i + 1; const k = kinds[e.kind]; if (!k) return;
+      e.number = i + 1; const k = kinds[e.kind]; if (!k || this.built.replaced.has(e.id)) return;
       const pts = e.footprint || e.shape || (e.at ? [e.at] : e.line || e.outline || [[0, 0]]), x = pts.reduce((s, p) => s + p[0], 0) / pts.length, p = pen(x);
       let n = 0; for (const c of e.id) n = (Math.imul(n, 31) + c.codePointAt(0)) >>> 0;
       const draws = () => { n = (n + 0x6D2B79F5) >>> 0; let t = Math.imul(n ^ (n >>> 15), n | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -35,6 +37,8 @@ export class World {
       for (const b of [k.walls && k.walls(e, P)].flatMap(b => !b ? [] : Array.isArray(b[0][0]) ? b : [b])) { const xs = b.map(q => q[0]), zs = b.map(q => q[1]); this.blocks.push({ e, b, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) }); }
       if (k.deck && e.deck_near) this.decks.push({ e, d: k.deck(e, P) });
     });
+    for (const w of this.built.walls) { const xs = w.b.map(q => q[0]), zs = w.b.map(q => q[1]); this.blocks.push({ e: w.e, b: w.b, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) }); }
+    this.decks.push(...this.built.floors); this.moving = new Moving(this.built, this.entries, this.look, this.washes, this.lines, o => this.addObject(o));
     const W = P.waterLevel();
     for (const [a, b, e] of this.ground.nearEdges) { const p = pen(a.x); p.begin(e ? e.number : 0, e ? 'reading' : 'uncertain'); p.face([[a.p.X, 0, a.p.Z], [b.p.X, 0, b.p.Z], [b.p.X, W - .03, b.p.Z], [a.p.X, W - .03, a.p.Z]], { tone: 'earthShade', shade: .1 }); }
     for (const [a, b, e] of this.ground.edges) { const p = pen(a.x); p.begin(e ? e.number : 0, e ? e.mark : 'uncertain'); p.ink([[a.p.X, .015, a.p.Z], [b.p.X, .015, b.p.Z]], { width: .06, dark: .42 }); }
@@ -57,12 +61,16 @@ export class World {
 
   /* ---- standing and walking ---- */
 
-  /** The deck above a world place, if there is one: { Y, e }. */
-  deckHeight(X, Z) {
-    for (const { e, d } of this.decks) for (let i = 0; i < d.length - 1; i++) {
+  /** The deck above a world place, if there is one: { Y, e }. Given a height too, the surface nearest to it: a bridge, the walkway under it, a raised floor. */
+  deckHeight(X, Z, near) {
+    if (near !== undefined) { let best = null; for (const k of this.decks) { const h = this.onDeck([k], X, Z); if (h && (!best || Math.abs(h.Y - near) < Math.abs(best.Y - near))) best = h; } return best; }
+    return this.onDeck(this.decks.filter(k => !k.floor), X, Z);
+  }
+  onDeck(decks, X, Z) {
+    for (const { e, d, floor } of decks) for (let i = 0; i < d.length - 1; i++) {
       const a = d[i], b = d[i + 1]; if (!inside([a.n, b.n, b.f, a.f], X, Z)) continue;
       const ma = [(a.n[0] + a.f[0]) / 2, (a.n[1] + a.f[1]) / 2], mb = [(b.n[0] + b.f[0]) / 2, (b.n[1] + b.f[1]) / 2], l = (mb[0] - ma[0]) ** 2 + (mb[1] - ma[1]) ** 2 || 1;
-      const t = Math.min(1, Math.max(0, ((X - ma[0]) * (mb[0] - ma[0]) + (Z - ma[1]) * (mb[1] - ma[1])) / l)); return { Y: a.Y + t * (b.Y - a.Y), e };
+      const t = Math.min(1, Math.max(0, ((X - ma[0]) * (mb[0] - ma[0]) + (Z - ma[1]) * (mb[1] - ma[1])) / l)); return { Y: a.Y + t * (b.Y - a.Y), e, floor };
     }
     return null;
   }
@@ -70,8 +78,8 @@ export class World {
   /** The surface a walker at (X, Z), now at height Y, would stand on: { Y, on, e }. */
   standAt(X, Z, Y = 0) {
     const g = P.groundAt(X, Z);
-    const h = this.deckHeight(X, Z);
-    if (h && (Math.abs(h.Y - Y) < .9 || (g.on === 'water' && h.Y - Y < .9))) return { Y: h.Y, on: 'bridge', e: h.e, x: g.x, g: g.g };
+    const h = this.deckHeight(X, Z, Y);
+    if (h && (Math.abs(h.Y - Y) < .9 || (g.on === 'water' && h.Y - Y < .9))) return { Y: h.Y, on: h.floor ? 'floor' : 'bridge', e: h.e, x: g.x, g: g.g };
     return g;
   }
   /** Whether a walker may be here: on land or a bridge, inside the painted scroll, not in a building. */

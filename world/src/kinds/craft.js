@@ -29,7 +29,7 @@ export class Craft {
   /** Start (or go back to) a part. o: r, b (rule names), mark notes; move (see moving.js) makes it a part of its own that can move. */
   as(key, name, r = 'seen', b = 'back', o = {}) {
     let p = this.thing.parts.find(q => q.key === key);
-    if (!p) { for (const k of [r, b]) if (!RULES[k]) throw new Error('no such rule: ' + k); p = { id: this.thing.id + '/' + key, key, name: { en: name[0], zh: name[1] }, r, b, faces: [], inks: [], move: o.move || null, covered: covered[this.thing.id + '/' + key] || null }; this.thing.parts.push(p); }
+    if (!p) { for (const k of [r, b]) if (!RULES[k]) throw new Error('no such rule: ' + k); p = { id: this.thing.id + '/' + key, key, name: { en: name[0], zh: name[1] }, r, b, faces: [], inks: [], move: o.move || null, covered: sets(covered[this.thing.id + '/' + key]) }; this.thing.parts.push(p); }
     this.part = p; return this;
   }
   wall(...points) { this.thing.walls.push(points.map(p => [p[0], p.length > 2 ? p[2] : p[1]])); }
@@ -53,13 +53,13 @@ export class Craft {
   /** One face, corners in order. o.out: a point INSIDE the solid, so that the face is turned outward. o.r names another rule for it. */
   face(p, o = {}) {
     let n = normal(p); if (o.out && dot(n, sub(p[0], o.out)) < 0) { p = [...p].reverse(); n = mul(n, -1); }
-    const part = this.part, i = part.faces.length, front = this.faces(n), hid = part.covered && part.covered.has(i);
-    let r = o.r || part.r; if (RULES[r].mark === 'seen' && (!front || hid || o.back)) r = o.b || part.b;
+    const part = this.part, i = part.faces.length, front = this.faces(n), k = part.covered;
+    let r = o.r || part.r; if (RULES[r].mark === 'seen') { if (!front || o.back) r = o.b || part.b; else if (k && k.f.has(i)) r = 'hidden'; else if (k && k.o.has(i)) r = 'off-picture'; }
     if (o.back && !o.r) r = o.b || part.b;
     part.faces.push({ p, n, r, front, tone: o.tone || 'wood', shade: o.shade ?? (n[1] > .7 ? .03 : n[1] < -.3 ? .42 : front ? .1 + .14 * Math.abs(n[0]) : .28) });
     return this;
   }
-  ink(p, o = {}) { let r = o.r || this.part.r; if (o.back && RULES[r].mark === 'seen') r = o.b || this.part.b; this.part.inks.push({ p, r, width: o.width || .03, dark: o.dark ?? .75, taper: o.taper || 0 }); return this; }
+  ink(p, o = {}) { let r = o.r || this.part.r; const k = this.part.covered, i = this.part.inks.length; if (RULES[r].mark === 'seen') { if (o.back) r = o.b || this.part.b; else if (k && k.i.has(i)) r = 'hidden'; else if (k && k.p.has(i)) r = 'off-picture'; } this.part.inks.push({ p, r, width: o.width || .03, dark: o.dark ?? .75, taper: o.taper || 0 }); return this; }
   /** A thin thing seen from both sides. The far side is a second face a finger's breadth behind. */
   sheet(p, o = {}) {
     let n = normal(p), q = p; if (dot(n, this.eye) < 0) { q = [...p].reverse(); n = mul(n, -1); }
@@ -145,8 +145,8 @@ export class Craft {
     const G = level((lo + hi) / 2), Y = G[1];                                          // the ridge is level: its two ends at the same height
     return [this.high(a[0], a[1], Y), this.high(b[0], b[1], Y)];
   }
-  /** The other slope: the front eave turned about the ridge. */
-  mirror(e, r0, r1) { const d = unit([r1[0] - r0[0], 0, r1[2] - r0[2]]), v = sub(e, r0), along = v[0] * d[0] + v[2] * d[2], foot = [r0[0] + d[0] * along, 0, r0[2] + d[2] * along]; return [2 * foot[0] - e[0], e[1], 2 * foot[2] - e[2]]; }
+  /** The other slope: each place under the front one carried on as far again beyond the ridge, along the slant the painter gave the roof's ends. e: the place; R, E: the ridge's and the front eave's two ends. */
+  mirror(e, R, E) { const d = [E[1][0] - E[0][0], E[1][2] - E[0][2]], u = ((e[0] - E[0][0]) * d[0] + (e[2] - E[0][2]) * d[1]) / (d[0] ** 2 + d[1] ** 2), r = mix(R[0], R[1], u), f = mix(E[0], E[1], u); return [e[0] + 2 * (r[0] - f[0]), e[1], e[2] + 2 * (r[2] - f[2])]; }
 
   /** A big umbrella: painted box x0..x1, y0..y1, its pole standing at g. */
   umbrella(x0, x1, y0, y1, g, o = {}) {
@@ -183,4 +183,5 @@ export class Craft {
   basket(p, big = 1, o = {}) { this.round(p, [[.2, 0], [.27, .16], [.28, .32], [.25, .32], [0, .27]], { n: 12, tone: 'basket', rings: [0, 2], big, open: 3, ...o }); const s = this.size(p) * big; for (let i = 0; i < 12; i++) { const a = i / 12 * 6.28; this.ink([[p[0] + .2 * s * Math.cos(a), p[1], p[2] + .2 * s * Math.sin(a)], [p[0] + .275 * s * Math.cos(a + .2), p[1] + .32 * s, p[2] + .275 * s * Math.sin(a + .2)]], { width: .012 * s, dark: .45, r: o.r }); } return this; }
   sack(p, L = .8, r = .17, a = 0, o = {}) { const s = this.size(p), c = Math.cos(a) * L / 2 * s, d = Math.sin(a) * L / 2 * s, y = p[1] + r * s; this.log([p[0] - c, y, p[2] - d], [p[0], y + .02 * s, p[2]], r * .6, { r2: r, n: 8, tone: 'cloth', rule: o.r, line: .016 }); this.log([p[0], y + .02 * s, p[2]], [p[0] + c, y, p[2] + d], r, { r2: r * .6, n: 8, tone: 'cloth', rule: o.r, line: .016 }); return this; }
 }
+const sets = c => c && Object.fromEntries(['f', 'o', 'i', 'p'].map(k => [k, new Set((c[k] || '').split(',').filter(Boolean).flatMap(r => { const [a, b = a] = r.split('-').map(Number); return Array.from({ length: b - a + 1 }, (_, i) => a + i); }))]));   // the lists in covered.js: '3,7-12'
 const normalUp = p => { const n = normal([p(0, 0), p(1, 0), p(1, 1), p(0, 1)]); return n[1] < 0 ? mul(n, -1) : n; };
