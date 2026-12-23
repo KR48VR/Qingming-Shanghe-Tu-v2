@@ -561,6 +561,11 @@
 "en":"The painting shows people leaning at both rails of the bridge. That those who pass over later stop there too is our reading.",
 "zh":"画中桥两侧栏杆边都倚着人。后来过桥的人也在那里停一停，是我们的解读。"
 },
+"thin":{
+"mark":"reading",
+"en":"The painter leaves the far part of the bridge nearly empty: 8 people there against 52 on the near part. That it fills to about 30 once time runs is our reading, chosen by the person this is for, from pictures at 8, 19 and 29. It is half the painter’s own crowding on the near part.",
+"zh":"画家在桥的远端只画了8人，近端有52人。时间走起来后远端聚到约30人，是我们的解读，由本作的委托者看过8、19、29人三种画面后选定，约为画中近端拥挤程度的一半。"
+},
 "traffic":{
 "mark":"reading",
 "en":"The painting shows the bridge full, with people, loads and animals going both ways. That it stays about as full for the next minutes is our reading; nobody counted.",
@@ -577,6 +582,23 @@
 "zh":"这是我们给所有人定的规则：与人隔开一身宽，放慢，绕行。"
 }
 },
+"parts":[
+{
+"from":-5.56,
+"to":6.17,
+"want":37
+},
+{
+"from":6.17,
+"to":12.33,
+"want":22
+},
+{
+"from":12.33,
+"to":24.07,
+"want":29
+}
+],
 "places":{
 "near-left":{
 "X":141,
@@ -1203,6 +1225,16 @@
 },
 "then":[
 {
+"do":"keep",
+"en":"Stands at the foot of the bridge until there is room for the donkeys to go up.",
+"zh":"站在桥头，等驴能上桥。",
+"because":"flour",
+"for":[
+60,
+66
+]
+},
+{
 "do":"leave",
 "by":"far-street",
 "away":[
@@ -1225,7 +1257,7 @@
 "because":"flour"
 }
 ],
-"again":0,
+"again":1,
 "pace":0.8,
 "heavy":"pack"
 },
@@ -1544,6 +1576,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 40,
 90
@@ -2908,25 +2941,14 @@
 "because":"onlook"
 },
 {
-"do":"leave",
-"by":"far-street",
-"away":[
-4,
-20
-],
-"en":"Goes over to the street behind the shops on the far bank.",
-"zh":"往对岸店铺后的街走去。",
-"because":"traffic"
-},
-{
 "do":"pause",
 "mid":true,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -2942,12 +2964,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -2961,6 +2984,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -3409,6 +3433,17 @@
 "because":"onlook"
 },
 {
+"do":"pause",
+"mid":true,
+"for":[
+70,
+180
+],
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
+"because":"pause"
+},
+{
 "do":"leave",
 "by":"near-market",
 "away":[
@@ -3421,34 +3456,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
-"because":"pause"
-},
-{
-"do":"leave",
-"by":"far-shops",
-"away":[
-4,
-20
-],
-"en":"Goes over to the shops on the far bank.",
-"zh":"往对岸的店铺走去。",
-"because":"traffic"
-},
-{
-"do":"pause",
-"mid":true,
-"for":[
-80,
-200
-],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -3462,6 +3476,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -3580,6 +3595,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 150
@@ -3619,6 +3635,17 @@
 "because":"onlook"
 },
 {
+"do":"pause",
+"mid":true,
+"for":[
+70,
+180
+],
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
+"because":"pause"
+},
+{
 "do":"leave",
 "by":"near-left",
 "away":[
@@ -3631,34 +3658,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
-"because":"pause"
-},
-{
-"do":"leave",
-"by":"far-street",
-"away":[
-4,
-20
-],
-"en":"Goes over to the street behind the shops on the far bank.",
-"zh":"往对岸店铺后的街走去。",
-"because":"traffic"
-},
-{
-"do":"pause",
-"mid":true,
-"for":[
-80,
-200
-],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -3672,6 +3678,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -3942,25 +3949,14 @@
 "because":"onlook"
 },
 {
-"do":"leave",
-"by":"far-street",
-"away":[
-4,
-20
-],
-"en":"Goes over to the street behind the shops on the far bank.",
-"zh":"往对岸店铺后的街走去。",
-"because":"traffic"
-},
-{
 "do":"pause",
 "mid":true,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -3976,12 +3972,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -3995,6 +3992,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -4199,25 +4197,14 @@
 "because":"onlook"
 },
 {
-"do":"leave",
-"by":"landing",
-"away":[
-4,
-20
-],
-"en":"Goes over to the stone landing at the far foot of the bridge.",
-"zh":"往桥对岸脚下的石砌平台走去。",
-"because":"traffic"
-},
-{
 "do":"pause",
 "mid":true,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -4233,12 +4220,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -4252,6 +4240,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -4383,6 +4372,17 @@
 "because":"onlook"
 },
 {
+"do":"pause",
+"mid":true,
+"for":[
+70,
+180
+],
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
+"because":"pause"
+},
+{
 "do":"leave",
 "by":"far-right",
 "away":[
@@ -4395,34 +4395,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
-"because":"pause"
-},
-{
-"do":"leave",
-"by":"near-market",
-"away":[
-4,
-20
-],
-"en":"Goes over to the market at the near end of the bridge.",
-"zh":"往桥头近岸的市集走去。",
-"because":"traffic"
-},
-{
-"do":"pause",
-"mid":true,
-"for":[
-80,
-200
-],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -4436,6 +4415,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -4547,6 +4527,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 150
@@ -4650,6 +4631,17 @@
 "because":"cross"
 },
 {
+"do":"pause",
+"mid":true,
+"for":[
+70,
+180
+],
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
+"because":"pause"
+},
+{
 "do":"leave",
 "by":"landing",
 "away":[
@@ -4662,34 +4654,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
-"because":"pause"
-},
-{
-"do":"leave",
-"by":"far-street",
-"away":[
-4,
-20
-],
-"en":"Goes over to the street behind the shops on the far bank.",
-"zh":"往对岸店铺后的街走去。",
-"because":"traffic"
-},
-{
-"do":"pause",
-"mid":true,
-"for":[
-80,
-200
-],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -4703,6 +4674,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -4838,12 +4810,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -4868,6 +4841,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 160
@@ -4996,25 +4970,25 @@
 },
 "then":[
 {
-"do":"watch",
-"drift":[
-6,
-60
-],
-"en":"Watches the boat until it is safely through the bridge.",
-"zh":"看着那条船，直到它平安过桥。",
-"because":"onlook"
+"do":"keep",
+"en":"Looks round for a place with more room.",
+"zh":"四下看看，找个宽敞些的地方。",
+"because":"neighbour",
+"for":[
+18,
+21
+]
 },
 {
-"do":"leave",
-"by":"far-street",
-"away":[
-4,
-20
+"do":"pause",
+"part":2,
+"for":[
+70,
+170
 ],
-"en":"Goes over to the street behind the shops on the far bank.",
-"zh":"往对岸店铺后的街走去。",
-"because":"traffic"
+"en":"Goes over the top to the far part of the bridge, where there is more room, and stops there.",
+"zh":"走过桥顶，到桥的远端宽敞些的地方停下来。",
+"because":"thin"
 },
 {
 "do":"pause",
@@ -5023,8 +4997,8 @@
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -5040,12 +5014,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -5059,13 +5034,14 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
 ]
 }
 ],
-"again":1,
+"again":2,
 "pace":1.0
 },
 {
@@ -5088,25 +5064,25 @@
 },
 "then":[
 {
-"do":"watch",
-"drift":[
-6,
-60
-],
-"en":"Watches the boat until it is safely through the bridge.",
-"zh":"看着那条船，直到它平安过桥。",
-"because":"onlook"
+"do":"keep",
+"en":"Looks round for a place with more room.",
+"zh":"四下看看，找个宽敞些的地方。",
+"because":"neighbour",
+"for":[
+26,
+29
+]
 },
 {
-"do":"leave",
-"by":"far-street",
-"away":[
-4,
-20
+"do":"pause",
+"part":2,
+"for":[
+70,
+170
 ],
-"en":"Goes over to the street behind the shops on the far bank.",
-"zh":"往对岸店铺后的街走去。",
-"because":"traffic"
+"en":"Goes over the top to the far part of the bridge, where there is more room, and stops there.",
+"zh":"走过桥顶，到桥的远端宽敞些的地方停下来。",
+"because":"thin"
 },
 {
 "do":"pause",
@@ -5115,8 +5091,8 @@
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -5132,12 +5108,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -5151,13 +5128,14 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
 ]
 }
 ],
-"again":1,
+"again":2,
 "pace":1.0
 },
 {
@@ -5219,25 +5197,14 @@
 "because":"onlook"
 },
 {
-"do":"leave",
-"by":"far-shops",
-"away":[
-4,
-20
-],
-"en":"Goes over to the shops on the far bank.",
-"zh":"往对岸的店铺走去。",
-"because":"traffic"
-},
-{
 "do":"pause",
 "mid":true,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -5253,12 +5220,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -5272,6 +5240,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -5311,6 +5280,17 @@
 "because":"onlook"
 },
 {
+"do":"pause",
+"mid":true,
+"for":[
+70,
+180
+],
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
+"because":"pause"
+},
+{
 "do":"leave",
 "by":"near-market",
 "away":[
@@ -5323,34 +5303,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
-"because":"pause"
-},
-{
-"do":"leave",
-"by":"far-street",
-"away":[
-4,
-20
-],
-"en":"Goes over to the street behind the shops on the far bank.",
-"zh":"往对岸店铺后的街走去。",
-"because":"traffic"
-},
-{
-"do":"pause",
-"mid":true,
-"for":[
-80,
-200
-],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -5364,6 +5323,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -5398,9 +5358,20 @@
 "zh":"背着货，等人让出路来。",
 "because":"load",
 "for":[
-4,
-40
+24,
+27
 ]
+},
+{
+"do":"pause",
+"part":2,
+"for":[
+35,
+80
+],
+"en":"Carries the load over the top, and rests with it on the far part of the bridge, where there is room.",
+"zh":"背着货走过桥顶，在桥的远端宽敞处歇一歇。",
+"because":"thin"
 },
 {
 "do":"leave",
@@ -5494,6 +5465,17 @@
 "because":"cross"
 },
 {
+"do":"pause",
+"mid":true,
+"for":[
+70,
+180
+],
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
+"because":"pause"
+},
+{
 "do":"leave",
 "by":"landing",
 "away":[
@@ -5506,34 +5488,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
-"because":"pause"
-},
-{
-"do":"leave",
-"by":"far-street",
-"away":[
-4,
-20
-],
-"en":"Goes over to the street behind the shops on the far bank.",
-"zh":"往对岸店铺后的街走去。",
-"because":"traffic"
-},
-{
-"do":"pause",
-"mid":true,
-"for":[
-80,
-200
-],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -5547,6 +5508,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -5593,6 +5555,17 @@
 "because":"cross"
 },
 {
+"do":"pause",
+"mid":true,
+"for":[
+70,
+180
+],
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
+"because":"pause"
+},
+{
 "do":"leave",
 "by":"drinks",
 "away":[
@@ -5605,34 +5578,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
-"because":"pause"
-},
-{
-"do":"leave",
-"by":"landing",
-"away":[
-4,
-20
-],
-"en":"Goes over to the stone landing at the far foot of the bridge.",
-"zh":"往桥对岸脚下的石砌平台走去。",
-"because":"traffic"
-},
-{
-"do":"pause",
-"mid":true,
-"for":[
-80,
-200
-],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -5646,6 +5598,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -5728,12 +5681,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -5758,6 +5712,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 160
@@ -5851,6 +5806,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 150
@@ -5913,12 +5869,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -5932,6 +5889,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 160
@@ -5962,30 +5920,34 @@
 "then":[
 {
 "do":"keep",
-"en":"Turns to see what the shouting is about.",
-"zh":"转身看大家在喊什么。",
+"en":"Looks round for a place with more room.",
+"zh":"四下看看，找个宽敞些的地方。",
 "because":"neighbour",
 "for":[
-3,
-14
+0,
+3
 ]
 },
 {
-"do":"look",
-"until":"under",
-"en":"Goes to the rail to see what is happening to the boat.",
-"zh":"走到栏杆边，看船出了什么事。",
-"because":"help"
+"do":"pause",
+"part":2,
+"for":[
+70,
+170
+],
+"en":"Goes over the top to the far part of the bridge, where there is more room, and stops there.",
+"zh":"走过桥顶，到桥的远端宽敞些的地方停下来。",
+"because":"thin"
 },
 {
 "do":"pause",
 "mid":true,
 "for":[
-60,
-150
+70,
+180
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -6001,34 +5963,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
-"because":"pause"
-},
-{
-"do":"leave",
-"by":"near-market",
-"away":[
-4,
-20
-],
-"en":"Goes over to the market at the near end of the bridge.",
-"zh":"往桥头近岸的市集走去。",
-"because":"traffic"
-},
-{
-"do":"pause",
-"mid":true,
-"for":[
-80,
-200
-],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -6042,6 +5983,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -6081,25 +6023,14 @@
 "because":"onlook"
 },
 {
-"do":"leave",
-"by":"far-shops",
-"away":[
-4,
-20
-],
-"en":"Goes over to the shops on the far bank.",
-"zh":"往对岸的店铺走去。",
-"because":"traffic"
-},
-{
 "do":"pause",
 "mid":true,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -6115,12 +6046,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -6134,6 +6066,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -6197,30 +6130,34 @@
 "then":[
 {
 "do":"keep",
-"en":"Turns to see what the shouting is about.",
-"zh":"转身看大家在喊什么。",
+"en":"Looks round for a place with more room.",
+"zh":"四下看看，找个宽敞些的地方。",
 "because":"neighbour",
 "for":[
 3,
-14
+6
 ]
 },
 {
-"do":"look",
-"until":"under",
-"en":"Goes to the rail to see what is happening to the boat.",
-"zh":"走到栏杆边，看船出了什么事。",
-"because":"help"
+"do":"pause",
+"part":2,
+"for":[
+70,
+170
+],
+"en":"Goes over the top to the far part of the bridge, where there is more room, and stops there.",
+"zh":"走过桥顶，到桥的远端宽敞些的地方停下来。",
+"because":"thin"
 },
 {
 "do":"pause",
 "mid":true,
 "for":[
-60,
-150
+70,
+180
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -6236,34 +6173,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
-"because":"pause"
-},
-{
-"do":"leave",
-"by":"near-market",
-"away":[
-4,
-20
-],
-"en":"Goes over to the market at the near end of the bridge.",
-"zh":"往桥头近岸的市集走去。",
-"because":"traffic"
-},
-{
-"do":"pause",
-"mid":true,
-"for":[
-80,
-200
-],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -6277,6 +6193,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -6316,25 +6233,14 @@
 "because":"onlook"
 },
 {
-"do":"leave",
-"by":"far-street",
-"away":[
-4,
-20
-],
-"en":"Goes over to the street behind the shops on the far bank.",
-"zh":"往对岸店铺后的街走去。",
-"because":"traffic"
-},
-{
 "do":"pause",
 "mid":true,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -6350,12 +6256,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -6369,6 +6276,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -6438,30 +6346,34 @@
 "then":[
 {
 "do":"keep",
-"en":"Turns to see what the shouting is about.",
-"zh":"转身看大家在喊什么。",
+"en":"Looks round for a place with more room.",
+"zh":"四下看看，找个宽敞些的地方。",
 "because":"neighbour",
 "for":[
-3,
-14
+7,
+10
 ]
 },
 {
-"do":"look",
-"until":"under",
-"en":"Goes to the rail to see what is happening to the boat.",
-"zh":"走到栏杆边，看船出了什么事。",
-"because":"help"
+"do":"pause",
+"part":2,
+"for":[
+70,
+170
+],
+"en":"Goes over the top to the far part of the bridge, where there is more room, and stops there.",
+"zh":"走过桥顶，到桥的远端宽敞些的地方停下来。",
+"because":"thin"
 },
 {
 "do":"pause",
 "mid":true,
 "for":[
-60,
-150
+70,
+180
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -6477,34 +6389,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
-"because":"pause"
-},
-{
-"do":"leave",
-"by":"near-market",
-"away":[
-4,
-20
-],
-"en":"Goes over to the market at the near end of the bridge.",
-"zh":"往桥头近岸的市集走去。",
-"because":"traffic"
-},
-{
-"do":"pause",
-"mid":true,
-"for":[
-80,
-200
-],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -6518,6 +6409,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -6557,6 +6449,17 @@
 "because":"onlook"
 },
 {
+"do":"pause",
+"mid":true,
+"for":[
+70,
+180
+],
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
+"because":"pause"
+},
+{
 "do":"leave",
 "by":"teahouse",
 "away":[
@@ -6569,34 +6472,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
-"because":"pause"
-},
-{
-"do":"leave",
-"by":"landing",
-"away":[
-4,
-20
-],
-"en":"Goes over to the stone landing at the far foot of the bridge.",
-"zh":"往桥对岸脚下的石砌平台走去。",
-"because":"traffic"
-},
-{
-"do":"pause",
-"mid":true,
-"for":[
-80,
-200
-],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -6610,6 +6492,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -6650,12 +6533,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -6680,6 +6564,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 150
@@ -6743,9 +6628,20 @@
 "zh":"背着货，等人让出路来。",
 "because":"load",
 "for":[
-4,
-40
+9,
+12
 ]
+},
+{
+"do":"pause",
+"part":2,
+"for":[
+35,
+80
+],
+"en":"Carries the load over the top, and rests with it on the far part of the bridge, where there is room.",
+"zh":"背着货走过桥顶，在桥的远端宽敞处歇一歇。",
+"because":"thin"
 },
 {
 "do":"leave",
@@ -6803,6 +6699,17 @@
 "because":"onlook"
 },
 {
+"do":"pause",
+"mid":true,
+"for":[
+70,
+180
+],
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
+"because":"pause"
+},
+{
 "do":"leave",
 "by":"near-right",
 "away":[
@@ -6815,34 +6722,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
-"because":"pause"
-},
-{
-"do":"leave",
-"by":"far-street",
-"away":[
-4,
-20
-],
-"en":"Goes over to the street behind the shops on the far bank.",
-"zh":"往对岸店铺后的街走去。",
-"because":"traffic"
-},
-{
-"do":"pause",
-"mid":true,
-"for":[
-80,
-200
-],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -6856,6 +6742,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -6947,6 +6834,17 @@
 "because":"cross"
 },
 {
+"do":"pause",
+"mid":true,
+"for":[
+70,
+180
+],
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
+"because":"pause"
+},
+{
 "do":"leave",
 "by":"landing",
 "away":[
@@ -6959,34 +6857,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
-"because":"pause"
-},
-{
-"do":"leave",
-"by":"near-market",
-"away":[
-4,
-20
-],
-"en":"Goes over to the market at the near end of the bridge.",
-"zh":"往桥头近岸的市集走去。",
-"because":"traffic"
-},
-{
-"do":"pause",
-"mid":true,
-"for":[
-80,
-200
-],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -7000,6 +6877,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -7034,9 +6912,20 @@
 "zh":"背着货，等人让出路来。",
 "because":"load",
 "for":[
-4,
-40
+14,
+17
 ]
+},
+{
+"do":"pause",
+"part":2,
+"for":[
+35,
+80
+],
+"en":"Carries the load over the top, and rests with it on the far part of the bridge, where there is room.",
+"zh":"背着货走过桥顶，在桥的远端宽敞处歇一歇。",
+"because":"thin"
 },
 {
 "do":"leave",
@@ -7106,12 +6995,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -7136,6 +7026,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 160
@@ -7269,8 +7160,8 @@
 80,
 160
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -7286,12 +7177,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -7305,6 +7197,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 150
@@ -7344,6 +7237,17 @@
 "because":"onlook"
 },
 {
+"do":"pause",
+"mid":true,
+"for":[
+70,
+180
+],
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
+"because":"pause"
+},
+{
 "do":"leave",
 "by":"near-market",
 "away":[
@@ -7356,34 +7260,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
-"because":"pause"
-},
-{
-"do":"leave",
-"by":"far-street",
-"away":[
-4,
-20
-],
-"en":"Goes over to the street behind the shops on the far bank.",
-"zh":"往对岸店铺后的街走去。",
-"because":"traffic"
-},
-{
-"do":"pause",
-"mid":true,
-"for":[
-80,
-200
-],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -7397,6 +7280,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -7449,6 +7333,17 @@
 "because":"cross"
 },
 {
+"do":"pause",
+"mid":true,
+"for":[
+70,
+180
+],
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
+"because":"pause"
+},
+{
 "do":"leave",
 "by":"landing",
 "away":[
@@ -7461,34 +7356,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
-"because":"pause"
-},
-{
-"do":"leave",
-"by":"near-market",
-"away":[
-4,
-20
-],
-"en":"Goes over to the market at the near end of the bridge.",
-"zh":"往桥头近岸的市集走去。",
-"because":"traffic"
-},
-{
-"do":"pause",
-"mid":true,
-"for":[
-80,
-200
-],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -7502,6 +7376,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -7542,12 +7417,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -7572,6 +7448,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 150
@@ -7624,6 +7501,17 @@
 "because":"cross"
 },
 {
+"do":"pause",
+"mid":true,
+"for":[
+70,
+180
+],
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
+"because":"pause"
+},
+{
 "do":"leave",
 "by":"landing",
 "away":[
@@ -7636,34 +7524,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
-"because":"pause"
-},
-{
-"do":"leave",
-"by":"near-market",
-"away":[
-4,
-20
-],
-"en":"Goes over to the market at the near end of the bridge.",
-"zh":"往桥头近岸的市集走去。",
-"because":"traffic"
-},
-{
-"do":"pause",
-"mid":true,
-"for":[
-80,
-200
-],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -7677,6 +7544,7 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
@@ -7776,9 +7644,20 @@
 "zh":"背着货，等人让出路来。",
 "because":"load",
 "for":[
-4,
-40
+5,
+8
 ]
+},
+{
+"do":"pause",
+"part":2,
+"for":[
+35,
+80
+],
+"en":"Carries the load over the top, and rests with it on the far part of the bridge, where there is room.",
+"zh":"背着货走过桥顶，在桥的远端宽敞处歇一歇。",
+"because":"thin"
 },
 {
 "do":"leave",
@@ -7842,8 +7721,8 @@
 80,
 160
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -7859,12 +7738,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -7878,6 +7758,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 150
@@ -7988,9 +7869,20 @@
 "zh":"背着货，等人让出路来。",
 "because":"load",
 "for":[
-4,
-40
+20,
+23
 ]
+},
+{
+"do":"pause",
+"part":2,
+"for":[
+35,
+80
+],
+"en":"Carries the load over the top, and rests with it on the far part of the bridge, where there is room.",
+"zh":"背着货走过桥顶，在桥的远端宽敞处歇一歇。",
+"because":"thin"
 },
 {
 "do":"leave",
@@ -8099,12 +7991,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -8118,6 +8011,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 150
@@ -8216,24 +8110,24 @@
 "then":[
 {
 "do":"keep",
-"en":"Leans at the far rail, looking upstream, where the boat will come out.",
-"zh":"倚着另一侧栏杆望向上游，船将从那边出来。",
-"because":"quiet",
+"en":"Looks round for a place with more room.",
+"zh":"四下看看，找个宽敞些的地方。",
+"because":"neighbour",
 "for":[
-110,
-330
+1,
+4
 ]
 },
 {
-"do":"leave",
-"by":"far-street",
-"away":[
-4,
-20
+"do":"pause",
+"part":2,
+"for":[
+70,
+170
 ],
-"en":"Goes over to the street behind the shops on the far bank.",
-"zh":"往对岸店铺后的街走去。",
-"because":"traffic"
+"en":"Goes over the top to the far part of the bridge, where there is more room, and stops there.",
+"zh":"走过桥顶，到桥的远端宽敞些的地方停下来。",
+"because":"thin"
 },
 {
 "do":"pause",
@@ -8242,8 +8136,8 @@
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -8259,12 +8153,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -8278,13 +8173,14 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
 ]
 }
 ],
-"again":1,
+"again":2,
 "pace":1.0
 },
 {
@@ -8335,12 +8231,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -8471,24 +8368,24 @@
 "then":[
 {
 "do":"keep",
-"en":"Leans at the far rail, looking upstream, where the boat will come out.",
-"zh":"倚着另一侧栏杆望向上游，船将从那边出来。",
-"because":"quiet",
+"en":"Looks round for a place with more room.",
+"zh":"四下看看，找个宽敞些的地方。",
+"because":"neighbour",
 "for":[
-110,
-330
+10,
+13
 ]
 },
 {
-"do":"leave",
-"by":"near-market",
-"away":[
-4,
-20
+"do":"pause",
+"part":2,
+"for":[
+70,
+170
 ],
-"en":"Goes over to the market at the near end of the bridge.",
-"zh":"往桥头近岸的市集走去。",
-"because":"traffic"
+"en":"Goes over the top to the far part of the bridge, where there is more room, and stops there.",
+"zh":"走过桥顶，到桥的远端宽敞些的地方停下来。",
+"because":"thin"
 },
 {
 "do":"pause",
@@ -8497,8 +8394,8 @@
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -8514,12 +8411,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -8533,13 +8431,14 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
 ]
 }
 ],
-"again":1,
+"again":2,
 "pace":1.0
 },
 {
@@ -8642,24 +8541,24 @@
 "then":[
 {
 "do":"keep",
-"en":"Leans at the far rail, looking upstream, where the boat will come out.",
-"zh":"倚着另一侧栏杆望向上游，船将从那边出来。",
-"because":"quiet",
+"en":"Looks round for a place with more room.",
+"zh":"四下看看，找个宽敞些的地方。",
+"because":"neighbour",
 "for":[
-110,
-330
+16,
+19
 ]
 },
 {
-"do":"leave",
-"by":"near-left",
-"away":[
-4,
-20
+"do":"pause",
+"part":2,
+"for":[
+70,
+170
 ],
-"en":"Walks off by the road into the city, along the near bank.",
-"zh":"沿近岸往城里去的路走去。",
-"because":"traffic"
+"en":"Goes over the top to the far part of the bridge, where there is more room, and stops there.",
+"zh":"走过桥顶，到桥的远端宽敞些的地方停下来。",
+"because":"thin"
 },
 {
 "do":"pause",
@@ -8668,8 +8567,8 @@
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -8685,12 +8584,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -8704,13 +8604,14 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
 ]
 }
 ],
-"again":1,
+"again":2,
 "pace":1.0
 },
 {
@@ -8820,24 +8721,24 @@
 "then":[
 {
 "do":"keep",
-"en":"Leans at the far rail, looking upstream, where the boat will come out.",
-"zh":"倚着另一侧栏杆望向上游，船将从那边出来。",
-"because":"quiet",
+"en":"Looks round for a place with more room.",
+"zh":"四下看看，找个宽敞些的地方。",
+"because":"neighbour",
 "for":[
-110,
-330
+22,
+25
 ]
 },
 {
-"do":"leave",
-"by":"far-shops",
-"away":[
-4,
-20
+"do":"pause",
+"part":2,
+"for":[
+70,
+170
 ],
-"en":"Goes over to the shops on the far bank.",
-"zh":"往对岸的店铺走去。",
-"because":"traffic"
+"en":"Goes over the top to the far part of the bridge, where there is more room, and stops there.",
+"zh":"走过桥顶，到桥的远端宽敞些的地方停下来。",
+"because":"thin"
 },
 {
 "do":"pause",
@@ -8846,8 +8747,8 @@
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -8863,12 +8764,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -8882,13 +8784,14 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
 ]
 }
 ],
-"again":1,
+"again":2,
 "pace":1.0
 },
 {
@@ -8948,15 +8851,20 @@
 "zh":"看看卖些什么。",
 "because":"stall",
 "for":[
-20,
-70
+22,
+25
 ]
 },
 {
-"do":"look",
-"en":"Goes to the rail to see what is happening to the boat.",
-"zh":"走到栏杆边，看船出了什么事。",
-"because":"help"
+"do":"pause",
+"part":2,
+"for":[
+70,
+170
+],
+"en":"Goes over the top to the far part of the bridge, where there is more room, and stops there.",
+"zh":"走过桥顶，到桥的远端宽敞些的地方停下来。",
+"because":"thin"
 },
 {
 "do":"leave",
@@ -8971,12 +8879,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -9190,24 +9099,24 @@
 "then":[
 {
 "do":"keep",
-"en":"Leans at the far rail, looking upstream, where the boat will come out.",
-"zh":"倚着另一侧栏杆望向上游，船将从那边出来。",
-"because":"quiet",
+"en":"Looks round for a place with more room.",
+"zh":"四下看看，找个宽敞些的地方。",
+"because":"neighbour",
 "for":[
-110,
-330
+28,
+31
 ]
 },
 {
-"do":"leave",
-"by":"drinks",
-"away":[
-4,
-20
+"do":"pause",
+"part":2,
+"for":[
+70,
+170
 ],
-"en":"Goes over to the drinks stand.",
-"zh":"往饮子摊走去。",
-"because":"traffic"
+"en":"Goes over the top to the far part of the bridge, where there is more room, and stops there.",
+"zh":"走过桥顶，到桥的远端宽敞些的地方停下来。",
+"because":"thin"
 },
 {
 "do":"pause",
@@ -9216,8 +9125,8 @@
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -9233,12 +9142,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -9252,13 +9162,14 @@
 "en":"Looks at the river for a while.",
 "zh":"看一会儿河水。",
 "because":"quiet",
+"hold":true,
 "for":[
 60,
 200
 ]
 }
 ],
-"again":1,
+"again":2,
 "pace":1.0
 },
 {
@@ -9310,10 +9221,25 @@
 },
 "then":[
 {
-"do":"look",
-"en":"Goes to the rail to see what is happening to the boat.",
-"zh":"走到栏杆边，看船出了什么事。",
-"because":"help"
+"do":"keep",
+"en":"Looks round for a place with more room.",
+"zh":"四下看看，找个宽敞些的地方。",
+"because":"neighbour",
+"for":[
+12,
+15
+]
+},
+{
+"do":"pause",
+"part":2,
+"for":[
+70,
+170
+],
+"en":"Goes over the top to the far part of the bridge, where there is more room, and stops there.",
+"zh":"走过桥顶，到桥的远端宽敞些的地方停下来。",
+"because":"thin"
 },
 {
 "do":"leave",
@@ -9328,12 +9254,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -9358,13 +9285,14 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 40,
 90
 ]
 }
 ],
-"again":1,
+"again":2,
 "pace":1.0
 },
 {
@@ -9448,6 +9376,16 @@
 },
 "then":[
 {
+"do":"keep",
+"en":"Waits for room to get through with the load.",
+"zh":"背着货，等人让出路来。",
+"because":"load",
+"for":[
+42,
+45
+]
+},
+{
 "do":"leave",
 "by":"far-street",
 "away":[
@@ -9470,7 +9408,7 @@
 "because":"load"
 }
 ],
-"again":0,
+"again":1,
 "pace":0.8
 },
 {
@@ -9524,6 +9462,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 50,
 120
@@ -9575,12 +9514,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -9646,9 +9586,10 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":false,
 "for":[
-8,
-20
+44,
+48
 ]
 },
 {
@@ -9658,8 +9599,8 @@
 90,
 160
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -9675,12 +9616,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -9694,6 +9636,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 50,
 150
@@ -9820,6 +9763,16 @@
 },
 "then":[
 {
+"do":"keep",
+"en":"Waits for room to get through with the load.",
+"zh":"背着货，等人让出路来。",
+"because":"load",
+"for":[
+58,
+62
+]
+},
+{
 "do":"leave",
 "by":"far-street",
 "away":[
@@ -9842,7 +9795,7 @@
 "because":"load"
 }
 ],
-"again":0,
+"again":1,
 "pace":0.8
 },
 {
@@ -9916,12 +9869,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -10439,6 +10393,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 30,
 70
@@ -11116,14 +11071,25 @@
 },
 "then":[
 {
+"do":"keep",
+"en":"Stays as they are.",
+"zh":"待在原处。",
+"because":"quiet",
+"hold":false,
+"for":[
+28,
+32
+]
+},
+{
 "do":"pause",
 "mid":true,
 "for":[
 80,
 160
 ],
-"en":"Goes on to the bridge, and stops on the deck to look about, near others who stand there.",
-"zh":"走上桥，在桥面上停下来四处看看，旁边也有人站着。",
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
 "because":"pause"
 },
 {
@@ -11139,12 +11105,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -11158,6 +11125,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 40,
 90
@@ -11249,12 +11217,13 @@
 },
 {
 "do":"pause",
+"mid":false,
 "for":[
 70,
 180
 ],
-"en":"Goes on to the bridge, and stops at a rail to look at the river.",
-"zh":"走上桥，在栏杆边停下来看河。",
+"en":"Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.",
+"zh":"到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。",
 "because":"pause"
 },
 {
@@ -11279,6 +11248,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 30,
 80
@@ -11428,6 +11398,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 15,
 90
@@ -11455,6 +11426,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 50,
 100
@@ -11488,6 +11460,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 15,
 90
@@ -11515,6 +11488,7 @@
 "en":"Stays as they are.",
 "zh":"待在原处。",
 "because":"quiet",
+"hold":true,
 "for":[
 50,
 100

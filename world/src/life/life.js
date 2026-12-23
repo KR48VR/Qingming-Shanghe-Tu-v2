@@ -16,8 +16,12 @@
      9  Those who go together stay together: a file keeps its spaces, and its head waits for its tail.
     10  Nobody comes from nowhere or vanishes: whoever leaves walks on along the road into the next stretch.
     11  People who stand or sit together turn to each other now and then, for a word.
-    12  The bridge stays peopled by coming and going. Whoever walks off turns back before long, those who pass over stop a
-        while at a rail, and people of the market come over too. Nobody is counted in or out: the cards alone do it.
+    12  The bridge stays peopled by coming and going. Whoever walks off turns back before long, and those who pass over stop a while
+        at a rail or on the deck, in the part that is thinnest for its size and where fewest stand. Whoever has stopped goes on when their time is up,
+        and stays a little longer, though not for ever, where the deck would grow thin without them. About 37 on the near part, 22 over the
+        middle and 29 on the far part is what we aim at once time runs; the painter has 52, 29 and 8. The far part was chosen by the person this
+        is for, from pictures at 8, 19 and 29. It is our reading.
+    13  Nobody sets out over the top toward the far end while five others are on their way: they go one by one, not in a column.
 
      walkmap.js  where one can walk, and the way there     boat.js    the boat's passage under the bridge
      people.js   the people, the animals and their cards   life.js    this: the rules, the clock, and what a visitor is told */
