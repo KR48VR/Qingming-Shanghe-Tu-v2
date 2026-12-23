@@ -17,6 +17,7 @@ export class Mover {
   put(mode, s) {
     this.mode = mode; this.X = s.X; this.Z = s.Z; this.yaw = s.yaw; this.v = { ahead: 0, side: 0, climb: 0 }; this.w = { turn: 0, tilt: 0 }; this.look = { yaw: 0, pitch: 0 };
     if (mode === 'walk') { this.settle(); this.size = P.sizeAt(this.X, this.floor, this.Z); this.Y = this.floor + EYE * this.size; this.pitch = s.pitch ?? 0; }
+    else if (s.exactly) { this.Y = s.Y; this.pitch = s.pitch; }      // by link: just there
     else { this.Y = clamp(s.Y ?? (mode === 'fly' ? 11 : 62), ...HEIGHT[mode]); this.pitch = s.pitch ?? (mode === 'fly' ? -.32 : -.95); }
   }
   settle() {                                            // find standing room at or near this place

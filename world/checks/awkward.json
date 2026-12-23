@@ -1,0 +1,7 @@
+[
+ {"id":"i","says":"High above the bridge, looking steeply down, at 71 seconds","view":"fly,216,27,12,-20,-55,71"},
+ {"id":"ii","says":"From behind the far bank, looking back at the bridge, at 0 seconds","view":"fly,219,5,-24,184,-9,0"},
+ {"id":"iii","says":"The same at 120 seconds","view":"fly,219,5,-24,184,-9,120"},
+ {"id":"iv","says":"Along the deck from the far end, at 40 seconds","view":"walk,221,0,-5,-137,2,40"},
+ {"id":"v","says":"High from the upstream side, at 200 seconds","view":"fly,190,24,-4,100,-40,200"}
+]

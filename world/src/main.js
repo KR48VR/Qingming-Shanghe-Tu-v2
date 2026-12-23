@@ -1,4 +1,13 @@
-/* The page: the picture on the screen, the visitor's hands and keys, and the panels. The world itself is world.js. */
+/* The page: the picture on the screen, the visitor's hands and keys, and the panels. The world itself is world.js.
+
+   ANY VIEW BY LINK.  ?view=fly,196.5,34,18,20,-62,71      way, X, height, Z, heading, tilt, seconds
+     way      walk, fly or soar
+     X, Z     the place in world metres (X along the scroll, Z toward the painter); height in metres above the ground
+              (a walker's own height is used when walking, whatever is written)
+     heading  degrees: 0 looks into the picture, -90 along it to the left, 180 back toward the painter
+     tilt     degrees: 0 level, -90 straight down
+     seconds  after the painted moment. The world is run there step by step and then held still.
+   `atlas.link()` in the page's console gives the link to what is on the screen. */
 import * as THREE from 'three';
 import { World, P, lens, inside } from './world.js';
 import { Mover } from './move.js';
@@ -54,9 +63,17 @@ async function start() {
   addLife(world, ...await Promise.all(['behaviour-bridge', 'walk-bridge'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })))); addDoubtful(world, people.doubtful); world.built('bridge', ['people', 'person', 'animal']);
   mover = new Mover(world); camera = new THREE.PerspectiveCamera(60, 1, .12, 400);
   if (P.ORDER.includes(asked.get('at'))) here = asked.get('at');
-  goTo(here, 'walk'); world.clock.running = !still; resize(); ready = true; state(); $('stretch').value = here;
+  goTo(here, 'walk'); world.clock.running = !still; resize(); state(); $('stretch').value = here;
+  const v = asked.get('view'); if (v) await openView(v); else ready = true;
   requestAnimationFrame(frame);
 }
+/** Open exactly one view, time held: see the top of this file. */
+async function openView(v) {
+  const [way, ...n] = v.split(','), [X, Y, Z, head, tilt, t] = n.map(Number); if (!['walk', 'fly', 'soar'].includes(way) || n.slice(0, 5).some(q => !Number.isFinite(Number(q)))) { ready = true; return; }
+  const c = world.clock; c.running = false; c.paintedMoment(); const steps = Math.round((t || 0) * 30); for (let i = 0; i < steps;) { const end = performance.now() + 60; while (i < steps && performance.now() < end) { c.step(); i++; } await new Promise(q => setTimeout(q, 0)); }
+  mover.put(way, { X, Y, Z, yaw: head * Math.PI / 180, pitch: tilt * Math.PI / 180, exactly: true }); ready = true; state(); redraw();
+}
+function linkTo() { const m = mover, f = (q, k = 2) => +q.toFixed(k); return `${location.origin}${location.pathname}?view=${[m.mode, f(m.X), f(m.Y), f(m.Z), f(m.yaw * 180 / Math.PI, 1), f(m.pitch * 180 / Math.PI, 1), Math.round(world.clock.t)]}`; }
 
 function placeOf(s, mode, n = 0) {
   const [a, b] = world.data.starts[s], [l, r] = P.STRETCHES[s];
@@ -252,4 +269,4 @@ const shade = m => ({ uncertain: '#6b655c', reading: '#8a5d08' })[m] || painted.
 
 start().catch(e => { console.error(e); $('wait').innerHTML = ''; const a = document.createElement('a'); a.href = '../'; a.textContent = t('back'); $('wait').append(t('failed') + ' ', a); });
 /** For the try-outs, and for a builder looking about in the browser's console. */
-window.atlas = { get world() { return world; }, get mover() { return mover; }, get clock() { return world.clock; }, P, lens, painted, get camera() { return camera; }, get renderer() { return renderer; }, get last() { return last; }, get paint() { return paint; }, get ready() { return ready && world.waiting === 0; }, get still() { return still; }, smooth, get gliding() { return !!glide; }, setPaint(o) { Object.assign(paint, o); keepPaint(); redraw(); }, draw, what, words, goTo, redraw };
+window.atlas = { get world() { return world; }, get mover() { return mover; }, get clock() { return world.clock; }, P, lens, painted, get camera() { return camera; }, get renderer() { return renderer; }, get last() { return last; }, get paint() { return paint; }, get ready() { return ready && world.waiting === 0; }, get still() { return still; }, smooth, get gliding() { return !!glide; }, setPaint(o) { Object.assign(paint, o); keepPaint(); redraw(); }, draw, what, words, goTo, redraw, link: linkTo };
