@@ -1,9 +1,9 @@
 /* Round four: no ghosts on the ground (P2), the doubtful entries (P3), speed at phone size (P4).
-   node world/checks/try_four.js [P2] [P3] [P4] [JUMP] [DECK] [SMOOTH]      P4 last and alone: it measures time */
+   node world/checks/try_four.js [P2] [P3] [P4] [JUMP] [DECK] [SMOOTH] [OPEN]      P4 last and alone: it measures time */
 const http = require('http'), fs = require('fs'), path = require('path'), { chromium } = require('playwright');
 const SITE = path.join(__dirname, '../../site'), T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg' };
 let bad = 0; const say = (id, ok, text) => { if (!ok) bad++; console.log(`${ok ? 'pass' : 'FAIL'}  ${id}  ${text}`); };
-const pick = process.argv.slice(2).filter(a => /^P\d|^(JUMP|DECK|SMOOTH)$/.test(a)), out = (process.argv.find(a => a.startsWith('--out=')) || '').slice(6), asked = n => !pick.length || pick.includes(n);
+const pick = process.argv.slice(2).filter(a => /^P\d|^(JUMP|DECK|SMOOTH|OPEN)$/.test(a)), out = (process.argv.find(a => a.startsWith('--out=')) || '').slice(6), asked = n => !pick.length || pick.includes(n);
 
 (async () => {
   const sv = http.createServer((q, r) => { let p = path.join(SITE, decodeURIComponent(q.url.split('?')[0])); if (p.endsWith('/')) p += 'index.html'; fs.readFile(p, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': T[path.extname(p)] || 'text/plain' }); r.end(d || ''); }); }).listen(0);
@@ -104,11 +104,29 @@ const pick = process.argv.slice(2).filter(a => /^P\d|^(JUMP|DECK|SMOOTH)$/.test(
     say('SMOOTH', ok, `told 60 a second: stays on ${f.fast.end}; 30: on ${f.thirty.end}; 15: goes off ${!f.slow.end}; slow only later: on ${f.late.end}; slow only at first: off, and stays off ${!f.early.end}. On this machine, itself drawing: ${(r.here.n / r.here.time).toFixed(1)} a second over ${r.here.time.toFixed(1)} s, so it is ${r.here.on ? 'on' : 'off'} after ${r.here.changes} change`); await p.context().close();
   };
 
+  /* The opening place at the bridge, at a phone's size: in the first ten seconds nothing stands within four body lengths in front.
+     The picture is drawn only as deep as that; whatever shows in it besides ground and water is too near. */
+  const OPEN = async () => {
+    const near = async (viewport, touch) => {
+      const p = await open({ viewport, hasTouch: touch, isMobile: touch, deviceScaleFactor: 1 }); await p.evaluate(settle); const r = await p.evaluate(async () => {
+        const A = atlas, w = A.world, out = []; A.goTo('bridge', 'walk'); await new Promise(q => setTimeout(q, 1200)); A.clock.running = false; A.clock.paintedMoment(); let t = 0; const L = 4 * 1.6 * A.mover.size;
+        const g = w.data.starts.bridge[0], at = A.P.toLevel(...g), put = Math.hypot(at.X - A.mover.X, at.Z - A.mover.Z) < .3;
+        for (const s of [0, 3, 10]) {
+          while (t < s * 30) { A.clock.step(); t++; } await settle(); A.draw(); const cam = A.camera, far = cam.far, st = document.getElementById('stage'), W = 300, H = Math.round(W * st.clientHeight / st.clientWidth), all = w.count(A.renderer, cam, W, H, 2); let bridge = 0; const who = {}; for (let i = 0; i < all.length; i += 4) { const e = w.entries[all[i + 1] + 256 * all[i + 2] - 1]; if (e && e.id.startsWith('bridge-bridge/')) bridge++; }
+          cam.far = L; cam.updateProjectionMatrix(); const px = w.count(A.renderer, cam, W, H, 2); let n = 0; for (let i = 0; i < px.length; i += 4) { const e = w.entries[px[i + 1] + 256 * px[i + 2] - 1]; if (e) { n++; who[e.id] = (who[e.id] || 0) + 1; } } cam.far = far; cam.updateProjectionMatrix(); out.push({ s, n: n / W / H * 100, who: Object.keys(who).sort((a, b) => who[b] - who[a]).slice(0, 4), bridge: bridge / W / H * 100 });
+        } return { out, L, put };
+      }); await p.context().close(); return r;
+    };
+    const [ph, pc] = await Promise.all([near({ width: 390, height: 844 }, true), near({ width: 1280, height: 800 }, false)]), tell = r => r.out.map(o => `${o.s} s: ${o.n.toFixed(1)}${o.who.length ? ' (' + o.who.join(', ') + ')' : ''}`).join('; ');
+    say('OPEN', ph.put && ph.out.every(o => o.n === 0 && o.bridge > 5), `opening place at the bridge, 390 by 844: parts in 100 of the picture taken by anything nearer than four body lengths (${ph.L.toFixed(1)} m): ${tell(ph)}; the bridge itself fills ${ph.out.map(o => o.bridge.toFixed(0)).join(', ')}. At 1280 by 800, told and not marked: ${tell(pc)}`);
+  };
+
   const P4 = async () => {
     const p = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
     for (const [mode, held, on] of [['walk', true, false], ['fly', false, false], ['soar', false, false], ['walk', false, true], ['fly', false, true], ['soar', false, true]]) {
       await p.evaluate(on => { atlas.smooth.done = true; atlas.smooth.on = on; }, on);
-      await p.evaluate(m => { atlas.goTo('bridge', m); atlas.clock.running = false; }, mode); await p.waitForTimeout(1200); await p.waitForFunction('atlas.ready', null, { timeout: 60000 });
+      await p.evaluate(m => { atlas.goTo('bridge', m); atlas.clock.running = false; }, mode); await p.waitForTimeout(1200); if (mode === 'walk') await p.evaluate(() => { const a = atlas.P.toLevel(17650, 1500), b = atlas.P.toLevel(18230, 600); atlas.mover.put('walk', { X: a.X, Z: a.Z, yaw: Math.atan2(b.X - a.X, a.Z - b.Z) }); atlas.redraw(); });      // the foot of the bridge, facing the crowd
+      await p.waitForTimeout(200); await p.waitForFunction('atlas.ready', null, { timeout: 60000 });
       const o = await p.evaluate(() => new Promise(r => { let n = 0; const t0 = performance.now(), f = () => { atlas.redraw(); n++; const t = performance.now() - t0; if (t > 4000) r({ fps: n / t * 1000, ...atlas.last }); else requestAnimationFrame(f); }; f(); }));
       say(held ? 'P4' : 'P4 (told, no mark)', !held || o.fps >= 15 && o.triangles < 150000 && o.calls < 60, `${mode}, smooth edges ${on ? 'on' : 'off, as this machine would choose'}, bridge stretch, 390 by 844, time held: ${o.fps.toFixed(1)} pictures a second${held ? ' (needs 15)' : ''}, ${o.triangles.toLocaleString('en')} triangles${held ? ' (under 150,000)' : ''}, ${o.calls} draw calls${held ? ' (under 60)' : ''}`);
     }
@@ -116,6 +134,7 @@ const pick = process.argv.slice(2).filter(a => /^P\d|^(JUMP|DECK|SMOOTH)$/.test(
   };
 
   await Promise.all([asked('P2') && P2(), asked('P3') && P3(), (!pick.length || process.argv.includes('JUMP')) && JUMP(), (!pick.length || pick.includes('DECK')) && DECK()].filter(Boolean).map(j => j.catch(e => say('try-out', false, 'did not finish: ' + String(e.message).slice(0, 600)))));
+  if (asked('OPEN')) await OPEN().catch(e => say('OPEN', false, 'did not finish: ' + String(e.message).slice(0, 300)));
   if (asked('SMOOTH')) await SMOOTH().catch(e => say('SMOOTH', false, 'did not finish: ' + String(e.message).slice(0, 300)));
   if (asked('P4')) await P4().catch(e => say('P4', false, 'did not finish: ' + String(e.message).slice(0, 300)));
   await b.close(); sv.close(); process.exit(bad ? 1 : 0);
