@@ -334,7 +334,7 @@
    "zh": "酒店有楼，楼上设小阁子。最大的白矾楼（丰乐楼）三层相高，五楼相向，以飞桥栏槛相通，挂珠帘绣额。",
    "sources": [
     {
-     "id": "menghualu-naj",
+     "id": "dongjing-meng-hua-lu",
      "where": "chapter 2, on wine towers (酒樓): image 22",
      "words": "三層相高五樓相向各有飛橋欄檻明暗相通",
      "read": "page picture",
@@ -396,7 +396,7 @@
    "zh": "京师酒店门首都扎缚“彩楼欢门”：以杆木捆扎成高架，再饰以彩帛，并非房屋。",
    "sources": [
     {
-     "id": "menghualu-naj",
+     "id": "dongjing-meng-hua-lu",
      "where": "chapter 2, on wine towers (酒樓): image 22, right page",
      "words": "凡京師酒店門首皆縛綵樓歡門",
      "read": "page picture",
@@ -431,7 +431,7 @@
      "read": "page picture"
     },
     {
-     "id": "menghualu-naj",
+     "id": "dongjing-meng-hua-lu",
      "where": "chapter 2, on wine towers: image 23, right page",
      "words": "綵樓相對繡旆相招掩翳天日",
      "read": "page picture",
@@ -501,7 +501,7 @@
      "translated_by": "Claude"
     },
     {
-     "id": "menghualu-naj",
+     "id": "dongjing-meng-hua-lu",
      "where": "chapter 2, on the Imperial Way (御街): image 16: black-lacquered and red-lacquered barriers stood along it"
     }
    ],
@@ -590,7 +590,7 @@
    "zh": "各酒店都有厅院廊庑，两旁排列小阁子，设吊窗，种花竹，各垂帘幕。其中一家大店入门有一直主廊，约百余步，南北有天井，两廊都是小阁子。",
    "sources": [
     {
-     "id": "menghualu-naj",
+     "id": "dongjing-meng-hua-lu",
      "where": "chapter 2, on food and drink (飲食果子): image 25, left page",
      "words": "諸酒店必有廳院廊廡掩映排列小閣子弔窗花竹各垂簾幙",
      "read": "page picture",
@@ -599,7 +599,7 @@
      "translated_by": "Claude"
     },
     {
-     "id": "menghualu-naj",
+     "id": "dongjing-meng-hua-lu",
      "where": "chapter 2, on wine towers: image 22, right page",
      "words": "入其門一直主廊約百餘步南北天井兩廊皆小閤子",
      "read": "page picture",
