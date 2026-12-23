@@ -43,7 +43,7 @@ export function addLife(world, data, walk) {
   crowd.step = (dt, t, draw) => { n++; for (let i = 0; i < list.length; i++) { const q = list[i], f = q.f; if (f.exact && f.doing === 'painted' && !f.mount?.moved) { q.left = 0; continue; } q.left++; const every = q.a && Math.abs(q.a.wants - q.a.turned) > .03 && calm(f) > 1 ? 2 : f.mount ? (f.mount.stepped === n ? 1 : calm(f)) : Math.max(calm(f), f.kind === 'person' && (f.X < OUT[0] || f.X > OUT[1]) ? 2 : 1); if (every > 1 && (n + i) % every) continue; const k = every > 1 ? q.left : 1; q.left = 0; f.stepped = n; if (f.kind === 'thing' || f.exact) { f.step(dt * k, t, draw); continue; } const was = f.pose; f.step(dt * k, t, draw); if (q.a && f.kind === 'person') people.head(q.a, dt * k); gently(f, was, k); } for (const h of crowd.after || []) h(dt, t); };
   const life = {
     boat, people, speed: 1,
-    reset(draw) { n = 0; for (const q of list) q.left = 0; for (const a of people.list) a.f.size = a.size0; people.reset(draw); for (const { t } of people.things) { t.reset(); t.heldBy(...t.by); } crowd.reset(); boat.reset(); },
+    reset(draw) { n = 0; for (const q of list) { q.left = 0; q.f.stepped = q.f.spin = q.f.spinAt = q.f.moved = q.f.T = undefined; } for (const a of people.list) a.f.size = a.size0; people.reset(draw); for (const { t } of people.things) { t.reset(); t.heldBy(...t.by); } crowd.reset(); boat.reset(); },
     step(dt, t, draw) { boat.step(dt, t); people.step(dt, t, draw); },
     state() { return [boat.state(), people.state()]; },
     /** What this person or animal is doing now, what comes next, and what each rests on; then what the painting tells of them. */

@@ -17,7 +17,7 @@ export class Passage {
     this.world = world; this.moving = world.moving; this.body = this.moving.bodies.get(ID); this.mast = this.moving.parts.get(ID + '/mast'); this.ropes = ['bridge-bridge/thrown-rope', 'bridge-bridge/hanging-rope'].map(i => this.moving.parts.get(i)).filter(Boolean);
     this.hull = world.blocks.find(b => b.e.id === ID + '/hull'); this.plan = this.hull && this.hull.b; this.reset();
   }
-  reset() { this.gone = 0; this.v = 0; this.phase = 0; this.through = null; this.up = 0; this.swing = this.ropes.map(() => [0, 0]); this.dirty = false; this.haul = 0; if (this.hull) this.shut(this.plan); this.spot = [WAY[0][0], WAY[0][1]]; }
+  reset() { this.gone = 0; this.v = 0; this.phase = 0; this.through = null; this.up = 0; this.swing = this.ropes.map(() => [0, 0]); this.dirty = false; this.haul = 0; this.hands = this.lowest = null; if (this.hull) this.shut(this.plan); this.spot = [WAY[0][0], WAY[0][1]]; }
   /** 0 the mast comes down, 1 under the bridge, 2 the mast goes up, 3 on upstream, 4 made fast at the bank */
   get over() { return this.phase >= 2; }
   shut(b) { const xs = b.map(q => q[0]), zs = b.map(q => q[1]); Object.assign(this.hull, { b, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) }); }
