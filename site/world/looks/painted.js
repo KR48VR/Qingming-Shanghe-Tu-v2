@@ -42,7 +42,7 @@ export const MIST = '#dccba4';                       // bare silk, a little pale
 export const tones = {                               // fallbacks: washes, by name. Kinds name a tone; only a look knows its colour
   plain: '#b9a27a', wall: '#bda77f', wallShade: '#a8926b', roof: '#8d7a58', roofLight: '#a08b66', earth: '#a68d60', earthShade: '#8d754c',
   wood: '#a5834f', woodShade: '#86683d', brick: '#a59069', brickShade: '#8c7852', bark: '#5d4c33',
-  timber: '#94775a', plank: '#a08a66', pale: '#b5a27c', mat: '#80694a', thatch: '#7d6646', reed: '#94805a', cloth: '#a08d6a', clothDark: '#58503f', valance: '#a3765a', redwood: '#8f5f42', stone: '#9c8562', clay: '#7f6a4d', basket: '#8f7547', hull: '#8d7553', paper: '#d8c8a0', dark: '#4a3d2b',      // what the bridge stretch is built of, read from the painting
+  timber: '#94775a', plank: '#a08a66', pale: '#b5a27c', mat: '#80694a', thatch: '#7d6646', reed: '#94805a', cloth: '#a08d6a', clothDark: '#58503f', valance: '#a3765a', redwood: '#8f5f42', stone: '#9c8562', clay: '#7f6a4d', basket: '#8f7547', hull: '#8d7553', paper: '#d8c8a0', dark: '#4a3d2b', trodden: '#a08a66',      // what the bridge stretch is built of, read from the painting
 };
 const names = Object.keys(tones);
 /** The number of a tone for aTone. fixed: always this tone, whatever the painting shows. Add a shade from 0 to 0.9. */
@@ -55,6 +55,8 @@ export const shared = {
   uTones: { value: names.map(n => rgb(tones[n])) }, uTurn: { value: 0 }, uEdge: { value: null },
 };
 const DRAWN_TONES = () => DRAWN.replace(/\b(PLAIN|ROOF|ROOFLIGHT|THATCH|REED|MAT|BASKET|HULL|BRICK|BRICKSHADE|STONE|CLOTH|VALANCE|CLOTHDARK|PLANK|PALE|TIMBER|WOOD|WOODSHADE|REDWOOD|WALL|WALLSHADE)\b/g, w => names.findIndex(n => n.toUpperCase() === w));
+const EARTH = [.600, .490, .341];                       // the bank as it shows from above beside the bridge, measured on the screen
+const ADDED_TONES = () => ADDED.replace(/\bTRODDEN\b/g, names.indexOf('trodden')).replace('EARTHY', `vec3(${EARTH.join(', ')})`);
 const uniforms = extra => ({ ...lens, ...paint, ...shared, ...extra });
 
 const NOISE = `
@@ -108,6 +110,10 @@ float drawnInk(int t, vec3 p, vec3 n){
 const ADDED = `
 /* The one rule for added faces: the thing's own painted colour, a little paler, on silk that pools unevenly. */
 vec3 addedColour(float entry, float part, int tone, float shade, vec3 where, vec4 beside, vec2 dot, bool front){
+  if (tone == TRODDEN + 64) {                                     // the ways up to the bridge: planks that give way to the bank's own trodden earth. shade: how far, 0 to .9
+    float w = shade / .9, patchy = .6 * noise(where.xz * 1.6) + .4 * noise(where.xz * 6.); w = w <= 0. ? 0. : smoothstep(.34, .72, w + .5 * (patchy - .5));
+    vec3 c = mix(uTones[TRODDEN], EARTHY, w); return c * (.955 + .09 * noise(where.xz * .9) + .05 * (noise(where.xz * 7.) - .5));
+  }
   bool fixedTone = tone >= 64; vec4 t = thingTone(entry, part); if (t.a < .5) t = thingTone(entry, 0.);
   vec3 c = fixedTone || t.a < .5 ? uTones[fixedTone ? tone - 64 : tone] : mix(t.rgb, vec3(.86, .79, .64), .24);
   vec2 q = where.xz + where.y * vec2(.7, .9);
@@ -136,7 +142,7 @@ export function washMaterial({ pars = '', pose = '', rest = '' } = {}) {
         vWorld = p.xyz; vRest = q.xyz; vDot = dotOf(q.xyz); vDist = distance(p.xyz, uEye); vTone = int(floor(aTone)); vShade = fract(aTone); vTag = aTag; gl_Position = seeWorld(p.xyz); }`,
     fragmentShader: SHOW + NOISE + PAINT_GLSL + BRUSH + DRAWN_TONES() + `
       uniform float uTurn; flat varying vec2 vWear; uniform vec3 uTones[${names.length}]; varying float vShade; flat varying int vTone; flat varying vec3 vTag; varying vec3 vWorld, vRest; varying float vDist; varying vec2 vDot;
-      ` + ADDED + `
+      ` + ADDED_TONES() + `
       void main(){
         float entry = floor(vTag.x + .5), part = floor(vTag.z + .5); int mark = int(vTag.y + .5); bool wears = mark == 1, always = part > 7.5; if (always) { part -= 8.; wears = true; } if (vWear.x < .5) wears = false;
         if (uShow == 3 && vWear.x < .5) discard;

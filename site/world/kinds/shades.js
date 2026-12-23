@@ -24,11 +24,13 @@ function umbrella(c, id, name, box, list, o = {}) {
   }
   return T;
 }
+const SQUARE = Math.sin(44 * Math.PI / 180);
 function awning(c, id, name, box, ground, list, o = {}) {
   const T = c.begin(id, 'awning', { name, box, ground });
   for (const [i, a] of list.entries()) {
     const k = i ? '-' + (i + 1) : '', [e0, e1, r1, r0, fy, more = {}] = a, mid = foot(c, (e0[0] + e1[0]) / 2, fy, { half: 1.15, bank: more.bank }), dg = mid.g - (e0[1] + e1[1]) / 2, E = [[...e0, e0[1] + dg], [...e1, e1[1] + dg]], P = E.map(p => c.at(...p)); const Y = (P[0][1] + P[1][1]) / 2, L = E.map(p => c.high(p[0], p[1], Y));   // the front edge is taken level
     const E2 = L.map((p, j) => [E[j][0], E[j][1], c.P.toPainting(p[0], 0, p[2])[1]]), R = c.ridgeOver([r0, r1], E2, more.k ?? .42);
+    if (list.length === 1 && !mid.deck) { const d = [R[1][0] - R[0][0], R[1][2] - R[0][2]], q = [(L[0][0] + L[1][0] - R[0][0] - R[1][0]) / 2, (L[0][2] + L[1][2] - R[0][2] - R[1][2]) / 2]; if (Math.abs(d[0] * q[1] - d[1] * q[0]) / Math.hypot(...d) / Math.hypot(...q) < SQUARE) T.square = { d, q }; }      // drawn aslant: square corners in the place, as with houses
     c.as('mat' + k, ['Mat of woven bamboo', '竹席'], more.r || 'seen', 'mats'); c.slope(R[0], R[1], L[0], L[1], { kind: 'mat', sag: .03, ...more.slope });
     if (more.cross !== false) { const up = p => add(p, [0, .03, 0]), q = (u, t) => up(mix(mix(R[0], R[1], u), mix(L[0], L[1], u), t)); c.ink([q(.05, 0), q(.95, 1)], { width: .05, dark: .6 }); c.ink([q(.95, 0), q(.3, 1)], { width: .05, dark: .6 }); }
     const floorAt = p => { if (!mid.deck) return 0; const S = surface(c), [t, u] = between(c).inv(p[0], p[2]); return u > -.05 && u < 1.05 ? S.Y(t) : mid.Y; };
@@ -66,7 +68,7 @@ export function build(c) {
 
   awning(c, 'bridge-s-09', ['Awning over a long table', '长桌上的遮棚'], [18790, 0, 18962, 62], [], [[[18786, 4], [18962, 5], [18972, -34], [18800, -34], 66, { r: 'off-picture', cross: false }]]);
   c.as('table', ['Long table', '长桌'], 'seen', 'back'); c.table(18796, 58, 74, 8, 18, 6); c.table(18884, 60, 66, 8, 18, 6);
-  awning(c, 'bridge-s-10', ['Sloping mat between two tiled roofs', '两座瓦顶之间的斜席'], [18758, 1236, 18992, 1440], ['bridge-building-19'], [[[18757, 1372], [18860, 1438], [18992, 1246], [18852, 1262], 1560, { k: .35 }]]);
+  awning(c, 'bridge-s-10', ['Sloping mat between two tiled roofs', '两座瓦顶之间的斜席'], [18758, 1236, 18992, 1440], ['bridge-building-19'], [[[18757, 1372], [18897, 1356], [18992, 1246], [18852, 1262], 1560, { k: .35 }]]);
   awning(c, 'bridge-s-11', ['Mat awning on poles', '撑杆席棚'], [18536, 1120, 18930, 1222], ['bridge-building-18'], [[[18537, 1218], [18802, 1214], [18930, 1131], [18690, 1124], 1340, { seenPost: [1] }]]);
   { c.as('boards', ['Boards and benches under the awning', '席棚下的木板与长凳'], 'seen', 'back'); for (const [x, y0, y1] of [[18604, 1236, 1330], [18645, 1250, 1330], [18694, 1252, 1330]]) { const g = 1342, p = c.on(x, g), t = c.at(x, y0, g); c.timber(p, t, .08, .06, { tone: 'plank' }); void y1; } c.table(18566, 1352, 190, 26, 34, 40); }
   awning(c, 'bridge-s-20', ['Mat awning by the bridge rail', '桥栏边的席棚'], [17930, 598, 18170, 728], ['bridge-building-16'], [[[17938, 704], [18108, 728], [18171, 633], [17986, 598], 812]]);

@@ -55,11 +55,11 @@ export class Craft {
   faces(n) { return dot(n, this.eye) > .02; }
   /** One face, corners in order. o.out: a point INSIDE the solid, so that the face is turned outward. o.r names another rule for it. */
   face(p, o = {}) {
-    let n = normal(p); if (o.out && dot(n, sub(p[0], o.out)) < 0) { p = [...p].reverse(); n = mul(n, -1); }
+    let n = normal(p); if (o.out && dot(n, sub(p[0], o.out)) < 0) { p = [...p].reverse(); n = mul(n, -1); if (o.shades) o = { ...o, shades: [...o.shades].reverse() }; }
     const part = this.part, i = part.faces.length, front = this.faces(n), k = part.covered;
     let r = o.r || part.r; if (RULES[r].mark === 'seen') { if (!front || o.back) r = o.b || part.b; else if (k && k.f.has(i)) r = 'hidden'; else if (k && k.o.has(i)) r = 'off-picture'; }
     if (o.back && !o.r) r = o.b || part.b;
-    part.faces.push({ bare: !!o.bare, p: this.plant ? p.map(this.plant) : p, n, r, front, rest: this.plant ? p : this.restOf ? p.map(this.restOf) : undefined, tone: o.tone || 'plank', shade: o.shade ?? (n[1] > .7 ? .03 : n[1] < -.3 ? .42 : front ? .1 + .14 * Math.abs(n[0]) : .28) });
+    part.faces.push({ bare: !!o.bare, shades: o.shades, p: this.plant ? p.map(this.plant) : p, n, r, front, rest: this.plant ? p : this.restOf ? p.map(this.restOf) : undefined, tone: o.tone || 'plank', shade: o.shade ?? (n[1] > .7 ? .03 : n[1] < -.3 ? .42 : front ? .1 + .14 * Math.abs(n[0]) : .28) });
     return this;
   }
   ink(p, o = {}) { let r = o.r || this.part.r; const k = this.part.covered, i = this.part.inks.length; if (RULES[r].mark === 'seen') { if (o.back) r = o.b || this.part.b; else if (k && k.i.has(i)) r = 'hidden'; else if (k && k.p.has(i)) r = 'off-picture'; } this.part.inks.push({ p: this.plant ? p.map(this.plant) : p, r, rest: this.plant ? p : this.restOf ? p.map(this.restOf) : undefined, width: (o.width || .03) * (this.plant ? this.plant.k : 1), dark: o.dark ?? .75, taper: o.taper || 0, back: !!o.back }); return this; }
