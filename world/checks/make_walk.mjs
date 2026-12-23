@@ -12,9 +12,11 @@ const open = [new Uint8Array(W * H), new Uint8Array(W * H)], Y = [new Float32Arr
 const whole = (X, Z, Y) => [[0, 0], [1, 1], [1, -1], [-1, 1], [-1, -1]].every(([a, b]) => world.canStand(X + a * CELL * .55, Z + b * CELL * .55, Y));      // the whole square, not its middle only
 for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
   const X = X0 + (i + .5) * CELL, Z = Z0 + (j + .5) * CELL, n = j * W + i, d = world.onDeck(bridge, X, Z);
-  if (d) { Y[1][n] = d.Y; if (whole(X, Z, d.Y)) open[1][n] = 1; }
+  if (d) { Y[1][n] = d.Y; if (whole(X, Z, d.Y) && (d.Y < .1 || [[1, 1], [1, -1], [-1, 1], [-1, -1]].every(([a, b]) => world.onDeck(bridge, X + a * CELL * .55, Z + b * CELL * .55)))) open[1][n] = 1; }      // and all of it on the planks: beside a low way up there is ground, a step down
   const near = d && d.Y < .9 ? null : world.standAt(X, Z, 0); if (near && near.on !== 'water' && Math.abs(near.Y) < .9 && !(d && d.Y > .9 && d.Y < 1.9)) { Y[0][n] = near.Y; if (whole(X, Z, near.Y)) open[0][n] = 1; }
 }
+/* a thin post can stand between the five places looked at: whatever the outline of a wall or post runs through is shut too */
+for (const k of world.blocks) if (!k.e.thing?.boat) k.b.forEach((q, i) => { const r = k.b[(i + 1) % k.b.length], n = Math.ceil(Math.hypot(r[0] - q[0], r[1] - q[1]) / .04) || 1; for (let u = 0; u <= n; u++) { const c = Math.floor((q[0] + (r[0] - q[0]) * u / n - X0) / CELL), d = Math.floor((q[1] + (r[1] - q[1]) * u / n - Z0) / CELL); if (c >= 0 && d >= 0 && c < W && d < H) open[0][d * W + c] = 0; } });
 /* what is built, square by square: each face is walked over finely, and shuts the squares it stands in */
 const shut = (x, y, z) => { const i = Math.floor((x - X0) / CELL), j = Math.floor((z - Z0) / CELL); if (i < 0 || j < 0 || i >= W || j >= H) return; const n = j * W + i; for (const l of [0, 1]) { const up = y - Y[l][n]; if (up > LOW[l] && up < HIGH) open[l][n] = 0; } };
 const skip = new Set(['bridge-o-37']);                  // small tools laid flat on a cloth: people walk round them, so its squares are shut whole, below
