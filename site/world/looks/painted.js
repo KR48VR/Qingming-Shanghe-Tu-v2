@@ -149,7 +149,8 @@ export function inkMaterial() {
         float perMetre = uLensOn >= 1. ? length(d) * n / max(distance(aA, aB), 1e-3) : projectionMatrix[1][1] * uSize.y / c.w;
         float px = aW.x * perMetre * .5; vThin = clamp(px / (uMinInk * .5), .25, 1.); px = max(px, uMinInk * .5) + .5;
         float w = aW.w > 0. ? mix(1., 1. - aW.w, position.x) : 1.;
-        c.xy += vec2(-d.y, d.x) * position.y * px * w / uSize * c.w; c.z -= .0004 * c.w;
+        c.xy += vec2(-d.y, d.x) * position.y * px * w / uSize * c.w; c.z -= uLensOn > 0. ? .0004 * c.w : -projectionMatrix[3][2] * .08 / c.w;      // 8 centimetres nearer the eye, however far off: lines indoors must not show through a roof from high up
+       
         vLong = n / max(px, 1.); gl_Position = c; }`,
     fragmentShader: SHOW + NOISE + PAINT_GLSL + `
       varying vec3 vRest; varying vec2 vDot; varying float vTurn, vSide;
