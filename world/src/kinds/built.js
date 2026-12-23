@@ -32,8 +32,8 @@ export function draw(e, { pen }) {
 }
 export function put(p, pen) {
   if (isCarried(p.id)) return;                           // in the hands of one of the figures, and drawn with them
-  for (const f of p.faces) pen.face(f.p, { tone: f.tone, shade: f.shade, mark: RULES[f.r].mark });
-  for (const l of p.inks) pen.ink(l.p, { width: l.width, dark: l.dark, taper: l.taper, mark: RULES[l.r].mark });
+  for (const f of p.faces) pen.face(f.p, { tone: f.tone, shade: f.shade, mark: RULES[f.r].mark, out: f.n });
+  for (const l of p.inks) pen.ink(l.p, { width: l.width, dark: l.dark, taper: l.taper, back: l.back, mark: RULES[l.r].mark });
 }
 /** What a visitor is told: which part, and what stands behind the mark of the very face that was tapped. */
 export function says(e, mark) {

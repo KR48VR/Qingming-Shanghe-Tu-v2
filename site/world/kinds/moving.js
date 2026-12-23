@@ -31,7 +31,7 @@ export class Moving {
       const b = this.bodies.get(id), pen = pens.get(id), a0 = pen.pos.length, i0 = pen.a.length; pen.begin(e.number, 'reading'); put(p, pen);
       const part = { id: p.id, move: p.move, body: b, by: 0, wash: [a0, pen.pos.length], ink: [i0, pen.a.length], weight: null }; b.parts.push(part); if (p.move) this.parts.set(p.id, part);
     }
-    for (const [id, b] of this.bodies) for (const o of pens.get(id).done(washes, lines)) { const g = o.geometry; for (const k of ['position', 'aA', 'aB']) if (g.attributes[k] && !(k === 'position' && g.attributes.aA)) { b.rest[k] = g.attributes[k].array.slice(); b.live[k] = g.attributes[k]; g.attributes[k].setUsage(THREE.DynamicDrawUsage); } if (g.attributes.position && !g.attributes.aA) { const r = b.rest.position, n = r.length / 3, a = new Float32Array(n * 4); for (let i = 0; i < n; i++) a.set([r[3 * i], r[3 * i + 1], r[3 * i + 2], 2], 4 * i); g.setAttribute('aRest', new THREE.BufferAttribute(a, 4)); } add(o); (b.drawn ||= []).push(o); }      // aRest: where the painter saw each corner, so that the paint stays on (see looks/painted.js)
+    for (const [id, b] of this.bodies) for (const o of pens.get(id).done(washes, lines)) { const g = o.geometry, pool = o.userData.pool; if (pool) { for (const [k, v] of [['aA', pool.a], ['aB', pool.b]]) { b.rest[k] = Float32Array.from(v); b.live[k] = { array: Float32Array.from(v) }; } b.lines = pool; } else for (const k of ['position']) { b.rest[k] = g.attributes[k].array.slice(); b.live[k] = g.attributes[k]; g.attributes[k].setUsage(THREE.DynamicDrawUsage); } if (!pool) { const r = b.rest.position, n = r.length / 3, a = new Float32Array(n * 4); for (let i = 0; i < n; i++) a.set([r[3 * i], r[3 * i + 1], r[3 * i + 2], 2], 4 * i); g.setAttribute('aRest', new THREE.BufferAttribute(a, 4)); } add(o); (b.drawn ||= []).push(o); }      // aRest: where the painter saw each corner, so that the paint stays on (see looks/painted.js)
     for (const p of this.parts.values()) if (p.move.kind === 'stay') this.weigh(p);
   }
   /** how much of each point of a rope goes with its moving end: 1 there, 0 at the end that stays */
@@ -58,7 +58,8 @@ export class Moving {
       }
       b.live[k].needsUpdate = true;
     }
-    for (const o of b.drawn || []) { const box = o.userData.box, a = o.geometry.attributes.aA ? ['aA', 'aB'] : ['position']; box.makeEmpty(); delete box.dots; const v = new THREE.Vector3(); for (const k of a) { const t = o.geometry.attributes[k]; for (let i = 0; i < t.count; i++) box.expandByPoint(v.set(t.getX(i), t.getY(i), t.getZ(i))); } }
+    if (b.lines) b.lines.places(b.live.aA.array, b.live.aB.array);
+    for (const o of b.drawn || []) { const box = o.userData.box, a = o.userData.pool ? ['aA', 'aB'] : ['position']; box.makeEmpty(); delete box.dots; const v = new THREE.Vector3(); for (const k of a) { const t = b.live[k].array; for (let i = 0; i < t.length; i += 3) box.expandByPoint(v.set(t[i], t[i + 1], t[i + 2])); } if (o.userData.pool) for (const c of o.userData.pool.list) c.box = box; }      // once it moves, the boat counts as one
   }
   turned(q, p) { const o = [0, 0, 0]; rotate(q, o, 0, p.move.at, p.move.axis, Math.sin(p.by * Math.PI / 180), Math.cos(p.by * Math.PI / 180)); return o; }
   /* as a mover on the world's clock: nothing moves by itself yet; the builder of behaviour gives it its orders */

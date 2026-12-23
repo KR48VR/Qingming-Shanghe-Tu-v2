@@ -40,9 +40,6 @@ float painterSaw(vec2 at, vec3 rest, float entry, float slack){      // 0 to 1: 
   for (int i = 0; i < 4; i++) { vec4 m = mapAt(at, ivec2(i & 1, i >> 1)); vec2 k = vec2((i & 1) == 1 ? f.x : 1. - f.x, i > 1 ? f.y : 1. - f.y); if (abs(m.z - entry) < .5 && m.x - d < slack) sum += k.x * k.y; }
   return smoothstep(.3, .7, sum);
 }
-/* Whether the painter drew this thing at or right beside a place, so that his own line is there. */
-bool drewBeside(vec2 at, vec3 rest, float entry){ float d = nearness(rest); for (int i = 0; i < 9; i++) { vec4 m = mapAt(at, ivec2((i % 3) * 3 - 3, (i / 3) * 3 - 3)); if (abs(m.z - entry) < .5 && m.x - d < .5) return true; } return false; }
-bool somethingAt(vec2 at){ for (int i = 0; i < 4; i++) { float n = mapAt(at, ivec2((i & 1) * 3 - 1, (i >> 1) * 3 - 1)).z; if (n > .5 && n < ${STAND_IN}. - .5) return true; } return false; }
 vec4 thingTone(float entry, float part){ float n = entry * 4. + part; return texelFetch(uThingTone, ivec2(int(mod(n, ${TONES}.)), int(n / ${TONES}.)), 0); }
 `;
 /** For vertex shaders, after LENS_GLSL: the painting dot at which the painter saw a world place. */
@@ -81,8 +78,8 @@ export class Paint {
     im.onload = () => {
       this.waiting--; let n = this.layers.findIndex(k => k === null);
       if (n < 0) { let old = null; this.layers.forEach((k, i) => { const c = this.cells.get(k); if (c.used < this.frame - 2 && (!old || c.used < old.used)) { old = c; n = i; } }); if (n < 0) { this.cells.delete(key); return; } this.cells.delete(this.layers[n]); }
-      const gl = this.renderer.getContext(), st = this.renderer.state; st.bindTexture(gl.TEXTURE_2D_ARRAY, this.renderer.properties.get(this.tex).__webglTexture);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, 0);
+      const gl = this.renderer.getContext(), st = this.renderer.state, set = (k, v) => (st.pixelStorei ? st.pixelStorei(k, v) : gl.pixelStorei(k, v));      // through three.js, which remembers what it set st.bindTexture(gl.TEXTURE_2D_ARRAY, this.renderer.properties.get(this.tex).__webglTexture);
+      set(gl.UNPACK_FLIP_Y_WEBGL, false); set(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); set(gl.UNPACK_ALIGNMENT, 4); set(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); set(gl.UNPACK_ROW_LENGTH, 0); set(gl.UNPACK_SKIP_ROWS, 0); set(gl.UNPACK_SKIP_PIXELS, 0);
       gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, n, im.naturalWidth, im.naturalHeight, 1, gl.RGBA, gl.UNSIGNED_BYTE, im);
       this.layers[n] = key; t.layer = n; this.fresh = true; this.world.onLoad();
     };
@@ -111,8 +108,8 @@ export class Paint {
     const r = this.renderer, s = this.look.shared, w = this.world, was = [s.uShow.value, lens.uLensOn.value, lens.uLensV.value.clone()], col = new THREE.Color(), a = r.getClearAlpha(); r.getClearColor(col);
     s.uShow.value = 3; lens.uLensOn.value = 1; lens.uLensV.value.set((c + .5) * WIDE, CH * CELL / 2, 2 / WIDE, 2 / (CH * CELL));
     const seen = w.scene.children.map(o => o.visible), box = { x0: c * WIDE - 8, x1: (c + 1) * WIDE + 8 };
-    for (const o of w.scene.children) { const d = o.userData.restDots; o.visible = !!d && d.x1 > box.x0 && d.x0 < box.x1; }
-    if (w.standIns) w.standIns.visible = true;
+    for (const o of w.scene.children) { const d = o.userData.restDots; o.visible = !!d && d.x1 > box.x0 && d.x0 < box.x1; }      // figures, the ground, lines and cut-out trees are not in it
+    if (w.standIns) w.standIns.visible = true; for (const p of w.pools) if (p.whole) p.whole(box);
     const x = (c % COLS) * CW, y = Math.floor(c / COLS) * CH, t = this.map; t.viewport.set(x, y, CW, CH); t.scissor.set(x, y, CW, CH); t.scissorTest = true;
     paint.uMap.value = this.at; r.setRenderTarget(t); r.setClearColor(0, 0); r.clear(); r.render(w.scene, w.anyCamera); paint.uMap.value = t.texture;      // the map cannot be read while it is drawn
     this.pixels = this.pixels || new Uint8Array(CW * CH * 4); r.readRenderTargetPixels(t, x, y, CW, CH, this.pixels);
@@ -121,6 +118,10 @@ export class Paint {
   tone(c, im) {
     const k = document.createElement('canvas'); k.width = 256; k.height = 220; const g = k.getContext('2d', { willReadFrequently: true }); g.drawImage(im, -(c & 1) * 256, 0); const q = g.getImageData(0, 0, 256, 220).data, px = this.pixels, mine = new Map();
     for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) { const i = 4 * ((CH - 1 - y) * CW + x), n = px[i + 2] * 256 + px[i + 3]; if (!n || n === STAND_IN) continue; const slot = n * 4 + (px[i + 1] & 3), j = 4 * (Math.min(219, y >> 1) * 256 + (x >> 1)); let s = mine.get(slot); if (!s) mine.set(slot, s = [0, 0, 0, 0]); s[0] += q[j]; s[1] += q[j + 1]; s[2] += q[j + 2]; s[3]++; }
+    const upright = (x, y) => { const i = 4 * ((CH - 1 - y) * CW + x); return [px[i + 2] * 256 + px[i + 3], ((px[i] * 256 + px[i + 1]) >> 2) / 16383 * 400 - 200]; };
+    const drew = (x, y, d, n) => { const X = Math.floor((x - c * WIDE) / CELL - .5), Y = Math.floor(y / CELL - .5); for (let k = 0; k < 9; k++) { const u = X + (k % 3) * 3 - 3, v = Y + Math.floor(k / 3) * 3 - 3; if (u < 0 || v < 0 || u >= CW || v >= CH) continue; const [m, e] = upright(u, v); if (m === n && e - d < .5) return true; } return false; };
+    for (const p of this.world.pools) p.heed?.(c, drew);
+    this.world.ground.stood(c * WIDE, CELL, CW, CH, (x, y) => { const i = 4 * ((CH - 1 - y) * CW + x), n = px[i + 2] * 256 + px[i + 3]; return n > 0 && n < STAND_IN; });
     this.sums.set(c, mine); const all = new Map();
     for (const slot of mine.keys()) { const t = [0, 0, 0, 0]; for (const m of this.sums.values()) { const s = m.get(slot); if (s) for (let i = 0; i < 4; i++) t[i] += s[i]; } all.set(slot, t); }
     for (const [slot, s] of all) if (s[3] >= 3) this.toneData.set([s[0] / s[3], s[1] / s[3], s[2] / s[3], 255], 4 * slot);

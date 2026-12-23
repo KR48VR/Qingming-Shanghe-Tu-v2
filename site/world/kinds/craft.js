@@ -59,7 +59,7 @@ export class Craft {
     part.faces.push({ p, n, r, front, tone: o.tone || 'plank', shade: o.shade ?? (n[1] > .7 ? .03 : n[1] < -.3 ? .42 : front ? .1 + .14 * Math.abs(n[0]) : .28) });
     return this;
   }
-  ink(p, o = {}) { let r = o.r || this.part.r; const k = this.part.covered, i = this.part.inks.length; if (RULES[r].mark === 'seen') { if (o.back) r = o.b || this.part.b; else if (k && k.i.has(i)) r = 'hidden'; else if (k && k.p.has(i)) r = 'off-picture'; } this.part.inks.push({ p, r, width: o.width || .03, dark: o.dark ?? .75, taper: o.taper || 0 }); return this; }
+  ink(p, o = {}) { let r = o.r || this.part.r; const k = this.part.covered, i = this.part.inks.length; if (RULES[r].mark === 'seen') { if (o.back) r = o.b || this.part.b; else if (k && k.i.has(i)) r = 'hidden'; else if (k && k.p.has(i)) r = 'off-picture'; } this.part.inks.push({ p, r, width: o.width || .03, dark: o.dark ?? .75, taper: o.taper || 0, back: !!o.back }); return this; }
   /** A thin thing seen from both sides. The far side is a second face a finger's breadth behind. */
   sheet(p, o = {}) {
     let n = normal(p), q = p; if (dot(n, this.eye) < 0) { q = [...p].reverse(); n = mul(n, -1); }

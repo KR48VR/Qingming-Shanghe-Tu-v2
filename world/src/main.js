@@ -43,7 +43,8 @@ function tellTime() { const n = world ? Math.round(world.clock.t) : 0, s = n ? t
 async function start() {
   sayAll();
   const [painter, ground] = await Promise.all(['painter', 'ground'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })));
-  renderer = new THREE.WebGLRenderer({ canvas: stage, antialias: true, powerPreference: 'high-performance' });
+  renderer = new THREE.WebGLRenderer({ canvas: stage, antialias: !matchMedia('(pointer: coarse)').matches,      // smoothing every edge costs a phone a third of its speed; its dots are small, and the ink lines soften their own edges
+    powerPreference: 'high-performance' });
   renderer.info.autoReset = false; renderer.setClearColor(new THREE.Color(painted.MIST), 1);
   world = new World({ painter, ground, look: painted, tiles: TILES, onLoad: redraw, renderer });
   const people = await fetch('data/figures-bridge.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); addFigures(world, people, people.count);
@@ -120,7 +121,7 @@ function look() {                                         // what this picture c
     const out = [], still = d.x1 - d.x0 > 600; if (!still) return [[d, level(Math.max(.4, box.distanceToPoint(eye)) * per * 82)]];
     for (let x = Math.max(0, Math.floor(d.x0 / 512)) * 512; x < Math.min(d.x1, P.PAINTING.w); x += 512) for (let y = 0; y < P.PAINTING.h; y += 512) { const a = P.toLevel(x, y), c = P.toLevel(x + 512, y + 700); cell.min.set(a.X, 0, a.Z); cell.max.set(c.X, 7, c.Z); if (cell.distanceToPoint(eye) < far && frustum.intersectsBox(cell)) out.push([{ x0: x, x1: x + 511, y0: y, y1: y + 511 }, level(Math.max(.4, cell.distanceToPoint(eye)) * per * 82)]); }
     return out; };
-  return { cells, dotsOf: boxDots, sees: box => box.distanceToPoint(eye) < far && frustum.intersectsBox(box), dotsPerPixel: box => Math.max(.4, box.distanceToPoint(eye)) * per * 88 };
+  return { eye, cells, dotsOf: boxDots, sees: box => box.distanceToPoint(eye) < far && frustum.intersectsBox(box), dotsPerPixel: box => Math.max(.4, box.distanceToPoint(eye)) * per * 88 };
 }
 function draw() {
   painted.shared.uShow.value = evidence ? 1 : 0; const v = look(); world.prepare(v); renderer.info.reset(); renderer.render(world.scene, camera); last = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
