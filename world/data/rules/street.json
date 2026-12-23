@@ -1,0 +1,624 @@
+{
+ "about": {
+  "en": "What the evidence says about how the street worked, for whoever makes the figures move. The painting comes first: at t = 0 everything stands as painted. `for_the_builder` says what to do with each rule. Each quotation says how it was read.",
+  "zh": "关于街市如何运转，证据说了什么，供驱动人物活动者使用。画作优先：t = 0 时一切如画。for_the_builder 说明每条规则该怎样用（英文）。每条引文都注明阅读方式。"
+ },
+ "for": "the behaviour of moving figures in every stretch",
+ "written_by": "Claude, 23 December 2026. Chinese by Claude, not yet checked by a Chinese reader.",
+ "how_read": {
+  "page picture": "Read by eye on a picture of the printed or handwritten page. Some rare variant shapes of Chinese characters are given in a more common shape of the same character.",
+  "publisher's own page": "Read as text on the page of the holder, author’s publisher or issuing body itself.",
+  "typed copy, not yet checked against the printed page": "Read on a copy typed or reposted by someone else. Used for its meaning. The wording is not checked."
+ },
+ "rests_on": "Meng Yuanlao's memoir, chapters 1 to 5 as far as they could be read, for what people did; the building manual for loads and distances; Hansen 1996 and Yu Hui 2012 for the painting. Most of the daily habits rest on the memoir alone, written from memory after the city fell.",
+ "rules": [
+  {
+   "id": "street-walking-pace",
+   "mark": "reading",
+   "en": "The building manual counts one day's work as carrying one load to a place thirty li away and coming back. That is sixty li on foot in a day, half of it laden. Over ten to twelve hours it comes to about 2.8 to 3.4 kilometres an hour.",
+   "zh": "《营造法式》以三十里外搬运一担往复为一功，即一日步行六十里，一半负重。按十至十二小时计，约合每小时2.8至3.4公里。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 16, on general labour (總雜功): part 06051721.cn, PDF page 35",
+     "words": "諸於三十里外般運物一擔往復一功",
+     "read": "page picture",
+     "pinyin": "zhū yú sānshí lǐ wài bānyùn wù yí dàn wǎngfù yì gōng",
+     "translation": "for carrying one load of goods from beyond thirty li, there and back, one day’s labour",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Loaded porters: about 0.8 metres a second. Unloaded people in the street: about 1 to 1.2. In the thick of the crowd on the bridge: 0.3 to 0.6. Old people and strollers slower. These last figures are Claude's choice: mark them uncertain.",
+   "whose": "Claude, from the manual's figure.",
+   "to_check": "A Song li is taken as about 560 metres and a working day as ten to twelve hours: both are Claude's working values with no source yet."
+  },
+  {
+   "id": "street-load",
+   "mark": "documented",
+   "en": "A load (擔) was sixty jin.",
+   "zh": "一担为六十斤。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 16, on general labour: part 06051721.cn, PDF page 33",
+     "words": "諸土乾重六十斤為一擔",
+     "read": "page picture",
+     "pinyin": "zhū tǔ gān zhòng liùshí jīn wéi yí dàn",
+     "translation": "earth weighing sixty jin when dry makes one load",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Two baskets on a pole weigh together about 36 to 40 kilograms. The pole bends and bounces with each step; the man takes short quick steps, one hand on the pole, the other swinging. To change shoulders he turns the pole behind his neck without stopping.",
+   "to_check": "The manual says this of earth and adds that other goods follow it. The way of walking is Claude's description."
+  },
+  {
+   "id": "street-hauling-pace",
+   "mark": "documented",
+   "en": "Hauling a boat or a cart was reckoned at the same distance a day as walking with a load. In a boat, one man's labour moved sixty loads going upstream and a hundred and fifty going down.",
+   "zh": "牵拽舟车，一日里程与担负步行相同。以船运物，溯流拽船每功六十担，顺流驾放每功一百五十担。",
+   "sources": [
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 16, on hauling (般運功): part 06051721.cn, PDF page 40",
+     "words": "泝流拽船每六十擔",
+     "read": "page picture",
+     "pinyin": "sù liú yè chuán, měi liùshí dàn",
+     "translation": "hauling a boat against the stream, for every sixty loads",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "yzfs-siku",
+     "where": "the same, PDF page 40",
+     "words": "順流駕放每一百五十擔",
+     "read": "page picture",
+     "pinyin": "shùn liú jiàfàng, měi yìbǎi wǔshí dàn",
+     "translation": "steering it down with the stream, for every hundred and fifty loads",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "yzfs-siku",
+     "where": "chapter 16, on general labour: part 06051721.cn, PDF page 35, small print: boats, carts and rafts by the same distances"
+    }
+   ],
+   "for_the_builder": "A hauled boat goes no faster than a loaded man, about 0.6 to 0.8 metres a second, and slower at the bridge. A boat going down moves with the current plus the push of its oars, and needs fewer men for its load.",
+   "to_check": "The speed in metres is Claude's."
+  },
+  {
+   "id": "street-porters-sacks",
+   "mark": "documented",
+   "en": "At the granaries, which ran from by the Rainbow Bridge on, there were “sack men” who carried two shi of grain each in a cloth sack on the shoulder, and soldiers whose work was unloading.",
+   "zh": "自州东虹桥起诸仓，有下卸指军兵士，又有“袋家”，每人肩两石布袋。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 1, on the outer offices (外諸司): image 15, right page",
+     "words": "即有袋家每人肩兩石布袋",
+     "read": "page picture",
+     "pinyin": "jí yǒu dàijiā, měi rén jiān liǎng shí bùdài",
+     "translation": "there are sack men, each shouldering a cloth sack of two shi",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Porters bear one long cloth sack across a shoulder, bent forward, one hand holding it. They come off the boat in single file and go back empty by the side. Keep the painted number of men and the painted sacks.",
+   "to_check": "Two shi of rice would be well over 100 kilograms. Do not state the weight on screen until the measure is checked."
+  },
+  {
+   "id": "street-tally",
+   "mark": "reading",
+   "en": "Each porter takes a tally stick from an overseer for each sack, and is paid by the sticks.",
+   "zh": "搬运工每背一袋，监工发一根竹签，背完按签结账。",
+   "sources": [
+    {
+     "id": "yuhui-2012",
+     "where": "the part comparing the three scrolls",
+     "words": "背米工每人手里拿着一根长签，一个监工在发签条",
+     "read": "publisher's own page",
+     "pinyin": "bēi mǐ gōng měi rén shǒu lǐ názhe yì gēn chángqiān, yí gè jiāngōng zài fā qiāntiáo",
+     "translation": "each rice porter holds a long stick, and an overseer is giving the sticks out",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "The overseer sits or stands by the plank with a bundle of sticks. A man coming off with a sack reaches out, takes one, goes on. At t = 0 they hold the sticks the painter gave them.",
+   "whose": "Yu Hui, who compares later practice on the docks of Hong Kong and Shanghai."
+  },
+  {
+   "id": "street-hiring-corner",
+   "mark": "documented",
+   "en": "In the early morning carpenters, bamboo workers and labourers, and even monks and Daoists, stood in crowds at bridge markets and street corners, waiting for someone to hire them.",
+   "zh": "早晨桥市街巷口有木竹匠人、杂作人夫，以至道士、僧人，罗立会聚，候人请唤。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 4, on repairs and hiring monks (修整雜貨及齋僧請道): image 38, right page",
+     "words": "即早辰橋市街巷口皆有木竹匠人",
+     "read": "page picture",
+     "pinyin": "jí zǎochén qiáoshì jiēxiàng kǒu jiē yǒu mùzhú jiàngrén",
+     "translation": "early in the morning, at the bridge markets and street corners there are always carpenters and bamboo workers",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "the same: image 38, right page",
+     "words": "羅立會聚候人請喚",
+     "read": "page picture",
+     "pinyin": "luólì huìjù, hòu rén qǐnghuàn",
+     "translation": "they stand about in crowds, waiting for people to call them",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "A reason for the idle men at the bridge foot. A group stands or squats with tools beside them. Now and then someone comes, talks, and one or two leave with him."
+  },
+  {
+   "id": "street-hire-horses",
+   "mark": "documented",
+   "en": "Anyone tired of walking could hire a saddled horse at any lane or bridge market, for no more than a hundred cash.",
+   "zh": "出街办事稍觉路远倦行，逐坊巷桥市自有假赁鞍马者，不过百钱。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 4, on hire (雜賃): image 38, right page",
+     "words": "逐坊巷橋市自有假賃鞍馬者不過百錢",
+     "read": "page picture",
+     "pinyin": "zhú fāngxiàng qiáoshì zì yǒu jiǎlìn ānmǎ zhě, bú guò bǎi qián",
+     "translation": "in every ward, lane and bridge market there are people who hire out saddled horses, for no more than a hundred cash",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "A man with one or two saddled animals waits at the end of the bridge. A customer pays and rides off at a walk, and the man or a boy goes along on foot.",
+   "to_check": "That someone went along on foot is Claude's addition."
+  },
+  {
+   "id": "street-ordering-food",
+   "mark": "documented",
+   "en": "In an eating shop a man with chopsticks and paper went round and asked each seated guest. Everyone called for something different. He then stood by the kitchen and sang out the whole list.",
+   "zh": "客坐，则一人执箸纸遍问坐客；都人百端呼索，各不相同。行菜者得之，近局次立，从头唱念报与局内。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 4, on eating shops (食店): image 39, left page",
+     "words": "客坐則一人執筯紙遍問坐客",
+     "read": "page picture",
+     "pinyin": "kè zuò, zé yì rén zhí zhù zhǐ, biàn wèn zuòkè",
+     "translation": "when guests are seated, one man with chopsticks and paper goes round and asks them all",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "the same: image 40, right page",
+     "words": "從頭唱念報與局內",
+     "read": "page picture",
+     "pinyin": "cóng tóu chàngniàn bào yǔ jú nèi",
+     "translation": "from the beginning he sings it out and reports it to the kitchen",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "A loop for eating shops: guest sits; waiter comes and leans in; guests speak and gesture; waiter goes to the stove and calls out the order; a short wait; food comes."
+  },
+  {
+   "id": "street-carrying-bowls",
+   "mark": "documented",
+   "en": "The waiter carried three bowls in his left hand and some twenty more stacked along his right arm from hand to shoulder, and gave them all out without a mistake. A mistake meant a scolding, a fine or dismissal.",
+   "zh": "行菜者左手杈三椀，右臂自手至肩驮叠约二十碗，散下尽合各人呼索，不容差错；有误则受叱骂、罚工价，甚至被逐。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 4, on eating shops: image 40, right page",
+     "words": "左手杈三椀右臂自手至肩馱疊約二十碗",
+     "read": "page picture",
+     "pinyin": "zuǒ shǒu chā sān wǎn, yòu bì zì shǒu zhì jiān tuódié yuē èrshí wǎn",
+     "translation": "with three bowls held in the left hand and about twenty stacked along the right arm from hand to shoulder",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "One waiter in a busy shop walks with his right arm held out, loaded with bowls, body upright, small quick steps. People make way for him. Do not drop bowls for a joke."
+  },
+  {
+   "id": "street-chopsticks",
+   "mark": "documented",
+   "en": "People ate with chopsticks. Spoons had been the custom earlier.",
+   "zh": "旧时用匙，今皆用箸。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 4, on eating shops: image 40, right page",
+     "words": "舊只用匙今皆用筯矣",
+     "read": "page picture",
+     "pinyin": "jiù zhǐ yòng chí, jīn jiē yòng zhù yǐ",
+     "translation": "formerly only spoons were used; now all use chopsticks",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Seated eaters: bowl lifted in the left hand, chopsticks in the right. Long pauses for talk."
+  },
+  {
+   "id": "street-take-away",
+   "mark": "documented",
+   "en": "Families in trade mostly bought cooked food from the shops as they needed it and kept no stores at home. Shops sent food out.",
+   "zh": "市井经纪之家往往只于市店旋置饮食，不置家蔬。店里也送外卖。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on the shops of Horse Guild Street (馬行街鋪席): image 31, right page",
+     "words": "只于市店旋置飲食不置家蔬",
+     "read": "page picture",
+     "pinyin": "zhǐ yú shìdiàn xuán zhì yǐnshí, bú zhì jiāshū",
+     "translation": "they just buy food and drink from the market shops as they go, and keep no food at home",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 15, PDF page 39 of the booklet on the journal’s site",
+     "words": "a man brings two bowls and chopsticks to someone who has ordered take-out food.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "The man with two bowls outside the wineshop is walking to a customer nearby and comes back with empty ones. Others stop at a stall, buy and carry food away."
+  },
+  {
+   "id": "street-what-was-sold",
+   "mark": "documented",
+   "en": "Cheap street food named in the memoir: meat broth and stewed meat, stuffed buns, chicken scraps, lung and tripe, sheep's head, blood soup, cakes fried and steamed; and sweets, cut fruit, pickles and cool drinks in summer. Many things cost no more than fifteen cash.",
+   "zh": "《东京梦华录》所记街头小吃：水饭、熬肉、包子、鸡碎、肚肺、羊头、油饼、蒸饼，以及果子、咸菜、凉水等，许多每份不过十五文。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 2, on the night market at Zhou Bridge (州橋夜市): image 19, left page",
+     "words": "雞皮腰腎雞碎每個不過十五文",
+     "read": "page picture",
+     "pinyin": "jīpí yāoshèn jīsuì, měi gè bú guò shíwǔ wén",
+     "translation": "chicken skin, kidneys, chicken scraps, no more than fifteen cash each",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 4, on cake shops (餅店): images 40 and 41"
+    }
+   ],
+   "for_the_builder": "Fill trays only with plain shapes: round cakes, buns in steamers, bowls of soup, skewered or chopped meat, bundles of greens, fruit. Follow the painter's own shapes on each stall.",
+   "to_check": "No maize, chilli, potato, tomato or peanut: Claude's general caution about later crops, not from a source read here."
+  },
+  {
+   "id": "street-butchers",
+   "mark": "documented",
+   "en": "At a butcher's block three to five men stood in a row with knives and cut meat to order: chunks, slices, shreds, mince.",
+   "zh": "坊巷桥市皆有肉案，列三五人操刀，生熟肉从便索唤，阔切、片批、细抹、顿刀之类。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 4, on the meat trade (肉行): image 40, left page",
+     "words": "皆有肉案列三五人操刀",
+     "read": "page picture",
+     "pinyin": "jiē yǒu ròu’àn, liè sān wǔ rén cāo dāo",
+     "translation": "all have meat blocks, with three to five men in a row plying their knives",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Men side by side at one long block, chopping in turn. Carcasses hang behind. A customer points, waits, takes the meat in a leaf or on a string.",
+   "to_check": "How the meat was wrapped is Claude's guess: mark it uncertain."
+  },
+  {
+   "id": "street-fish",
+   "mark": "documented",
+   "en": "Live fish were sold from shallow tubs, strung on willow through the gills in clear water, or carried round the streets.",
+   "zh": "卖生鱼则用浅抱桶，以柳叶间串，清水中浸，或循街出卖。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 4, on the fish trade (魚行): image 41, right page",
+     "words": "賣生魚則用淺抱桶以柳葉間串清水中浸或循街出賣",
+     "read": "page picture",
+     "pinyin": "mài shēngyú zé yòng qiǎn bàotǒng, yǐ liǔyè jiàn chuàn, qīngshuǐ zhōng jìn, huò xún jiē chūmài",
+     "translation": "those who sell live fish use shallow tubs, string them among willow leaves and soak them in clear water, or go along the streets selling",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "A shallow wooden tub with a few fish on willow twigs in water. The seller sprinkles water, lifts a string, walks on."
+  },
+  {
+   "id": "street-sounds",
+   "mark": "documented",
+   "en": "Sounds of the morning: monks striking iron plates or wooden fish from door to door to call the dawn; from before dawn the slap of dough at the cake shops, heard near and far; and food and medicine sellers chanting in a hundred ways.",
+   "zh": "清晨之声：诸寺院行者打铁牌子或木鱼循门报晓；饼店自五更卓案之声远近相闻；卖药及饮食者吟叫百端。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 4, on cake shops: image 41, right page",
+     "words": "自五更卓案之聲遠近相聞",
+     "read": "page picture",
+     "pinyin": "zì wǔ gēng, zhuó’àn zhī shēng yuǎnjìn xiāng wén",
+     "translation": "from the fifth watch the sound of beating on the tables is heard near and far",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on the market at dawn (天曉諸人入市): image 34, right page",
+     "words": "趂朝賣藥及飲食者吟呌百端",
+     "read": "page picture",
+     "pinyin": "chèn cháo mài yào jí yǐnshí zhě yínjiào bǎi duān",
+     "translation": "those who come out in the morning to sell medicine and food chant and call in a hundred ways",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "the same: image 33, left page",
+     "words": "諸寺院行者打鐵牌子或木魚循門報曉",
+     "read": "page picture",
+     "pinyin": "zhū sìyuàn xíngzhě dǎ tiěpáizi huò mùyú, xún mén bàoxiǎo",
+     "translation": "the lay brothers of the temples beat iron plates or wooden fish and go from door to door to announce the dawn",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "Three sound layers. Near the cake shop, a dull steady slapping. Along the street, long sung calls, one seller at a time, with gaps, never words we have not found. Dawn only: small iron and wood taps moving from door to door.",
+   "to_check": "The words of the cries are not given in the part read."
+  },
+  {
+   "id": "street-hauling-song",
+   "mark": "documented",
+   "en": "Haulers and boatmen sang together, one leading and the rest answering. A song from the southern canals of the late twelfth century goes: “Brother Zhang, brother Li, everyone pull hard together.”",
+   "zh": "纤夫与舟人唱号子，一唱众和。十二世纪后期南方运河上的一首：“张哥哥李哥哥，大家着力一齐拖。”",
+   "sources": [
+    {
+     "id": "huang-2017",
+     "where": "the part on the hardships of the haulers",
+     "words": "张哥哥李哥哥，大家着力一齐拖",
+     "read": "typed copy, not yet checked against the printed page",
+     "pinyin": "Zhāng gēge, Lǐ gēge, dàjiā zhuólì yìqí tuō",
+     "translation": "Brother Zhang, brother Li, everyone pull hard together",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "One voice, then several, in time with the steps. Slow. If words are used, show them as a song from another canal and sixty years later.",
+   "to_check": "Huang quotes it from the poet Yang Wanli's notes. The poem itself has not been opened."
+  },
+  {
+   "id": "street-who-gives-way",
+   "mark": "disagree",
+   "en": "Who gives way. An edict of 1008 told officials meeting on the road to keep to the order of rank. On the bridge a rider and a sedan chair face each other and neither yields. Yu Hui sees a military and a civil officer, and rules broken. Hansen says only that the rider refuses to give way.",
+   "zh": "谁让谁：大中祥符元年（1008）诏文武百官道路相逢须依仪制。桥上骑马者与乘轿者相持不让。余辉认为是文武官员争道、仪制已乱；韩森只说骑马者不肯让路。",
+   "sources": [
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 132: the edict of 1008, and the two parties on the bridge"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 14, PDF page 37 of the booklet on the journal’s site",
+     "words": "a man on horseback refuses to give way to a sedan-chair accompanied by several adamant servants.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "Ordinary people step aside for riders, chairs and carts. Light traffic gives way to heavy. For the pair on the bridge: servants on both sides wave and shout, the crowd squeezes to the rails, and after a time one side is led round the other. Do not let one party win as a stated fact.",
+   "to_check": "The first two sentences of the instruction to the builder are Claude's, not from a source."
+  },
+  {
+   "id": "street-helping",
+   "mark": "documented",
+   "en": "People of the capital were quick to step in: they protected a stranger who was being bullied, and went between men who were fighting.",
+   "zh": "都人见外方之人被欺凌，众必救护；见争斗则横身劝救。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 5, on customs (民俗): image 41, left page",
+     "words": "若見外方之人爲都人凌欺衆必救護之",
+     "read": "page picture",
+     "pinyin": "ruò jiàn wàifāng zhī rén wéi dūrén língqī, zhòng bì jiùhù zhī",
+     "translation": "if people see a man from elsewhere bullied by townsmen, the crowd is sure to protect him",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "When something happens (a boat in trouble, a quarrel, a bolting horse), those near turn, point, call out and come to help. Farther off, people look and go on with their work."
+  },
+  {
+   "id": "street-tea-carrier",
+   "mark": "documented",
+   "en": "A man with a tea flask went round every day between neighbours, serving tea and carrying news.",
+   "zh": "又有提茶瓶之人，每日邻里互相支茶，相问动静。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 5, on customs: image 42, right page",
+     "words": "更有提茶瓶之人每日隣里互相支茶相問動靜",
+     "read": "page picture",
+     "pinyin": "gèng yǒu tí chápíng zhī rén, měi rì línlǐ hùxiāng zhī chá, xiāng wèn dòngjìng",
+     "translation": "there are also men who carry tea flasks; every day neighbours treat one another to tea and ask each other the news",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "One figure with a long-spouted flask and a few cups who stops at shop after shop, pours, listens, moves on."
+  },
+  {
+   "id": "street-peddlers",
+   "mark": "documented",
+   "en": "Peddlers and menders worked the lanes: water carriers, each with his own beat, men who mended pots, tubs, shoes, belts and hats, sellers of charcoal balls and incense cakes. Some beat a drum in an open space to draw children and women, then sold sweets.",
+   "zh": "诸色杂卖：打水者各有地分坊巷；又有锢路、钉铰、箍桶、修鞋、刷腰带、修幞头帽子等；或于空闲处动鼓乐，引小儿妇女观看，散糖果子。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on peddlers and services (諸色雜賣): image 34, left page",
+     "words": "其供人家打水者各有地分坊巷",
+     "read": "page picture",
+     "pinyin": "qí gōng rénjiā dǎshuǐ zhě, gè yǒu dìfèn fāngxiàng",
+     "translation": "those who draw water for households each have their own wards and lanes",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 25, PDF page 59 of the booklet on the journal’s site",
+     "words": "a peddler walks by carrying a wooden back-frame laden with toys.",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "Walkers with a purpose: each stops at doors on a fixed round and goes back. One drum-player with a ring of children at an open spot."
+  },
+  {
+   "id": "street-flour",
+   "mark": "documented",
+   "en": "Flour came in from outside the walls before dawn in cloth sacks, on big carts or on donkeys and horses, without a break until daylight.",
+   "zh": "麦面每秤作一布袋，用太平车或驴马驮之，从城外守门入城货卖，至天明不绝。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on the market at dawn: image 34, right page",
+     "words": "用太平車或驢馬馱之從城外守門入城貨賣至天明不絕",
+     "read": "page picture",
+     "pinyin": "yòng tàipíngchē huò lǘmǎ tuó zhī, cóng chéng wài shǒu mén rù chéng huòmài, zhì tiānmíng bù jué",
+     "translation": "it is loaded on taiping carts or on donkeys and horses; from outside the city they wait at the gates, come in and sell, without a break until daylight",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "By the painted hour the carts and donkeys that brought flour are going home empty, against those still coming in.",
+   "to_check": "That they go home empty in the morning is Claude's inference."
+  },
+  {
+   "id": "street-money",
+   "mark": "documented",
+   "en": "Money was counted in strings of copper coins, and a “hundred” was short: 77 by the official count, 75 in the street, 72 for fish, meat and vegetables, 74 for gold and silver, 68 for pearls and for hiring maids.",
+   "zh": "都市钱陌：官用七十七，街市通用七十五，鱼肉菜七十二，金银七十四，珠珍、雇婢妮、买虫蚁六十八。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on strings of cash (都市錢陌): image 32, left page",
+     "words": "官用七十七街市通用七十五",
+     "read": "page picture",
+     "pinyin": "guān yòng qīshíqī, jiēshì tōngyòng qīshíwǔ",
+     "translation": "officially seventy-seven is used; in the streets and markets seventy-five is usual",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "A payment is a short string of coins laid down or counted from hand to hand. Counting takes a moment: both look at the hands."
+  },
+  {
+   "id": "street-fire-lookout",
+   "mark": "documented",
+   "en": "On high ground stood brick fire towers with a man on watch, soldiers below, and buckets, mops, axes, saws, ladders and hooks. In the painting nobody is on watch.",
+   "zh": "于高处砖砌望火楼，楼上有人卓望，下有军兵及大小桶、洒子、麻搭、斧锯、梯子、火叉等。画中的望火楼却无人守望。",
+   "sources": [
+    {
+     "id": "dongjing-meng-hua-lu",
+     "where": "chapter 3, on guarding against fire (防火): image 33, right page",
+     "words": "又于高處磚砌望火樓樓上有人卓望",
+     "read": "page picture",
+     "pinyin": "yòu yú gāochù zhuān qì wànghuǒlóu, lóu shàng yǒu rén zhuówàng",
+     "translation": "also, on high places fire towers are built of brick, and on them men keep watch",
+     "translated_by": "Claude"
+    },
+    {
+     "id": "yuhui-2012b",
+     "where": "printed page 129"
+    }
+   ],
+   "for_the_builder": "Leave the painted tower empty. Do not add a watchman. The tools may hang inside, as an addition.",
+   "to_check": "That the small brick platform is a fire tower is Yu Hui's reading; others take it for a pavilion."
+  },
+  {
+   "id": "street-storyteller",
+   "mark": "disagree",
+   "en": "The group round a seated man under the sign 解. Yu Hui: a fortune-teller with men waiting for the examinations, all alike in age and dress. Others, among them Hansen, take the shop for a pawnshop. The other group, by the main wineshop, is agreed to be a storyteller's.",
+   "zh": "“解”字招牌下围坐的一群人：余辉认为是算命先生为应考士子解命；韩森等认为此店是当铺。正店旁的一群人，则都认为是在听说书。",
+   "sources": [
+    {
+     "id": "yuhui-2012b",
+     "where": "printed pages 134 and 135"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 25, PDF page 59 of the booklet on the journal’s site",
+     "words": "a group of literati stands by a pawnshop, whose sign reads “release”",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "At the 解 sign: ten or so men sit still and listen to one speaker with a fan; some leave talking in twos and threes. At the storyteller's: a loose mixed ring that shifts, four children in it, bursts of movement."
+  },
+  {
+   "id": "street-festival-disagree",
+   "mark": "disagree",
+   "en": "Is it the Qingming festival? Yu Hui thinks so, though the painter shows little of its merriment. Hansen doubts it: none of the customs described for the day appear, and the shop with paper offerings has no customers.",
+   "zh": "画的是清明节吗？余辉认为是，只是画家很少画节日欢乐。韩森存疑：文献所记当天习俗画中没有，纸马铺也无人光顾。",
+   "sources": [
+    {
+     "id": "yuhui-2012",
+     "where": "the part on why he painted it"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "introduction, printed page 4, PDF page 6",
+     "words": "The scroll does show a small procession of people with willow brooms wedged into a sedan-chair (section 5), who may be returning from sweeping graves in the countryside.",
+     "read": "page picture"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "the same page: no one buys at the paper shop"
+    }
+   ],
+   "for_the_builder": "Add no festival customs: no willow bunches on roofs or in women's hair, no swings, no tomb sweeping. Keep the willow where it is painted, on the sedan chair."
+  },
+  {
+   "id": "street-time-of-day",
+   "mark": "reading",
+   "en": "The scroll runs from early morning in the country at the right to midday and after in the city at the left.",
+   "zh": "画卷从右端郊外的清晨，展开到左端城中的午时以后。",
+   "sources": [
+    {
+     "id": "hansen-1996",
+     "where": "section 1, PDF page 11 of the booklet on the journal’s site",
+     "words": "The scroll opens in the early morning with a small procession of donkeys carrying fuel in baskets.",
+     "read": "page picture"
+    },
+    {
+     "id": "hansen-1996",
+     "where": "section 18, PDF page 45 of the booklet on the journal’s site",
+     "words": "It must be lunchtime because a woman servant with her hair in a bun brings a bowl from the restaurant",
+     "read": "page picture"
+    }
+   ],
+   "for_the_builder": "Set the light of each stretch by it if the light may change along the scroll; otherwise use late morning for the bridge. At the bridge stalls eating is steady, not a rush.",
+   "whose": "Hansen."
+  },
+  {
+   "id": "street-onlookers",
+   "mark": "seen",
+   "en": "People on the bridge crowd the rail, point and shout at the boat below. Others nearby go on selling, carrying and riding.",
+   "zh": "桥上的人挤在栏杆边，指点呼喊；附近的人照常买卖、担物、骑行。",
+   "sources": [
+    {
+     "id": "yuhui-2012",
+     "where": "the part on the boat at the bridge",
+     "words": "他们大声呼叫，要船工赶紧放下桅杆",
+     "read": "publisher's own page",
+     "pinyin": "tāmen dàshēng hūjiào, yào chuángōng gǎnjǐn fàngxià wéigān",
+     "translation": "they shout loudly for the boatmen to lower the mast at once",
+     "translated_by": "Claude"
+    }
+   ],
+   "for_the_builder": "After t = 0 the shouting eases as the mast comes down. People drift from the rail a few at a time, over a minute or two, and new ones stop for a look.",
+   "to_check": "What happens after the painted moment is Claude's."
+  }
+ ],
+ "not_yet_read": [
+  {
+   "what": "The memoir, the rest of chapter 5 and chapters 6 to 10, among them the part on the Qingming festival (chapter 7) and on summer street selling (chapter 8).",
+   "why_not": "The National Archives of Japan's copy was read to image 42. It then answered “403, not allowed” and reading stopped there. Ryukoku University has these chapters, but its rules forbid automated reading of the pictures. The Diet Library's copy answered “too many requests”. A person with a browser can read all three.",
+   "zh": "《东京梦华录》卷五其余部分至卷十（含“清明节”与夏月街卖）：日本国立公文书馆藏本读至第42幅后拒绝访问（403），即停止；龙谷大学藏本规则禁止自动读取图像；国会图书馆藏本回复请求过多。人工用浏览器均可阅读。"
+  },
+  {
+   "what": "The words of the street cries.",
+   "why_not": "Not in the part of the memoir read. A book on them may be in the chapters not reached or in later memoirs of Hangzhou.",
+   "zh": "叫卖的具体词句：已读部分未载。"
+  },
+  {
+   "what": "Studies of walking speed, loads and wages in the Song; the length of the li and the weight of the jin and shi.",
+   "why_not": "Not looked for beyond the building manual. The values used are marked as Claude's.",
+   "zh": "宋代里、斤、石的实际数值及行程研究：未及查证，所用数值已注明为Claude暂取。"
+  },
+  {
+   "what": "Song law on giving way in the street (儀制令).",
+   "why_not": "Known to exist from general reading, not from a page read here, so no rule rests on it.",
+   "zh": "宋代《仪制令》关于行路避让的规定：未读到原页，故不立规则。"
+  },
+  {
+   "what": "Stephen West's articles on food and streets in the memoir, and Christian de Pee's on the streets of Kaifeng.",
+   "why_not": "In copyright; not found in an open form.",
+   "zh": "奚如谷论《东京梦华录》饮食与街市、裴志昂论开封街道的论文：未见公开全文。"
+  }
+ ]
+}

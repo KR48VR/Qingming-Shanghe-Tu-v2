@@ -6,7 +6,7 @@
  "for": "carts, barrows, sedan chairs and animals in every stretch",
  "written_by": "Claude, 23 December 2026. Chinese by Claude, not yet checked by a Chinese reader.",
  "how_read": {
-  "page picture": "Read by eye on a picture of the printed or handwritten page.",
+  "page picture": "Read by eye on a picture of the printed or handwritten page. Some rare variant shapes of Chinese characters are given in a more common shape of the same character.",
   "publisher's own page": "Read as text on the page of the holder, author’s publisher or issuing body itself.",
   "typed copy, not yet checked against the printed page": "Read on a copy typed or reposted by someone else. Used for its meaning. The wording is not checked."
  },
@@ -415,7 +415,7 @@
     }
    ],
    "for_the_builder": "Two bearers in step, the poles held at the sides in the hands with a strap over the shoulders where painted. The box sways very little. To set down, both bend their knees together. A window with a blind on each side, door in front.",
-   "to_check": "Hansen reads the green as willow brooms; the memoir speaks of willow and flowers used as decoration. See street.json."
+   "to_check": "Hansen reads the green as willow brooms. Yu Hui (2012, printed page 137) matches it to the memoir's custom of dressing chair roofs with flowers and branches; that part of the memoir was not reached."
   },
   {
    "id": "carts-camels",
