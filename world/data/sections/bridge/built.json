@@ -418,7 +418,6 @@
    "bridge-o-29",
    "bridge-o-31",
    "bridge-o-32",
-   "bridge-o-34",
    "bridge-o-36",
    "bridge-o-39",
    "bridge-b-03/pole-1",
@@ -444,13 +443,14 @@
    ],
    "census_box": [17480, 150, 19420, 1230],
    "fitted_dots": {
-    "shows": [17324, 152, 19250, 1190],
-    "whole": [17198, 154, 19257, 1190]
+    "shows": [17010, 154, 19584, 1346],
+    "whole": [16983, 155, 19587, 1402]
    },
    "fit": {
-    "cover": 0.877,
-    "outside": 0.013
+    "cover": 0.996,
+    "outside": 0.08
    },
+   "notes": "Built at true size on world/data/sections/bridge/bridge-frame.json. It no longer lies on its painted places; each face keeps the place where the painter saw it.",
    "parts": [
     {
      "id": "outer-logs",
@@ -464,9 +464,9 @@
      "source": null,
      "where": "painting dots 17480 150 19420 1230",
      "faces": {
-      "seen-bridge": 28,
-      "underside": 54,
-      "hidden": 24
+      "hidden": 11,
+      "underside": 21,
+      "seen-bridge": 10
      }
     },
     {
@@ -481,7 +481,7 @@
      "source": "yang-2018",
      "where": "printed page 43, with figures 2-12 and 2-13",
      "faces": {
-      "underside": 560
+      "underside": 240
      }
     },
     {
@@ -496,7 +496,7 @@
      "source": "yang-2018",
      "where": "printed page 43, with figures 2-12 and 2-13",
      "faces": {
-      "underside": 450
+      "underside": 162
      }
     },
     {
@@ -506,14 +506,14 @@
       "zh": "拱下的方形木端"
      },
      "shown": "seen-bridge",
-     "not_shown": "two-sets",
+     "not_shown": "underside",
      "mark": "seen",
      "source": null,
      "where": "painting dots 17480 150 19420 1230",
      "faces": {
-      "seen-bridge": 21,
-      "two-sets": 21,
-      "hidden": 6
+      "hidden": 48,
+      "underside": 60,
+      "seen-bridge": 12
      }
     },
     {
@@ -543,8 +543,9 @@
      "source": null,
      "where": "painting dots 17480 150 19420 1230",
      "faces": {
-      "seen-plates": 11,
-      "cross-logs": 14
+      "seen-plates": 14,
+      "cross-logs": 25,
+      "hidden": 11
      }
     },
     {
@@ -561,52 +562,18 @@
      "faces": {}
     },
     {
-     "id": "edge-beam",
+     "id": "ramp",
      "name": {
-      "en": "Light beam along the edge of the deck",
-      "zh": "桥面边缘的浅色边梁"
+      "en": "Eased way up at the near bank",
+      "zh": "近岸桥头的缓坡"
      },
-     "shown": "seen-bridge",
-     "not_shown": "deck",
-     "mark": "seen",
-     "source": null,
-     "where": "painting dots 17480 150 19420 1230",
-     "faces": {
-      "seen-bridge": 94,
-      "deck": 102,
-      "hidden": 4
-     }
-    },
-    {
-     "id": "far-beam",
-     "name": {
-      "en": "Beam along the far edge",
-      "zh": "远侧边梁"
-     },
-     "shown": "deck",
-     "not_shown": "deck",
+     "shown": "ramp",
+     "not_shown": "ramp",
      "mark": "reading",
-     "source": "yang-2018",
-     "where": "printed page 44",
+     "source": "nova-2000",
+     "where": "transcript, narrator, on the ramps at each end of the 1999 bridge",
      "faces": {
-      "deck": 200
-     }
-    },
-    {
-     "id": "deck-seen",
-     "name": {
-      "en": "Planks between the fence and the edge",
-      "zh": "栏杆与边梁之间的桥板"
-     },
-     "shown": "seen-bridge",
-     "not_shown": "deck",
-     "mark": "seen",
-     "source": null,
-     "where": "painting dots 17480 150 19420 1230",
-     "faces": {
-      "seen-bridge": 70,
-      "deck": 105,
-      "hidden": 33
+      "ramp": 23
      }
     },
     {
@@ -621,30 +588,15 @@
      "source": "yang-2018",
      "where": "printed page 44",
      "faces": {
-      "seen-deck": 65,
-      "deck": 108,
-      "hidden": 35
-     }
-    },
-    {
-     "id": "ramp",
-     "name": {
-      "en": "Eased ramp at the near bank",
-      "zh": "近岸桥头的缓坡"
-     },
-     "shown": "ramp",
-     "not_shown": "ramp",
-     "mark": "reading",
-     "source": "nova-2000",
-     "where": "transcript, narrator, on the ramps at each end of the 1999 bridge",
-     "faces": {
-      "ramp": 142
+      "seen-deck": 48,
+      "deck": 75,
+      "hidden": 27
      }
     },
     {
      "id": "far-ramp",
      "name": {
-      "en": "Eased end at the far bank",
+      "en": "Eased way down at the far bank",
       "zh": "对岸桥头的缓坡"
      },
      "shown": "ramp",
@@ -653,7 +605,69 @@
      "source": "nova-2000",
      "where": "transcript, narrator, on the ramps at each end of the 1999 bridge",
      "faces": {
-      "ramp": 2
+      "ramp": 23
+     }
+    },
+    {
+     "id": "edge-beam",
+     "name": {
+      "en": "Light beam along the edge of the deck",
+      "zh": "桥面边缘的浅色边梁"
+     },
+     "shown": "seen-bridge",
+     "not_shown": "deck",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 17480 150 19420 1230",
+     "faces": {
+      "seen-bridge": 65,
+      "deck": 68,
+      "hidden": 3
+     }
+    },
+    {
+     "id": "far-beam",
+     "name": {
+      "en": "Beam along the far edge",
+      "zh": "远侧边梁"
+     },
+     "shown": "deck",
+     "not_shown": "deck",
+     "mark": "reading",
+     "source": "yang-2018",
+     "where": "printed page 44",
+     "faces": {
+      "deck": 136
+     }
+    },
+    {
+     "id": "curved-timbers",
+     "name": {
+      "en": "Curved timbers that ease the way up",
+      "zh": "使坡变缓的弯木"
+     },
+     "shown": "ramp",
+     "not_shown": "ramp",
+     "mark": "reading",
+     "source": "nova-2000",
+     "where": "transcript, narrator, on the ramps at each end of the 1999 bridge",
+     "faces": {
+      "ramp": 336
+     }
+    },
+    {
+     "id": "props",
+     "name": {
+      "en": "Short posts between arch and way",
+      "zh": "拱与桥面之间的短柱"
+     },
+     "shown": "ramp",
+     "not_shown": "ramp",
+     "mark": "reading",
+     "source": "nova-2000",
+     "where": "transcript, narrator, on the ramps at each end of the 1999 bridge",
+     "faces": {
+      "ramp": 192
      }
     },
     {
@@ -668,9 +682,9 @@
      "source": null,
      "where": "painting dots 17480 150 19420 1230",
      "faces": {
-      "far-rail": 584,
-      "seen-rail": 507,
-      "hidden": 33
+      "far-rail": 393,
+      "seen-rail": 342,
+      "hidden": 21
      }
     },
     {
@@ -685,7 +699,7 @@
      "source": null,
      "where": "The far fence shows only in pieces between the people; it copies the near one.",
      "faces": {
-      "far-rail": 1160
+      "far-rail": 756
      }
     },
     {
@@ -695,13 +709,28 @@
       "zh": "栏杆尽头的望柱"
      },
      "shown": "seen-bridge",
-     "not_shown": "back",
+     "not_shown": "far-rail",
      "mark": "seen",
      "source": null,
      "where": "painting dots 17480 150 19420 1230",
      "faces": {
-      "back": 22,
+      "far-rail": 22,
       "seen-bridge": 24
+     }
+    },
+    {
+     "id": "end-posts",
+     "name": {
+      "en": "Carved posts at the other ends of the fences",
+      "zh": "其他栏杆尽头的望柱"
+     },
+     "shown": "far-rail",
+     "not_shown": "far-rail",
+     "mark": "uncertain",
+     "source": null,
+     "where": "The far fence shows only in pieces between the people; it copies the near one.",
+     "faces": {
+      "far-rail": 138
      }
     },
     {
@@ -716,7 +745,22 @@
      "source": "yang-2018",
      "where": "printed page 35, on the first bridge of this kind, at Qingzhou, not on this one",
      "faces": {
-      "near-foot": 5
+      "near-foot": 22
+     }
+    },
+    {
+     "id": "banks",
+     "name": {
+      "en": "Stone face at the far foot",
+      "zh": "对岸桥脚的石面"
+     },
+     "shown": "near-foot",
+     "not_shown": "near-foot",
+     "mark": "uncertain",
+     "source": "yang-2018",
+     "where": "printed page 35, on the first bridge of this kind, at Qingzhou, not on this one",
+     "faces": {
+      "near-foot": 22
      }
     },
     {
@@ -731,8 +775,8 @@
      "source": "hansen-1996",
      "where": "section 13, PDF page 35 of the booklet on the journal’s site",
      "faces": {
-      "tow-rope": 232,
-      "back": 232
+      "tow-rope": 224,
+      "back": 240
      }
     },
     {
@@ -756,7 +800,7 @@
     {
      "part": "bridge-bridge/thrown-rope",
      "kind": "hang",
-     "pivot": [18694, 270, 696.5],
+     "pivot": [18521.6, 435.5, 858.2],
      "axis": [0, 0, 1],
      "range": [-40, 40],
      "rest": 0,
@@ -765,7 +809,7 @@
     {
      "part": "bridge-bridge/hanging-rope",
      "kind": "hang",
-     "pivot": [18602, 292, 749],
+     "pivot": [18430, 467.7, 901.8],
      "axis": [0, 0, 1],
      "range": [-25, 25],
      "rest": 0,
@@ -783,13 +827,14 @@
    "ground": [],
    "census_box": [18430, 420, 19400, 566],
    "fitted_dots": {
-    "shows": [18380, 376, 19238, 592],
-    "whole": [18380, 377, 19400, 625]
+    "shows": [18330, 256, 19602, 774],
+    "whole": [18244, 256, 19601, 774]
    },
    "fit": {
-    "cover": 0.833,
-    "outside": 0.041
+    "cover": 1,
+    "outside": 0.203
    },
+   "notes": "Runs square to the bridge along its far foot. The painter lays it level along the scroll.",
    "parts": [
     {
      "id": "stone-face",
@@ -803,24 +848,8 @@
      "source": "hansen-1996",
      "where": "section 13, read as a page picture",
      "faces": {
-      "seen-far-foot": 10,
-      "hidden": 24,
-      "near-foot": 1
-     }
-    },
-    {
-     "id": "stone-return",
-     "name": {
-      "en": "Bank wall going on behind, to the left",
-      "zh": "岸墙向左延伸的一段"
-     },
-     "shown": "seen-far-foot",
-     "not_shown": "near-foot",
-     "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 13, read as a page picture",
-     "faces": {
       "seen-far-foot": 1,
+      "hidden": 1,
       "near-foot": 1
      }
     },
@@ -836,15 +865,30 @@
      "source": "hansen-1996",
      "where": "section 13, read as a page picture",
      "faces": {
-      "seen-far-foot": 13,
-      "hidden": 5
+      "hidden": 11,
+      "seen-far-foot": 4
+     }
+    },
+    {
+     "id": "landing",
+     "name": {
+      "en": "Stone landing at the foot of the bridge",
+      "zh": "桥脚的石砌平台"
+     },
+     "shown": "walkway-end",
+     "not_shown": "walkway-end",
+     "mark": "uncertain",
+     "source": null,
+     "where": "How people came down to the walkway is hidden; a level join with the bank is the plainest way.",
+     "faces": {
+      "walkway-end": 45
      }
     },
     {
      "id": "wall-beam",
      "name": {
-      "en": "Heavy beam behind the walkway, on which the arch stands",
-      "zh": "走道后承托桥拱的大木"
+      "en": "Heavy beam behind the walkway, at the foot of the arch",
+      "zh": "走道后、拱脚处的大木"
      },
      "shown": "seen-far-foot",
      "not_shown": "near-foot",
@@ -852,9 +896,9 @@
      "source": "hansen-1996",
      "where": "section 13, read as a page picture",
      "faces": {
-      "seen-far-foot": 21,
-      "near-foot": 33,
-      "hidden": 1
+      "seen-far-foot": 15,
+      "near-foot": 16,
+      "hidden": 9
      }
     },
     {
@@ -869,9 +913,9 @@
      "source": "hansen-1996",
      "where": "section 13, read as a page picture",
      "faces": {
-      "back": 212,
-      "hidden": 8,
-      "seen-far-foot": 176
+      "back": 200,
+      "seen-far-foot": 104,
+      "hidden": 66
      }
     },
     {
@@ -887,7 +931,8 @@
      "where": "section 13, read as a page picture",
      "faces": {
       "back": 16,
-      "seen-far-foot": 8
+      "seen-far-foot": 5,
+      "hidden": 3
      }
     }
    ],
@@ -2098,7 +2143,7 @@
    },
    "fit": {
     "cover": 0.979,
-    "outside": 0.181
+    "outside": 0.176
    },
    "parts": [
     {
@@ -2333,8 +2378,8 @@
      "where": "painting dots 17548 20 17890 300",
      "faces": {
       "back": 40,
-      "seen": 20,
-      "hidden": 6
+      "seen": 22,
+      "hidden": 4
      }
     },
     {
@@ -2365,9 +2410,8 @@
      "source": null,
      "where": "painting dots 17548 20 17890 300",
      "faces": {
-      "hidden": 1,
-      "back": 4,
-      "seen": 1
+      "seen": 2,
+      "back": 4
      }
     },
     {
@@ -2418,12 +2462,12 @@
    ],
    "census_box": [17740, 0, 18370, 178],
    "fitted_dots": {
-    "shows": [17898, 0, 18390, 220],
+    "shows": [17898, 0, 18390, 222],
     "whole": [17855, -9, 18390, 228]
    },
    "fit": {
     "cover": 0.749,
-    "outside": 0.04
+    "outside": 0.05
    },
    "notes": "Covers less than four fifths of the count’s box, and must: the box begins at x 17740, where the painter shows the roof of the eating house in front (bridge-s-29). This roof first shows at about x 17870.",
    "parts": [
@@ -2804,7 +2848,7 @@
    },
    "fit": {
     "cover": 1,
-    "outside": 0.407
+    "outside": 0.411
    },
    "notes": "More than a quarter lies outside the count’s box, and must: the box ends at x 19566, but the painter carries the house on behind the willow, with posts and tables seen as far as x 19735.",
    "parts": [
@@ -3016,9 +3060,9 @@
      "source": null,
      "where": "painting dots 19238 0 19566 262",
      "faces": {
-      "seen": 69,
+      "seen": 68,
       "back": 147,
-      "hidden": 22
+      "hidden": 23
      }
     },
     {
@@ -4939,12 +4983,12 @@
    "ground": [],
    "census_box": [18250, 54, 18446, 130],
    "fitted_dots": {
-    "shows": [18248, 50, 18446, 198],
+    "shows": [18248, 50, 18446, 200],
     "whole": [18248, 51, 18446, 213]
    },
    "fit": {
     "cover": 1,
-    "outside": 0.034
+    "outside": 0.038
    },
    "parts": [
     {
@@ -5058,12 +5102,12 @@
    "ground": [],
    "census_box": [17844, 858, 18106, 986],
    "fitted_dots": {
-    "shows": [17844, 848, 18106, 1092],
+    "shows": [17844, 848, 18106, 1090],
     "whole": [17845, 849, 18106, 1092]
    },
    "fit": {
     "cover": 1,
-    "outside": 0.04
+    "outside": 0.017
    },
    "parts": [
     {
@@ -6037,11 +6081,11 @@
    "census_box": [17150, 716, 17536, 868],
    "fitted_dots": {
     "shows": [17162, 716, 17538, 934],
-    "whole": [17162, 716, 17536, 966]
+    "whole": [17162, 716, 17536, 970]
    },
    "fit": {
     "cover": 0.969,
-    "outside": 0.023
+    "outside": 0.018
    },
    "parts": [
     {
@@ -6120,12 +6164,12 @@
    "ground": [],
    "census_box": [19212, 0, 19278, 262],
    "fitted_dots": {
-    "shows": [19216, 0, 19284, 332],
+    "shows": [19216, 0, 19280, 332],
     "whole": [19216, -29, 19283, 330]
    },
    "fit": {
     "cover": 0.939,
-    "outside": 0.183
+    "outside": 0.091
    },
    "parts": [
     {
@@ -6187,7 +6231,8 @@
      "where": "painting dots 19212 0 19278 262",
      "faces": {
       "back": 4,
-      "seen": 2
+      "hidden": 1,
+      "seen": 1
      }
     }
    ],
@@ -6203,11 +6248,11 @@
    "ground": [],
    "census_box": [18362, 0, 18382, 190],
    "fitted_dots": {
-    "shows": [18364, 0, 18382, 182],
+    "shows": [18364, 0, 18384, 200],
     "whole": [18362, -42, 18383, 208]
    },
    "fit": {
-    "cover": 0.862,
+    "cover": 0.9,
     "outside": 0
    },
    "parts": [
@@ -9122,12 +9167,12 @@
    "ground": [],
    "census_box": [16712, 652, 17240, 922],
    "fitted_dots": {
-    "shows": [16708, 732, 17414, 936],
+    "shows": [16708, 732, 17388, 932],
     "whole": [16709, 733, 17512, 994]
    },
    "fit": {
     "cover": 0.704,
-    "outside": 0.03
+    "outside": 0.021
    },
    "notes": "Covers less than four fifths of the count’s box, and must: the box runs up to y 652 to take in the crew standing at the bow. The boat itself begins at about y 740.",
    "parts": [
@@ -9143,9 +9188,9 @@
      "source": null,
      "where": "painting dots 16712 652 17240 922",
      "faces": {
-      "seen": 10,
+      "seen": 9,
       "hull-back": 19,
-      "hidden": 9
+      "hidden": 10
      }
     },
     {
@@ -9965,9 +10010,9 @@
      "source": null,
      "where": "painting dots 17800 1038 17845 1100",
      "faces": {
-      "hidden": 37,
+      "hidden": 69,
       "back": 35,
-      "goods": 70
+      "goods": 38
      }
     }
    ],
