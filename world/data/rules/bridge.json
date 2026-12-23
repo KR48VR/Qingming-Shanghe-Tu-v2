@@ -1,0 +1,197 @@
+{
+ "about": {
+  "en": "What the evidence says about the great bridge, for whoever builds it. The painting comes first: where the painting shows a thing, build what it shows (mark: seen), and use these rules only for what it does not show. Each rule has its mark and its source. `to_check` holds what is not yet confirmed.",
+  "zh": "关于大桥，证据说了什么，供建造者使用。画作优先：画中可见之处，照画建造（标记：所见）；以下规则只用于画中未见之处。每条规则都有标记和出处。to_check 记录尚未确认的内容。"
+ },
+ "for": "the bridge in the bridge stretch (painting x about 16900 to 18500)",
+ "written_by": "Claude, 23 December 2026. Chinese by Claude.",
+ "rules": [
+  {
+   "id": "bridge-no-pier",
+   "mark": "documented",
+   "en": "One wooden arch from bank to bank, with no post standing in the river.",
+   "zh": "一道木拱从此岸跨到彼岸，河中不立一根桥柱。",
+   "sources": [
+    {
+     "id": "yang-2018",
+     "where": "printed page 35: the first such bridge spanned the river without piers"
+    }
+   ]
+  },
+  {
+   "id": "bridge-two-sets",
+   "mark": "reading",
+   "en": "The arch is made of straight logs in two sets that are woven through each other. In the first set each rib is three logs of the same length, like a flat-topped arch. In the second set each rib is four logs, two long and two short, with a point at the middle. The ribs of the two sets lie side by side in turn across the bridge: ten of the first, eleven of the second, twenty-one in all.",
+   "zh": "桥拱由直木分两组相互穿插编成。第一组每榀三根等长的木，形如平顶的拱；第二组每榀四根，两长两短，中间成尖。两组的拱肋沿桥宽依次相间排列：第一组十榀，第二组十一榀，共二十一榀。",
+   "sources": [
+    {
+     "id": "yang-2018",
+     "where": "printed page 43, with figures 2-12 and 2-13",
+     "words": "The first system is composed of a three-line polygonal arch rib system with three same length logs on a plane"
+    },
+    {
+     "id": "nova-2000",
+     "where": "transcript, narrator",
+     "words": "Interwoven with the blue three-sided arch is the red four-sided arch."
+    }
+   ],
+   "whose": "Yang’s rebuilding of the structure from the painting; the film’s builders read it the same way."
+  },
+  {
+   "id": "bridge-cross-logs",
+   "mark": "reading",
+   "en": "Five logs run across the whole width of the bridge, at the corners of the two sets. The long logs rest on them and they rest on the next long logs: this is what locks the arch.",
+   "zh": "五根横木贯通桥的全宽，位于两组拱肋的转折处。纵木压在横木上，横木又压在下一组纵木上，桥拱由此锁紧。",
+   "sources": [
+    {
+     "id": "yang-2018",
+     "where": "printed page 43",
+     "words": "The two systems are tiered and interwoven by five transverse timber beams to form the skeleton."
+    },
+    {
+     "id": "nova-2000",
+     "where": "transcript, narrator",
+     "words": "The horizontal beams in the middle lock the arch in place."
+    }
+   ]
+  },
+  {
+   "id": "bridge-bound",
+   "mark": "reading",
+   "en": "The logs are tied to one another with rope where they cross. No pegs or cut joints.",
+   "zh": "木与木相交之处用绳索捆扎，不用榫卯。",
+   "sources": [
+    {
+     "id": "yang-2018",
+     "where": "printed page 43, with figure 2-14",
+     "words": "the arch frameworks and the transverse beam of the Bianhe Rainbow Bridge were bounded together by ropes"
+    },
+    {
+     "id": "yang-2018",
+     "where": "printed page 52: bound by ropes, where the later bridges of Fujian and Zhejiang use cut joints"
+    }
+   ],
+   "to_check": "What the rope was made of. The 1999 builders used bamboo rope in some places and iron nails in others; that was their choice and is not evidence for the original."
+  },
+  {
+   "id": "bridge-size",
+   "mark": "reading",
+   "en": "About 18.5 metres from foot to foot and about 9.5 metres wide, with logs about 40 centimetres across, set 45 centimetres apart. These sizes were worked out from the size of the people and things in the painting.",
+   "zh": "两桥脚之间约18.5米，桥宽约9.5米，木径约40厘米，间距45厘米。这些尺寸是按画中人物与景物的大小推算出来的。",
+   "sources": [
+    {
+     "id": "yang-2018",
+     "where": "printed page 43, and the sizes written on figure 2-12",
+     "words": "It was about 18.5 m long and 9.5 m wide, and the diameter of the logs was about 40 cm"
+    },
+    {
+     "id": "nova-2000",
+     "where": "transcript, Tang Huan Cheng: about 60 feet, from the number of people standing at the railing",
+     "words": "a span of about 60 feet"
+    }
+   ],
+   "for_the_builder": "Place the bridge by the painting through the painter's view. Then report the span and width that result, beside these figures. If they differ by more than a fifth, say so; do not bend the painting to fit."
+  },
+  {
+   "id": "bridge-deck",
+   "mark": "reading",
+   "en": "The walking surface follows the curve of the arch, in planks laid on the logs.",
+   "zh": "桥面随拱的弧度起伏，木板铺在拱木之上。",
+   "sources": [
+    {
+     "id": "yang-2018",
+     "where": "printed page 44",
+     "words": "The deck system of Bianhe Rainbow Bridge is an arch shape"
+    },
+    {
+     "id": "nova-2000",
+     "where": "transcript, narrator",
+     "words": "the decking will be nailed to the curved timbers."
+    }
+   ],
+   "to_check": "Yang says the top is stepped for walkers. Look at the painting: build what it shows."
+  },
+  {
+   "id": "bridge-feet",
+   "mark": "reading",
+   "en": "Each foot of the arch stands against a bank faced with large stones.",
+   "zh": "拱脚各抵在以大石砌固的河岸上。",
+   "sources": [
+    {
+     "id": "yang-2018",
+     "where": "printed page 35: the first such bridge, of 1032 to 1033, had its banks made firm with large stones"
+    }
+   ],
+   "to_check": "This is recorded of the first bridge of the kind, at Qingzhou, not of this one. Build what the painting shows at the two feet."
+  },
+  {
+   "id": "bridge-underside-seen",
+   "mark": "seen",
+   "en": "The painting shows the bridge from below on the near side: the ends of the logs and the cross logs. Build the underside to match what is seen there, log for log.",
+   "zh": "画中从近侧画出了桥的底面：拱木的端头和横木。底面须照画中所见逐根建造。",
+   "sources": [
+    {
+     "id": "nova-2000",
+     "where": "transcript, Bashar Altabba",
+     "words": "The good thing about the scroll is it gave us an underside of the bridge."
+    }
+   ]
+  },
+  {
+   "id": "bridge-carries-a-crowd",
+   "mark": "documented",
+   "en": "A bridge built this way in 1999 carried two water buffalo, four tons together, with no movement that could be seen. A crowd on the bridge is within what such a bridge bears.",
+   "zh": "1999年照此法建成的桥，两头水牛共四吨走上去，看不出桥有任何变动。桥上站满人群，在这种桥的承受范围之内。",
+   "sources": [
+    {
+     "id": "nova-2000",
+     "where": "transcript, narrator",
+     "words": "Four tons of water buffalo have no perceptible effect"
+    }
+   ]
+  },
+  {
+   "id": "bridge-first-of-its-kind",
+   "mark": "documented",
+   "en": "Yang reports from Song records that the first bridge of this kind was built at Qingzhou in 1032 to 1033 by its commander, whom she names as Xia Shouqing, on the idea of a jailer; that Chen Xiliang built one at Suzhou in Anhui; and that others followed over the Fen and Bian rivers.",
+   "zh": "杨艳据宋代记载说：这种桥最早于1032至1033年建于青州，由当地守臣（论文写作“Xia Shouqing”）采纳一名狱卒之法建成；陈希亮在安徽宿州也建了一座；此后汾水、汴水上相继仿建。",
+   "sources": [
+    {
+     "id": "yang-2018",
+     "where": "printed page 35"
+    }
+   ],
+   "to_check": "Yang does not quote the Song records, and they have not been read here. The commander's name is given only in Yang's romanised form, and may be a misreading of a phrase in the Song text; no Chinese characters are given for it until the text is read. Confirm before any visitor sees this."
+  },
+  {
+   "id": "bridge-arch-or-beam",
+   "mark": "disagree",
+   "en": "Engineers do not agree on how this bridge carries its load. Tang Huancheng called it a combined beam and arch; Needham took it for a kind of cantilever; later studies call it an arch. The 1999 builders argued the same point on site.",
+   "zh": "这座桥究竟如何受力，工程界说法不一。唐寰澄称之为梁拱组合，李约瑟视为一种悬臂，后来的研究多称之为拱。1999年的建造者在工地上也为此争论。",
+   "sources": [
+    {
+     "id": "yang-2018",
+     "where": "printed pages 11 to 15, read as the file's own text"
+    },
+    {
+     "id": "nova-2000",
+     "where": "transcript, Bashar Altabba and Marcus Brandt",
+     "words": "There is no question this is acting as an arch."
+    }
+   ],
+   "note": "This does not change the shape that is built."
+  }
+ ],
+ "not_yet_read": [
+  {
+   "what": "东京梦华录 (Dōngjīng mèng huá lù), chapter 1, on the rivers and bridges of the capital: the passage on this kind of bridge, widely quoted, said to give its colour.",
+   "why_not": "No page picture of an old edition has been reached. One library's copy is closed to outside readers; two others refused. Until a page is read, nothing rests on it.",
+   "zh": "《东京梦华录》卷一“河道”：常被引用的虹桥一段，据说提到了桥的颜色。尚未读到旧刻本的页面图像，在读到之前不以此为据。"
+  },
+  {
+   "what": "Tang Huancheng's own books on old Chinese bridges, which Yang's sizes and drawings go back to.",
+   "why_not": "Not found online in a form that can be read.",
+   "zh": "唐寰澄论中国古桥的著作，杨艳所引尺寸与图样的来源。尚未找到可读的版本。"
+  }
+ ]
+}
