@@ -5,7 +5,8 @@ import { person as FP, beast as FB } from './bones.js';
 import { person } from './body.js';
 import { beast } from './beast.js';
 import { Batch, skinned, hexRgb } from './batch.js';
-import { Figure } from './mover.js';
+import { Figure, Thing } from './mover.js';
+import { vehicle } from './things.js';
 
 /* colours where the painting shows none of a part: the undyed cloth, ink and wood of its neighbours */
 const PLAIN = { skin: '#a68a68', top: '#ab9069', legs: '#ab9069', hips: '#7a6551', head: '#544b40', body: '#8a7050', mane: '#55493c', load: '#937549', cloth: '#6e5c50', wood: '#8a6d47', shoe: '#5b5044' };
@@ -14,12 +15,13 @@ const soft = h => '#' + hexRgb(h).map((v, i) => Math.round(v * .4 + [180, 148, 1
 const lift = h => hexRgb(h).map(v => Math.min(255, Math.round(v * LIFT)));
 
 export function coloursOf(r) {
+  if (r.kind === 'thing') return { wood: lift(r.type === 'chair' ? '#86694a' : PLAIN.wood), hat: hexRgb('#4c443b'), load: lift(PLAIN.load), top: lift(PLAIN.wood) };
   if (r.kind === 'animal') { const c = r.colours || {}; return Object.fromEntries(Object.entries({ body: c.body || PLAIN.body, mane: c.mane || PLAIN.mane, load: c.load || PLAIN.load, cloth: PLAIN.cloth, top: PLAIN.body }).map(([k, v]) => [k, lift(v)])); }
   const of = n => r.parts.find(p => p.part === n)?.colour, top = of('top') || PLAIN.top, head = of('head') || PLAIN.head, dark = h => { const c = hexRgb(h), l = (c[0] + c[1] + c[2]) / 3; return l > 105 ? c.map(v => Math.round(v * 80 / l)) : c; }, hat = r.dress.head;
   const c = Object.fromEntries(Object.entries({ skin: soft(of('face') || of('hands') || PLAIN.skin), top, sleeve: of('armR') || of('armL') || top, legs: of('legs') || PLAIN.legs, hips: of('hips') || PLAIN.hips, load: PLAIN.load, wood: PLAIN.wood, shoe: PLAIN.shoe }).map(([k, v]) => [k, lift(v)]));
   c.hat = hat === 'headcloth-pale' ? lift(head) : ['wide-hat', 'round-hat', 'pointed-hat'].includes(hat) ? hexRgb(head) : dark(head); c.hair = ['hair', 'hair-knot', 'tufts', 'bald'].includes(hat) ? dark(head) : hexRgb('#4a4238'); return c;
 }
-export const shapesOf = r => [true, false].map(fine => r.kind === 'animal' ? beast({ kind: r.animal === 'unclear' ? 'donkey' : r.animal, loads: r.loads }, { id: r.id, fine }) : person({ ...r.dress, build: r.build, loads: r.loads }, { id: r.id, fine }));
+export const shapesOf = r => [true, false].map(fine => r.kind === 'thing' ? vehicle(r.type, { id: r.id, fine }) : r.kind === 'animal' ? beast({ kind: r.animal === 'unclear' ? 'donkey' : r.animal, loads: r.loads }, { id: r.id, fine }) : person({ ...r.dress, build: r.build, loads: r.loads }, { id: r.id, fine }));
 
 /** Which record part a piece of the body belongs to. */
 const PART = { neck: 'top', chest: 'top', hair: 'head', beard: 'face', handR: 'hands', handL: 'hands', legR: 'legs', legL: 'legs', footR: 'feet', footL: 'feet' }, LEG = { fr: 'legs', fl: 'legs', hr: 'legs', hl: 'legs', mane: 'neck' };
@@ -39,23 +41,27 @@ export function markShape(r, box, shape, at) {
   }
   const eps = .03 * r.dots / P.scaleAt(r.foot[0]), clear = (x, y, z) => { if (box && (x < box[0] - 1.5 || x > box[2] + 1.5 || y < box[1] - 1.5 || y > box[3] + 1.5)) return false; const i = (Math.floor(y) - y0) * w + Math.floor(x) - x0; return z > (near[i] ?? -1e9) - eps; };
   const tri = shape.tris.map(([a, b, c], i) => { if (!shows(a) || face[i] >= 0) return other(a); const x = (d[a][0] + d[b][0] + d[c][0]) / 3, y = (d[a][1] + d[b][1] + d[c][1]) / 3, z = (at[a][2] + at[b][2] + at[c][2]) / 3; return clear(x, y, z) ? 1 : other(a); });
-  return { tri, face, dots: d, stroke: shape.strokes.map(s => { const p = parts[animal ? LEG[s.part] || s.part : PART[s.part] || s.part]; return p?.seen ? 1 : MARKS.indexOf(p?.rest.mark || 'uncertain'); }) };
+  return { tri, face, dots: d, homes: at, stroke: shape.strokes.map(s => { const p = parts[animal ? LEG[s.part] || s.part : PART[s.part] || s.part]; return p?.seen ? 1 : MARKS.indexOf(p?.rest.mark || 'uncertain'); }) };
 }
 
 export class Crowd {
   /** records: figures.json. census: the count, for boxes and words. */
-  constructor(world, { figures }, census) {
-    this.world = world; this.list = []; this.byId = new Map(); this.census = new Map(census.entries.map(e => [e.id, e])); this.running = true;
+  constructor(world, { figures, things = [], place }, census) {
+    this.world = world; this.placed = place; this.list = []; this.byId = new Map(); this.census = new Map(census.entries.map(e => [e.id, e])); this.running = true;
     const order = [...figures].sort((a, b) => (a.kind === 'animal' ? 0 : 1) - (b.kind === 'animal' ? 0 : 1));
     for (const r of order) {
       const f = new Figure(r, this.placeOf(r), P.heightOf(r.foot[0], r.foot[1], r.dots), null); f.floor = this.floorFor(f); f.reset(); this.list.push(f); this.byId.set(r.id, f);
       const c = this.census.get(r.id), b = c.box, e = { id: r.id, kind: 'figure', figure: f, count: c, mark: 'seen', shape: [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], at: r.foot }; e.name = nameOf(r, c); world.entries.push(e); e.number = world.entries.length; world.byId.set(e.id, e); f.entry = e;
     }
+    for (const r of things) if (!world.byId.has(r.id)) {      // chair and barrows, unless someone has built them already
+      const t = new Thing(r, this.placeOf(r), P.heightOf(r.foot[0], r.foot[1], r.dots)), c = this.census.get(r.id), b = c.box; this.list.push(t); this.byId.set(r.id, t); const e = { id: r.id, kind: 'figure', figure: t, count: c, mark: 'seen', shape: [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], at: r.foot, name: { en: r.name[0], zh: r.name[1] } }; world.entries.push(e); e.number = world.entries.length; world.byId.set(e.id, e); t.entry = e; t.heldBy(...r.by.map(i => this.byId.get(i)));
+    }
     for (const f of this.list) if (f.r.rides) f.ride(this.byId.get(f.r.rides));
-    this.items = this.list.map(f => this.item(f)); this.make();
+    this.items = this.list.map(f => this.item(f)); this.make(); if (world.rememberPlaces) this.stillCopy();
   }
   /** The place a record stands on. */
   placeOf(r) {
+    if (this.placed) return this.placed(r);
     const [x, y] = r.foot, w = this.world;
     if (r.rides) { const a = this.byId.get(r.rides), Z = a.Z + (a.now.P[a.f.index.load][2]) * a.size, g = P.toPainting(P.toLevel(x, 0).X, 0, Z)[1]; return { X: P.toLevel(x, y).X, Y: P.raised(x, g, y), Z }; }
     if (r.on === 'ground') return P.toLevel(x, y);
@@ -73,7 +79,14 @@ export class Crowd {
   item(f) {
     const r = f.r, c = this.census.get(r.id), shapes = shapesOf(r), marked = new Map(), rest = f.f.rest; f.reset();
     const mk = s => { if (!marked.has(s)) marked.set(s, markShape(r, c?.box, s, skinned(s, f.now, rest).map(p => [f.X + p[0] * f.size, f.Y + p[1] * f.size, f.Z + p[2] * f.size]))); return marked.get(s); };
-    return { number: f.entry.number, frame: f.f, shapes, colours: coloursOf(r), marks: mk, dots: s => mk(s).dots };
+    return { number: f.entry.number, frame: f.f, shapes, colours: coloursOf(r), marks: mk, homes: s => mk(s).homes };
+  }
+  /** The painter's map (looks/paint.js) must see everyone as painted, whoever is in sight or has walked off: a still copy
+      of them all, never shown, that is there only when the map is drawn. */
+  stillCopy() {
+    const pos = [], tag = [], list = []; for (const it of this.items) { const s = it.shapes[1], from = pos.length / 3; for (const h of it.homes(s)) { pos.push(...h); tag.push(it.number, 1, 0); } for (const t of s.tris) list.push(from + t[0], from + t[1], from + t[2]); }
+    const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute(pos, 3)); g.setAttribute('aTone', new Float32BufferAttribute(new Float32Array(pos.length / 3), 1)); g.setAttribute('aTag', new Float32BufferAttribute(tag, 3)); g.setIndex(list);
+    const m = this.copy = new Mesh(g, this.world.washes); m.frustumCulled = false; m.visible = false; this.world.scene.add(m); this.world.rememberPlaces(m);
   }
   make() {
     const old = this.batch; this.batch = new Batch(this.items); if (old) { old.meshes.forEach(m => { this.world.scene.remove(m); this.world.parts.splice(this.world.parts.indexOf(m), 1); }); old.dispose(); }
@@ -96,7 +109,7 @@ export class Crowd {
     if (this.detail !== undefined) want.fill(this.detail); this.batch.setDetail(want);
   }
 }
-import { Box3, Vector3 } from 'three';
+import { Box3, Vector3, BufferGeometry, Float32BufferAttribute, Mesh } from 'three';
 class Box extends Box3 {
   set(X, Y, Z, s) { (this.min ||= new Vector3()).set(X - s, Y - .3 * s, Z - s); (this.max ||= new Vector3()).set(X + s, Y + 1.5 * s, Z + s); return this; }
   dots() { const a = P.toPainting(this.min.x, this.max.y, this.min.z), b = P.toPainting(this.max.x, this.min.y, this.max.z); return { x0: a[0], x1: b[0], y0: a[1], y1: b[1] }; }

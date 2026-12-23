@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The figures · River Atlas in 3D</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+<style>
+  .tag { position: absolute; transform: translate(-50%, 0); font-size: 13px; line-height: 1.25; text-align: center; background: rgba(244, 241, 234, .88); padding: 1px 6px; border-radius: 3px; max-width: 118px; pointer-events: none; }
+  #say { position: absolute; left: 12px; top: 10px; max-width: min(560px, calc(100% - 24px)); margin: 0; background: rgba(244, 241, 234, .92); padding: 6px 11px; border-radius: 3px; font-size: 14px; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
+</head>
+<body>
+<header class="banner">
+  <p><span class="two"><span lang="en">Figures rebuilt from the painting, not the painting.</span> <span lang="zh-Hans">据原画复原的人物，不是原画。</span></span>
+  <a href="./?at=bridge"><span lang="en">To the 3D world</span> <span lang="zh-Hans">前往立体长卷</span></a></p>
+  <button id="lang" type="button"></button>
+</header>
+<main>
+  <h1 class="hide" id="h1"></h1>
+  <canvas id="stage" tabindex="0" role="application"></canvas>
+  <div id="tags" aria-hidden="true"></div>
+  <p id="say" role="status"></p>
+  <div class="bar"><div class="row">
+    <label class="strength"><span id="setname"></span> <select id="set"></select></label>
+    <label class="strength"><span id="allname"></span> <select id="all"></select></label>
+    <button id="run" type="button" aria-pressed="false"></button>
+    <button id="home" type="button"></button>
+    <button id="turn" type="button"></button>
+  </div></div>
+</main>
+<script type="module" src="figures-page.js"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@ import { figureMaterials } from '../../looks/figures-painted.js';
 const WIDE = 1536;                                       // dots across the strokes' texture: a whole number of strokes
 export const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 
-/** Where every corner of a shape is, in body lengths, once its joints are placed: for fitting, marks and aDot. */
+/** Where every corner of a shape is, in body lengths, once its joints are placed: for fitting, marks and aHome. */
 export function skinned(shape, now, rest) {
   const put = (j, p) => add(now.P[j], qRot(now.Q[j], [p[0] - rest[j][0], p[1] - rest[j][1], p[2] - rest[j][2]]));
   return shape.p.map((p, i) => { const [a, b] = shape.b[i], w = shape.w[i], A = put(a, p); if (w < .001) return A; const B = put(b, p); return [A[0] + (B[0] - A[0]) * w, A[1] + (B[1] - A[1]) * w, A[2] + (B[2] - A[2]) * w]; });
@@ -24,14 +24,14 @@ function normals(s) {
 }
 
 export class Batch {
-  /** items: [{ number, frame, shapes: [fine, plain], colours: { slot: [r, g, b] }, marks(shape) -> { tri, stroke }, dots(shape) -> [[x, y], ...] }] */
+  /** items: [{ number, frame, shapes: [fine, plain], colours: { slot: [r, g, b] }, marks(shape) -> { tri, stroke }, homes(shape) -> [[X, Y, Z], ...], each corner's place in the world at the painted moment }] */
   constructor(items) {
     this.n = items.length; this.items = items; this.detail = new Int8Array(this.n).fill(1);
-    const pos = [], nor = [], bone = [], col = [], hang = [], tag = [], dot = [], stroke = []; this.faces = []; this.lines = [];
+    const pos = [], nor = [], bone = [], col = [], hang = [], tag = [], home = [], stroke = []; this.faces = []; this.lines = [];
     items.forEach((it, f) => {
       const F = [], L = [];
       for (const s of it.shapes) {
-        const base = pos.length / 3, n = normals(s), m = it.marks(s), dots = it.dots ? it.dots(s) : null, own = new Int8Array(s.p.length).fill(-1), list = [], extra = [];
+        const base = pos.length / 3, n = normals(s), m = it.marks(s), homes = it.homes ? it.homes(s) : null, own = new Int8Array(s.p.length).fill(-1), list = [], extra = [];
         /* a face's mark is read from its last corner; a corner wanted by two marks is doubled */
         s.tris.forEach((t, i) => {
           const want = m.tri[i]; let k = [2, 1, 0].find(q => own[t[q]] === want); if (k === undefined) k = [2, 1, 0].find(q => own[t[q]] === -1);
@@ -39,7 +39,7 @@ export class Batch {
           if (k === undefined) { const j = s.p.length + extra.length; extra.push([t[2], want]); r = [t[0], t[1], j]; } else own[r[2]] = want;
           list.push(base + r[0], base + r[1], base + r[2]);
         });
-        const corner = (i, mark) => { pos.push(...s.p[i]); nor.push(...n[i]); bone.push(s.b[i][0], s.b[i][1], s.w[i], f); const c = it.colours[s.colour[i]] || it.colours.top || [190, 160, 110]; col.push(c[0], c[1], c[2], Math.round(Math.min(1, s.shade[i]) * 255)); hang.push(s.hang[i]); tag.push(it.number, Math.max(1, mark)); dot.push(...(dots ? dots[i] : [0, 0])); };
+        const corner = (i, mark) => { pos.push(...s.p[i]); nor.push(...n[i]); bone.push(s.b[i][0], s.b[i][1], s.w[i], f); const c = it.colours[s.colour[i]] || it.colours.top || [190, 160, 110]; col.push(c[0], c[1], c[2], Math.round(Math.min(1, s.shade[i]) * 255)); hang.push(s.hang[i]); tag.push(it.number, Math.max(1, mark)); home.push(...(homes ? homes[i] : [0, 0, 0])); };
         s.p.forEach((_, i) => corner(i, own[i])); for (const [i, mark] of extra) corner(i, mark);
         F.push(new Uint32Array(list)); const from = stroke.length / 24, pack = b => b[0] + 32 * (b[1] ?? b[0]) + 1024 * Math.round((b[1] === undefined ? 0 : b[2]) * 63);
         s.strokes.forEach((k, i) => stroke.push(...k.a.p, pack(k.a.b), ...k.b.p, pack(k.b.b), k.width, k.seed, k.dark, k.taper, f, it.number, Math.max(1, m.stroke[i]), 0, ...k.a.n, k.a.hang || 0, ...k.b.n, k.b.hang || 0));
@@ -51,7 +51,7 @@ export class Batch {
     const tex = (d, w, h) => { const t = new THREE.DataTexture(d, w, h, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; return t; };
     this.joints = new Float32Array(SLOTS * 3 * this.n * 4); this.bones = tex(this.joints, SLOTS * 3, this.n); this.strokes = tex(data, WIDE, tall);
     const g = this.skin = new THREE.BufferGeometry(), f32 = (x, n) => new THREE.BufferAttribute(new Float32Array(x), n);
-    g.setAttribute('position', f32(pos, 3)); g.setAttribute('normal', f32(nor, 3)); g.setAttribute('aBone', f32(bone, 4)); g.setAttribute('aColour', new THREE.BufferAttribute(new Uint8Array(col), 4, true)); g.setAttribute('aHang', f32(hang, 1)); g.setAttribute('aTag', f32(tag, 2)); g.setAttribute('aDot', f32(dot, 2));
+    g.setAttribute('position', f32(pos, 3)); g.setAttribute('normal', f32(nor, 3)); g.setAttribute('aBone', f32(bone, 4)); g.setAttribute('aColour', new THREE.BufferAttribute(new Uint8Array(col), 4, true)); g.setAttribute('aHang', f32(hang, 1)); g.setAttribute('aTag', f32(tag, 2)); g.setAttribute('aHome', f32(home, 3));
     const most = this.faces.reduce((s, F) => s + Math.max(...F.map(l => l.length)), 0); g.setIndex(new THREE.BufferAttribute(new Uint32Array(most), 1));
     const h = this.line = new THREE.InstancedBufferGeometry(); h.setAttribute('position', f32([0, -1, 0, 1, -1, 0, 1, 1, 0, 0, 1, 0], 3)); h.setIndex([0, 1, 2, 0, 2, 3]);
     h.setAttribute('aStroke', new THREE.InstancedBufferAttribute(new Float32Array(this.lines.reduce((s, L) => s + Math.max(...L.map(([a, b]) => b - a)), 0) || 1), 1));

@@ -1,6 +1,6 @@
 /* One figure in the world: what it is doing, where its feet are, and how it gets from one thing to the next. No three.js.
    The page of words at the top of ../figure.js says how to drive it. */
-import { person as FP, beast as FB, place, fromRecord, copy, reach, qMul, qInv, qRot, qMix, qTurn, qYaw, qBetween, add, sub, mul, mix, unit, len, RAD } from './bones.js';
+import { person as FP, beast as FB, thing as FT, place, fromRecord, copy, reach, qMul, qInv, qRot, qMix, qTurn, qYaw, qBetween, add, sub, mul, mix, unit, len, RAD } from './bones.js';
 import { MOVES, BEAST_MOVES, GAIT, goingWith } from './moves.js';
 import { ease, clamp } from './shape.js';
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), yawOf = q => { const f = qRot(q, [0, 0, 1]); return Math.atan2(f[0], f[2]); };
@@ -17,7 +17,7 @@ export class Figure {
   reset() {
     const p = this.painted; this.X = p.X; this.Y = p.Y; this.Z = p.Z; this.heading = p.heading; this.pose = copy(p.pose); this.pose.carry = p.pose.carry; this.doing = 'painted'; this.exact = true; this.o = {}; this.s = 0; this.b = 1; this.from = null; this.phase = 0; this.going = 0; this.v = 0; this.pace = 0; this.goal = null; this.faceTo = null; this.home = false; this.follows = null; this.then = null; this.swing = [[0, 0, 0, 0], [0, 0, 0, 0]]; this.ends = null;
     this.now = this.placed(this.pose); p.feet ||= this.limbs.map(l => { const q = this.now.Q[l[2]], hip = this.now.P[l[0]], knee = sub(this.now.P[l[1]], hip), d = sub(this.now.P[l[2]], hip); return { rel: qRot(qYaw(-p.heading), this.now.P[l[2]]), q: qMul(qYaw(-p.heading), q), knee: qRot(qYaw(-p.heading), unit(sub(knee, mul(d, .5)))) }; });
-    this.feet = p.feet.map(f => this.painfoot(f)); if (p.pose.carry) { const c = this.now.Q[this.f.index.chest], y = yawOf(c); p.load ||= Object.fromEntries(Object.entries(p.pose.carry).map(([n]) => { const i = this.f.index[n]; return [n, { rel: qRot(qYaw(-y), sub(this.now.P[i], this.now.P[this.f.index.chest])), q: qMul(qYaw(-y), this.now.Q[i]) }]; })); } this.held = p.held; this.rock = 0; this.changed = true;
+    this.feet = p.feet.map(f => this.painfoot(f)); this.bend = this.feet.map(f => f.knee); if (p.pose.carry) { const c = this.now.Q[this.f.index.chest], y = yawOf(c); p.load ||= Object.fromEntries(Object.entries(p.pose.carry).map(([n]) => { const i = this.f.index[n]; return [n, { rel: qRot(qYaw(-y), sub(this.now.P[i], this.now.P[this.f.index.chest])), q: qMul(qYaw(-y), this.now.Q[i]) }]; })); } this.held = p.held; this.rock = 0; this.changed = true;
   }
   /* a painted foot, where it is in the world */
   painfoot(f) { const p = add([this.painted.X, this.painted.Y, this.painted.Z], mul(qRot(qYaw(this.painted.heading), f.rel), this.size)); return { p, q: qMul(qYaw(this.painted.heading), f.q), knee: qRot(qYaw(this.painted.heading), f.knee), swing: null, planted: true, pitch: 0, yaw: 0, own: true }; }
@@ -57,7 +57,7 @@ export class Figure {
   paintedLoad() { if (this.pl === undefined) { const n = place(this.f, this.painted.pose); this.pl = n.P[this.f.index.load][1]; } return this.pl; }
 
   travel(dt) {
-    const walks = this.doing.startsWith('walk'); let want = 0, to = null, top = (this.o.speed ?? .62 * this.size * (this.kind === 'beast' ? 1.5 : this.doing === 'walk' ? 1 : .8));
+    const walks = this.doing.startsWith('walk'); let want = 0, to = null, top = (this.o.speed ?? .62 * this.size * (this.kind === 'beast' ? 1.2 : this.doing === 'walk' ? 1 : .8));
     if (this.follows) { const f = this.follows, o = f.other, h = o.heading; to = { X: o.X - Math.sin(h) * f.behind + Math.cos(h) * f.side, Z: o.Z - Math.cos(h) * f.behind - Math.sin(h) * f.side }; top = Math.max(o.v * 1.25, .2 * this.size); }
     else if (this.goal) to = this.goal;
     if (to) {
@@ -97,7 +97,7 @@ export class Figure {
     /* 3. hands that hold something */
     if (this.kind === 'person') this.carry(now, dt, name); if (m?.hands) for (const s of ['R', 'L']) { let w = m.hands[s]; if (!w) continue; const l = ['arm', 'fore', 'hand'].map(n => I[n + s]), sx = s === 'R' ? -1 : 1, el = m.elbow || [.35, -.8, -.4]; if (w === 'pole') { if (!this.ends) continue; w = add(this.ends.at, add(mul(this.ends.dir, .15), [0, -.045, 0])); } else w = qRot(R, w); const q0 = l.map(i => pose.q[i].slice()), was = l.map(i => now.Q[i]); reach(this.f, pose, now, l, w, qRot(R, [el[0] * sx, el[1], el[2]])); void was; for (let i = 0; i < 3; i++) pose.q[l[i]] = qMix(q0[i], pose.q[l[i]], e); now = this.redo(pose, now); }
     /* 4. legs to the feet */
-    if (!hung) this.limbs.forEach((l, i) => { const f = this.feet[i], a = local(f.p); reach(this.f, pose, now, l, a, f.own && still ? f.knee : this.knee(i, f)); pose.q[l[2]] = qMul(qInv(now.Q[l[1]]), f.q); });
+    if (!hung) this.limbs.forEach((l, i) => { const f = this.feet[i], a = local(f.p), to = f.own && still ? f.knee : this.knee(i, f), near = 1 - Math.exp(-dt * 7); this.bend[i] = unit(mix(this.bend[i], to, near)); if (len(sub(this.bend[i], to)) < .004) this.bend[i] = to; reach(this.f, pose, now, l, a, this.bend[i]); pose.q[l[2]] = qMul(qInv(now.Q[l[1]]), f.q); });
     now = this.redo(pose, now); this.pose = pose; if (this.kind === 'person') this.carry(now, 0, name, pose); if (m?.pole === 'hands') this.poleInHands(now, pose, e); this.now = now;
   }
   redo(pose, now) { const c = {}; for (const n of ['pole', 'loadA', 'loadB']) if (now.carried?.[n]) c[n] = now.carried[n]; const q = place(this.f, { at: qRot(qYaw(this.heading), pose.at), q: pose.q.map((v, i) => i ? v : qMul(qYaw(this.heading), v)), carry: c }); q.carried = now.carried; return q; }
@@ -111,7 +111,7 @@ export class Figure {
   }
 
   /* ---- feet ---- */
-  settled() { return this.mount || this.feet.every((f, i) => !f.swing && f.own); }
+  settled() { return this.mount || this.feet.every((f, i) => !f.swing && f.own && (len(sub(this.bend[i], f.knee)) < 1e-6)); }
   stance(m, still) {                                     // where each foot wants to stand, in the world
     if (still) return this.painted.feet.map(f => this.painfoot(f)); const R = qYaw(this.heading), list = m.feet === 'gait' ? (this.kind === 'beast' ? [[-.1, .34], [.1, .34], [-.1, -.48], [.1, -.48]] : [[-this.gait.wide, 0, -4], [this.gait.wide, 0, 4]]) : m.feet;
     return list.map(([x, z, out = 0]) => this.footAt(x, z, this.heading + out * RAD, R));
@@ -128,7 +128,7 @@ export class Figure {
         if (p >= G.down) {                               // in the air
           if (!f.swing || !f.swing.gait) { f.swing = { gait: true, p: f.p, q: f.q, from: (p - G.down) / (1 - G.down) }; f.base = null; }
           const s0 = f.swing.from, s = clamp(((p - G.down) / (1 - G.down) - s0) / (1 - s0), 0, 1), left = (1 - p) * T, h = this.heading, ahead = this.v * left + (this.o.spot ? 0 : this.v * T * G.down * .5), X = this.X + Math.sin(h) * ahead, Z = this.Z + Math.cos(h) * ahead;
-          const x = (i % 2 ? 1 : -1) * G.wide, z = this.kind === 'beast' ? (i < 2 ? .34 : -.48) : 0, to = this.footAt(x, z, h + (i % 2 ? 4 : -4) * RAD * (this.kind === 'beast' ? 0 : 1), qYaw(h), X, Z), end = this.kind === 'beast' || this.o.spot ? to : this.tipped(to, -10), e = ease(0, 1, s), up = Math.sin(Math.PI * s) * G.lift * sz * (.55 + .45 * this.going);
+          const x = (i % 2 ? 1 : -1) * G.wide, z = this.kind === 'beast' ? (i < 2 ? .34 : -.48) : 0, to = this.footAt(x, z, h + (i % 2 ? 4 : -4) * RAD * (this.kind === 'beast' ? 0 : 1), qYaw(h), X, Z), end = this.kind === 'beast' || this.o.spot ? to : this.tipped(to, -10), e = ease(0, 1, s), up = Math.sin(Math.PI * s) ** 2 * G.lift * sz * (.55 + .45 * this.going);
           f.p = mix(f.swing.p, end.p, e); f.p[1] += up; f.q = qMul(qMix(f.swing.q, end.q, e), qTurn([(this.kind === 'beast' ? 26 : 14) * Math.sin(Math.PI * Math.min(1, s * 1.3)) * (s < .77 ? 1 : 0), 0, 0])); f.to = to; f.own = false; f.planted = false;
         } else {                                         // on the ground
           if (f.swing) { f.swing = null; f.base = f.to || this.footAt(0, 0, this.heading, qYaw(this.heading)); } if (!f.base) f.base = { p: f.own ? this.flat(f).p : f.p, q: f.own ? this.flat(f).q : f.q };
@@ -142,7 +142,7 @@ export class Figure {
     for (const [d, i] of order) {
       const f = this.feet[i], w = want[i]; f.base = null; if (f.swing?.gait) f.swing = { p: f.p, q: f.q, at: 0, over: .34 };
       if (!f.swing && d > (still ? .0015 : .030) && !(f.own && still) && air < (this.kind === 'beast' ? 2 : 1)) { f.swing = { p: f.p, q: f.q, at: 0, over: clamp(.24 + d * .9, .26, .55), high: clamp(d * .28, .004, .05) }; air++; }
-      if (f.swing) { const g = f.swing; g.at = Math.min(1, g.at + dt / g.over); const e = ease(0, 1, g.at); f.p = mix(g.p, w.p, e); f.p[1] += Math.sin(Math.PI * g.at) * (g.high ?? .03) * sz; f.q = qMix(g.q, w.q, e); f.planted = false; f.own = false; if (g.at >= 1) { f.swing = null; f.p = w.p; f.q = w.q; f.own = !!w.own; if (w.own) f.knee = w.knee; f.planted = true; } }
+      if (f.swing) { const g = f.swing; g.at = Math.min(1, g.at + dt / g.over); const e = ease(0, 1, g.at); f.p = mix(g.p, w.p, e); f.p[1] += Math.sin(Math.PI * g.at) ** 2 * (g.high ?? .03) * sz; f.q = qMix(g.q, w.q, e); f.planted = false; f.own = false; if (g.at >= 1) { f.swing = null; f.p = w.p; f.q = w.q; f.own = !!w.own; if (w.own) f.knee = w.knee; f.planted = true; } }
       else if (still && d <= .0015) { f.p = w.p; f.q = w.q; f.knee = w.knee; f.own = true; f.planted = true; }
       else f.planted = true;
     }
@@ -154,7 +154,7 @@ export class Figure {
     const I = this.f.index, load = this.painted.load; if (load) {
       const c = I.chest, y = qYaw(yawOf(now.Q[c])), out = {}; for (const [n, l] of Object.entries(load)) out[n] = { at: add(now.P[c], qRot(y, l.rel)), q: qMul(y, l.q) };
       if (out.pole) this.ends = { at: out.pole.at, dir: qRot(out.pole.q, [0, 0, 1]) };
-      ['loadA', 'loadB'].forEach((n, k) => { if (!out[n]) return; const w = this.swing[k]; if (dt > 0) { const at = add(mul(out[n].at, this.size), [this.X, this.Y, this.Z]), v = w.at ? mul(sub(at, w.at), 1 / dt) : [0, 0, 0], a = w.v ? mul(sub(v, w.v), 1 / dt) : [0, 0, 0], long = .55 * this.size; w.at = at; w.v = v; for (const [i, axis] of [[0, 0], [1, 2]]) { const pull = clamp(a[axis], -3, 3); w[i + 2] += (-9.8 / long * w[i] - 1.3 * w[i + 2] - pull / long) * dt; w[i] = clamp(w[i] + w[i + 2] * dt, -.16, .16); } }
+      ['loadA', 'loadB'].forEach((n, k) => { if (!out[n]) return; const w = this.swing[k]; if (dt > 0) { const at = add(mul(out[n].at, this.size), [this.X, this.Y, this.Z]), v = w.was ? mul(sub(at, w.was), 1 / dt) : [0, 0, 0], a = w.v ? mul(sub(v, w.v), 1 / dt) : [0, 0, 0], long = .55 * this.size; w.was = at; w.v = v; for (const [i, axis] of [[0, 0], [1, 2]]) { const pull = clamp(a[axis], -3, 3); w[i + 2] += (-9.8 / long * w[i] - 1.3 * w[i + 2] - pull / long) * dt; w[i] = clamp(w[i] + w[i + 2] * dt, -.16, .16); } }
         const s = this.doing === 'painted' ? 1 - ease(0, 1, this.b) : 1; out[n].q = qMul(qMul(qBetween([0, -1, 0], unit([w[0] * s, -1, w[1] * s])), [0, 0, 0, 1]), out[n].q); });
       now.carried = out; for (const [n, o] of Object.entries(out)) { now.P[I[n]] = o.at; now.Q[I[n]] = o.q; }
     }
@@ -162,4 +162,21 @@ export class Figure {
   }
   /* a long pole goes through both hands */
   poleInHands(now, pose, e) { const l = (this.r.loads || []).find(l => l.type === 'boat-pole'); if (!l) return; const I = this.f.index, i = I[l.on], s = l.on.at(-1), o = s === 'R' ? 'L' : 'R', d = unit(sub(now.P[I['held' + o]], now.P[i])), down = d[1] < 0 ? d : mul(d, -1), q = qMul(qInv(now.Q[I['hand' + s]]), qBetween([0, 0, 1], down)); pose.q[i] = qMix(pose.q[i], q, e); now.Q[i] = qMul(now.Q[I['hand' + s]], pose.q[i]); }
+}
+
+/** A sedan chair or a barrow: it has no will of its own, but goes where the people who hold it go. */
+export class Thing {
+  constructor(r, where, size) { this.r = r; this.id = r.id; this.kind = 'thing'; this.f = FT; this.size = size; this.painted = { ...where, heading: r.facing * RAD }; this.by = []; this.reset(); }
+  reset() { const p = this.painted; Object.assign(this, { X: p.X, Y: p.Y, Z: p.Z, heading: p.heading, roll: 0, tip: 0, v: 0, changed: true }); this.set(); }
+  /** Carried by two (front, back) or pushed by one: call while they stand to it as they should. */
+  heldBy(...by) { this.by = by; const w = this.mid(); this.rel = { h: wrap(this.heading - w.h), at: mul(qRot(qYaw(-w.h), [this.X - w.X, this.Y - w.Y, this.Z - w.Z]), 1 / this.size) }; return this; }
+  mid() { const [a, b] = this.by; return b ? { h: Math.atan2(a.X - b.X, a.Z - b.Z), X: (a.X + b.X) / 2, Y: (a.Y + b.Y) / 2, Z: (a.Z + b.Z) / 2 } : { h: a.heading, X: a.X, Y: a.Y, Z: a.Z }; }
+  isPainted() { const p = this.painted; return this.X === p.X && this.Z === p.Z && this.heading === p.heading && !this.roll; }
+  play() { return this; }
+  step(dt) {
+    if (!this.by.length) return; if (this.by.every(f => f.exact || f.doing === 'rest')) { if (!this.isPainted()) this.reset(); this.v = 0; return; }
+    const a = this.by[0], w = this.mid(), o = qRot(qYaw(w.h), this.rel.at), was = [this.X, this.Z]; this.X = w.X + o[0] * this.size; this.Z = w.Z + o[2] * this.size; this.Y = w.Y + o[1] * this.size; this.heading = w.h + this.rel.h;
+    const d = Math.hypot(this.X - was[0], this.Z - was[1]); this.v = d / dt; this.roll += d / this.size / .30; this.tip = Math.sin(4 * Math.PI * (a.phase || 0)) * .006 * (a.going || 0); this.set(); this.changed = true;
+  }
+  set() { const q = qYaw(this.heading); this.now = { P: [[0, this.tip, 0], [0, .30 + this.tip, 0]], Q: [q, qMul(q, qTurn([this.roll / RAD, 0, 0]))] }; this.pose = { at: [this.X, this.Y, this.Z], q: this.now.Q }; }
 }

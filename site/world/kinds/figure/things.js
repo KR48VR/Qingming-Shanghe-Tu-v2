@@ -6,6 +6,7 @@
    A load: { type, on, len: [behind, ahead] or size: [across, tall], drop (length of its ropes), at (on the back) }, in body
    lengths. The words are in THINGS, with what a visitor is told and the rule that speaks of them. */
 import { person as F } from './bones.js';
+import { Shape } from './shape.js';
 const I = F.index, TAU = Math.PI * 2;
 export const THINGS = {
   'shoulder-pole': ['Shoulder pole', '扁担', 'street-peddlers'], 'chair-pole': ['Pole of the sedan chair', '轿杆', 'carts-sedan'], 'boat-pole': ['Boat pole', '撑篙', 'boats-poles'], stick: ['Stick or rod', '细棍', null], basket: ['Basket', '篮筐', null], tub: ['Tub', '桶', null], tray: ['Tray', '托盘', null],
@@ -59,3 +60,28 @@ const MAKE = {
   fan(s, l, j, o) { const r = (l.size?.[1] || .2) / 2, q = Array.from({ length: 12 }, (_, i) => { const a = i / 12 * TAU; return [o[0], o[1] + r * .9 * Math.sin(a), o[2] + r * 1.1 + r * Math.cos(a)]; }); s.as('load', 'load'); s.sheet(q, [j]); s.line([...q, q[0]], { b: [j], width: .010, dark: .85, part: 'load' }); for (const i of [1, 2, 4, 5, 7, 8, 10, 11]) s.line([[o[0], o[1], o[2]], q[i]], { b: [j], width: .005, dark: .5, part: 'load' }); s.line([[o[0], o[1], o[2] - .06], [o[0], o[1], o[2] + r * .3]], { b: [j], width: .014, dark: .8, part: 'load' }); },
   'rod-with-strips'(s, l, j, o) { const [a, b] = l.len; s.as('load', 'wood'); along(s, j, o, [[-a, .007], [b, .005]], 'tb', 4); s.as('load', 'load'); for (let i = 0; i < 9; i++) { const z = b * (.15 + .1 * i), h = .16 + .08 * s.draw(), x = (s.draw() - .5) * .02, w = .008; s.sheet([[o[0] + x, o[1], o[2] + z - w], [o[0] + x, o[1], o[2] + z + w], [o[0] + x, o[1] - h, o[2] + z + w], [o[0] + x, o[1] - h, o[2] + z - w]], [j]); s.line([[o[0] + x, o[1], o[2] + z + w], [o[0] + x, o[1] - h, o[2] + z + w], [o[0] + x, o[1] - h, o[2] + z - w]], { b: [j], width: .007, dark: .7, part: 'load' }); } },
 };
+
+/* ---- things that stand by themselves ---- */
+export const VEHICLES = { chair: ['Sedan chair', '轿子', 'carts-sedan'], barrow: ['Wheelbarrow with one big wheel', '独轮车', 'carts-barrow-load'] };
+function box(s, b, [x0, x1], [y0, y1], [z0, z1]) {
+  const p = [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], face = (q, sh) => s.sheet(q.map(i => p[i]), b, sh);
+  face([3, 2, 6, 7], .02); face([1, 0, 4, 5], .10); face([2, 1, 5, 6], .06); face([0, 3, 7, 4], .06); face([4, 7, 6, 5], 0); face([0, 1, 2, 3], .3);
+  const mid = [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2]; for (const [a, c] of [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]]) s.line([p[a], p[c]].map(q => q.map((v, i) => v + Math.sign(v - mid[i]) * .003)), { b, width: .011, dark: .85 });
+}
+/** On the frame `thing` of bones.js: joint 0 the body, joint 1 the wheel. */
+export function vehicle(kind, { id = 'v', fine = true } = {}) {
+  const s = new Shape(id, fine), b = [0], flat = (x, y, z, r) => ({ c: [x, y, z], r: [r, r], u: [r, 0, 0], v: [0, r, 0], b }), side = (x, y, z, r, j = b) => ({ c: [x, y, z], r: [r, r], u: [0, r, 0], v: [0, 0, r], b: j }), rod = (x, y, z0, z1, r = .012) => s.loft([flat(x, y, z0, r), flat(x, y, z1, r)], { n: 5, caps: 'tb' });
+  if (kind === 'chair') {
+    s.as('body', 'wood'); box(s, b, [-.18, .18], [.13, .80], [-.22, .22]); for (const x of [-.21, .21]) rod(x, .475, -1.12, 1.12, .013);
+    for (const x of [-1, 1]) { const X = x * .184; for (const z of [-.12, -.04, .04, .12]) s.line([[X, .44, z], [X, .74, z]], { b, width: .007, dark: .6 }); for (const y of [.42, .54, .64, .76]) s.line([[X, y, -.20], [X, y, .20]], { b, width: .009, dark: .75 }); }
+    for (const z of [-1, 1]) { const Z = z * .224; s.line([[-.13, .16, Z], [-.13, .74, Z], [.13, .74, Z], [.13, .16, Z]], { b, width: .009, dark: .75 }); for (let i = 1; i < 6; i++) s.line([[-.13 + i * .043, .74, Z], [-.126 + i * .043, .17, Z]], { b, width: .006, dark: .5 }); }
+    s.as('body', 'hat'); const k = s.loft([[1.00, .02, .02], [.965, .07, .08], [.90, .15, .18], [.845, .24, .28], [.82, .265, .31], [.81, .20, .24]].map(([y, w, d]) => ({ c: [0, y, 0], r: [w, d], b, wave: a => [1 + .14 * Math.sin(2 * a) ** 2, y > .815 && y < .86 ? .022 * Math.sin(2 * a) ** 2 : 0] })), { n: 12, caps: 't' }); for (let i = 0; i < 12; i++) s.ink(k, [[i / 12, .06], [i / 12, .4], [i / 12, .78]], { y: false, width: .007, dark: .5 });
+  } else {
+    const W = [1], r = .30, q = (a, R, x) => [x, .30 + R * Math.sin(a), R * Math.cos(a)], n = fine ? 20 : 10; s.as('wheel', 'wood');
+    for (let i = 0; i < n; i++) { const a = i / n * TAU, c = (i + 1) / n * TAU, R = r * .87; s.sheet([q(a, R, .014), q(c, R, .014), q(c, r, .014), q(a, r, .014)], W); s.sheet([q(a, R, -.014), q(a, r, -.014), q(c, r, -.014), q(c, R, -.014)], W); s.sheet([q(a, r, -.014), q(a, r, .014), q(c, r, .014), q(c, r, -.014)], W, .1); }
+    for (const x of [-.018, .018]) for (const R of [r * .86, r]) s.line(Array.from({ length: n + 1 }, (_, i) => q(i / n * TAU, R, x)), { b: W, width: .010, dark: .85 }); for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; s.line([q(a, .03, 0), q(a, r * .88, 0)], { b: W, width: .016, dark: .8 }); } s.loft([side(-.05, .30, 0, .035, W), side(.05, .30, 0, .035, W)], { n: 7, caps: 'tb' });
+    s.as('body', 'wood'); for (const x of [-.17, .17]) { rod(x, .47, -.98, .50, .015); rod(x * .72, .40, -.36, .42, .012); } for (const z of [-.34, .34, .48]) s.loft([side(-.19, .455, z, .012), side(.19, .455, z, .012)], { n: 5, caps: 'tb' }); for (const x of [-.16, .16]) s.loft([{ c: [x, .45, -.34], r: [.012, .012], b }, { c: [x * 1.05, .05, -.40], r: [.010, .010], b }], { n: 5, caps: 'tb' });
+    s.as('load', 'load'); for (const x of [-1, 1]) { const X = x * .20, k = s.loft([[-.34, .08, .10], [-.30, .13, .20], [0, .14, .23], [.30, .13, .20], [.34, .08, .10]].map(([z, w, h]) => ({ c: [X, .63, z], r: [w, h], u: [w, 0, 0], v: [0, h, 0], b })), { n: 9, caps: 'tb' }); for (const t of [.25, .4, .5, .6, .75]) s.ink(k, Array.from({ length: 10 }, (_, i) => [i / 9, t]), { y: false, width: .010, dark: .75, far: t === .5 }); for (let i = 0; i < 9; i++) s.ink(k, [[i / 9, .22], [i / 9, .78]], { y: false, width: .007, dark: .5 }); }
+  }
+  return s;
+}

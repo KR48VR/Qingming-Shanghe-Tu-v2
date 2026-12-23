@@ -3,11 +3,16 @@
    pictures (uShow): the look, the look tinted by mark, and the plain numbers a tap reads.
 
    Every figure in one batch is one mesh. A texture holds each figure's joints (uBones: one row a figure, three dots a
-   joint), so moving a figure moves no geometry. Corners carry aDot, the painting dot they cover at the painted
-   moment: a later look can lay the painting's own brushwork on every face marked `seen`, and it stays on the figure.  */
+   joint), so moving a figure moves no geometry. Corners carry aHome, their place in the world at the painted moment:
+   a face marked `seen` finds the painting dot it covered then and wears it (paint.js), and it stays on as it bends.  */
 import * as THREE from 'three';
 import { lens, LENS_GLSL } from './lens.js';
 import { shared } from './painted.js';
+import { paint, PAINT_GLSL, DOT_GLSL } from './paint.js';
+/** How far the figures wear the painting itself on every face the painter saw: 0 not at all, 1 fully. It works and stays on
+    as they bend, but close by the weave of the scan covers the few lines that make a person, so it waits, at 0, for the
+    step that will prepare the brushwork for it. */
+export const clothed = { value: 0 };
 
 const NOISE = `
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -28,7 +33,7 @@ float dotAt(vec3 w){ if (uLensOn >= 1.) { vec4 p = lensClip(w), q = lensClip(w +
 `;
 const SHOW = `
 precision highp float; precision highp int;
-uniform int uShow; uniform vec3 uMist; uniform vec2 uMistFar; uniform vec3 uMarks[6]; uniform float uLensOn;
+uniform int uShow; uniform vec3 uMist; uniform vec2 uMistFar; uniform vec3 uMarks[6]; uniform float uLensOn; uniform vec4 uLensP;
 vec4 finish(vec3 c, float mark, float entry, float dist, bool ink){
   int m = int(mark + .5);
   if (uShow == 2) return vec4(float(m) / 255., mod(entry, 256.) / 255., floor(entry / 256.) / 255., 1.);
@@ -41,23 +46,27 @@ export const INK = [.15, .115, .08];
 
 /** The materials for one batch. bones: the joints' texture. strokes: the strokes' texture. */
 export function figureMaterials({ bones, strokes, strokesWide }) {
-  const u = extra => ({ ...lens, ...shared, uBones: { value: bones }, ...extra });
+  const u = extra => ({ ...lens, ...paint, ...shared, uClothed: clothed, uBones: { value: bones }, ...extra });
   const wash = new THREE.ShaderMaterial({
     name: 'figure wash', uniforms: u(), side: THREE.DoubleSide,
-    vertexShader: LENS_GLSL + POSE + `
-      attribute vec4 aBone; attribute vec4 aColour; attribute vec2 aTag; attribute float aHang; attribute vec2 aDot;
-      varying vec3 vColour; varying float vShade, vDist; varying vec3 vRest; flat varying vec2 vTag; varying vec2 vDot;
+    vertexShader: LENS_GLSL + DOT_GLSL + POSE + `
+      attribute vec4 aBone; attribute vec4 aColour; attribute vec2 aTag; attribute float aHang; attribute vec3 aHome;
+      varying vec3 vColour, vHome; varying float vShade, vDist; varying vec3 vRest; flat varying vec2 vTag; varying vec2 vDot;
       void main(){ mat4 m = posed(aBone.xyz, aBone.w); vec3 w = (m * vec4(position, 1.)).xyz; float z = size(m); vec3 n = normalize(mat3(m) * normal);
         w.y -= aHang * z * smoothstep(-.1, 1., -n.y);
-        vColour = aColour.rgb; vShade = aColour.a; vRest = position + aBone.w * .37; vTag = aTag; vDot = aDot; vDist = distance(w, uEye); gl_Position = seeWorld(w); }`,
-    fragmentShader: SHOW + NOISE + `
-      varying vec3 vColour; varying float vShade, vDist; varying vec3 vRest; flat varying vec2 vTag; varying vec2 vDot;
+        vColour = aColour.rgb; vShade = aColour.a; vRest = position + aBone.w * .37; vTag = aTag; vHome = aHome; vDot = dotOf(aHome); vDist = distance(w, uEye); gl_Position = seeWorld(w); }`,
+    fragmentShader: SHOW + NOISE + PAINT_GLSL + `
+      uniform float uClothed; varying vec3 vColour, vHome; varying float vShade, vDist; varying vec3 vRest; flat varying vec2 vTag; varying vec2 vDot;
       void main(){
         vec2 q = vec2(vRest.x + vRest.z * .8, vRest.y - vRest.z * .3); float near = 1. - smoothstep(4., 22., vDist * (1. - uLensOn));
         vec3 c = vColour * (1.05 - .62 * vShade);
         c *= .93 + .13 * noise(q * 9.) + .06 * (noise(q * 31.) - .5);                                   // the wash pools unevenly
         c *= 1. + near * (.09 * (noise(q * vec2(40., 260.)) - .5) + .09 * (noise(q * vec2(260., 40.)) - .5));   // threads of the silk
         if (!gl_FrontFacing) c *= .76;
+        if (uClothed > 0. && uPaint > .5 && vTag.y < 1.5 && gl_FrontFacing) {                              // the painter saw this face: his own strokes
+          vec3 rx = dFdx(vHome), ry = dFdy(vHome); vec2 dx = dFdx(vDot), dy = dFdy(vDot); float open = abs(dx.x * dy.y - dx.y * dy.x) / max(length(cross(rx, ry)) * 7000., 1e-9);
+          float much = smoothstep(.10, .34, open) * painterSaw(vDot, vHome, vTag.x, .30); if (much > 0.) { vec4 t = tileColour(vDot); c = mix(c, t.rgb, much * t.a * uClothed); }
+        }
         gl_FragColor = finish(c, vTag.y, vTag.x, vDist, false);
       }`,
   });

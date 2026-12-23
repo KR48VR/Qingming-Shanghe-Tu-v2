@@ -57,14 +57,14 @@ function headOf(s, d) {
   if (fine) { s.sheet([nose[0], nose[1], nose[2]], H); s.sheet([nose[0], nose[2], nose[3]], H); s.sheet([nose[1], nose[3], nose[2]], H, .3); }
   if (fine) for (const x of [-1, 1]) s.loft([{ c: [x * .056 * k, Y(.945), -.004], r: [.006, .010], b: H }, { c: [x * .061 * k, Y(.93), -.006], r: [.006, .011], b: H }, { c: [x * .055 * k, Y(.912), -.002], r: [.004, .006], b: H }], { n: 4, caps: 'tb' });
   /* the face: a few strokes, as he draws it */
-  const f = (a, y) => [a, Y(y)], w = .0062 * k;
+  const f = (a, y) => [a, Y(y)], w = .0062 * k, q = () => s.draw() - .5, eye = q() * .006, tilt = q() * .012, wide = 1 + q() * .5, set = q() * .02;   // no two faces quite alike
   for (const x of [-1, 1]) {
-    s.ink(skull, [f(x * .055, .944), f(x * .10, .949), f(x * .15, .944)], { width: w * 1.1, dark: .8, taper: .6, far: false });
-    s.ink(skull, [f(x * .06, .9315), f(x * .10, .934), f(x * .14, .930)], { width: w * 1.35, dark: .95, far: true });
+    s.ink(skull, [f(x * (.055 + set), .944 + eye - tilt), f(x * (.10 + set), .949 + eye), f(x * (.15 + set), .943 + eye + tilt)], { width: w * 1.1, dark: .8, taper: .6, far: false });
+    s.ink(skull, [f(x * (.06 + set), .9315 + eye - tilt * .4), f(x * (.10 + set), .934 + eye), f(x * (.14 + set), .930 + eye + tilt * .5)], { width: w * 1.35, dark: .95, far: true });
     s.ink(skull, [f(x * .075, .926), f(x * .12, .926)], { width: w * .6, dark: .45 });
   }
   s.line([[0, Y(.940), nz + .002], [-.001, Y(.920), nz + .014 * k], [-.008 * k, Y(.9155), nz + .004]], { b: H, width: w, dark: .75 });
-  s.ink(skull, [f(-.065, .897), f(0, .8955), f(.065, .897)], { width: w * 1.1, dark: .8, far: true }); s.ink(skull, [f(-.03, .889), f(.03, .889)], { width: w * .7, dark: .4 });
+  s.ink(skull, [f(-.065 * wide, .897 + tilt * .3), f(0, .8955), f(.065 * wide, .897 + tilt * .3)], { width: w * 1.1, dark: .8, far: true }); s.ink(skull, [f(-.03, .889), f(.03, .889)], { width: w * .7, dark: .4 });
   if (d.beard && d.beard !== 'none') {
     for (const x of [-1, 1]) s.ink(skull, [f(x * .012, .905), f(x * .06, .901), f(x * .085, .890)], { width: w * 1.8, dark: .8, taper: .7, far: true });
     if (d.beard === 'beard') { s.as('beard', 'hair'); s.loft([{ c: [0, Y(.892), .030 * k], r: [.024 * k, .018 * k], b: H }, { c: [0, Y(.872), .034 * k], r: [.022 * k, .016 * k], b: H }, { c: [0, Y(.838), .034 * k], r: [.005, .005], b: H }], { n: 6, caps: 'tb' }); }

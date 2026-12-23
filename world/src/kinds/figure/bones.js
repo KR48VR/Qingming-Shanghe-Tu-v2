@@ -37,7 +37,8 @@ function frame(list) {
   const names = list.map(b => b[0]), index = Object.fromEntries(names.map((n, i) => [n, i]));
   return { names, index, n: list.length, parent: list.map(b => b[1] === null ? -1 : index[b[1]]), rest: list.map(b => b[2]), step: list.map(b => b[1] === null ? b[2] : b[2].map((v, i) => v - list[index[b[1]]][2][i])) };
 }
-export const person = frame(PERSON), beast = frame(BEAST);
+/* a thing on its own: a sedan chair, a barrow. 1 is the body length of the people who move it. */
+export const person = frame(PERSON), beast = frame(BEAST), thing = frame([['pelvis', null, [0, 0, 0]], ['wheel', 'pelvis', [0, .30, 0]]]);
 export const SLOTS = 24;                                 // room for one figure's joints on the graphics card
 
 /* ---- turns, as four numbers [x, y, z, w] ---- */
