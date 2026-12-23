@@ -17,7 +17,8 @@ const HELP = () => {
       const { Pen } = await import('./make.js'), pen = new Pen(A.painted), p = A.P.toLevel(cx, foot), a = wide / 2, c = (x, y, z) => [x, y, z]; pen.begin(number, 'seen'); const faces = [];
       const f = (q, n) => { pen.face(q, { mark: seen, part: 0 }); faces.push(n); };
       f([c(-a, 0, 0), c(a, 0, 0), c(a, tall, 0), c(-a, tall, 0)], 'front'); f([c(a, 0, 0), c(a, 0, -deep), c(a, tall, -deep), c(a, tall, 0)], 'right'); f([c(a, 0, -deep), c(-a, 0, -deep), c(-a, tall, -deep), c(a, tall, -deep)], 'back'); f([c(-a, 0, -deep), c(-a, 0, 0), c(-a, tall, 0), c(-a, tall, -deep)], 'left'); f([c(-a, tall, 0), c(a, tall, 0), c(a, tall, -deep), c(-a, tall, -deep)], 'top');
-      const [m] = pen.done(w.washes, w.lines); m.position.set(p.X, 0, p.Z); m.updateMatrixWorld(true); w.addObject(m); return m;
+      const [m] = pen.done(w.washes, w.lines); m.geometry.deleteAttribute('aRest'); m.position.set(p.X, 0, p.Z);      // a thing that is set down with its matrix: its painted place is taken from that
+       m.updateMatrixWorld(true); w.addObject(m); return m;
     },
 /** Clear a patch of the living world: whatever stands in this box of the painting, built or outlined, goes; the rest of the world stays. */
     clear(x0, y0, x1, y1) {
@@ -42,7 +43,8 @@ const HELP = () => {
           A.setPaint({ cx, cy, h: Hh }); await H.settle(); A.setPaint({ cx, cy, h: Hh }); await H.settle(); const pic = H.shot(0, W, Hh), flag = H.shot(4, W, Hh);
           const c = document.createElement('canvas'); c.width = W; c.height = Hh; const g = c.getContext('2d', { willReadFrequently: true }), x0 = A.paint.cx - W / 2, y0 = A.paint.cy - Hh / 2; const im = [];
           for (let i = Math.floor(x0 / 512); i * 512 < x0 + W; i++) for (let j = Math.max(0, Math.floor(y0 / 512)); j < 4 && j * 512 < y0 + Hh; j++) im.push(new Promise(q => { const m = new Image(); m.onload = () => { g.drawImage(m, i * 512 - x0, j * 512 - y0); q(); }; m.onerror = q; m.src = `../tiles/painting/0/${i}_${j}.jpg`; })); await Promise.all(im);
-          const d = g.getImageData(0, 0, W, Hh).data; for (let i = 0; i < d.length; i += 4) { all++; if (!flag[i + 3]) continue; n++; let most = 0; for (let k = 0; k < 3; k++) { const e = Math.abs(pic[i + k] - d[i + k]); sum[k] += e; most = Math.max(most, e); } if (most <= 20) near++; }
+          const d = g.getImageData(0, 0, W, Hh).data; for (let i = 0; i < d.length; i += 4) { all++; if (!flag[i + 3]) continue;      // each dot against the painting at the very dot it says it shows: since round five things stand in a place, not on their paint
+            let dx = flag[i] * 16 + (flag[i + 1] >> 4), dy = (flag[i + 1] & 15) * 256 + flag[i + 2]; dx += 4096 * Math.round((cx - dx) / 4096); const u = Math.round(dx - x0 - .5), v = Math.round(dy - y0 - .5); if (u < 1 || v < 1 || u >= W - 1 || v >= Hh - 1) continue; n++; let most = 0; for (let k = 0; k < 3; k++) { let e = 1e9; for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) e = Math.min(e, Math.abs(pic[i + k] - d[4 * ((v + b) * W + u + a) + k])); sum[k] += e; most = Math.max(most, e); } if (most <= 20) near++; }
         } return { n, share: n / all, mean: sum.map(s => s / n), near: near / n };
       });
       say('L1', Math.max(...out.mean) <= 8 && out.near >= .9, `bridge stretch, painter's view, ${(out.n / 1e6).toFixed(2)} million painted dots (${(out.share * 100).toFixed(0)} in 100 of the picture): mean difference ${out.mean.map(v => v.toFixed(1)).join(', ')} of 255 (allowed 8); within 20 on every colour: ${(out.near * 100).toFixed(1)} in 100 (needs 90)`); await p.close();
@@ -88,7 +90,8 @@ const HELP = () => {
     async () => {                                          // L5
       const p = await open(), out = await p.evaluate(async () => {
         const A = atlas; A.setPaint({ cx: 18900, cy: 1300, h: 700 }); await H.settle(); await H.settle(); const W = 480, Hh = 320, flag = H.shot(4, W, Hh), mark = H.shot(2, W, Hh); let painted = 0, seen = 0, other = 0, notSeen = 0; for (let i = 0; i < flag.length; i += 4) if (flag[i + 3]) { painted++; if (mark[i] === 1) seen++; } else if (mark[i + 1] + mark[i + 2] && flag[i] + flag[i + 1] + flag[i + 2]) { other++; if (mark[i] !== 1) notSeen++; }
-        const s = A.world.shares(A.renderer, A.camera, W, Hh); document.getElementById('painter').click(); await new Promise(q => setTimeout(q, 900)); A.goTo('bridge', 'walk'); await new Promise(q => setTimeout(q, 900)); { const a = A.P.toLevel(17650, 1500), b = A.P.toLevel(18230, 600); A.mover.put('walk', { X: a.X, Z: a.Z, yaw: Math.atan2(b.X - a.X, a.Z - b.Z) }); A.redraw(); } A.mover.pitch = -.7; for (const o of A.world.scene.children) if (o !== A.world.ground.group) o.scale.setScalar(1e-9);      // the ground alone, and the same picture twice: only the grain differs
+        const s = A.world.shares(A.renderer, A.camera, W, Hh); document.getElementById('painter').click(); await new Promise(q => setTimeout(q, 900)); A.goTo('bridge', 'walk'); await new Promise(q => setTimeout(q, 900)); A.goTo('opening', 'walk'); await new Promise(q => setTimeout(q, 900)); A.mover.yaw = 0; A.mover.pitch = -.42;      // toward the picture and a little down, as the painter looks: from elsewhere the ground wears none of his pixels
+         for (const o of A.world.scene.children) if (o !== A.world.ground.group) o.scale.setScalar(1e-9);      // the ground alone, and the same picture twice: only the grain differs
         await H.settle(); const g1 = A.world.shares(A.renderer, A.camera, W, Hh), G = A.painted.shared.uGrain, was = G.value; Object.defineProperty(G, 'value', { get: () => 0, set() {}, configurable: true }); await H.settle(); const g0 = A.world.shares(A.renderer, A.camera, W, Hh); Object.defineProperty(G, 'value', { value: was, writable: true, configurable: true }); const t = o => Object.values(o).reduce((a, b) => a + b, 0);
         return { painted, seen, other, notSeen, s, sum: [t(s), t(g1), t(g0)], g1, g0 };
       });

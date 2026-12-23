@@ -3,7 +3,7 @@
    It starts from the painter's layout carried over by src/place.js, and moves things only where at true size they would
    stand in one another, off what they stand on, or in the way of the bridge's feet: always the shortest way out, shared
    between the two, a little at a time, so that order along rows, rails and banks is kept. */
-import fs from 'node:fs'; import path from 'node:path'; import { load, ROOT, J } from './life_world.mjs'; import { hull, area, middle, inside, deep, pointsOf, outOf, spots, together } from './plan_tools.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import { load, ROOT, J } from './life_world.mjs'; import { hull, area, middle, inside, deep, pointsOf, outOf, spots, together, wetShare } from './plan_tools.mjs';
 const F = path.join(ROOT, 'world/data/sections/bridge/place.json'); if (fs.existsSync(F)) fs.unlinkSync(F);
 const { world, P, crowd } = await load(), Q = await import('../src/place.js'), W = world.places, frame = W.frame, made = world.made, r3 = v => +v.toFixed(3), count = J('world/data/sections/bridge/census.json'), joined = together(count);
 const local = (X, Z) => { const c = frame.near_foot.centre, x = X - c[0], z = Z - c[1]; return [x * frame.along[0] + z * frame.along[1], x * frame.across[0] + z * frame.across[1]]; }, strip = (a, b, w) => [[a, -w], [b, -w], [b, w], [a, w]].map(([s, u]) => { const q = W.onFrame(s, u); return [q[0], q[2]]; });
@@ -16,13 +16,14 @@ for (const f of crowd.list) if (!f.layout.on) { const up = roofs.find(q => insid
 W.parents = parents; W.kept.clear();
 
 /* ---- the things that stand by themselves ---- */
-const moves = W.moves = {}, tops = made.things.filter(t => !t.placed && !parents[t.id]).map(t => { const lay = hull(pointsOf(t)), l = W.built(t); return { t, id: t.id, lay, at: hull(pointsOf(t, l)), k: l.k, dx: 0, dz: 0, boat: !!t.boat, bank: l.at[2] < 3 ? 'far' : 'near' }; });
+const moves = W.moves = {}, tops = made.things.filter(t => !t.placed && !parents[t.id]).map(t => { const lay = hull(pointsOf(t)), l = W.built(t); return { t, id: t.id, lay, at: hull(pointsOf(t, l)), k: l.k, dx: 0, dz: 0, boat: !!t.boat, wet: t.boat ? 0 : wetShare(lay, (x, z) => P.groundAt(x, z).on === 'water'), bank: l.at[2] < 3 ? 'far' : 'near' }; });
 const shift = (o, x, z, s) => { o.dx += x; o.dz += z; for (const q of o.at) { q[0] += x; q[1] += z; } add(o.id, s); };
 const fixed = [...FEET.map(p => ({ p, s: 'the way up to the bridge must be clear' })), ...made.things.filter(t => t.placed && ['walkway'].includes(t.kind)).map(t => ({ p: hull(pointsOf(t)), s: 'the walkway under the bridge stands there' }))];
 const wet = (x, z) => Q.groundAt(x, z).on === 'water';
 for (let n = 0; n < 500; n++) {
   last = []; let any = 0; for (let i = 0; i < tops.length; i++) for (let j = i + 1; j < tops.length; j++) { const a = tops[i], b = tops[j]; if (a.boat !== b.boat) continue; const d = deep(a.at, b.at); if (!d) continue; const was = deep(a.lay, b.lay), over = d[0] - (was ? was[0] * (a.k + b.k) / 2 : 0) - .05; if (over <= 0) continue; if (n > 480) last.push(`${a.id} ${b.id} deep ${d[0].toFixed(2)} in the layout ${was ? (was[0]).toFixed(2) : 0} k ${a.k.toFixed(2)} ${b.k.toFixed(2)}`); const h = Math.min(over, .25) / 2 * 1.01; shift(a, -d[1] * h, -d[2] * h, `would stand in ${b.id}`); shift(b, d[1] * h, d[2] * h, `would stand in ${a.id}`); any++; }
-  for (const a of tops) { if (!a.boat) for (const f of fixed) { const d = deep(f.p, a.at); if (d) { const h = Math.min(d[0], .25) * 1.01; shift(a, d[1] * h, d[2] * h, f.s); any++; } } else { const dry = a.at.filter(q => !wet(q[0], q[1])).length; if (dry) { shift(a, 0, a.bank === 'far' ? .12 : -.12, 'a boat of true size needs more water'); any++; } } }
+  for (const a of tops) if (!a.boat && wetShare(a.at, wet) > a.wet + .04) { shift(a, a.lay.reduce((s, q) => s + q[0], 0) / a.lay.length < 203 ? -.05 : .05, a.bank === 'far' ? -.12 : .12, 'keeps on the land'); any++; }
+  for (const a of tops) { if (!a.boat) for (const f of fixed) { const d = deep(f.p, a.at); if (d) { const h = Math.min(d[0], .25) * 1.01; shift(a, d[1] * h, d[2] * h, f.s); any++; } } else { const dry = a.at.flatMap((q, i) => { const r = a.at[(i + 1) % a.at.length], o = []; for (let k = 0; k < 8; k++) o.push([q[0] + (r[0] - q[0]) * k / 8, q[1] + (r[1] - q[1]) * k / 8]); return o; }).filter(q => !wet(q[0], q[1])).length; if (dry) { shift(a, 0, a.bank === 'far' ? .12 : -.12, 'a boat of true size needs more water'); any++; } } }
   if (!any) { console.log('things settled after', n); break; } if (n === 499) console.log('things NOT settled', any, last);
 }
 for (const o of tops) if (Math.hypot(o.dx, o.dz) > .004) moves[o.id] = [r3(o.dx), r3(o.dz)]; W.kept.clear();

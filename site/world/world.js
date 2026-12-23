@@ -107,7 +107,7 @@ export class World {
     const n = 540, far = new Float32Array(n).fill(1e9), near = new Float32Array(n).fill(-1e9), put = (X, Z) => { for (let i = Math.max(0, Math.round(X + 31)); i <= Math.min(n - 1, X + 49); i++) { far[i] = Math.min(far[i], Z); near[i] = Math.max(near[i], Z); } };
     for (const e of this.entries) { const t = e.thing; if (t && !t.boat) { const l = this.places.built(t); for (const f of e.part.faces) { const q = l ? l.point(f.p[0]) : f.p[0]; put(q[0], q[2]); } } else if (['building', 'tree', 'wall', 'cover', 'bridge'].includes(e.kind) && e.of !== 'seal' && !this.made.replaced.has(e.id)) for (const q of e.footprint || (e.at ? [e.at] : e.line || (e.shape ? [[e.shape.reduce((s, p) => s + p[0] / e.shape.length, 0), Math.max(...e.shape.map(p => p[1]))]] : []))) { const p = Q.spot(...q); if (e.stretch !== 'bridge' || e.kind !== 'cover') put(p.X, p.Z); } }
     for (const f of this.figures?.list || []) put(f.X, f.Z); const d = new Float32Array(n * 4), at = i => { const x = Q.dotsOf(Math.min(440, Math.max(1, i - 40)), -10)[0], y = Q.dotsOf(Math.min(440, Math.max(1, i - 40)), 20)[0]; return [Q.spot(x, 0).Z, Q.spot(y, 1757).Z]; };
-    for (let i = 0; i < n; i++) { const [a, b] = at(i); far[i] = Math.max(a, far[i] > 1e8 ? a + 6 : far[i]); near[i] = Math.min(b, near[i] < -1e8 ? b : near[i]); }
+    for (let i = 0; i < n; i++) { const [a, b] = at(i); const more = i > 200 && i < 285 ? 9 : 0; far[i] = Math.max(a - more, far[i] > 1e8 ? a + 6 : far[i]); near[i] = Math.min(b + more, near[i] < -1e8 ? b : near[i]); }
     for (let i = 0; i < n; i++) { let a = 0, b = 0, w = 0; for (let k = -8; k <= 8; k++) { const j = Math.min(n - 1, Math.max(0, i + k)), q = 9 - Math.abs(k); a += far[j] * q; b += near[j] * q; w += q; } d[4 * i] = a / w; d[4 * i + 1] = b / w; }
     this.edgeAt = X => { const i = Math.min(n - 1, Math.max(0, Math.round(X + 40))); return [d[4 * i], d[4 * i + 1]]; }; const t = new THREE.DataTexture(d, n, 1, THREE.RGBAFormat, THREE.FloatType); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; this.look.shared.uEdge.value = t;
   }
@@ -141,7 +141,7 @@ export class World {
   /** Whether a walker may be here: on land or a bridge, inside the painted scroll, not in a building. */
   canStand(X, Z, Y = 0) {
     const s = this.standAt(X, Z, Y); if (s.on === 'water' || Math.abs(s.Y - Y) > .9) return false;
-    if (s.x < 40 || s.x > P.PAINTING.w - 40 || s.g < 15 || s.g > P.PAINTING.h - 12) return false;
+    if (s.x < 40 || s.x > P.PAINTING.w - 40) return false; if (s.g < 15 || s.g > P.PAINTING.h - 12) { const e = this.edgeAt && s.x > 15400 && s.x < 20300 ? this.edgeAt(X) : null; if (!e || Z < e[0] - 1.5 || Z > e[1] + 1.5) return false; }      // in the bridge stretch things of true size reach a little beyond the painting: to where the world ends
     if (s.on !== 'bridge') for (const k of this.blocks) if (X > k.x0 && X < k.x1 && Z > k.z0 && Z < k.z1 && inside(k.b, X, Z)) return false;
     return true;
   }

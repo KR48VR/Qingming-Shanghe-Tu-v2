@@ -2,7 +2,7 @@
    the joints in another (one row a figure). Moving a figure writes its joints, nothing else.
 
    Each figure is held at three sizes of detail, fine, plain and far; `setDetail` chooses for each figure 0 fine, 1
-   plain, 2 far or -1 not drawn, and only the lists of what to draw are written again. */
+   plain, 2 far or -1 not drawn, `worn` 1 for those without outline and strokes, 2 for those without strokes, and only the lists of what to draw are written again. */
 import * as THREE from 'three';
 import { SLOTS, qRot, rows, add } from './bones.js';
 import { figureMaterials } from '../../looks/figures-painted.js';
@@ -73,7 +73,7 @@ export class Batch {
   setDetail(want, order, worn) { let same = true; if (order) this.order = order; if (worn) { this.worn ||= new Uint8Array(this.n); for (let i = 0; i < this.n; i++) if (this.worn[i] !== worn[i]) { this.worn[i] = worn[i]; same = false; } } for (let i = 0; i < this.n; i++) if (this.detail[i] !== want[i]) { this.detail[i] = want[i]; same = false; } if (!same) this.list(); }
   list() {
     const ix = this.skin.index, st = this.line.attributes.aStroke; let a = 0, b = 0;
-    const any = this.order || this.items.map((_, i) => i), all = this.worn ? [...any.filter(i => !this.worn[i]), ...any.filter(i => this.worn[i])] : any; let lined = 0; for (const i of all) { const d = Math.min(this.detail[i], this.faces[i].length - 1); if (d < 0) continue; ix.array.set(this.faces[i][d], a); a += this.faces[i][d].length; if (this.worn?.[i]) continue; lined = a; const [p, q] = this.lines[i][d]; for (let k = p; k < q; k++) st.array[b++] = k; }
+    const any = this.order || this.items.map((_, i) => i), all = this.worn ? [...any.filter(i => this.worn[i] !== 1), ...any.filter(i => this.worn[i] === 1)] : any; let lined = 0; for (const i of all) { const d = Math.min(this.detail[i], this.faces[i].length - 1); if (d < 0) continue; ix.array.set(this.faces[i][d], a); a += this.faces[i][d].length; if (this.worn?.[i] === 1) continue; lined = a; if (this.worn?.[i] === 2) continue; const [p, q] = this.lines[i][d]; for (let k = p; k < q; k++) st.array[b++] = k; }
     for (const [x, n] of [[ix, a], [st, b]]) { x.clearUpdateRanges(); x.addUpdateRange(0, n); x.needsUpdate = true; } this.skin.setDrawRange(0, a); this.edge.setDrawRange(0, lined); this.line.instanceCount = b; this.counts = { faces: a / 3, strokes: b, triangles: (a + lined) / 3 + b * 2 };
     for (const m of this.meshes) m.visible = a > 0;
   }

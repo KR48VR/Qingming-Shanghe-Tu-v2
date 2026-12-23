@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import * as P from './painter.js';
 
 const WIDE = 1024 * 4;                                   // dots across the lines' table: a line takes 4
-const LINE_W = .28, LINE_L = 3, FACE = 1.8, PACE = .5;             // in dots of the screen: a line thinner or shorter, or a face smaller, is not drawn
+const LINE_W = .46, LINE_L = 6, FACE = 1.8, PACE = .5;             // in dots of the screen: a line thinner or shorter, or a face smaller, is not drawn
 const step = v => Math.pow(2, Math.floor(Math.log2(Math.max(v, 1e-3)) * 3) / 3);      // sizes are taken in steps, so that the lists are not written again at every pace
 const toEye = new THREE.Vector3(), mid = new THREE.Vector3();
 

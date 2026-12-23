@@ -12,7 +12,7 @@ import { vehicle } from './things.js';
 /* colours where the painting shows none of a part: the undyed cloth, ink and wood of its neighbours */
 /* Metres at the shoulder within which each kind of animal is kept, whatever the brush made of it: plain limits of ours, a reading. */
 const HIGH = { horse: [1.25, 1.45], donkey: [.9, 1.15], mule: [1.1, 1.35], ox: [1.15, 1.4], pig: [.5, .8], dog: [.4, .65] };
-const FINE = 8, PLAINS = 16;                              // at most so many figures at once in the fine shape, and in the plain one
+const FINE = 6, PLAINS = 12;                              // at most so many figures at once in the fine shape, and in the plain one
 const PLAIN = { skin: '#a68a68', top: '#ab9069', legs: '#ab9069', hips: '#7a6551', head: '#544b40', body: '#8a7050', mane: '#55493c', load: '#937549', cloth: '#6e5c50', wood: '#8a6d47', shoe: '#5b5044' };
 const MARKS = ['none', 'seen', 'documented', 'reading', 'uncertain', 'disagree'], LIFT = 1.05;    // the silk's dark threads are drawn by the look, so the wash itself is a little lighter
 const soft = h => '#' + hexRgb(h).map((v, i) => Math.round(v * .4 + [180, 148, 107][i] * .6).toString(16).padStart(2, '0')).join('');   // a face is bare silk with a little warmth; one spot of it is a poor witness
@@ -72,7 +72,7 @@ export class Crowd {
   }
   /** Where a record stands in the place (place.js), from where it stands in the layout. */
   placeOf(r, lay) {
-    if (this.placed) return this.placed(r); const W = this.world.places, m = W.move(r.id); if (r.rides) { const a = this.byId.get(r.rides); return { X: a.X, Y: a.Y + a.size * .8, Z: a.Z }; }
+    if (this.placed) return this.placed(r); const W = this.world.places, m = W.move(r.id); if (r.rides) { const a = this.byId.get(r.rides), k = a.size / a.layout.size; return { X: a.X + (lay.X - a.layout.X) * k, Y: a.Y + (lay.Y - a.layout.Y) * k, Z: a.Z + (lay.Z - a.layout.Z) * k }; }
     if (lay.on === 'deck') { const [X, Y, Z] = W.onFrame(lay.s + m[0], lay.u + m[1]); return { X, Y, Z }; }
     if (lay.on === 'boat') { const [X, Y, Z] = W.built(this.world.made.things.find(t => t.id === lay.boat)).point([lay.X, lay.Y, lay.Z]); return { X: X + m[0], Y, Z: Z + m[1] }; }
     const up = W.parent(r.id), [X, , Z] = up ? up.point([lay.X, lay.Y, lay.Z]) : (([a, b]) => [a, 0, b])(Q.go(lay.X, lay.Z)), x = X + m[0], z = Z + m[1]; return { X: x, Y: W.heights[r.id] ?? W.footing(x, z), Z: z };
@@ -152,10 +152,10 @@ export class Crowd {
     this.list.forEach((f, i) => { const b = f.box ||= new Box(), s = f.size; b.set(f.X, f.Y, f.Z, s); if (f.away) { const v = this.world.moving.bodies.get(f.r.on.split(':')[1]).pose; b.expandByVector(new Vector3(Math.abs(v.x || 0), Math.abs(v.up || 0), Math.abs(v.z || 0))); } const seen = view.sees(b, b.dots()) || (f.down && Object.values(f.down.lie).some(l => { const c = f.box2 ||= new Box(); c.set(l.at[0], l.at[1] - s * .6, l.at[2], s * .6); return view.sees(c, c.dots()); })); tall[i] = seen ? f.r.dots / Math.max(.05, view.dotsPerPixel(b)) : 0; });
     /* how tall each stands on the screen chooses its shape; only the FINE tallest may have the fine one, and the next PLAIN the plain one */
     const order = [...tall.keys()].sort((a, b) => tall[b] - tall[a]); let fine = 0, plain = 0;
-    for (const i of order) { const t = tall[i], was = this.batch.detail[i], keep = d => was === d ? .92 : 1; want[i] = !t ? -1 : t > 210 * keep(0) && fine < FINE ? (fine++, 0) : t > 84 * keep(1) && (plain < PLAINS || t > 150) ? (plain++, 1) : 2; }
+    for (const i of order) { const t = tall[i], was = this.batch.detail[i], keep = d => was === d ? .92 : 1; want[i] = !t ? -1 : t > 240 * keep(0) && fine < FINE ? (fine++, 0) : t > 96 * keep(1) && (plain < PLAINS || t > 190) ? (plain++, 1) : 2; }
     /* far enough off and seen from the painter's side, a figure wears the painting itself (looks/figures-painted.js): then
        neither our outline nor our strokes show on it, and they are not drawn */
-    const worn = new Uint8Array(this.list.length); this.list.forEach((f, i) => { const e = view.eye, far = !e || want[i] === 2 && f.r.dots / tall[i] > 1.85; if (!far) return; const x = e && e.x - f.X, y = e && e.y - f.Y, z = e && e.z - f.Z; worn[i] = Math.abs(f.heading - f.painted.heading) < .35 && (!e || (y * .4104 + z * .9119) / Math.hypot(x, y, z) > .95) ? 1 : 0; });
+    const worn = new Uint8Array(this.list.length); this.list.forEach((f, i) => { const e = view.eye, far = !e || want[i] === 2 && f.r.dots / tall[i] > 1.85; if (e && tall[i] && tall[i] < 34) { worn[i] = 1; return; }      /* a finger's breadth high or less: a wash is enough */ if (e && tall[i] < 74) worn[i] = 2; if (!far) return; const x = e && e.x - f.X, y = e && e.y - f.Y, z = e && e.z - f.Z; if (Math.abs(f.heading - f.painted.heading) < .35 && (!e || (y * .4104 + z * .9119) / Math.hypot(x, y, z) > .95)) worn[i] = 1; });
     if (this.detail !== undefined) { want.fill(this.detail); worn.fill(0); } this.batch.setDetail(want, order, worn);
   }
 }
