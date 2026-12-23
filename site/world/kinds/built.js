@@ -33,7 +33,7 @@ export function draw(e, { pen }) {
 }
 export function put(p, pen) {
   if (isCarried(p.id)) return;                           // in the hands of one of the figures, and drawn with them
-  for (const f of p.faces) pen.face(f.p, { tone: f.tone, shade: f.shade, mark: RULES[f.r].mark, out: f.n });
+  for (const f of p.faces) pen.face(f.p, { tone: f.tone, shade: f.shade, mark: RULES[f.r].mark, out: f.n, rest: f.rest });
   const key = q => q.map(v => v.toFixed(3)).join(), on = new Map(); for (const f of p.faces) for (const q of f.p) on.set(key(q), (on.get(key(q)) || 0) | (RULES[f.r].mark === 'seen' ? 2 : 1));      // a line none of whose faces is seen has no painted line under it
   for (const l of p.inks) pen.ink(l.p, { over: !l.back && RULES[l.r].mark !== 'seen' && l.p.every(q => on.get(key(q)) === 1), width: l.width, dark: l.dark, taper: l.taper, back: l.back, mark: RULES[l.r].mark });
 }

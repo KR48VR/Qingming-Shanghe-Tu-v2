@@ -10,35 +10,40 @@ import * as THREE from 'three';
 import { FacePool, LinePool } from './pool.js';
 
 export class Pen {
-  constructor(look) { this.look = look; this.pos = []; this.tone = []; this.tag = []; this.a = []; this.b = []; this.w = []; this.itag = []; this.backs = []; this.over = []; this.out = []; this.starts = []; this.cut = []; this.cutTag = []; this.foot = []; this.entry = 0; this.mark = 'reading'; this.seed = 0; }
+  constructor(look) { this.look = look; this.pos = []; this.tone = []; this.tag = []; this.a = []; this.b = []; this.w = []; this.itag = []; this.backs = []; this.over = []; this.out = []; this.starts = []; this.cut = []; this.cutRest = []; this.cutTag = []; this.foot = []; this.entry = 0; this.mark = 'reading'; this.seed = 0; this.rest = []; this.ra = []; this.rb = []; this.placing = null; this.placed = false; }
+  /** Take a thing whole to its place (place.js): from here on every point given is the painter's layout, kept as `rest` for
+      his pixels, and is set down scaled and moved. null: as it is given. placed: the points are already the place, and wear
+      his pixels only where a face says where he drew it: `rest`, the same corners in the layout. */
+  at(placing, placed = false) { this.placing = placing; this.placed = placed; return this; }
   begin(number, mark) { this.entry = number; this.mark = mark; this.starts.push([this.pos.length / 9, this.a.length / 3]); }
   tagOf(o) { const m = this.look.MARKS.indexOf(o.mark || this.mark); if (m < 1) throw new Error('no such mark: ' + (o.mark || this.mark)); return [this.entry, m]; }
 
   face(p, o = {}) {
     const t = this.look.toneIndex(o.tone || 'plain', o.fixed) + Math.min(o.shade || 0, 0.9), g = [...this.tagOf(o), (o.part || 0) + (o.painted ? 8 : 0)];
-    for (let i = 1; i + 1 < p.length; i++) for (const q of [p[0], p[i], p[i + 1]]) { this.pos.push(...q); this.tone.push(t); this.tag.push(...g); }
+    const l = this.placing, from = o.rest || (this.placed ? null : p), w = (from ? 2 : 4) + .1 * (l ? 1 / l.k : 1);      // rest.w: 2 and a bit, it may wear the painter's pixels; 4 and a bit, it may not; the bit is a tenth of the size at which he drew it
+    for (let i = 1; i + 1 < p.length; i++) for (const j of [0, i, i + 1]) { this.pos.push(...(l ? l.point(p[j]) : p[j])); this.rest.push(...(from || p)[j], w); this.tone.push(t); this.tag.push(...g); }
     for (let i = 1; i + 1 < p.length; i++) this.out.push(...(o.out || [0, 0, 0]));
   }
   ink(p, o = {}) {
-    const g = this.tagOf(o);
+    const g = this.tagOf(o), l = this.placing, k = l ? l.k : 1, fit = l ? q => l.point(q) : q => q;
     for (let i = 0; i + 1 < p.length; i++) {
       const a = p[i], b = p[i + 1], n = o.tree ? 1 : Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) / 1.6));      // a long line is several short ones, so that part of it can give way to the painter's
       this.seed = (this.seed * 0.754877 + 0.569840) % 1;
-      for (let k = 0; k < n; k++) { const u = k / n, v = (k + 1) / n; this.a.push(...a.map((q, m) => q + (b[m] - q) * u)); this.b.push(...a.map((q, m) => q + (b[m] - q) * v)); this.w.push(o.width || 0.05, this.seed + (o.tree ? 10 : 0), o.dark ?? 0.85, k === n - 1 ? o.taper || 0 : 0); this.itag.push(...g); this.backs.push(o.back ? 1 : 0); this.over.push(o.over ? 1 : 0); }
+      for (let k = 0; k < n; k++) { const u = k / n, v = (k + 1) / n; const A = a.map((q, m) => q + (b[m] - q) * u), B = a.map((q, m) => q + (b[m] - q) * v); this.ra.push(...A); this.rb.push(...B); this.a.push(...fit(A)); this.b.push(...fit(B)); this.w.push((o.width || 0.05) * k, this.seed + (o.tree ? 10 : 0), o.dark ?? 0.85, k === n - 1 ? o.taper || 0 : 0); this.itag.push(...g); this.backs.push(o.back ? 1 : 0); this.over.push(o.over || this.placed ? 1 : 0); }
     }
   }
   /** A painted outline stood up where it is painted: points in world metres, triangles in threes; foot [X, Z]. */
-  stand(p, foot) { for (const q of p) { this.cut.push(...q); this.cutTag.push(this.entry, 1, 0); this.foot.push(...foot); } }
+  stand(p, foot) { const l = this.placing; for (const q of p) { this.cut.push(...(l ? l.point(q) : q)); this.cutRest.push(...q); this.cutTag.push(this.entry, 1, 0); this.foot.push(...(l ? l.flat(foot) : foot)); } }
   /** The finished objects. pooled: for what stands still; only what shows at each distance is drawn (pool.js). */
   done(washes, lines, cuts, pooled) {
     const out = [], f32 = (x, n) => new THREE.BufferAttribute(new Float32Array(x), n); if (!this.starts.length) this.starts.push([0, 0]);
     if (this.pos.length && pooled) out.push(new FacePool(this, washes).mesh); else if (this.pos.length) {
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', f32(this.pos, 3)); g.setAttribute('aTone', f32(this.tone, 1)); g.setAttribute('aTag', f32(this.tag, 3));
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', f32(this.pos, 3)); g.setAttribute('aTone', f32(this.tone, 1)); g.setAttribute('aTag', f32(this.tag, 3)); g.setAttribute('aRest', f32(this.rest, 4));
       const m = new THREE.Mesh(g, washes); m.frustumCulled = false; m.renderOrder = -2; out.push(m);
     }
     if (this.a.length && lines) out.push(new LinePool(this, lines).mesh);
     if (this.cut.length && cuts) {
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', f32(this.cut, 3)); g.setAttribute('aTag', f32(this.cutTag, 3)); g.setAttribute('aFoot', f32(this.foot, 2));
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', f32(this.cut, 3)); g.setAttribute('aDrawn', f32(this.cutRest, 3)); g.setAttribute('aTag', f32(this.cutTag, 3)); g.setAttribute('aFoot', f32(this.foot, 2));
       const m = new THREE.Mesh(g, cuts); m.frustumCulled = false; m.renderOrder = 4; m.userData.cut = true; out.push(m);
     }
     return out;

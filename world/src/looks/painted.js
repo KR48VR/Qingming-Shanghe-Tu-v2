@@ -126,8 +126,8 @@ export function cutMaterial(silk) {
   return new THREE.ShaderMaterial({
     name: 'cut', uniforms: uniforms({ uSilk: silk }), side: THREE.DoubleSide, transparent: true, depthWrite: false,
     vertexShader: LENS_GLSL + DOT_GLSL + `
-      attribute vec3 aTag; attribute vec2 aFoot; uniform vec3 uEye; varying vec2 vDot; varying float vDist, vTurn; flat varying vec3 vTag;
-      void main(){ vDot = dotOf(position); vDist = distance(position, uEye); vTag = aTag; vec2 v = uEye.xz - aFoot; vTurn = uLensOn > .5 ? 1. : smoothstep(.62, .86, v.y / max(length(v), .01)); gl_Position = seeWorld(position); gl_Position.z -= .0002 * gl_Position.w; }`,
+      attribute vec3 aTag; attribute vec2 aFoot; uniform vec3 uEye; varying vec2 vDot; varying float vDist, vTurn; flat varying vec3 vTag; attribute vec3 aDrawn;
+      void main(){ vDot = dotOf(aDrawn); vDist = distance(position, uEye); vTag = aTag; vec2 v = uEye.xz - aFoot; vTurn = uLensOn > .5 ? 1. : smoothstep(.62, .86, v.y / max(length(v), .01)); gl_Position = seeWorld(position); gl_Position.z -= .0002 * gl_Position.w; }`,
     fragmentShader: SHOW + PAINT_GLSL + `
       varying vec2 vDot; varying float vDist, vTurn; flat varying vec3 vTag; uniform sampler2D uSilk;
       void main(){

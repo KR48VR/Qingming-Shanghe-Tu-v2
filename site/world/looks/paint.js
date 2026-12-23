@@ -114,14 +114,14 @@ export class Paint {
   }
   draw(c) {
     const r = this.renderer, s = this.look.shared, w = this.world, was = [s.uShow.value, lens.uLensOn.value, lens.uLensV.value.clone()], col = new THREE.Color(), a = r.getClearAlpha(); r.getClearColor(col);
-    s.uShow.value = 3; lens.uLensOn.value = 1; lens.uLensV.value.set((c + .5) * WIDE, CH * CELL / 2, 2 / WIDE, 2 / (CH * CELL));
+    s.uShow.value = 3; lens.uLensOn.value = 1; lens.uLensBack.value = 0; lens.uLensV.value.set((c + .5) * WIDE, CH * CELL / 2, 2 / WIDE, 2 / (CH * CELL));
     const seen = w.scene.children.map(o => o.visible), box = { x0: c * WIDE - 8, x1: (c + 1) * WIDE + 8 };
     for (const o of w.scene.children) { const d = o.userData.restDots; o.visible = !!d && d.x1 > box.x0 && d.x0 < box.x1; }      // figures, the ground, lines and cut-out trees are not in it
     if (w.standIns) w.standIns.visible = true; for (const p of w.pools) if (p.whole) p.whole(box);
     const x = (c % COLS) * CW, y = Math.floor(c / COLS) * CH, t = this.map; t.viewport.set(x, y, CW, CH); t.scissor.set(x, y, CW, CH); t.scissorTest = true;
     paint.uMap.value = this.at; r.setRenderTarget(t); r.setClearColor(0, 0); r.clear(); r.render(w.scene, w.anyCamera); paint.uMap.value = t.texture;      // the map cannot be read while it is drawn
     this.pixels = this.pixels || new Uint8Array(CW * CH * 4); r.readRenderTargetPixels(t, x, y, CW, CH, this.pixels);
-    r.setRenderTarget(null); t.scissorTest = false; r.setClearColor(col, a); w.scene.children.forEach((o, i) => { o.visible = seen[i]; }); [s.uShow.value, lens.uLensOn.value] = was; lens.uLensV.value.copy(was[2]);
+    r.setRenderTarget(null); t.scissorTest = false; r.setClearColor(col, a); w.scene.children.forEach((o, i) => { o.visible = seen[i]; }); lens.uLensBack.value = 1; [s.uShow.value, lens.uLensOn.value] = was; lens.uLensV.value.copy(was[2]);
   }
   /** For added faces that lie in the middle of a painted surface: block by block, the middle tone the painting has within
       80 to 160 dots, taken only where the same entry shows. q: the painting of this chunk an eighth of its size. */
