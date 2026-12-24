@@ -72,8 +72,8 @@
   {
    "id": "bridge-bound",
    "mark": "disagree",
-   "en": "Sources differ on what holds the logs together where they cross. Yang, rebuilding the structure from the painting, has them tied with rope. Hansen, describing the painting, sees iron bands. Look closely at the painting's underside of the bridge and build what is seen there; if it cannot be made out, use rope bindings and mark them uncertain. Either way, no pegs or cut joints.",
-   "zh": "木与木相交之处靠什么固定，各家说法不同。杨艳据画复原结构，认为用绳索捆扎；韩森（Valerie Hansen）描述此画时，看到的是铁箍。请细看画中桥底，照所见建造；若辨认不清，则用绳索捆扎，并标为不确定。无论哪种，都不用榫卯。",
+   "en": "Sources differ on what holds the logs together where they cross. Yang, rebuilding the structure from the painting, has them tied with rope. Hansen, describing the painting, sees iron bands. Look closely at the painting's underside of the bridge and build what is seen there; if it cannot be made out, use rope bindings and mark them `disagree`: two sources differ and the painting cannot settle it. The bridge's card names both. Either way, no pegs or cut joints.",
+   "zh": "木与木相交之处靠什么固定，各家说法不同。杨艳据画复原结构，认为用绳索捆扎；韩森（Valerie Hansen）描述此画时，看到的是铁箍。请细看画中桥底，照所见建造；若辨认不清，则用绳索捆扎，并标为“学者看法不一”：两种说法不同，而画面无法判定。桥的说明里要写明两家说法。无论哪种，都不用榫卯。",
    "sources": [
     {
      "id": "yang-2018",
@@ -93,7 +93,7 @@
      "words": "shows its cantilevered wooden beams, held together by iron bands."
     }
    ],
-   "to_check": "The director looked at the bridge's side and underside in this picture at five times its size (23 December 2026). What can be seen: square plates with a pattern on the side of the bridge, at intervals, where the cross logs end. Whether the logs beneath are tied with rope or held by iron cannot be made out at this picture's sharpness. So: build the plates as seen; for the joining itself use rope bindings, marked uncertain, and say on the tap-note that sources differ. The 1999 builders used bamboo rope in some places and iron nails in others; that was their choice and is not evidence for the original."
+   "to_check": "The director looked at the bridge's side and underside in this picture at five times its size (23 December 2026). What can be seen: square plates with a pattern on the side of the bridge, at intervals, where the cross logs end. Whether the logs beneath are tied with rope or held by iron cannot be made out at this picture's sharpness. So: build the plates as seen; for the joining itself use rope bindings, marked `disagree`, and name both sources on the bridge's card. The 1999 builders used bamboo rope in some places and iron nails in others; that was their choice and is not evidence for the original."
   },
   {
    "id": "bridge-size",
@@ -154,8 +154,8 @@
   {
    "id": "bridge-red",
    "mark": "disagree",
-   "en": "The memoir of the capital says the Rainbow Bridge was decorated with red paint. Yu Hui points out that the bridge in the painting is the colour of bare wood, and takes the difference as a sign that the painter meant no one particular bridge. So: do not paint this bridge red, in either look. Use the colour the painting shows. The tap-note may say what the memoir says of the real bridge.",
-   "zh": "《东京梦华录》说虹桥“饰以丹雘”，即涂以红色。余辉指出，画中的桥是原木本色，并据此认为画家画的并不是某一座特定的桥。因此：两种外观都不要把这座桥涂成红色，用画中所见的颜色。点开说明时，可以提到《东京梦华录》对真实虹桥的记述。",
+   "en": "The memoir of the capital says the Rainbow Bridge was decorated with red paint. Yu Hui points out that the bridge in the painting is the colour of bare wood, and takes the difference as a sign that the painter meant no one particular bridge. So: do not paint this bridge red, in either look. Use the colour the painting shows. The bridge's card tells this: what the memoir says of the real bridge, what the painting shows, and that the two differ. It says no more of Yu Hui's argument than is given here until page 123 has been read.",
+   "zh": "《东京梦华录》说虹桥“饰以丹雘”，即涂以红色。余辉指出，画中的桥是原木本色，并据此认为画家画的并不是某一座特定的桥。因此：两种外观都不要把这座桥涂成红色，用画中所见的颜色。桥的说明里要写明：《东京梦华录》对真实虹桥的记述、画中所见，以及两者不同。在读到余辉原书第123页之前，对其论证不作更多转述。",
    "sources": [
     {
      "id": "dongjing-meng-hua-lu",
