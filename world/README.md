@@ -81,6 +81,11 @@ Shape and facts are shared; a look is a swappable skin over them.
 - **Lifelike look** (second): the same shapes with lifelike surfaces and light. Every surface, colour and
   shadow in it is an addition and is labelled so.
 - **Light.** Day, as painted. Night is an option, labelled as added wherever it shows.
+- **Shade.** A faint ink shade lies under every person, animal and thing, so that they sit on the ground.
+  The painter casts no shadows. The shade is ours, and a tap on it says so. It is never dark.
+- **Heads are natural size.** The painter draws heads large: the middle head in the bridge stretch is 1.3
+  times a natural one. A place at true size has people with natural heads. His measure stays in the data
+  as his way of drawing, and is not built.
 
 Keep looks in `world/src/looks/`. Nothing about shape, place or behaviour may depend on which look is on.
 
@@ -88,7 +93,17 @@ Keep looks in `world/src/looks/`. Nothing about shape, place or behaviour may de
 
 - Any object can be tapped: it says what it is, its mark, its source, and shows the painting's own detail of it.
 - An evidence view tints everything by mark and gives, for what is on screen, the share under each mark.
-- The painter's view sets the world beside the painting so that the two can be compared.
+- The page opens on the painted moment, held still. Time runs when the visitor asks for it.
+- The painter's view shows the painting itself, alone, with one clear switch between the painting and the
+  world from his side. The two are never blended into one picture: the world is a place at true size and no
+  longer lines up with his drawing. Time is held at the painted moment in that view.
+- In the evidence view each mark has its own pattern as well as its own colour.
+- Wherever a translation is shown, the page says who made it. Until a Chinese reader has checked the Chinese,
+  it says that an AI assistant made the translation and that no Chinese reader has yet checked it.
+- A scholarly dispute is told on the card of the thing it concerns, and that thing carries the mark `disagree`.
+  A thing set against the painting by one study only is a `reading`.
+- Nothing on the site speaks of anyone behind the project: no person, no role, no "we were asked to".
+  A reading is "our reading".
 - Every screen says this is a reconstruction, in English and simplified Chinese, with the way back to the painting.
 
 ## Files
