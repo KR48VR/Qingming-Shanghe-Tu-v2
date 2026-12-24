@@ -1,0 +1,8 @@
+[
+ {"id": "1", "says": "In the near market by the tall pole, with Evidence on", "view": "walk,216,0,27,-30,4,75", "evidence": true, "still_wrong": "The slanting lines on the ground meet in long wedges, like a parquet, where their direction changes."},
+ {"id": "2", "says": "Over the river beyond the near rail, with Evidence on", "view": "fly,232,6,-3,-105,-14,15", "evidence": true, "still_wrong": "On the fence's thin bars the pattern has no room: they are told apart by colour alone."},
+ {"id": "3", "says": "High over the bridge, with Evidence on", "view": "soar,200,35,30,25,-45,0", "evidence": true, "still_wrong": "From high up, small seen and read patches lie so close on the crowd that no pattern shows on a person."},
+ {"id": "4", "says": "On the near way up, by a man who sits", "view": "fly,198,1.6,10.5,75,-4,30", "still_wrong": "The planks are one flat tone with ruled lines, and the stool under him is a few loose strokes."},
+ {"id": "5", "says": "At the river edge of the near market, looking up the bank", "view": "walk,200.5,0,21,-70,2,110", "still_wrong": "The far row of houses is a set of flat boxes without doors."},
+ {"id": "6", "says": "On the crown, along the planks", "view": "fly,219,2.2,-6.5,-150,-8,50", "still_wrong": "The man who walks by has one hard fold for a hem, and seems to float a little: his shade is faint on the planks."}
+]

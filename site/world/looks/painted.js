@@ -179,8 +179,9 @@ export function washMaterial({ pars = '', pose = '', rest = '' } = {}) {
           w = mix(w, vec3(.17, .135, .095), vTone == ${64 + names.indexOf('bark')} && vShade < .001 ? 0. : drawnInk(vTone >= 64 ? vTone - 64 : vTone, vRest / max(vWear.y, .1), face)); c = mix(w, t.rgb, much * t.a); }
         if (vWorld.y < .02 && uLensOn < 1.) { vec2 e = texture2D(uEdge, vec2((vWorld.x + 40.) / 540., .5)).rg; c = mix(c, uMist, smoothstep(1.5, 9., max(max(e.r - vWorld.z, vWorld.z - e.g), max(3. - vWorld.x, vWorld.x - 423.)))); }      // the banks' sides thin into the silk with the ground
         vec3 up = cross(dFdx(vWorld), dFdy(vWorld)); float under = up.y * up.y > .36 * dot(up, up) ? shadeAt(vWorld, false) : 0.; if (under > 0.) c *= 1. - ${DARK} * under * vec3(1., 1., .86);
-        float told = under > .3 ? 3. : mark == 1 && !seen ? 3. : vTag.y; if (uShow == 1) gHatch = hatch(int(told + .5), vRest, vWorld, vDot);
-        gl_FragColor = finish(c, told, under > .3 ? uShadeNo : entry, vDist);
+        bool ours = under > .3 && !saw;      // where his own strokes show, they are what is told of, shaded or not
+        float told = ours ? 3. : mark == 1 && !seen ? 3. : vTag.y; if (uShow == 1) gHatch = hatch(int(told + .5), vRest, vWorld, vDot);
+        gl_FragColor = finish(c, told, ours ? uShadeNo : entry, vDist);
       }`,
   });
 }
@@ -284,7 +285,7 @@ export function groundMaterial({ silk, isWater, isBank }) {
         vec3 silk = texture2D(uSilk, clamp(vDot / vec2(36824., 1757.), vec2(.0008, .02), vec2(.9992, .98))).rgb;
         float near = 1. - smoothstep(6., 45., vDist * (1. - uLensOn));
         float fd = max(length(dFdx(vDot)), length(dFdy(vDot))), weave = uShow == 1 ? 0. : fd < ${isWater ? '1.2' : '2.6'} || uLensOn > 0. ? (1. - smoothstep(${isWater ? '.6, 1.2' : '1.3, 2.6'}, fd) * (1. - uLensOn)) * ((noise(vDot * vec2(.05, .55)) + noise(vDot * vec2(.55, .05)) - 1.) * .13 + ${isWater || isBank ? '(near > 0. ? (noise(vDot * vec2(.3, 1.1)) - .5) * .10 * near : 0.)' : '0.'}) * uFine : 0.;   // threads of the silk, where the screen can show them
-        ${!isWater && !isBank ? 'if (uLensOn < 1. && uShow != 1) weave = weave * (.45 + .55 * smoothstep(.2, 1.2, fd)) + .17 * (noise(vWorld.xz * vec2(.31, .52) + 3.) - .5) * (.55 + .9 * noise(vWorld.xz * vec2(1.7, 2.6)));      // trodden ground is no even cloth: wetter and drier washes, a few steps across, and the threads fainter close by' : ''}
+        ${!isWater && !isBank ? 'if (uLensOn < 1. && uShow != 1) weave = weave * (.45 + .55 * smoothstep(.2, 1.2, fd)) + .12 * (noise(vWorld.xz * vec2(.31, .52) + 3.) - .5) * (.55 + .9 * noise(vWorld.xz * vec2(1.7, 2.6)));      // trodden ground is no even cloth: wetter and drier washes, a few steps across, and the threads fainter close by' : ''}
         ${isWater ? 'weave *= mix(1., .3 + .7 * smoothstep(.15, .7, fd), 1. - uLensOn);      // close by, the threads would lie coarser than the water’s own lines' : ''}
         silk = silk * (1. + weave${isWater ? '' : ' + (uShow == 1 ? 0. : .05 * (noise(vDot * .02) - .5))'});
         vec3 c = silk;
