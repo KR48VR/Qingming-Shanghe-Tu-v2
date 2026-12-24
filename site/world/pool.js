@@ -75,10 +75,10 @@ export class LinePool {
     }
     this.sign = null;
   }
-  /** The painter's map of one part of the scroll is ready: note which ends of which lines he drew himself. drew(x, y, nearness, entry) */
-  heed(chunk, drew) {
+  /** The painter's map of one part of the scroll is ready: note which ends of which lines he drew himself. drew(x, y, nearness, entry): and his own patch is still worn there; drewAll: whatever became of the patch, for his own view */
+  heed(chunk, drew, drewAll) {
     const mine = this.byChunk.get(chunk); if (!mine) return; let changed = false;
-    for (const k of mine) { const i = k >> 1, e = k & 1, o = 6 * i + 3 * e, bit = 1 << e, was = this.saw[i]; if (!this.over[i] && drew(this.rest[o], this.rest[o + 1], this.rest[o + 2], this.data[16 * i + 10])) this.saw[i] |= bit; else this.saw[i] &= ~bit; if (this.saw[i] !== was) { this.data[16 * i + 12] = this.saw[i] & 1; this.data[16 * i + 13] = this.saw[i] >> 1; changed = true; } }
+    for (const k of mine) { const i = k >> 1, e = k & 1, o = 6 * i + 3 * e, bit = 1 << e, was = this.saw[i]; const D = 16 * i + 14 + e, all = !this.over[i] && drewAll(this.rest[o], this.rest[o + 1], this.rest[o + 2], this.data[16 * i + 10]) ? 1 : 0; if (this.data[D] !== all) { this.data[D] = all; changed = true; } if (!this.over[i] && drew(this.rest[o], this.rest[o + 1], this.rest[o + 2], this.data[16 * i + 10])) this.saw[i] |= bit; else this.saw[i] &= ~bit; if (this.saw[i] !== was) { this.data[16 * i + 12] = this.saw[i] & 1; this.data[16 * i + 13] = this.saw[i] >> 1; changed = true; } }
     if (changed) { this.table.needsUpdate = true; this.sort(this.list); }
   }
   update(view) {

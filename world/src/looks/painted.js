@@ -52,7 +52,7 @@ export const shared = {
   uShow: { value: 0 }, uMist: { value: rgb(MIST) }, uMistFar: { value: new THREE.Vector2(60, 260) }, uEye: { value: new THREE.Vector3() },
   uSize: { value: new THREE.Vector2(1, 1) }, uMinInk: { value: 1 }, uTime: { value: 0 }, uFine: { value: 1 }, uGrain: { value: 1 },
   uMarks: { value: [new THREE.Vector3(), ...MARKS.slice(1).map(m => rgb(MARK_COLOURS[m]))] },
-  uTones: { value: names.map(n => rgb(tones[n])) }, uTurn: { value: 0 }, uEdge: { value: null },
+  uTones: { value: names.map(n => rgb(tones[n])) }, uTurn: { value: 0 }, uEdge: { value: null }, uRiver: { value: null },
 };
 const DRAWN_TONES = () => DRAWN.replace(/\b(PLAIN|ROOF|ROOFLIGHT|THATCH|REED|MAT|BASKET|HULL|BRICK|BRICKSHADE|STONE|CLOTH|VALANCE|CLOTHDARK|PLANK|PALE|TIMBER|WOOD|WOODSHADE|REDWOOD|WALL|WALLSHADE|BARK)\b/g, w => names.findIndex(n => n.toUpperCase() === w));
 const EARTH = [.600, .490, .341];                       // the bank as it shows from above beside the bridge, measured on the screen
@@ -205,7 +205,7 @@ export function inkMaterial() {
         int i = int(aStroke + .5) * 4, r = i / ${1024 * 4}; i -= r * ${1024 * 4}; vec4 A = texelFetch(uLines, ivec2(i, r), 0), B = texelFetch(uLines, ivec2(i + 1, r), 0), C = texelFetch(uLines, ivec2(i + 2, r), 0), D = texelFetch(uLines, ivec2(i + 3, r), 0);
         vec3 aA = A.xyz, aB = B.xyz; vec4 aW = vec4(A.w, B.w, C.xy);
         vec4 a = seeWorld(aA), b = seeWorld(aB);
-        const float N = .06; vAt = position.xy; vW = aW; vTag = C.zw; vec3 here = mix(aA, aB, position.x); vDist = distance(here, uEye); vDrew = mix(D.x, D.y, position.x);
+        const float N = .06; vAt = position.xy; vW = aW; vTag = C.zw; vec3 here = mix(aA, aB, position.x); vDist = distance(here, uEye); vDrew = uLensOn >= 1. ? mix(D.z, D.w, position.x) : mix(D.x, D.y, position.x);
         vSide = vDrew > 0. ? brushAt(here, uTurn) : 0.; vTurn = aW.y < 5. || uLensOn <= .5 ? 0. : 1.;      // a seed over 10: a tree's stroke, which gives way to the painted tree in the painter's view
         if (a.w < N && b.w < N) { gl_Position = vec4(2., 2., 2., 1.); return; }
         if (a.w < N) a = mix(a, b, (N - a.w) / (b.w - a.w)); else if (b.w < N) b = mix(b, a, (N - b.w) / (a.w - b.w));
@@ -231,6 +231,19 @@ export function inkMaterial() {
   });
 }
 
+/* THE RIVER'S LINES are the painter's own, traced from the painting (data/river.png, checks/make_river.py). At the painted moment they lie
+   where he drew them. Once time runs they drift down the stream, slowly: two copies, each carried along and faded out before it has gone
+   far, so that no whirl is ever torn. That they move is ours. Red: nearness to a stroke; green: his own (1), or filled in where the river is hidden (0). */
+const RIVER = `
+const float PACE = 9., SPAN = 13.;                                // dots a second (at most 14 with the water's own breath); seconds a copy lives
+vec2 riverAt(vec2 d){ return texture2D(uRiver, vec2((d.x - 15400.) / 5500., 1. - d.y / 1424.)).rg; }
+float strokes(float v, float f){ float d = (1. - v * 1.0119) * 14., w = 1.05; return (1. - smoothstep(w, w + max(1.1, f * .9), d)) * clamp(2.6 / max(f, 2.6), .35, 1.); }      // d: dots to the heart of the nearest stroke; f: dots to one of the screen
+vec3 riverLines(vec2 d, float t, float f){                        // how much ink, whose line, and how the ink lies round about
+  vec2 sway = min(t * .2, 1.) * vec2(2.5 * sin(d.y * .031 + t * .21), 1.8 * sin(d.x * .017 - t * .27)); float a = fract(t / SPAN + .5) - .5, b = fract(t / SPAN) - .5, k = 1. - 2. * abs(a);
+  vec2 A = riverAt(d + sway - vec2(PACE * SPAN * a, 0.)), B = t > 0. ? riverAt(d + sway - vec2(PACE * SPAN * b, 0.)) : A; vec2 wide = texture2D(uRiver, vec2((d.x - 15400. - PACE * t * .5) / 5500., 1. - d.y / 1424.), 4.).rg;
+  return vec3(mix(strokes(B.r, f), strokes(A.r, f), k), t > 0. ? 0. : A.g, wide.r);
+}
+`;
 /** The ground and the water: the painting's own brushwork, seen through the painter's view.
     aDot is the painting dot each place shows; aLevel its place on the level ground, for the water's edge. */
 export function groundMaterial({ silk, isWater, isBank }) {
@@ -242,7 +255,8 @@ export function groundMaterial({ silk, isWater, isBank }) {
       void main(){ vDot = aDot; vLevel = aLevel; vWorld = position; vDist = distance(position, uEye); gl_Position = seeWorld(position); }`,
     fragmentShader: SHOW + NOISE + PAINT_GLSL + BRUSH + `
       uniform sampler2D uEdge; varying vec2 vDot, vLevel; varying vec3 vWorld; varying float vDist; uniform float uTime, uFine, uGrain;
-      uniform sampler2D uTile, uMask, uSilk; uniform vec4 uBox, uMaskBox; uniform float uHas;
+      uniform sampler2D uTile, uMask, uSilk${isWater ? ', uRiver' : ''}; uniform vec4 uBox, uMaskBox; uniform float uHas;
+      ${isWater ? RIVER : ''}
       void main(){
         ${isWater || isBank ? '' : 'if (texture2D(uMask, (vLevel - uMaskBox.xy) / uMaskBox.zw).r > .5) discard;'}
         vec2 dot0 = vDot;
@@ -250,7 +264,7 @@ export function groundMaterial({ silk, isWater, isBank }) {
         dot0 += stir * vec2(3.2 * sin(vDot.y * .045 + uTime * .9 + 2. * noise(vDot * .01)), 1.6 * sin(vDot.x * .03 - uTime * .7 + 3. * noise(vDot * .013)));` : ''}
         float off = max(max(-vDot.y, vDot.y - ${1757}.), max(-vDot.x, vDot.x - ${36824}.));      // dots beyond the painting's edge
         float cover = off > 0. || vDot.x < 14. || vDot.x > 36798. || vDot.y < 9. || vDot.y > 1748. ? 1. : texture2D(uMask, (vDot - uMaskBox.xy) / uMaskBox.zw).g;
-        cover = smoothstep(.2, .7, cover); if (uShow >= 3) discard; if (cover < 1.) cover = max(cover, 1. - brushAt(vWorld, 0.));                 // the mask holds the hand-drawn outlines and, round every built thing, a margin
+        cover = smoothstep(.2, .7, cover); float his = 0.; if (uShow >= 3) discard; ${isWater ? 'if (uLensOn < 1.) cover = 1.;' : 'if (cover < 1.) cover = max(cover, 1. - brushAt(vWorld, 0.));'}                 // the mask holds the hand-drawn outlines and, round every built thing, a margin
         vec3 silk = texture2D(uSilk, clamp(vDot / vec2(36824., 1757.), vec2(.0008, .02), vec2(.9992, .98))).rgb;
         float near = 1. - smoothstep(6., 45., vDist * (1. - uLensOn));
         float weave = ((noise(vDot * vec2(.05, .55)) + noise(vDot * vec2(.55, .05)) - 1.) * .13 + (noise(vDot * vec2(.3, 1.1)) - .5) * .10 * near) * uFine;   // threads of the silk
@@ -259,9 +273,8 @@ export function groundMaterial({ silk, isWater, isBank }) {
         if (uHas > .5 && cover < 1.) c = mix(texture2D(uTile, (dot0 - uBox.xy) / uBox.zw).rgb, silk, cover);
         ${isWater ? 'c *= mix(vec3(.80, .90, .93), vec3(.97, .99, .99), uLensOn);' : ''}
         if (cover > 0.) {                                         // DRAWN, not painted: the water's lines and the earth's dry strokes, in our own ink
-          vec2 q = vWorld.xz; float f = max(fwidth(q.x), fwidth(q.y)); if (f < ${isWater ? '.28' : '.17'}) {
-          ${isWater ? `float broad = 1.5 * noise(q * .11), sway = broad + .13 * sin(q.x * .8 + 5. * noise(q * .19) + uTime * .35) + .05 * sin(q.x * 2.3 + 4. * noise(q * .4) - uTime * .5), z = q.y + sway, row = floor(z / .85), on = smoothstep(.56, .74, noise(vec2(q.x * .21 + row * 7.31, row * 3.7))), d = abs(fract(z / .85) - .5) * .85, w = .005 + .013 * noise(vec2(q.x * .9, row * 5.1));
-          float line = (1. - smoothstep(w, w + f * 1.1, d)) * on * (1. - smoothstep(.10, .30, f)); c = mix(c, vec3(.23, .22, .165), cover * line * .36 * uFine);`
+          vec2 q = vWorld.xz; float f = max(fwidth(q.x), fwidth(q.y)); if (f < ${isWater ? '9.' : '.17'}) {
+          ${isWater ? `vec3 r = riverLines(vDot, uTime, max(length(dFdx(vDot)), length(dFdy(vDot)))); his = r.y * (1. - uLensOn); c *= 1.06 - .22 * r.z; c = mix(c, vec3(.215, .205, .16), cover * r.x * .56 * uFine);`
           : `float line = smoothstep(.55, .8, noise(q * .33)); if (line > 0.) line *= smoothstep(.70, .86, noise(vec2(q.x * .55 + q.y * .2, q.y * 5.5))) * (1. - smoothstep(.05, .18, f)); if (line > 0.) c = mix(c, vec3(.30, .235, .16), cover * line * .22 * uFine);`}
         } }
         ${isBank ? 'c *= .9;' : ''}
@@ -280,7 +293,7 @@ export function groundMaterial({ silk, isWater, isBank }) {
         }
         // THE EDGE OF THE WORLD: past the last painted thing the ground thins into bare silk
         vec2 edge = texture2D(uEdge, vec2((vWorld.x + 40.) / 540., .5)).rg; float past = max(edge.r - vWorld.z, vWorld.z - edge.g); c = mix(c, uMist, max(smoothstep(1.5, 12., past) * (1. - uLensOn), smoothstep(0., 620., max(-vDot.x, vDot.x - 36824.))));
-        float mark = off > 0. ? 4. : cover > .5 || grain > .05 ? 3. : 1.;             // where the added grain shows, it counts as added
+        ${isWater ? 'if (his > .5) cover = 0.;' : ''} float mark = off > 0. ? 4. : cover > .5 || grain > .05 ? 3. : 1.;             // where the added grain shows, it counts as added
         gl_FragColor = finish(c, mark, 0., vDist);
       }`,
   });
