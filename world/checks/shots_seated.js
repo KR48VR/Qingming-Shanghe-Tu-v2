@@ -1,7 +1,8 @@
-/* Do they sit on their seats? The twelve with a seat of their own, at 0, 60 and 300 s, from a walker's eye height and the side that shows the seat: world/shots/seated/.
+/* Do they sit on their seats? The twelve with a seat of their own, and p-189 on his stool, at 0, 60 and 300 s, from a walker's eye height and the side that shows the seat: world/shots/seated/.
    node world/checks/shots_seated.js [017,024,...]      each first picture is the page's own ?view=; then the clock is run on */
 const path = require('path'), fs = require('fs'), { serve, launch } = require('./look.js'), out = path.join(__dirname, '../shots/seated');
 const V = {
+  "189": "fly,198.00,1.5,16.35,-70.6,-27.8",
   "017": "fly,222.21,1.5,-9.67,-135,-24.11",
   "024": "fly,221.63,1.5,32.04,-15,-27.35",
   "100": "fly,211.59,1.5,19.8,-75,-29.67",
