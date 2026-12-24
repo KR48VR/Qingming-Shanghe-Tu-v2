@@ -7,11 +7,12 @@
   try { zh = localStorage.getItem('river-atlas-lang') === 'zh'; } catch (e) { /* storage may be closed off */ }
   if (zh) { document.documentElement.lang = 'zh-Hans'; var l = document.querySelectorAll('[data-zh]'); for (var i = 0; i < l.length; i++) l[i].textContent = l[i].getAttribute('data-zh'); }
   for (var k in PARTS) all += PARTS[k];
-  var first = window.first = { data: {}, whole: WHOLE, part: 0, words: null,
-    /** part: from 0 to 1. The files are the first 80 of 100; building the world and its first picture are the rest. */
-    say: function (part) { first.part = Math.max(first.part, part); var n = Math.floor(first.part * 100); if (n === last || !waiting || first.done) return; last = n; waiting.textContent = (first.words ? first.words() : zh ? '正在展开绢本……' : 'Unrolling the silk…') + ' ' + n + '%'; } };
-  function count(name, bytes) { if (!(name in PARTS)) return; got[name] = Math.min(PARTS[name], Math.max(got[name] || 0, bytes)); var s = 0; for (var k in got) s += got[k]; first.say(.8 * s / all); }
-  first.say(0);
+  var files = 0, built = 0, first = window.first = { data: {}, whole: WHOLE, part: 0, words: null,
+    /** How far the world itself has been built, from 0 to 1: main.js says so. The files are 80 of 100, the building 20. */
+    build: function (part) { built = Math.max(built, part); first.say(); },
+    say: function () { first.part = Math.max(first.part, .8 * files + .2 * built); var n = Math.floor(first.part * 100); if (n === last || !waiting || first.done) return; last = n; waiting.textContent = (first.words ? first.words() : zh ? '正在展开绢本……' : 'Unrolling the silk…') + ' ' + n + '%'; } };
+  function count(name, bytes) { if (!(name in PARTS)) return; got[name] = Math.min(PARTS[name], Math.max(got[name] || 0, bytes)); var s = 0; for (var k in got) s += got[k]; files = s / all; first.say(); }
+  first.say();
   if (window.PerformanceObserver) try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { var n = e.name.split('/world/').pop().split('?')[0]; if (!/^data\//.test(n)) count(n, 1e12); }); }).observe({ type: 'resource', buffered: true }); } catch (e) { /* an older browser: the data alone are counted */ }
   if (!window.fetch || !window.TextDecoder) return;
   Object.keys(PARTS).filter(function (n) { return /^data\//.test(n); }).forEach(function (n) {

@@ -75,14 +75,14 @@ function tellTime() { const n = world ? Math.round(world.clock.t) : 0, s = !n ? 
 
 /* ---------- starting ---------- */
 async function start() {
-  if (window.first) first.words = () => t('loading'); sayAll(); const step = async part => { window.first?.say(part); await new Promise(q => setTimeout(q, 0)); };
+  if (window.first) first.words = () => t('loading'); sayAll(); const step = async part => { window.first?.build(part); await new Promise(q => setTimeout(q, 0)); };
   const [painter, ground, place] = await Promise.all(['painter', 'ground', 'place-bridge'].map(n => file(n + '.json')));
   renderer = new THREE.WebGLRenderer({ canvas: stage, antialias: false, powerPreference: 'high-performance' });
   renderer.info.autoReset = false; renderer.setClearColor(mist, 1);
-  await step(.82); world = new World({ painter, ground, place, look: painted, tiles: TILES, onLoad: redraw, renderer });
+  await step(.1); world = new World({ painter, ground, place, look: painted, tiles: TILES, onLoad: redraw, renderer });
   const people = await file('figures-bridge.json'); addFigures(world, people, people.count);
-  await step(.86); const [cards, walk] = await Promise.all(['behaviour-bridge', 'walk-bridge'].map(n => file(n + '.json'))); addLife(world, cards, walk); addDoubtful(world, people.doubtful); world.clearGround([...people.count.entries, ...people.doubtful].map(e => e.box).filter(Boolean)); world.setEdge(); world.built('bridge', ['people', 'person', 'animal']); useBook(await file('sources.json'), cards.because);
-  await step(.9); mover = new Mover(world); camera = new THREE.PerspectiveCamera(60, 1, .12, 400);
+  await step(.3); const [cards, walk] = await Promise.all(['behaviour-bridge', 'walk-bridge'].map(n => file(n + '.json'))); addLife(world, cards, walk); addDoubtful(world, people.doubtful); world.clearGround([...people.count.entries, ...people.doubtful].map(e => e.box).filter(Boolean)); world.setEdge(); world.built('bridge', ['people', 'person', 'animal']); useBook(await file('sources.json'), cards.because);
+  await step(.5); mover = new Mover(world); camera = new THREE.PerspectiveCamera(60, 1, .12, 400);
   if (P.ORDER.includes(asked.get('at'))) here = asked.get('at');      // a place that is mistyped, or none at all, opens where the world is built
   goTo(here, 'walk'); world.clock.running = false; resize();      // the page opens on the painted moment, held; time runs when it is asked for
   state(); $('stretch').value = here;
@@ -260,7 +260,7 @@ function frame(now) {
   const s = paint ? here : P.stretchAt(Q.dotsOf(mover.X, mover.Z)[0]); if (s !== $('stretch').value && document.activeElement !== $('stretch')) { here = s; $('stretch').value = s; state(); }
   if (dirty > 0 || world.waiting) {
     const moved = dirty > 0; dirty = Math.max(0, dirty - 1); if (ran && !world.waiting && !evidence && smooth.note(gap)) redraw(); draw(); drew = !world.waiting;
-    if (!open) { most = Math.max(most, world.waiting); window.first?.say(.92 + .07 * (most ? 1 - world.waiting / most : 1)); }
+    if (!open) { most = Math.max(most, world.waiting); window.first?.build(.6 + .35 * (most ? 1 - world.waiting / most : 1)); }
     if (!open && (world.waiting === 0 || now - begun > 40000)) { begun = 0; open = true; if (window.first) first.done = true; pad.x = pad.y = lift.v = 0; keys.clear(); wake(); state(); }      // 40 s: a piece that never comes must not keep the door shut
     if (!$('wait').hidden && open) { $('wait').style.opacity = 0; setTimeout(() => { $('wait').hidden = true; }, 850); }
     if (evidence && !onlyPainting() && moved && now > sharesDue) { sharesDue = now + 700; showShares(); }
@@ -411,7 +411,7 @@ function showCard() {
   const short = make('div', 'short'), say = make('div', 'say'); if (top.first?.mark) say.append(badge(top.first.mark)); if (top.first) say.append(make('div', 'lead', top.first[i])); if (top.part) say.append(make('div', 'lead tapped', top.part[i])); if (top.then) say.append(badge(top.then.mark, head?.mark ? t('who2') : ''), make('div', 'lead', top.then[i]));      // each mark stands right before the words it speaks for
   if (!bare) { const f = make('figure'); f.append(detail(a), make('figcaption', '', t('fromPainting'))); short.append(f); } short.append(say); box.append(short);
   const rest = make('div', 'rest'); rest.hidden = !all; rest.id = 'card-rest';
-  const about = top.first?.mark ? [{ ...top.first }, ...lines] : lines; for (const l of about) { const p = make('p', l.note ? 'note' : ''); if (!l.note) p.append(badge(l.mark)); p.append(l[i] || l.en); const c = cite(l.src, i); if (c) p.append(make('span', 'src', t('source') + c)); rest.append(p); } rest.append(make('p', 'who', t('who')));
+  const told = new Set(), about = top.first?.mark ? [{ ...top.first }, ...lines] : lines; for (const l of about) { const p = make('p', l.note ? 'note' : ''); if (!l.note) p.append(badge(l.mark)); p.append(l[i] || l.en); const c = cite(l.src, i); if (c) p.append(make('span', 'src', t('source') + (told.has(c) ? t('asAbove').replace('{name}', cite(l.src.map(q => ({ id: q.id })), i)) : c))); told.add(c); rest.append(p); } rest.append(make('p', 'who', t('who')));
   const foot = make('div', 'foot'), more = make('button', '', t(all ? 'lessOf' : 'more')); more.type = 'button'; more.setAttribute('aria-expanded', String(all)); more.setAttribute('aria-controls', rest.id); more.onclick = () => { asking.all = !asking.all; showCard(); box.querySelector('.foot button').focus({ preventScroll: true }); };
   if (translated(top, i)) foot.append(make('div', 'who', t('whoShort'))); foot.append(more); box.append(rest, foot);
   box.classList.toggle('low', y < stage.clientHeight / 2); box.classList.toggle('right', x < 430);      // away from what was tapped

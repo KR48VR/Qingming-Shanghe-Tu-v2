@@ -28,7 +28,7 @@ export const words = {
   afterLong: ['{m} min {n} s after the painted moment', '画中一刻之后 {m} 分 {n} 秒'],
   pace: ['How fast time runs', '时间流动的快慢'], pace1: ['As it was', '原来的快慢'], pace3: ['3 times', '3 倍'], pace10: ['10 times', '10 倍'],
   help: ['How this works', '使用说明'], close: ['Close', '关闭'],
-  more: ['More', '更多'], lessOf: ['Less', '收起'], source: ['Source: ', '出处：'],
+  more: ['More', '更多'], lessOf: ['Less', '收起'], source: ['Source: ', '出处：'], asAbove: ['{name}, the same place as above', '{name}，同上'],
   fromPainting: ['In the painting', '原画细部'],
   whoHelp: ['The Chinese on this page was translated by an AI assistant; no Chinese reader has checked it yet.', '中文由人工智能助手翻译，尚未经中文读者核对。'],
   whoShort: ['Translated from Chinese by an AI assistant; no Chinese reader has checked it yet.', '中文由人工智能助手翻译，尚未经中文读者核对。'],
