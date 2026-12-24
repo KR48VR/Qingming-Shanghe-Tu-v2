@@ -97,6 +97,7 @@ float brushAt(vec3 w, float turn){
    than the screen's dots gives way to its middle tone, so nothing shimmers. */
 const DRAWN = `
 float inkLine(float x, float every, float wide){ float w = fwidth(x), d = abs(fract(x / every - .5) - .5) * every; return (1. - smoothstep(wide * .5, wide * .5 + w * 1.1, d)) * (1. - smoothstep(.16, .42, w / every)); }
+float gGrain = 0.;                                        // which way the wood of this face runs (plain.js)
 float drawnInk(int t, vec3 p, vec3 n){
   n = normalize(floor(n * 40. + .5)); vec3 up = vec3(0., 1., 0.), s = up - n * n.y; s = dot(s, s) > .02 ? normalize(s) : vec3(0., 0., 1.); vec3 u = normalize(cross(s, n)); float a = dot(p, u), b = dot(p, s), k = 0., f0 = max(fwidth(a), fwidth(b)); if (f0 > .13 || (t >= PLAIN && t <= WOODSHADE && f0 > .022 && t != ROOF && t != ROOFLIGHT) || ((t == PLANK || t == PALE || t == TIMBER || t == REDWOOD) && f0 > .022)) return 0.;      // finer than the screen's dots: nothing to draw
   float wob = t == ROOF || t == ROOFLIGHT || t == HULL || t == STONE ? .012 * (noise(vec2(a * 3., b * 3.)) - .5) : 0.;
@@ -108,7 +109,8 @@ float drawnInk(int t, vec3 p, vec3 n){
   else if (t == BRICK || t == BRICKSHADE) { float r = floor(b / .085); k = .34 * inkLine(b, .085, .008) + .30 * inkLine(a + mod(r, 2.) * .15, .30, .008) * step(.0, 1.); }
   else if (t == STONE) { float r = floor(b / .34); k = .40 * inkLine(b + wob, .34, .02) + .36 * inkLine(a + hash(vec2(r, 3.)) * .7, .78, .02); }
   else if (t == CLOTH || t == VALANCE || t == CLOTHDARK) k = .20 * smoothstep(.5, 1., noise(vec2(a * 6.5 + 1.6 * noise(vec2(b * 1.4, a)), b * .7)));
-  else if (t == PLANK || t == PALE || t == TIMBER || t == WOOD || t == WOODSHADE || t == REDWOOD) { float f = 1. - smoothstep(.4, 1.4, max(fwidth(a), fwidth(b)) * 64.); if (f > 0.) k = f * .20 * smoothstep(.60, .84, max(grainy(vec2(a * 2.1, b * 64.)), t == TIMBER ? grainy(vec2(a * 64. + 5., b * 2.1)) : 0.)); }
+  else if (t == PLANK || t == PALE || t == TIMBER || t == WOOD || t == WOODSHADE || t == REDWOOD) { float e = cos(gGrain), o = sin(gGrain), along = a * e + b * o, over = b * e - a * o, g = max(fwidth(a), fwidth(b)), f = 1. - smoothstep(.4, 1.4, g * 64.);      // the grain, always along the piece: broad dry strokes, and close by finer ones between
+    if (f > 0.) { k = f * .13 * smoothstep(.62, .84, grainy(vec2(along * 1.7, over * 64.))); float h = 1. - smoothstep(.4, 1.2, g * 190.); if (h > 0.) k += h * .20 * smoothstep(.64, .80, grainy(vec2(along * 1.1 + 7., over * 190.))); } }
   else if (t == BARK) k = .62 * smoothstep(.46, .66, noise(vec2(a * 7. + 1.5 * noise(vec2(a * 3., b * 3.)), b * 3.2))) + .3 * smoothstep(.6, .8, noise(vec2(a * 23., b * 9.)));
   else if (t == WALL || t == WALLSHADE) k = .12 * smoothstep(.58, .85, noise(vec2(a * 1.1, b * .7))) + .10 * smoothstep(.7, .9, noise(vec2(a * 9., b * 2.)));
   return k > 0. ? clamp(k * (.55 + .6 * noise(vec2(a * 5.3, b * 5.1))), 0., .62) : 0.;
@@ -163,7 +165,7 @@ export function washMaterial({ pars = '', pose = '', rest = '' } = {}) {
       ` + ADDED_TONES() + `
       void main(){
         vec3 vRest = vNear + uEye;      // measured from the eye, or close up the numbers run out of places and the drawing breaks into specks
-        float entry = floor(vTag.x + .5), part = floor(vTag.z + .5); int mark = int(vTag.y + .5); bool wears = mark == 1, always = part > 7.5; if (always) { part -= 8.; wears = true; } if (vWear.x < .5 || vWear.x < .9 && uLensOn < 1.) wears = false;
+        float entry = floor(vTag.x + .5), part = floor(vTag.z + .5); gGrain = floor(part / 16.) * .39269908; part = mod(part, 16.); int mark = int(vTag.y + .5); bool wears = mark == 1, always = part > 7.5; if (always) { part -= 8.; wears = true; } if (vWear.x < .5 || vWear.x < .9 && uLensOn < 1.) wears = false;
         if (uShow == 3 && vWear.x < .5) discard;
         if (uShow == 3) { float d = clamp((nearness(vRest) + 200.) / 400., 0., 1.); d = floor(d * 16383. + .5) * 4. + part; gl_FragColor = vec4(floor(d / 256.), mod(d, 256.), floor(entry / 256.), mod(entry, 256.)) / 255.; return; }
         vec3 rx = dFdx(vNear), ry = dFdy(vNear); vec2 dx = dFdx(vDot), dy = dFdy(vDot);
@@ -281,7 +283,8 @@ export function groundMaterial({ silk, isWater, isBank }) {
         if (uShow >= 3) discard; if (!ours) { cover = smoothstep(.2, .7, cover); if (cover < 1.) cover = max(cover, 1. - brushAt(vWorld, 0.)); }                 // the mask holds the hand-drawn outlines and, round every built thing, a margin
         vec3 silk = texture2D(uSilk, clamp(vDot / vec2(36824., 1757.), vec2(.0008, .02), vec2(.9992, .98))).rgb;
         float near = 1. - smoothstep(6., 45., vDist * (1. - uLensOn));
-        float fd = max(length(dFdx(vDot)), length(dFdy(vDot))), weave = uShow == 1 ? 0. : fd < ${isWater ? '1.2' : '2.6'} || uLensOn > 0. ? (1. - smoothstep(${isWater ? '.6, 1.2' : '1.3, 2.6'}, fd) * (1. - uLensOn)) * ((noise(vDot * vec2(.05, .55)) + noise(vDot * vec2(.55, .05)) - 1.) * .13 + (near > 0. ? (noise(vDot * vec2(.3, 1.1)) - .5) * .10 * near : 0.)) * uFine : 0.;   // threads of the silk, where the screen can show them
+        float fd = max(length(dFdx(vDot)), length(dFdy(vDot))), weave = uShow == 1 ? 0. : fd < ${isWater ? '1.2' : '2.6'} || uLensOn > 0. ? (1. - smoothstep(${isWater ? '.6, 1.2' : '1.3, 2.6'}, fd) * (1. - uLensOn)) * ((noise(vDot * vec2(.05, .55)) + noise(vDot * vec2(.55, .05)) - 1.) * .13 + ${isWater || isBank ? '(near > 0. ? (noise(vDot * vec2(.3, 1.1)) - .5) * .10 * near : 0.)' : '0.'}) * uFine : 0.;   // threads of the silk, where the screen can show them
+        ${!isWater && !isBank ? 'if (uLensOn < 1. && uShow != 1) weave = weave * (.45 + .55 * smoothstep(.2, 1.2, fd)) + .17 * (noise(vWorld.xz * vec2(.31, .52) + 3.) - .5) * (.55 + .9 * noise(vWorld.xz * vec2(1.7, 2.6)));      // trodden ground is no even cloth: wetter and drier washes, a few steps across, and the threads fainter close by' : ''}
         ${isWater ? 'weave *= mix(1., .3 + .7 * smoothstep(.15, .7, fd), 1. - uLensOn);      // close by, the threads would lie coarser than the water’s own lines' : ''}
         silk = silk * (1. + weave${isWater ? '' : ' + (uShow == 1 ? 0. : .05 * (noise(vDot * .02) - .5))'});
         vec3 c = silk;

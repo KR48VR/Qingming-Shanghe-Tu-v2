@@ -55,8 +55,8 @@ export class Ground {
     this.blank = flat();
     this.roots = [];
     for (let c = 0; c * (512 << TOP) < W; c++) this.roots.push({ L: TOP, c, r: 0 });
-    // Beyond the painting's edges the ground runs on a little way as bare silk and is lost in mist.
-    for (const [x0, x1, y0, y1] of [[-1500, W + 1500, -1500, 0], [-1500, W + 1500, H, H + 1500], [-1500, 0, 0, H], [W, W + 1500, 0, H]]) {
+    // Beyond the painting's edges the ground runs on a little way as bare silk and is lost in mist. It laps over by a few dots, or hairlines show between.
+    for (const [x0, x1, y0, y1] of [[-1500, W + 1500, -1500, 6], [-1500, W + 1500, H - 6, H + 1500], [-1500, 6, 0, H], [W - 6, W + 1500, 0, H]]) {
       const n = Math.ceil((x1 - x0) / 256);
       this.group.add(this.mesh({ x0, x1, y0, y1 }, 0, 'land', n, 12, null), this.mesh({ x0, x1, y0, y1 }, P.waterLevel(), 'water', n, 12, null));
     }
