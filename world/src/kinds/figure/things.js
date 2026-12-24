@@ -76,7 +76,7 @@ const MAKE = {
 
 /* ---- things that stand by themselves ---- */
 /** The sedan chair, in body lengths of its bearers. w, d: half its width and depth. low, eaves, top: heights. pole: the height of the two poles, x: how far each lies from the middle. bar: the height of the cross-pieces, barR: half their thickness, half: how far before and behind the middle they lie. */
-export const CHAIR = { w: .150, d: .235, low: .150, eaves: .870, top: 1.115, x: .182, pole: .790, bar: .8135, barR: .0115, half: .84, over: .13 };
+export const CHAIR = { w: .150, d: .222, low: .150, eaves: .870, top: 1.115, x: .182, pole: .790, bar: .8135, barR: .0115, half: .84, over: .13 };
 export const VEHICLES = { chair: ['Sedan chair', '轿子', 'carts-sedan'], barrow: ['Wheelbarrow with one big wheel', '独轮车', 'carts-barrow-load'] };
 /* eight corners: the four below, then the four above them */
 function hull(s, b, p) { const face = (q, sh) => s.sheet(q.map(i => p[i]), b, sh); face([3, 2, 1, 0], .3); face([4, 5, 6, 7], 0); for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; face([i, j, 4 + j, 4 + i], .08); } for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; for (const [u, v] of [[i, j], [4 + i, 4 + j], [i, 4 + i]]) s.line([p[u], p[v]], { b, width: .009, dark: .8 }); } }

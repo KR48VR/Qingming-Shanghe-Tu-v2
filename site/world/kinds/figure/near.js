@@ -48,7 +48,7 @@ function headOf(s, d) {
   s.as('neck', 'skin'); const nk = s.loft([{ c: [0, Y(.34), -.007], r: [.027, .024], b: HB }, { c: [0, .864, -.011], r: [.0275, .029], b: [I.neck, I.head, .6] }, { c: [0, .842, -.010], r: [.030, .032], b: [I.neck] }, { c: [0, .815, -.010], r: [.040, .036], b: [I.chest] }], { n: 8 });
   if (!child) for (const x of [-1, 1]) s.ink(nk, [[x * .22, .862], [x * .12, .842], [x * .05, .828]], { width: .005, dark: .4, taper: .6 });
   s.as('face', 'skin');
-  const rows = SKULL.map(r => r[0]), skull = s.loft(rows.map(y => ({ f: a => at(a, y), c: [0, Y(y), z0], b: HB, shade: y < .1 ? .13 : y < .03 ? .2 : 0, keep: [.91, .68, .40, .19].includes(y) })), { n: s.fine ? 14 : 11, caps: 'tb' });
+  const rows = SKULL.map(r => r[0]), skull = s.loft(rows.map(y => ({ f: a => at(a, y), c: [0, Y(y), z0], b: HB, shade: y < .1 ? .13 : y < .03 ? .2 : 0, keep: [.91, .68, .40, .19].includes(y) })), { n: s.fine ? 14 : 10, caps: 'tb' });
   const P = (a, y, out = .012) => at(a, y, 1, out), n = a => [Math.sin(a), 0, Math.cos(a)], ink = (pts, o) => s.line(pts.map(([a, y, out]) => ({ p: P(a, y, out), b: HB, n: n(a), hang: 0 })), { part: 'face', ...o });
   /* nose */
   const nl = (.075 + .035 * f.nose) * H, fz = y => at(0, y)[2], nr = (y, w, out, back) => { const z = fz(y); return { c: [0, Y(y), z + (out - back) / 2], r: [w * H, (out + back) / 2], b: HB, keep: true }; }, tip = [0, Y(.375), fz(.375) + nl], base = [0, Y(.325), fz(.325) + nl * .55];
@@ -75,7 +75,7 @@ function headOf(s, d) {
     for (const x of [-1, 1]) { ink([[x * .03, .285], [x * .15, .262], [x * .27, .19], [x * .29, .13]], { width: .010, dark: .82, taper: .8, far: true }); ink([[x * .04, .270], [x * .15, .243], [x * .22, .19]], { width: .007, dark: .6, taper: .8 }); }
     if (d.beard === 'beard') {
       const long = f.beard ?? .22 + .16 * s.draw(), full = f.full ?? .75; s.as('beard', 'beard');
-      const edge = a => .05 + .30 * ease(.35, 1.25, Math.abs(a)), A = full * 1.22, N = 8, up = [], mid = [], low_ = [];
+      const edge = a => .05 + .30 * ease(.35, 1.25, Math.abs(a)), A = full * 1.22, N = s.fine ? 8 : 4, up = [], mid = [], low_ = [];
       for (let i = 0; i <= N; i++) { const a = (i / N * 2 - 1) * A, k = 1 - Math.abs(i / N * 2 - 1), q_ = Math.abs(a) / A, hi = .165 + .17 * Math.sin(Math.PI * Math.min(1, q_ * 1.05)) * (q_ > .15 ? 1 : q_ / .15) - .05 * ease(.7, 1, q_); up.push(at(a, hi, 1, .008)); mid.push(at(a, Math.max(.05, hi - .13), 1, .026)); const e = at(a * .8, .03, 1, .01); low_.push([e[0] * (.78 + .15 * (1 - k)), Y(-long * (.35 + .65 * k) * Math.min(1, k * 3) + .05 * (1 - Math.min(1, k * 3))), e[2] * (.98 - .06 * k)]); }
       const rowsB = [up, mid, low_].map(r => r.map((p, i) => s.corner(p, HB, .05 + .1 * Math.abs(i / N - .5)))); for (let r = 0; r < 2; r++) for (let i = 0; i < N; i++) s.tris.push([rowsB[r][i], rowsB[r + 1][i], rowsB[r + 1][i + 1]], [rowsB[r][i], rowsB[r + 1][i + 1], rowsB[r][i + 1]]);
       for (let i = 0; i < 9; i++) { const t = (i + .5) / 9 * N, j = Math.min(N - 1, Math.floor(t)), g = t - j, q = r => r[j].map((v, m) => v + (r[j + 1][m] - v) * g), a = q(up), b = q(mid), c = q(low_), o = p => [p[0], p[1], p[2] + .0025]; line([o(a), o(b), o([c[0] * 1.02, c[1] - .010 * H - .004 * s.draw(), c[2]])], { width: .006, dark: .6, taper: .7, part: 'beard' }); }

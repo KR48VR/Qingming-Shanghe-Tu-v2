@@ -34,7 +34,7 @@ export class Shape {
     if (caps.includes('t') && !skip) for (let i = 1; i + 1 < n; i++) this.tris.push([ids[0][0], ids[0][i], ids[0][i + 1]]);
     if (caps.includes('b') && !skip) { const e = ids[ids.length - 1]; for (let i = 1; i + 1 < n; i++) this.tris.push([e[0], e[i + 1], e[i]]); }
     /* the second kit: an open hem is turned in a little, so that the outline goes round it */
-    if (this.near && !this.far && !caps.includes('b') && /^(top|leg|hips|arm)/.test(this.P) && !(rings[rings.length - 1].hang > .02)) { const e = ids[ids.length - 1], r = rings[rings.length - 1], q = e.map((i, k) => { const c = r.c; return this.corner(this.p[i].map((v, m) => c[m] + (v - c[m]) * (m === 1 ? 1 : .86)), bone(r, TAU * k / n, this.p[i]), .3, r.hang || 0); }); for (let i = 0; i < n; i++) { const j = (i + 1) % n; this.tris.push([e[i], q[i], q[j]], [e[i], q[j], e[j]]); } }
+    if (this.near && this.fine && !caps.includes('b') && /^(top|leg|hips|arm)/.test(this.P) && !(rings[rings.length - 1].hang > .02)) { const e = ids[ids.length - 1], r = rings[rings.length - 1], q = e.map((i, k) => { const c = r.c; return this.corner(this.p[i].map((v, m) => c[m] + (v - c[m]) * (m === 1 ? 1 : .86)), bone(r, TAU * k / n, this.p[i]), .3, r.hang || 0); }); for (let i = 0; i < n; i++) { const j = (i + 1) % n; this.tris.push([e[i], q[i], q[j]], [e[i], q[j], e[j]]); } }
     /* a place on the skin: `a` in turns (0 front, .25 left, .5 back), `t` from 0 at the first ring to 1 at the last, by ring */
     const on = (a, t) => {
       const f = clamp(t, 0, 1) * (rings.length - 1), k = Math.min(Math.floor(f), rings.length - 2), g = f - k, A = a * TAU, seg = ((A / TAU * n) % n + n) % n, i = Math.floor(seg), h = seg - i;
