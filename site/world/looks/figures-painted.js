@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { lens, LENS_GLSL } from './lens.js';
 import { shared, BRUSH } from './painted.js';
 import { paint, PAINT_GLSL, DOT_GLSL } from './paint.js';
+import { HATCH, HATCH_GLSL } from './patterns.js';
 /** How far the figures wear the painting itself on every face the painter saw: 0 not at all, 1 fully. Only at a distance:
     where the screen shows fewer dots than the painting has, the painter's own strokes make the person; closer than that
     the weave of the scan would cover the few lines that do, so they give way, little by little, to the drawn look. From the
@@ -59,14 +60,14 @@ export function figureMaterials({ bones, strokes, strokesWide, steady = false })
       void main(){ mat4 m = posed(aBone.xyz, aBone.w); vec3 w = (m * vec4(position, 1.)).xyz; float z = size(m); vec3 n = normalize(mat3(m) * normal);
         w.y -= aHang * z * smoothstep(-.1, 1., -n.y);
         vColour = aColour.rgb; vShade = aColour.a; vRest = position + aBone.w * .37; vTag = aTag; vHome = aHome; vDot = dotOf(aHome); vDist = distance(w, uEye); vWorld = w; gl_Position = seeWorld(w); }`,
-    fragmentShader: SHOW + NOISE + PAINT_GLSL + BRUSH + `
+    fragmentShader: SHOW.replace('vec4 finish', 'uniform vec3 uEye;' + HATCH_GLSL + 'vec4 finish').replace('.9 * l), .62); }', `.9 * l), .62); c = mix(c, vec3(1.), gHatch * ${HATCH.white.toFixed(2)}); }`) + NOISE + PAINT_GLSL + BRUSH.replace('uniform vec3 uEye;', '') + `
       uniform float uClothed; varying vec3 vWorld; varying vec3 vColour, vHome; varying float vShade, vDist; varying vec3 vRest; flat varying vec2 vTag; varying vec2 vDot;
       void main(){
         if (uShow == 3) { gl_FragColor = vec4(0.); return; } bool saw = false; float mark = vTag.y;                              // picture 3, the painter's map, has a still copy of them all: see crowd.js
         vec2 q = vec2(vRest.x + vRest.z * .8, vRest.y - vRest.z * .3); float dots = max(length(dFdx(q)), length(dFdy(q))), near = (1. - smoothstep(4., 22., vDist * (1. - uLensOn))) * (1. - smoothstep(.004, .009, dots));      // dots: metres to one dot of the screen; threads finer than that only flicker
         vec3 c = vColour * (1.05 - .62 * vShade);
-        c *= .93 + .13 * noise(q * 9.) + (dots < .016 ? .06 * (noise(q * 31.) - .5) : 0.);                                   // the wash pools unevenly
-        if (near > 0.) c *= 1. + near * (.09 * (noise(q * vec2(40., 260.)) - .5) + .09 * (noise(q * vec2(260., 40.)) - .5));   // threads of the silk
+        if (uShow != 1) c *= .93 + .13 * noise(q * 9.) + (dots < .016 ? .06 * (noise(q * 31.) - .5) : 0.);                                   // the wash pools unevenly
+        if (near > 0. && uShow != 1) c *= 1. + near * (.09 * (noise(q * vec2(40., 260.)) - .5) + .09 * (noise(q * vec2(260., 40.)) - .5));   // threads of the silk
         if (!gl_FrontFacing) c *= .76;
         float afar = uClothed * (uLensOn >= 1. ? 1. : smoothstep(.95, 1.9, max(length(dFdx(vDot)), length(dFdy(vDot)))));
         if (afar > 0. && uPaint > .5) { vec4 k = thingTone(vTag.x, 0.); if (k.a > .5) c = mix(c, k.rgb * (1.04 - .5 * vShade), .6 * afar); }      // what the painter does not show of a figure leans to the tone of what he does, ink and all, so that it does not stand out beside the painted parts
@@ -76,6 +77,7 @@ export function figureMaterials({ bones, strokes, strokesWide, steady = false })
            saw = much * uClothed > .5; if (much > 0.) { vec4 t = tileColour(vDot, coarse); c = mix(c, t.rgb, much * t.a * uClothed); }
         }
         if (uShow == 4) { vec2 g = floor(clamp(vDot, 0., 65535.) + .5); float x = mod(g.x, 4096.); gl_FragColor = vec4(floor(x / 16.), mod(x, 16.) * 16. + floor(g.y / 256.), mod(g.y, 256.), saw ? 255. : 0.) / 255.; return; }
+        if (uShow == 1) gHatch = hatch(int(mark + .5), vHome, vWorld, vDot);      // the marks' patterns (patterns.js)
         gl_FragColor = finish(c, mark, vTag.x, vDist, false);
       }`,
   });
