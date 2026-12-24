@@ -4,7 +4,7 @@
   "zh": "关于画中城市的普通房屋，证据说了什么，供建造房屋背面、内部与底面者使用。画作优先：画中可见之处，照画建造。for_the_builder 说明每条规则该怎样用（英文）。每条引文都注明阅读方式。"
  },
  "for": "shops, houses, wineshops, stalls and sheds in every stretch, the bridge stretch first",
- "written_by": "Claude, 23 December 2026. Chinese by Claude, not yet checked by a Chinese reader.",
+ "written_by": "This project, 23 December 2026. Chinese by an AI assistant, not yet checked by a Chinese reader.",
  "how_read": {
   "page picture": "Read by eye on a picture of the printed or handwritten page. Some rare variant shapes of Chinese characters are given in a more common shape of the same character.",
   "publisher's own page": "Read as text on the page of the holder, author’s publisher or issuing body itself.",
@@ -26,7 +26,7 @@
      "read": "page picture",
      "pinyin": "chángxíng sǎnwū ruò liù chuán, yòng dà dānggōu wǎ zhě, zhèngjǐ gāo qī céng",
      "translation": "for an ordinary scattered house six rafters deep, using large ridge-trough tiles, the main ridge is seven courses high",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "liudiyu-2015",
@@ -35,7 +35,7 @@
     }
    ],
    "for_the_builder": "Use the smallest, plainest size the manual gives. Never put palace features on shops: no bracket clusters, no ridge dragons, no glazed tiles, unless painted.",
-   "whose": "Claude, on how far the manual reaches."
+   "whose": "Ours, on how far the manual reaches."
   },
   {
    "id": "buildings-frame",
@@ -58,7 +58,7 @@
      "read": "publisher's own page",
      "pinyin": "xiǎo diànpù zhǐ shì yí gè chǎngpéng",
      "translation": "a small shop is only an open shed",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Build every house as a frame first: rows of round posts, beams across the depth, purlins along the length, rafters over them. Then hang the walls, or leave a bay open. Where the front is painted open, you should see the frame of the back wall through it."
@@ -77,7 +77,7 @@
      "read": "page picture",
      "pinyin": "měi wū zhèngmiàn, suí zhù zhī cháng, měi yì chǐ jí cèjiǎo yì fēn",
      "translation": "on the front of each building, for every foot of the post’s length, lean it one hundredth of a foot",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Lean outer posts inward by about 1 in 100. On a post of 3 metres that is 3 cm. It should be felt, not noticed. Leave it out where the painting shows a post plainly upright or crooked.",
@@ -97,7 +97,7 @@
      "read": "page picture",
      "pinyin": "jí sì fēn zhōng jǔqǐ yì fēn",
      "translation": "that is, raise one part in four",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "yzfs-siku",
@@ -107,11 +107,11 @@
      "read": "page picture",
      "pinyin": "ruò liǎng chuán wū bù jiā",
      "translation": "for a house two rafters deep, add nothing",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Ridge height above the eaves is one quarter of the distance between front and back eaves for small houses, and about 26 parts in 100 for larger flat-tiled ones. Give the slope a gentle hollow, by drawing each purlin a little below the straight line. Check against the gable ends in the painting and follow the painting.",
-   "to_check": "The manual gives these figures for halls and side buildings; using them for shops is Claude's reading."
+   "to_check": "The manual gives these figures for halls and side buildings; using them for shops is our reading."
   },
   {
    "id": "buildings-roof-openings",
@@ -127,7 +127,7 @@
      "read": "publisher's own page",
      "pinyin": "fángdǐng shàng de gè zhǒng tiānchuāng",
      "translation": "the various skylights on the roofs",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "yuhui-2012b",
@@ -137,7 +137,7 @@
      "read": "publisher's own page",
      "pinyin": "fàndiàn lǐmiàn huò ménkǒu fàngzhì yǒu lājītǒng",
      "translation": "rubbish tubs are placed inside eating houses or at their doors",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Before you close an unseen roof slope, look for a vent or skylight on the seen one and repeat it if the plan calls for it. Put one wooden tub by the door of an eating house where it is painted.",
@@ -165,7 +165,7 @@
     }
    ],
    "for_the_builder": "Take the kind of each roof from the painting. Continue the back slope as a mirror of the front one. A thatched roof is thicker at the eaves, with a rounded edge and a tied ridge.",
-   "to_check": "Nothing was found that tells how a Song thatched roof was tied. The ridge detail is Claude's: mark it uncertain."
+   "to_check": "Nothing was found that tells how a Song thatched roof was tied. The ridge detail is ours: mark it uncertain."
   },
   {
    "id": "buildings-tiles",
@@ -181,7 +181,7 @@
      "read": "page picture",
      "pinyin": "èr yuē bǎnwǎ, shī zhī yú tīngtáng jí chángxíng wūshè děng",
      "translation": "the second is flat tile, used on halls and on ordinary houses",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "yzfs-siku",
@@ -191,11 +191,11 @@
      "read": "page picture",
      "pinyin": "sǎnwū yòng bǎnwǎ cháng yì chǐ èr cùn, guǎng liù cùn wǔ fēn",
      "translation": "for scattered houses use flat tiles 1.2 feet long and 0.65 feet wide",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Rows of shallow troughs and covers running from ridge to eaves, no round barrel tiles, no patterned end discs. A tile is about 37 by 20 cm. The eaves edge shows a plain wavy line.",
-   "to_check": "Lengths are in Song feet (尺). Take one as about 31 cm for now: that figure is Claude's working value and still needs a source. The manual also gives a small barrel tile for scattered houses, so a few may have had them."
+   "to_check": "Lengths are in Song feet (尺). Take one as about 31 cm for now: that figure is our working value and still needs a source. The manual also gives a small barrel tile for scattered houses, so a few may have had them."
   },
   {
    "id": "buildings-under-tiles",
@@ -211,7 +211,7 @@
      "read": "page picture",
      "pinyin": "sǎnwū yòng wěibó sān chóng huò liǎng chóng",
      "translation": "scattered houses use three or two layers of reed matting",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Seen from inside an open shop, the underside of the roof is round rafters with reed matting between them, straw-brown and smoky near the stove."
@@ -230,11 +230,11 @@
      "read": "page picture",
      "pinyin": "yíngfáng wū ruò liǎng chuán, jǐ gāo sān céng",
      "translation": "for barrack houses two rafters deep, the ridge is three courses high",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "A plain stacked ridge, about 15 to 25 cm high, straight, with lime at the joints. No animals. Small gable ridges a little lower.",
-   "to_check": "The height in centimetres is Claude's estimate from the number of courses."
+   "to_check": "The height in centimetres is our estimate from the number of courses."
   },
   {
    "id": "buildings-gable-boards",
@@ -250,11 +250,11 @@
      "read": "page picture",
      "pinyin": "yú wū liǎng jì chū tuántóu zhī wài ān bófēngbǎn",
      "translation": "at the two ends of the house, beyond the projecting purlin ends, fix gable boards",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Let the roof stand out past the gable wall by about half a metre to a metre. Close the purlin ends with a pair of slanting boards that meet under the ridge. A small hanging piece may cover the joint where painted.",
-   "whose": "Claude for ordinary shops: the manual's boards belong to better buildings. The size of the overhang is an estimate."
+   "whose": "Ours for ordinary shops: the manual's boards belong to better buildings. The size of the overhang is an estimate."
   },
   {
    "id": "buildings-walls-wattle",
@@ -270,11 +270,11 @@
      "read": "page picture",
      "pinyin": "bìng héng jīng zòng wěi xiāng jiāozhī zhī",
      "translation": "weave them together, the main strips across and the cross strips upright",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Thin walls, 5 to 8 cm, set back from the face of the posts so that every post and rail shows. Off-white or earth-coloured panels between dark wood. Where plaster has fallen, the weave shows.",
-   "to_check": "The thickness is Claude's estimate."
+   "to_check": "The thickness is our estimate."
   },
   {
    "id": "buildings-walls-plaster",
@@ -290,7 +290,7 @@
      "read": "page picture",
      "pinyin": "sǎnwū nèiwài xiān yòng cūní, cì yòng xìní",
      "translation": "scattered houses, inside and outside: first use coarse clay, then fine clay",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "A matt, slightly uneven earth plaster with flecks of straw. Use white lime only on better houses and where the painting shows a bright wall."
@@ -309,7 +309,7 @@
      "read": "page picture",
      "pinyin": "měi qiáng gāo sì chǐ zé hòu yì chǐ",
      "translation": "for every four feet of height the wall is one foot thick",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Yard walls: a 4-foot wall is 1 foot thick. Narrow it a little toward the top, plaster it, and give it a small tile or mud coping.",
@@ -329,7 +329,7 @@
      "read": "page picture",
      "pinyin": "rú jiān guǎng yí zhàng, yòng yīshíqī líng",
      "translation": "if the bay is ten feet wide, use seventeen bars",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "yzfs-siku",
@@ -358,11 +358,11 @@
      "read": "publisher's own page",
      "pinyin": "tā suǒ huà de fángwū dàduō méiyǒu jīzuò, yě méiyǒu ménkǎn",
      "translation": "most of the houses he painted have no base platform and no doorsill",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Two plank leaves opening inward, with a wooden bar behind. No metal hinges. A raised sill where the painting shows one: Yu Hui notes that the painter leaves most sills and base platforms out.",
-   "whose": "Claude for ordinary houses; Yu Hui on the missing sills.",
+   "whose": "Ours for ordinary houses; Yu Hui on the missing sills.",
    "to_check": "Yu Hui calls the missing sills a slip of the painter. Build what is painted all the same."
   },
   {
@@ -393,7 +393,7 @@
      "read": "page picture",
      "pinyin": "sān céng xiāng gāo, wǔ lóu xiāng xiàng, gè yǒu fēiqiáo lánjiàn, míng’àn xiāng tōng",
      "translation": "three floors high, five towers facing one another, each with bridges in the air and railings, open and hidden ways joining them",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "hansen-1996",
@@ -419,11 +419,11 @@
      "read": "page picture",
      "pinyin": "zào hútī zhī zhì: gāo yí zhàng, zhuàijiǎo cháng suí gāo, guǎng sān chǐ, fēn zuò shí’èr jí",
      "translation": "to make stairs: ten feet high, the run as long as the height, three feet wide, divided into twelve steps",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "A straight wooden flight at 45 degrees, about 0.9 metre wide, twelve steps for 3 metres, closed risers, a rail each side. Put it at the back or the side of the ground floor. Waiters go up and down it with trays.",
-   "to_check": "Lengths are in Song feet (尺). Take one as about 31 cm for now: that figure is Claude's working value and still needs a source."
+   "to_check": "Lengths are in Song feet (尺). Take one as about 31 cm for now: that figure is our working value and still needs a source."
   },
   {
    "id": "buildings-railings",
@@ -439,11 +439,11 @@
      "read": "page picture",
      "pinyin": "èr yuē dān gōulán, gāo sān chǐ zhì sān chǐ liù cùn",
      "translation": "the second is the single railing, three feet to three feet six inches high",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Upper-floor and waterside railings about 0.9 to 1.1 metres high. At a painted railing keep the painted height against the people beside it.",
-   "to_check": "Lengths are in Song feet (尺). Take one as about 31 cm for now: that figure is Claude's working value and still needs a source."
+   "to_check": "Lengths are in Song feet (尺). Take one as about 31 cm for now: that figure is our working value and still needs a source."
   },
   {
    "id": "buildings-decorated-frame",
@@ -459,7 +459,7 @@
      "read": "page picture",
      "pinyin": "fán jīngshī jiǔdiàn ménshǒu jiē fù cǎilóu huānmén",
      "translation": "all the wineshops of the capital bind up a coloured tower and gate of welcome before their doors",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "hansen-1996",
@@ -498,7 +498,7 @@
      "read": "page picture",
      "pinyin": "cǎilóu xiāng duì, xiùpèi xiāng zhāo, yǎnyì tiānrì",
      "translation": "coloured towers face each other, embroidered banners beckon to one another and hide the sun",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Three strips of cloth side by side, hung from a long pole that stands straight out from the frame, as painted. Words only on the strip where they are painted. The strips swing separately."
@@ -517,7 +517,7 @@
      "read": "publisher's own page",
      "pinyin": "wàimiàn méngshàng báizhǐ, xiě shàng diànmíng, wǎnshang zài xiāng nèi diǎnshàng làzhú",
      "translation": "cover the outside with white paper, write the shop’s name on it, and at night light a candle inside the box",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "A square standing box, four sides of white paper on a thin wooden frame, on a foot, writing on the seen faces only. The back face is blank or carries the same words, marked as an addition. By day unlit.",
@@ -537,7 +537,7 @@
      "read": "page picture",
      "pinyin": "yǐ qīng bái miè xiāng zá yòng",
      "translation": "use green and white strips mixed",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "hansen-1996",
@@ -563,7 +563,7 @@
      "read": "page picture",
      "pinyin": "jìn lǐ ménmiàn chuānghù jiē zhū lǜ zhuāngshì, wèi zhī huānmén",
      "translation": "the shop front nearer in, with its windows and doors, is all decorated in red and green; it is called the gate of welcome",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "yzfs-siku",
@@ -573,7 +573,7 @@
      "read": "page picture",
      "pinyin": "yīng cáimù zhī lèi, miàn shàng yòng tǔzhū tōng shuā",
      "translation": "on all the timbers, brush the faces throughout with red earth",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "cheng-colours",
@@ -603,7 +603,7 @@
      "read": "publisher's own page",
      "pinyin": "wèile shìyìng shāngyè fāzhǎn de xūqiú, hái chūxiànle chángtiáodèng",
      "translation": "to meet the needs of growing trade, the long bench had appeared too",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "yuhui-2012",
@@ -613,7 +613,7 @@
      "read": "publisher's own page",
      "pinyin": "xiàng yòng zhédiéjià lái bǎitān",
      "translation": "such as using a folding stand to set up a stall",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Eating shops: square or long tables with a bench on each side, legs with cross rails. Repeat the painted table inside the unseen part of the shop, in rows with a way between. Vendors open a crossed folding stand and set a tray on it.",
@@ -633,7 +633,7 @@
      "read": "page picture",
      "pinyin": "zào lìzào zhī zhì: bìng tái gòng gāo èr chǐ wǔ cùn",
      "translation": "to make a standing stove: with its base, two feet five inches high in all",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "yzfs-siku",
@@ -643,11 +643,11 @@
      "read": "page picture",
      "pinyin": "fán zàotū gāo shì wūshēn, chū wū wài sān chǐ",
      "translation": "the height of a stove’s chimney follows the house: it stands three feet clear of it",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Set the stove at the front corner or the side of an eating shop where the cook can serve the street. One, two or three pots in a row. White-grey lime face, black at the mouth. Smoke leaves by the chimney, not through the shop.",
-   "to_check": "Lengths are in Song feet (尺). Take one as about 31 cm for now: that figure is Claude's working value and still needs a source."
+   "to_check": "Lengths are in Song feet (尺). Take one as about 31 cm for now: that figure is our working value and still needs a source."
   },
   {
    "id": "buildings-tea-stove",
@@ -663,7 +663,7 @@
      "read": "page picture",
      "pinyin": "zào chálú zhī zhì: gāo yì chǐ wǔ cùn",
      "translation": "to make a tea stove: one foot five inches high",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Give each tea shop one or two of these, knee-high, with a spouted kettle on top and a thin steam.",
@@ -683,7 +683,7 @@
      "read": "page picture",
      "pinyin": "zhū jiǔdiàn bì yǒu tīngyuàn lángwǔ, yǎnyìng páiliè xiǎo gézi, diàochuāng huāzhú, gè chuí liánmù",
      "translation": "all wineshops have halls, courts and galleries, with small rooms ranged half hidden along them, hung windows, flowers and bamboo, each with its curtain let down",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "dongjing-meng-hua-lu",
@@ -693,7 +693,7 @@
      "read": "page picture",
      "pinyin": "rù qí mén, yì zhí zhǔláng yuē bǎi yú bù, nánběi tiānjǐng, liǎng láng jiē xiǎo gézi",
      "translation": "inside its door a main gallery runs straight for a hundred paces or more, with open courts north and south; the galleries on both sides are all small rooms",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Behind the front of a wineshop: an open court with bamboo in a pot, and a gallery with small rooms; for the grand one a straight passage and two courts, each with a table, benches and a door curtain. A visitor who walks in finds rooms, not one great hall. Reduce the length to fit the plot.",
@@ -719,7 +719,7 @@
     }
    ],
    "for_the_builder": "Repeat what the front shows, one row deeper, and stop. A plain back wall with one door to a yard. Mark everything behind the painted part as an addition.",
-   "whose": "Claude, from Hansen's and Zhang's descriptions."
+   "whose": "Ours, from Hansen's and Zhang's descriptions."
   },
   {
    "id": "buildings-into-the-street",
@@ -735,7 +735,7 @@
      "read": "publisher's own page",
      "pinyin": "tānfàn shènzhì wǎng qiáo zhōngjiān jǐ, zhàndào jīngyíng zài dāngshí shì hěn yánzhòng de",
      "translation": "stallkeepers even pushed into the middle of the bridge; trading in the roadway was a serious matter then",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "hansen-1996",
@@ -761,7 +761,7 @@
      "read": "page picture",
      "pinyin": "měi yù chūn shí, guān chāi rénfū jiān táo zài chéng qú",
      "translation": "each spring the government sends labourers, under supervision, to dredge the channels in the city",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "yuhui-2012",
@@ -771,7 +771,7 @@
      "read": "publisher's own page",
      "pinyin": "dāngshí shì yòng míngqú páishuǐ, yǔshuǐ yóu gōu pái dào qú lǐ, zài yóu qú pái dào hé lǐ",
      "translation": "at that time open channels carried off the water; rain went from ditches into channels and from channels into the river",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "A shallow open ditch along each side of the main street, crossed by a plank or a flat stone at shop doors, falling toward the river. Draw it only where the painting leaves room for it. In spring the ditches of the capital were being cleaned: a pit with heaps of mud beside it is a fair addition.",

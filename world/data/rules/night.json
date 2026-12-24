@@ -4,7 +4,7 @@
   "zh": "关于夜间的城市，证据说了什么，供制作可选夜景者使用。画中只有白天：此处一切都是增补，须注明。for_the_builder 说明每条规则该怎样用（英文）。每条引文都注明阅读方式。"
  },
  "for": "the optional night view",
- "written_by": "Claude, 23 December 2026. Chinese by Claude, not yet checked by a Chinese reader.",
+ "written_by": "This project, 23 December 2026. Chinese by an AI assistant, not yet checked by a Chinese reader.",
  "how_read": {
   "page picture": "Read by eye on a picture of the printed or handwritten page. Some rare variant shapes of Chinese characters are given in a more common shape of the same character.",
   "publisher's own page": "Read as text on the page of the holder, author’s publisher or issuing body itself.",
@@ -42,7 +42,7 @@
      "read": "page picture",
      "pinyin": "yèshì zhí zhì sān gēng jìn, cái wǔ gēng yòu fù kāizhāng",
      "translation": "the night market goes on right to the end of the third watch, and as soon as the fifth watch comes it opens again",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "dongjing-meng-hua-lu",
@@ -52,11 +52,11 @@
      "read": "page picture",
      "pinyin": "dōngyuè suī dà fēngxuě yīnyǔ yì yǒu yèshì",
      "translation": "in the winter months, even in great wind, snow and rain, there is a night market",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Evening: stalls lit and busy. After about one: most lights out, a few left. Before dawn: lights return one by one. Quiet streets go dark earlier.",
-   "to_check": "This is told of one famous street and of “busy places”. The bridge outside the wall is not named. The clock hours are Claude's reckoning."
+   "to_check": "This is told of one famous street and of “busy places”. The bridge outside the wall is not named. The clock hours are our reckoning."
   },
   {
    "id": "night-curfew-disagree",
@@ -92,7 +92,7 @@
      "read": "page picture",
      "pinyin": "xiàng wǎn dēngzhú yínghuáng, shàngxià xiāng zhào",
      "translation": "toward evening lamps and candles glitter, lighting one another above and below",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "The main wineshop is the brightest thing in the night view: many small warm lights on every floor and along the galleries, seen through lattice and blinds. The branch shop by the bridge has fewer."
@@ -111,7 +111,7 @@
      "read": "publisher's own page",
      "pinyin": "wǎnshang zài xiāng nèi diǎnshàng làzhú, zhè yīnggāi shì zuì zǎo de dēngxiāng guǎnggào le",
      "translation": "at night a candle was lit inside the box; this must be the earliest lit-box advertisement",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Each box sign glows softly from within, brighter low down near the flame, with the ink letters dark against it. A slight flicker.",
@@ -149,7 +149,7 @@
      "read": "typed copy, not yet checked against the printed page",
      "pinyin": "dà ér dēng xià xún nánzì, xiǎo nǚ chuāng jiān xué jiǎn cháng",
      "translation": "under the lamp the elder boy looks up hard words, by the window the little girl learns to cut out clothes",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "zhou-liu-2023",
@@ -174,11 +174,11 @@
      "read": "page picture",
      "pinyin": "qí mén kuà hé, yǒu tiě guǒ chuāngmén, yù yè rú zhá chuíxià shuǐmiàn",
      "translation": "the gate stands across the river and has an iron-clad window gate, which at night is let down like a sluice to the surface of the water",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "No boat traffic from the city at night. If the gate is ever built, it is a grille of iron-bound timber that drops into the river. The painter shows no water gate.",
-   "to_check": "That nothing passed is Claude's inference."
+   "to_check": "That nothing passed is our inference."
   },
   {
    "id": "night-patrol",
@@ -194,7 +194,7 @@
      "read": "page picture",
      "pinyin": "měi fāngxiàng sānbǎi bù xǔ yǒu jūnxún pùwū yì suǒ, pùbīng wǔ rén, yèjiān xúnjǐng",
      "translation": "in the wards and lanes, about every three hundred paces there is a guard post with five soldiers, who patrol at night",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Two or more soldiers with one lantern walk slowly along the main street now and then. They look for fire. They do not stop people.",
@@ -214,7 +214,7 @@
      "read": "page picture",
      "pinyin": "zhì sān gēng fāng yǒu tí píng mài chá zhě",
      "translation": "not until the third watch do the men come who carry flasks and sell tea",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "One tea seller with a flask and a small lamp in an almost empty street; a late walker stops."
@@ -233,7 +233,7 @@
      "read": "page picture",
      "pinyin": "měi wǔ gēng diǎndēng bóyì, mǎimài yīfu túhuà huāhuán lǐngmǒ zhī lèi, zhì xiǎo jí sàn, wèi zhī guǐshìzi",
      "translation": "each day at the fifth watch lamps are lit and they trade, buying and selling clothes, pictures, flower rings, collar trimmings and the like; at daybreak they scatter; it is called the ghost market",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "dongjing-meng-hua-lu",
@@ -243,7 +243,7 @@
      "read": "page picture",
      "pinyin": "jiǔdiàn duō diǎn dēngzhú gūmài",
      "translation": "the wineshops light many lamps and candles and sell",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "The hour before dawn is a scene of its own: small lamps on the ground or on tables, low voices, dark shapes; then the lamps go out as the sky pales."
@@ -262,11 +262,11 @@
      "read": "page picture",
      "pinyin": "yèjiān chūrù, yuè hēi yí zhàoguǎn yě",
      "translation": "going in and out at night when there is no moon, one should take care",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Never light the street evenly. Pools of warm light at shops and stalls, blackness between. Moonlight on roofs and water if a moon is wanted.",
-   "whose": "Claude, from the silence of the texts and this one warning."
+   "whose": "Ours, from the silence of the texts and this one warning."
   }
  ],
  "not_yet_read": [

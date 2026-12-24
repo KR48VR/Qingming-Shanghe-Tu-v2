@@ -27,7 +27,7 @@ The same five marks as the flat atlas, used for every object and for each part o
 | `disagree` | Scholars disagree. Keep both versions and name both. |
 
 Marks are per part. The front of a shop may be `seen`, its back wall a `reading`, its inside `uncertain`.
-Sources are named by their id in `content/sources.json`. Only Claude, who directs, adds sources and
+Sources are named by their id in `content/sources.json`. Only the lead adds sources and
 writes the rule books in `world/data/rules/`. If you need evidence that is not there, ask in your report; do
 not make it up, and do not cite anything you have not been given.
 
@@ -110,8 +110,8 @@ Keep looks in `world/src/looks/`. Nothing about shape, place or behaviour may de
 
 | Place | What it holds | Who writes it |
 |---|---|---|
-| `world/README.md` | These rules. | Claude |
-| `world/data/rules/` | The rule books: what the evidence says about each kind of thing. | Claude |
+| `world/README.md` | These rules. | The lead |
+| `world/data/rules/` | The rule books: what the evidence says about each kind of thing. | The lead |
 | `world/data/painter.json` | The painter's view: tilt, scale, and the measurements behind them. | Ground builder |
 | `world/data/ground.json` | The ground of the whole scroll: water, banks, roads, footprints. | Ground builder |
 | `world/data/sections/<stretch>/census.json` | The count: every person, animal, boat, cart and building in a stretch. | Count builder |
@@ -134,7 +134,7 @@ Do not change `src/`, `content/`, `steps/build_site.py`, `checks/`, `picture/` o
 - It must work by keyboard as well as by touch. A device that asks for less movement gets a still world to
   step through, not a moving one.
 - Every word a visitor reads is in English and simplified Chinese, in plain language.
-- The page keeps `noindex` and is not linked from the atlas until Claude says so.
+- The page keeps `noindex` and is not linked from the atlas until the lead says so.
 
 ## Working in this repository
 

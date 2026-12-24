@@ -4,7 +4,7 @@
   "zh": "关于街市如何运转，证据说了什么，供驱动人物活动者使用。画作优先：t = 0 时一切如画。for_the_builder 说明每条规则该怎样用（英文）。每条引文都注明阅读方式。"
  },
  "for": "the behaviour of moving figures in every stretch",
- "written_by": "Claude, 23 December 2026. Chinese by Claude, not yet checked by a Chinese reader.",
+ "written_by": "This project, 23 December 2026. Chinese by an AI assistant, not yet checked by a Chinese reader.",
  "how_read": {
   "page picture": "Read by eye on a picture of the printed or handwritten page. Some rare variant shapes of Chinese characters are given in a more common shape of the same character.",
   "publisher's own page": "Read as text on the page of the holder, author’s publisher or issuing body itself.",
@@ -26,12 +26,12 @@
      "read": "page picture",
      "pinyin": "zhū yú sānshí lǐ wài bānyùn wù yí dàn wǎngfù yì gōng",
      "translation": "for carrying one load of goods from beyond thirty li, there and back, one day’s labour",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
-   "for_the_builder": "Loaded porters: about 0.8 metres a second. Unloaded people in the street: about 1 to 1.2. In the thick of the crowd on the bridge: 0.3 to 0.6. Old people and strollers slower. These last figures are Claude's choice: mark them uncertain.",
-   "whose": "Claude, from the manual's figure.",
-   "to_check": "A Song li is taken as about 560 metres and a working day as ten to twelve hours: both are Claude's working values with no source yet."
+   "for_the_builder": "Loaded porters: about 0.8 metres a second. Unloaded people in the street: about 1 to 1.2. In the thick of the crowd on the bridge: 0.3 to 0.6. Old people and strollers slower. These last figures are our choice: mark them uncertain.",
+   "whose": "Ours, from the manual's figure.",
+   "to_check": "A Song li is taken as about 560 metres and a working day as ten to twelve hours: both are our working values with no source yet."
   },
   {
    "id": "street-load",
@@ -47,11 +47,11 @@
      "read": "page picture",
      "pinyin": "zhū tǔ gān zhòng liùshí jīn wéi yí dàn",
      "translation": "earth weighing sixty jin when dry makes one load",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Two baskets on a pole weigh together about 36 to 40 kilograms. The pole bends and bounces with each step; the man takes short quick steps, one hand on the pole, the other swinging. To change shoulders he turns the pole behind his neck without stopping.",
-   "to_check": "The manual says this of earth and adds that other goods follow it. The way of walking is Claude's description."
+   "to_check": "The manual says this of earth and adds that other goods follow it. The way of walking is our description."
   },
   {
    "id": "street-hauling-pace",
@@ -67,7 +67,7 @@
      "read": "page picture",
      "pinyin": "sù liú yè chuán, měi liùshí dàn",
      "translation": "hauling a boat against the stream, for every sixty loads",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "yzfs-siku",
@@ -77,7 +77,7 @@
      "read": "page picture",
      "pinyin": "shùn liú jiàfàng, měi yìbǎi wǔshí dàn",
      "translation": "steering it down with the stream, for every hundred and fifty loads",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "yzfs-siku",
@@ -86,7 +86,7 @@
     }
    ],
    "for_the_builder": "A hauled boat goes no faster than a loaded man, about 0.6 to 0.8 metres a second, and slower at the bridge. A boat going down moves with the current plus the push of its oars, and needs fewer men for its load.",
-   "to_check": "The speed in metres is Claude's."
+   "to_check": "The speed in metres is ours."
   },
   {
    "id": "street-porters-sacks",
@@ -102,7 +102,7 @@
      "read": "page picture",
      "pinyin": "jí yǒu dàijiā, měi rén jiān liǎng shí bùdài",
      "translation": "there are sack men, each shouldering a cloth sack of two shi",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Porters bear one long cloth sack across a shoulder, bent forward, one hand holding it. They come off the boat in single file and go back empty by the side. Keep the painted number of men and the painted sacks.",
@@ -122,7 +122,7 @@
      "read": "publisher's own page",
      "pinyin": "bēi mǐ gōng měi rén shǒu lǐ názhe yì gēn chángqiān, yí gè jiāngōng zài fā qiāntiáo",
      "translation": "each rice porter holds a long stick, and an overseer is giving the sticks out",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "The overseer sits or stands by the plank with a bundle of sticks. A man coming off with a sack reaches out, takes one, goes on. At t = 0 they hold the sticks the painter gave them.",
@@ -142,7 +142,7 @@
      "read": "page picture",
      "pinyin": "jí zǎochén qiáoshì jiēxiàng kǒu jiē yǒu mùzhú jiàngrén",
      "translation": "early in the morning, at the bridge markets and street corners there are always carpenters and bamboo workers",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "dongjing-meng-hua-lu",
@@ -152,7 +152,7 @@
      "read": "page picture",
      "pinyin": "luólì huìjù, hòu rén qǐnghuàn",
      "translation": "they stand about in crowds, waiting for people to call them",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "A reason for the idle men at the bridge foot. A group stands or squats with tools beside them. Now and then someone comes, talks, and one or two leave with him."
@@ -171,11 +171,11 @@
      "read": "page picture",
      "pinyin": "zhú fāngxiàng qiáoshì zì yǒu jiǎlìn ānmǎ zhě, bú guò bǎi qián",
      "translation": "in every ward, lane and bridge market there are people who hire out saddled horses, for no more than a hundred cash",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "A man with one or two saddled animals waits at the end of the bridge. A customer pays and rides off at a walk, and the man or a boy goes along on foot.",
-   "to_check": "That someone went along on foot is Claude's addition."
+   "to_check": "That someone went along on foot is our addition."
   },
   {
    "id": "street-ordering-food",
@@ -191,7 +191,7 @@
      "read": "page picture",
      "pinyin": "kè zuò, zé yì rén zhí zhù zhǐ, biàn wèn zuòkè",
      "translation": "when guests are seated, one man with chopsticks and paper goes round and asks them all",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "dongjing-meng-hua-lu",
@@ -201,7 +201,7 @@
      "read": "page picture",
      "pinyin": "cóng tóu chàngniàn bào yǔ jú nèi",
      "translation": "from the beginning he sings it out and reports it to the kitchen",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "A loop for eating shops: guest sits; waiter comes and leans in; guests speak and gesture; waiter goes to the stove and calls out the order; a short wait; food comes."
@@ -220,7 +220,7 @@
      "read": "page picture",
      "pinyin": "zuǒ shǒu chā sān wǎn, yòu bì zì shǒu zhì jiān tuódié yuē èrshí wǎn",
      "translation": "with three bowls held in the left hand and about twenty stacked along the right arm from hand to shoulder",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "One waiter in a busy shop walks with his right arm held out, loaded with bowls, body upright, small quick steps. People make way for him. Do not drop bowls for a joke."
@@ -239,7 +239,7 @@
      "read": "page picture",
      "pinyin": "jiù zhǐ yòng chí, jīn jiē yòng zhù yǐ",
      "translation": "formerly only spoons were used; now all use chopsticks",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Seated eaters: bowl lifted in the left hand, chopsticks in the right. Long pauses for talk."
@@ -258,7 +258,7 @@
      "read": "page picture",
      "pinyin": "zhǐ yú shìdiàn xuán zhì yǐnshí, bú zhì jiāshū",
      "translation": "they just buy food and drink from the market shops as they go, and keep no food at home",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "hansen-1996",
@@ -284,7 +284,7 @@
      "read": "page picture",
      "pinyin": "jīpí yāoshèn jīsuì, měi gè bú guò shíwǔ wén",
      "translation": "chicken skin, kidneys, chicken scraps, no more than fifteen cash each",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "dongjing-meng-hua-lu",
@@ -293,7 +293,7 @@
     }
    ],
    "for_the_builder": "Fill trays only with plain shapes: round cakes, buns in steamers, bowls of soup, skewered or chopped meat, bundles of greens, fruit. Follow the painter's own shapes on each stall.",
-   "to_check": "No maize, chilli, potato, tomato or peanut: Claude's general caution about later crops, not from a source read here."
+   "to_check": "No maize, chilli, potato, tomato or peanut: our general caution about later crops, not from a source read here."
   },
   {
    "id": "street-butchers",
@@ -309,11 +309,11 @@
      "read": "page picture",
      "pinyin": "jiē yǒu ròu’àn, liè sān wǔ rén cāo dāo",
      "translation": "all have meat blocks, with three to five men in a row plying their knives",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Men side by side at one long block, chopping in turn. Carcasses hang behind. A customer points, waits, takes the meat in a leaf or on a string.",
-   "to_check": "How the meat was wrapped is Claude's guess: mark it uncertain."
+   "to_check": "How the meat was wrapped is our guess: mark it uncertain."
   },
   {
    "id": "street-fish",
@@ -329,7 +329,7 @@
      "read": "page picture",
      "pinyin": "mài shēngyú zé yòng qiǎn bàotǒng, yǐ liǔyè jiàn chuàn, qīngshuǐ zhōng jìn, huò xún jiē chūmài",
      "translation": "those who sell live fish use shallow tubs, string them among willow leaves and soak them in clear water, or go along the streets selling",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "A shallow wooden tub with a few fish on willow twigs in water. The seller sprinkles water, lifts a string, walks on."
@@ -348,7 +348,7 @@
      "read": "page picture",
      "pinyin": "zì wǔ gēng, zhuó’àn zhī shēng yuǎnjìn xiāng wén",
      "translation": "from the fifth watch the sound of beating on the tables is heard near and far",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "dongjing-meng-hua-lu",
@@ -358,7 +358,7 @@
      "read": "page picture",
      "pinyin": "chèn cháo mài yào jí yǐnshí zhě yínjiào bǎi duān",
      "translation": "those who come out in the morning to sell medicine and food chant and call in a hundred ways",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "dongjing-meng-hua-lu",
@@ -368,7 +368,7 @@
      "read": "page picture",
      "pinyin": "zhū sìyuàn xíngzhě dǎ tiěpáizi huò mùyú, xún mén bàoxiǎo",
      "translation": "the lay brothers of the temples beat iron plates or wooden fish and go from door to door to announce the dawn",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Three sound layers. Near the cake shop, a dull steady slapping. Along the street, long sung calls, one seller at a time, with gaps, never words we have not found. Dawn only: small iron and wood taps moving from door to door.",
@@ -388,7 +388,7 @@
      "read": "typed copy, not yet checked against the printed page",
      "pinyin": "Zhāng gēge, Lǐ gēge, dàjiā zhuólì yìqí tuō",
      "translation": "Brother Zhang, brother Li, everyone pull hard together",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "One voice, then several, in time with the steps. Slow. If words are used, show them as a song from another canal and sixty years later.",
@@ -414,7 +414,7 @@
     }
    ],
    "for_the_builder": "Ordinary people step aside for riders, chairs and carts. Light traffic gives way to heavy. For the pair on the bridge: servants on both sides wave and shout, the crowd squeezes to the rails, and after a time one side is led round the other. Do not let one party win as a stated fact.",
-   "to_check": "The first two sentences of the instruction to the builder are Claude's, not from a source."
+   "to_check": "The first two sentences of the instruction to the builder are ours, not from a source."
   },
   {
    "id": "street-helping",
@@ -430,7 +430,7 @@
      "read": "page picture",
      "pinyin": "ruò jiàn wàifāng zhī rén wéi dūrén língqī, zhòng bì jiùhù zhī",
      "translation": "if people see a man from elsewhere bullied by townsmen, the crowd is sure to protect him",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "When something happens (a boat in trouble, a quarrel, a bolting horse), those near turn, point, call out and come to help. Farther off, people look and go on with their work."
@@ -449,7 +449,7 @@
      "read": "page picture",
      "pinyin": "gèng yǒu tí chápíng zhī rén, měi rì línlǐ hùxiāng zhī chá, xiāng wèn dòngjìng",
      "translation": "there are also men who carry tea flasks; every day neighbours treat one another to tea and ask each other the news",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "One figure with a long-spouted flask and a few cups who stops at shop after shop, pours, listens, moves on."
@@ -468,7 +468,7 @@
      "read": "page picture",
      "pinyin": "qí gōng rénjiā dǎshuǐ zhě, gè yǒu dìfèn fāngxiàng",
      "translation": "those who draw water for households each have their own wards and lanes",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "hansen-1996",
@@ -494,11 +494,11 @@
      "read": "page picture",
      "pinyin": "yòng tàipíngchē huò lǘmǎ tuó zhī, cóng chéng wài shǒu mén rù chéng huòmài, zhì tiānmíng bù jué",
      "translation": "it is loaded on taiping carts or on donkeys and horses; from outside the city they wait at the gates, come in and sell, without a break until daylight",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "By the painted hour the carts and donkeys that brought flour are going home empty, against those still coming in.",
-   "to_check": "That they go home empty in the morning is Claude's inference."
+   "to_check": "That they go home empty in the morning is our inference."
   },
   {
    "id": "street-money",
@@ -514,7 +514,7 @@
      "read": "page picture",
      "pinyin": "guān yòng qīshíqī, jiēshì tōngyòng qīshíwǔ",
      "translation": "officially seventy-seven is used; in the streets and markets seventy-five is usual",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "A payment is a short string of coins laid down or counted from hand to hand. Counting takes a moment: both look at the hands."
@@ -533,7 +533,7 @@
      "read": "page picture",
      "pinyin": "yòu yú gāochù zhuān qì wànghuǒlóu, lóu shàng yǒu rén zhuówàng",
      "translation": "also, on high places fire towers are built of brick, and on them men keep watch",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "yuhui-2012b",
@@ -629,11 +629,11 @@
      "read": "publisher's own page",
      "pinyin": "tāmen dàshēng hūjiào, yào chuángōng gǎnjǐn fàngxià wéigān",
      "translation": "they shout loudly for the boatmen to lower the mast at once",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "After t = 0 the shouting eases as the mast comes down. People drift from the rail a few at a time, over a minute or two, and new ones stop for a look.",
-   "to_check": "What happens after the painted moment is Claude's."
+   "to_check": "What happens after the painted moment is ours."
   }
  ],
  "not_yet_read": [
@@ -649,8 +649,8 @@
   },
   {
    "what": "Studies of walking speed, loads and wages in the Song; the length of the li and the weight of the jin and shi.",
-   "why_not": "Not looked for beyond the building manual. The values used are marked as Claude's.",
-   "zh": "宋代里、斤、石的实际数值及行程研究：未及查证，所用数值已注明为Claude暂取。"
+   "why_not": "Not looked for beyond the building manual. The values used are marked as ours.",
+   "zh": "宋代里、斤、石的实际数值及行程研究：未及查证，所用数值已注明为本项目暂取。"
   },
   {
    "what": "Song law on giving way in the street (儀制令).",

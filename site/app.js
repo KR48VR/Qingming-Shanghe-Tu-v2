@@ -36,7 +36,7 @@
     reading: { en: 'a reading', zh: '一种解读' }, seenmark: { en: 'seen in the picture', zh: '画中所见' }, disagree: { en: 'The sources disagree', zh: '说法不一' }, uncertain: { en: 'uncertain', zh: '未定' },
     gap: { en: 'Nothing here yet. Still to be researched.', zh: '暂时空缺，有待查考。' },
     people: { en: 'People', zh: '人物' }, object: { en: 'Objects', zh: '器物' }, animal: { en: 'Animals', zh: '动物' }, words: { en: 'Words on the scroll', zh: '画上的字' },
-    quote: { en: 'In the source’s own words', zh: '' }, byclaude: { en: 'The English above is Claude’s wording of it, and has not been checked.', zh: '' },
+    quote: { en: 'In the source’s own words', zh: '' }, byus: { en: 'The English above is an AI assistant’s wording of it, and has not been checked.', zh: '' },
     painting: { en: 'The painting', zh: '原画' }, ink: { en: 'Ink', zh: '墨' }, colour: { en: 'Colour', zh: '色' }, silk: { en: 'Silk', zh: '绢' },
     apart: { en: 'Pull apart', zh: '拆开看' }, together: { en: 'Together', zh: '合' }, apartend: { en: 'Apart', zh: '分' },
     pull: { en: 'Pull the painting apart into its three sheets', zh: '把画拆成三层' },
@@ -237,7 +237,7 @@
         var mark = n.mark === 'reading' || n.mark === 'uncertain' ? '<span class="mark">' + t(n.mark) + '</span>' : n.mark === 'disagree' ? '<span class="mark disagree">' + t('disagree') + '</span>' : kind === 'moves' && n.mark === 'seen' ? '<span class="mark">' + t('seenmark') + '</span>' : '';
         h += '<div class="note"><p>' + esc(tx(n)) + mark + '</p>';
         if (n.sources.length) h += '<span class="src">' + n.sources.map(function (s) { var d = SRC[s.id]; return '<a href="' + esc(d.link) + '">' + esc(tx(d.short)) + '</a>' + esc(where(s)); }).join(lang === 'en' ? '; ' : '；') + '</span>';
-        if (n.quote && lang === 'en') h += '<details><summary>' + t('quote') + '</summary><p lang="zh-Hans">' + esc(n.quote.zh) + '</p><p>' + t('byclaude') + '</p></details>';
+        if (n.quote && lang === 'en') h += '<details><summary>' + t('quote') + '</summary><p lang="zh-Hans">' + esc(n.quote.zh) + '</p><p>' + t('byus') + '</p></details>';
         h += '</div>';
       });
     });

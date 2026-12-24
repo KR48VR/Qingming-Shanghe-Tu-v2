@@ -4,7 +4,7 @@
   "zh": "关于画中人物按行业与身份的穿着，证据说了什么，供制作活动人物者使用。画作优先：画中可见之处，照画建造。for_the_builder 说明每条规则该怎样用（英文）。每条引文都注明阅读方式。"
  },
  "for": "every person in every stretch",
- "written_by": "Claude, 23 December 2026. Chinese by Claude, not yet checked by a Chinese reader.",
+ "written_by": "This project, 23 December 2026. Chinese by an AI assistant, not yet checked by a Chinese reader.",
  "how_read": {
   "page picture": "Read by eye on a picture of the printed or handwritten page. Some rare variant shapes of Chinese characters are given in a more common shape of the same character.",
   "publisher's own page": "Read as text on the page of the holder, author’s publisher or issuing body itself.",
@@ -26,7 +26,7 @@
      "read": "page picture",
      "pinyin": "qí shì nóng gōng shāng zhū háng bǎi hù, yīzhuāng gè yǒu běnsè, bù gǎn yuè wài",
      "translation": "scholars, farmers, craftsmen, traders and all the hundred trades: each has its proper dress and dares not go beyond it",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "yuhui-2012b",
@@ -50,7 +50,7 @@
      "read": "publisher's own page",
      "pinyin": "gèshì tóujīn pèi yǐ duǎnyī, yāodài, chángkù, máxié děng",
      "translation": "all kinds of head cloths, with short clothes, belts, long trousers, hemp shoes and so on",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "hansen-1996",
@@ -76,7 +76,7 @@
      "read": "publisher's own page",
      "pinyin": "yībǎi tíqǐ jì yú yāojiān",
      "translation": "the hem of the coat lifted and tied at the waist",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "yuhui-2012b",
@@ -86,7 +86,7 @@
      "read": "page picture",
      "pinyin": "xiàbǎi juǎnqǐ jì zài yāojiān, yǐbiàn yú tuǐjiǎo yùndòng",
      "translation": "the hem rolled up and tied at the waist, so that the legs can move",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Show the coat hem gathered up in folds at the waist, with the trousers clear below. When the man stops work, the hem may stay up: he does not let it down each time. Sleeves are pushed up or tied back only where painted."
@@ -105,11 +105,11 @@
      "read": "page picture",
      "pinyin": "chuángōng de yīzhuó jīhū dōu shì qiǎnsè duǎndǎ",
      "translation": "the boatmen’s clothes are almost all short and light-coloured",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Off-white to pale brown short jacket and trousers, sleeves up, feet bare or in straw sandals. Give them one palette so that a crew reads as a crew.",
-   "to_check": "Bare feet are Claude's reading where the painting is not clear."
+   "to_check": "Bare feet are our reading where the painting is not clear."
   },
   {
    "id": "dress-porters",
@@ -125,7 +125,7 @@
      "read": "page picture",
      "pinyin": "mǎtóu bānyùngōng jiē zhuó báisè kǎnjiān",
      "translation": "the porters at the landing all wear white sleeveless jackets",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "A white sleeveless jacket open or tied in front, arms bare, trousers tucked, a pad or folded cloth on the shoulder under the sack.",
@@ -145,7 +145,7 @@
      "read": "page picture",
      "pinyin": "tóu dài hēijīn, shēn zhuó huīsè pánlǐng chángshān",
      "translation": "a black cloth on the head, a grey round-necked long coat on the body",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "This is the default for men who serve in shops and inns: grey coat, black cloth, one end of the hem at the belt.",
@@ -165,7 +165,7 @@
      "read": "page picture",
      "pinyin": "xiāngpù guǒ xiāng rén jí dǐng pībèi, zhìkù zhǎngshì jí zhuó zàoshān jiǎodài bù dǐng mào zhī lèi",
      "translation": "the men who wrap incense in the incense shops wear a … and a shoulder cape; managers of pawnshops wear a black coat and a horn belt and no hat",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Two exact dresses. Pawnshop: black long coat, belt with horn plaques, head cloth but no hat. Incense shop: hat, and a cape or sleeveless over-garment over the shoulders.",
@@ -185,7 +185,7 @@
      "read": "page picture",
      "pinyin": "qí mài yào mài guà jiē jù guāndài",
      "translation": "those who sell medicine and those who tell fortunes all wear cap and belt",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Do not make vendors ragged. Clean clothes, tidy trays, a cloth over the food. A fortune-teller wears a tall hat, a long robe and a belt."
@@ -204,7 +204,7 @@
      "read": "page picture",
      "pinyin": "yòu yǒu xiǎo érzi zhuó bái qiánbù shān, qīnghuā shǒujīn, xié bái cí gāngzi mài làcài",
      "translation": "there are also boys in coats of white Qian cloth, with blue-patterned hand cloths, holding white china jars under their arms and selling hot pickles",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "A ready-made figure for the wineshop: a boy going from table to table with a jar under his arm. Mark him as an addition."
@@ -223,7 +223,7 @@
      "read": "page picture",
      "pinyin": "gèng yǒu jiēfāng fùrén, yāo xì qīnghuā bù shǒujīn, wǎn wēijì, wèi jiǔkè huàn tāng zhēn jiǔ",
      "translation": "there are also women of the neighbourhood, with blue-patterned cloths tied at the waist and hair in high knots, who change the hot water and pour wine for the drinkers",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "A serving woman: hair in a high knot, long skirt, a short coat, and a blue-and-white patterned cloth as an apron. She moves between tables with a wine flask. An addition, not a painted person."
@@ -249,7 +249,7 @@
      "read": "publisher's own page",
      "pinyin": "shìrén qúntǐ cǐshí chūxiànle zhuānmén de, qúntǐ xiàngzhēngxìng xiānmíng de gāotǒngzhuàng tóujīn",
      "translation": "at this time men of letters had a special kerchief, tall and tub-shaped, a clear sign of their group",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "huang-liu-2023",
@@ -273,7 +273,7 @@
      "read": "publisher's own page",
      "pinyin": "yìngxíng tóuyī náqǔ yǒulì, dàiyòng fāngbiàn",
      "translation": "stiff head-dress is firm to the hand and easy to wear",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Model officials', soldiers' and shopkeepers' head-dress as rigid shapes with crisp edges. Model workmen's as soft cloth with a knot and loose ends."
@@ -292,7 +292,7 @@
      "read": "typed copy, not yet checked against the printed page",
      "pinyin": "píngmín nánzǐ tōngcháng dài qīngjīn",
      "translation": "ordinary men usually wore the qing kerchief",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Lifelike look: dark blue-black for most head cloths. Painted look: keep the painter's ink black.",
@@ -316,7 +316,7 @@
     }
    ],
    "for_the_builder": "For the crowd: undyed white, off-white, grey, brown and black, with dark blue for head cloths and women's skirts. A little colour on women, children, the rich and entertainers. Purple only for high officials.",
-   "to_check": "The rules are read in Huang and Liu's quotation, not in the Song History itself. That they were often broken is Claude's inference from their being repeated."
+   "to_check": "The rules are read in Huang and Liu's quotation, not in the Song History itself. That they were often broken is our inference from their being repeated."
   },
   {
    "id": "dress-shoes",
@@ -332,7 +332,7 @@
      "read": "publisher's own page",
      "pinyin": "Sòng rén yǐ yuánlǐng huò jiāolǐng duǎnshān dāpèi chángkù, dībāngxié",
      "translation": "people of the Song wore a short coat with round or crossed collar together with long trousers and low shoes",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Low shoes for townsmen, straw sandals or bare feet for labourers. High boots only where painted."
@@ -351,7 +351,7 @@
      "read": "publisher's own page",
      "pinyin": "hái yǒu hěn duō rén de bèihòu dōu yǒu yì tiáo shùxiàn, dāngshí de shǒugōng fǎngzhī bùliào de ménmiàn yě jiù liǎng sān chǐ kuān",
      "translation": "many people also have an upright line down the back; the hand-woven cloth of the time was only two or three feet wide",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "yuhui-2012b",
@@ -375,7 +375,7 @@
      "read": "page picture",
      "pinyin": "zhōng de fùnǚ shàngshēn zhuó bèizi, liǎng cè kāi kuà, yāo shù chángqún huò chángkù",
      "translation": "the women in it wear the beizi on the upper body, slit at both sides, with a long skirt or trousers tied at the waist",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "yuhui-2012b",
@@ -385,7 +385,7 @@
      "read": "page picture",
      "pinyin": "sān chù chūxiàn jiào duǎn jiào kuānsōng de duìjīn bèizi, jiē cái zài xīgài yǐshàng",
      "translation": "in three places there appear shorter, looser open-fronted beizi, all cut above the knee",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Straight open coat, edges meeting but not tied, side slits, narrow sleeves; skirt or trousers beneath. Hem above the knee for the fashionable, longer for older and poorer women.",
@@ -405,7 +405,7 @@
      "read": "typed copy, not yet checked against the printed page",
      "pinyin": "Sòngdài nǚzǐ duō chuān qīngqún",
      "translation": "women of the Song mostly wore qing skirts",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Lifelike look: dark blue skirt, white or pale coat for boat women, servants and sellers.",
@@ -446,7 +446,7 @@
      "read": "page picture",
      "pinyin": "cè jiǎn fùnǚ jūn tóu dài wéimào, zài zhānlì zhōuwéi xià chuí bóshā",
      "translation": "the women riding donkeys all wear veiled hats, with thin gauze hanging down round a felt hat",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "hansen-1996",
@@ -541,7 +541,7 @@
      "read": "page picture",
      "pinyin": "zhì yú qǐgài zhě yì yǒu guīgé, shāo sì xièdài, zhòng suǒ bù róng",
      "translation": "as for beggars, they too have their rules; if one is at all slack, the rest do not allow it",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Poor but recognisable: patched, not wild. Few of them."

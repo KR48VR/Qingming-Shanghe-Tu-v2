@@ -20,7 +20,7 @@
   "of": "the whole Wikimedia picture",
   "note": "A few dots inside the painted silk at top and bottom, to keep the mounting out of the picture."
  },
- "chinese": "Simplified. Written by Claude and not yet checked by a Chinese reader. Words on the scroll are given as written there.",
+ "chinese": "Simplified. Written by an AI assistant and not yet checked by a Chinese reader. Words on the scroll are given as written there.",
  "activities": [
   {
    "tag": "boat-in-trouble",
@@ -93,7 +93,7 @@
      "checked": "2026-12-12",
      "quote": {
       "zh": "桥下一艘漕船正放倒桅杆欲穿过桥孔，艄工们的紧张工作吸引了许多群众围观。",
-      "translated_by": "Claude, not checked"
+      "translated_by": "an AI assistant, not checked"
      }
     },
     {
@@ -253,7 +253,7 @@
         }
        ],
        "checked": "2026-12-12",
-       "to_check": "Not yet found in the picture by Claude."
+       "to_check": "Not yet found in the picture."
       }
      ]
     },
@@ -862,7 +862,7 @@
      "checked": "2026-12-12",
      "quote": {
       "zh": "坐轿的文官与骑马的武官互不相让，轿夫与马弁各仗其势，争吵不休。",
-      "translated_by": "Claude, not checked"
+      "translated_by": "an AI assistant, not checked"
      }
     }
    ],
@@ -1056,7 +1056,7 @@
      "checked": "2026-12-12",
      "quote": {
       "zh": "再看桥上，占道经营十分严重。",
-      "translated_by": "Claude, not checked"
+      "translated_by": "an AI assistant, not checked"
      }
     },
     {
@@ -1998,7 +1998,7 @@
      "checked": "2026-12-12",
      "quote": {
       "zh": "大店门首还扎结着彩楼欢门，小店铺只是一个敞棚。",
-      "translated_by": "Claude, not checked"
+      "translated_by": "an AI assistant, not checked"
      }
     },
     {
@@ -2137,7 +2137,7 @@
        "checked": "2026-12-12",
        "quote": {
         "zh": "瞧门口的方柱标牌，外面蒙上白纸，写上店名，晚上在箱内点上蜡烛，这应该是最早的灯箱广告了。",
-        "translated_by": "Claude, not checked"
+        "translated_by": "an AI assistant, not checked"
        }
       }
      ]

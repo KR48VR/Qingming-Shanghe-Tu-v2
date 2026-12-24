@@ -21,7 +21,7 @@ quotes, count = [], 0
 
 for f in sorted(RULES.glob('*.json')):
     if f.name in ('bridge.json', 'sources-proposed.json'):
-        continue                      # bridge.json is the director's; it came before these marks
+        continue                      # bridge.json is the lead's; it came before these marks
     book, name, used, ids = json.loads(f.read_text()), f.stem, set(), set()
     if not book.get('not_yet_read'):
         fails['R1'].append(f'{name}: no not_yet_read')
@@ -64,7 +64,7 @@ print(f'\n{count} rules, {len(quotes)} quotations')
 for k, v in fails.items():
     print(f"{k} {'PASS' if not v else 'FAIL'}  {what[k]}")
     for x in v: print('    ', x)
-print('R4 not checked by a tool: the director compares 15 quotations with their pages (--quotes lists them)')
+print('R4 not checked by a tool: 15 quotations are compared with their pages by hand (--quotes lists them)')
 if '--quotes' in sys.argv:
     for at, s in quotes: print(f"\n{at} | {s['id']} | {s['where']} | {s['read']}\n  {s['words']}")
 sys.exit(any(fails.values()))

@@ -37,7 +37,7 @@ def figures():                                            # the people: what the
 
 def sources():                                            # the sources in words, for the cards: each one's name, where in it (in both languages), and which places a rule rests on
     book = {'names': {}, 'where': {}, 'rules': {}}
-    for q in json.load(open(os.path.join(ROOT, 'content', 'sources.json'))): book['names'][q['id']] = {**q['name'], 'from': 'en' if '英文' in q['cite']['zh'] or 'Claude' in q['cite']['zh'] else 'zh'}      # from: the language it is written in, for the line on who translated
+    for q in json.load(open(os.path.join(ROOT, 'content', 'sources.json'))): book['names'][q['id']] = {**q['name'], 'from': 'en' if '英文' in q['cite']['zh'] or '人工智能助手' in q['cite']['zh'] else 'zh'}      # from: the language it is written in, for the line on who translated
     def places(o):
         for v in (o.values() if isinstance(o, dict) else o if isinstance(o, list) else []): places(v)
         if isinstance(o, dict) and o.get('where') and o.get('where_zh'): book['where'][o['where']] = o['where_zh']

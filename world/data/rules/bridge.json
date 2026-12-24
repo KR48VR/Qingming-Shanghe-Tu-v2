@@ -4,7 +4,7 @@
   "zh": "关于大桥，证据说了什么，供建造者使用。画作优先：画中可见之处，照画建造（标记：所见）；以下规则只用于画中未见之处。每条规则都有标记和出处。to_check 记录尚未确认的内容。"
  },
  "for": "the bridge in the bridge stretch (painting x about 16900 to 18500)",
- "written_by": "Claude, 23 December 2026. Chinese by Claude.",
+ "written_by": "This project, 23 December 2026. Chinese by an AI assistant, not yet checked by a Chinese reader.",
  "rules": [
   {
    "id": "bridge-no-pier",
@@ -18,8 +18,8 @@
      "where_zh": "卷一“河道”，第3叶；95幅图像中的第10幅",
      "words": "從東水門外七里曰虹橋 其橋無柱 皆以巨木虛架 飾以丹雘 宛如飛虹",
      "reading": "Cóng Dōngshuǐmén wài qī lǐ yuē Hóngqiáo. Qí qiáo wú zhù, jiē yǐ jù mù xū jià, shì yǐ dān huò, wǎn rú fēi hóng.",
-     "translation": "The one seven li outside the East Water Gate is called the Rainbow Bridge. This bridge has no posts; it is all made of huge timbers framed over empty space, decorated with red paint, just like a rainbow in flight. (Translated by the project's reader, a Claude session.)",
-     "how_read": "page picture, read by the project's reader; the director's own check of the picture is still to be done"
+     "translation": "The one seven li outside the East Water Gate is called the Rainbow Bridge. This bridge has no posts; it is all made of huge timbers framed over empty space, decorated with red paint, just like a rainbow in flight. (Translated by an AI assistant.)",
+     "how_read": "page picture, read once; a second check of the picture is still to be done"
     },
     {
      "id": "yang-2018",
@@ -93,7 +93,7 @@
      "words": "shows its cantilevered wooden beams, held together by iron bands."
     }
    ],
-   "to_check": "The director looked at the bridge's side and underside in this picture at five times its size (23 December 2026). What can be seen: square plates with a pattern on the side of the bridge, at intervals, where the cross logs end. Whether the logs beneath are tied with rope or held by iron cannot be made out at this picture's sharpness. So: build the plates as seen; for the joining itself use rope bindings, marked `disagree`, and name both sources on the bridge's card. The 1999 builders used bamboo rope in some places and iron nails in others; that was their choice and is not evidence for the original."
+   "to_check": "The bridge's side and underside were looked at in this picture at five times its size (23 December 2026). What can be seen: square plates with a pattern on the side of the bridge, at intervals, where the cross logs end. Whether the logs beneath are tied with rope or held by iron cannot be made out at this picture's sharpness. So: build the plates as seen; for the joining itself use rope bindings, marked `disagree`, and name both sources on the bridge's card. The 1999 builders used bamboo rope in some places and iron nails in others; that was their choice and is not evidence for the original."
   },
   {
    "id": "bridge-size",
@@ -163,16 +163,16 @@
      "where_zh": "卷一“河道”，第3叶；95幅图像中的第10幅",
      "words": "飾以丹雘",
      "reading": "shì yǐ dān huò",
-     "translation": "decorated with red paint (translated by the project's reader, a Claude session)",
-     "how_read": "page picture, read by the project's reader; the director's own check of the picture is still to be done"
+     "translation": "decorated with red paint (translated by an AI assistant)",
+     "how_read": "page picture, read once; a second check of the picture is still to be done"
     },
     {
      "id": "yuhui-2012b",
-     "where": "printed page 123, as reported by the project's reader; the director has not yet read this page",
+     "where": "printed page 123, from one reading of the page; not yet checked by a second reading",
      "where_zh": "印刷页码第123页，据一位读者转述，尚未再次核对"
     }
    ],
-   "to_check": "The director is to read Yu Hui's page 123. The memoir is a Ming printing of a Song text."
+   "to_check": "Yu Hui's page 123 is still to be read a second time. The memoir is a Ming printing of a Song text."
   },
   {
    "id": "bridge-underside-seen",
@@ -273,5 +273,5 @@
    "zh": "唐寰澄论中国古桥的著作，杨艳所引尺寸与图样的来源。尚未找到可读的版本。"
   }
  ],
- "checked_by": "The film's words were checked word for word on the broadcaster's own page by the project's reader on 23 December 2026: four matched, three were corrected here. Hansen's words on iron bands were read from the page picture by the director."
+ "checked_by": "The film's words were checked word for word on the broadcaster's own page on 23 December 2026: four matched, three were corrected here. Hansen's words on iron bands were read from the page picture."
 }

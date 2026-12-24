@@ -4,7 +4,7 @@
   "zh": "关于画中城市的车、独轮车、轿子和牲畜，证据说了什么，供建造与驱动者使用。画作优先：画中可见之处，照画建造。for_the_builder 说明每条规则该怎样用（英文）。每条引文都注明阅读方式。"
  },
  "for": "carts, barrows, sedan chairs and animals in every stretch",
- "written_by": "Claude, 23 December 2026. Chinese by Claude, not yet checked by a Chinese reader.",
+ "written_by": "This project, 23 December 2026. Chinese by an AI assistant, not yet checked by a Chinese reader.",
  "how_read": {
   "page picture": "Read by eye on a picture of the printed or handwritten page. Some rare variant shapes of Chinese characters are given in a more common shape of the same character.",
   "publisher's own page": "Read as text on the page of the holder, author’s publisher or issuing body itself.",
@@ -26,7 +26,7 @@
      "read": "page picture",
      "pinyin": "shàng yǒu xiāng wú gài, xiāng rú gōulán ér píng bǎn bì, qián chū liǎng mù cháng èr sān chǐ xǔ",
      "translation": "on it is a box without a cover; the box is like a railing but with walls of flat boards; in front stand out two beams some two or three feet long",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "dongjing-meng-hua-lu",
@@ -36,11 +36,11 @@
      "read": "page picture",
      "pinyin": "chē liǎng lún yǔ xiāng qí, hòu yǒu liǎng xié mùjiǎo tuō",
      "translation": "the cart’s two wheels are level with the box; behind are two slanting wooden feet that drag",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "An open box on two big wheels, wheel tops level with the top of the box. Add the two short beams in front with the driver between them, and the two slanting props behind, just clear of the ground when moving; they catch the cart when it tips back or stops.",
-   "to_check": "How the slanting feet worked is Claude's reading. The second character of the pair for whip and reins is unclear in the print."
+   "to_check": "How the slanting feet worked is our reading. The second character of the pair for whip and reins is unclear in the print."
   },
   {
    "id": "carts-taiping-team",
@@ -56,7 +56,7 @@
      "read": "page picture",
      "pinyin": "qián liè luó huò lǘ èrshí yú, qiánhòu zuò liǎng háng, huò niú wǔ qī tóu yè zhī",
      "translation": "in front are ranged twenty or more mules or donkeys in two lines, one before the other, or five to seven oxen pull it",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "hansen-1996",
@@ -83,7 +83,7 @@
      "read": "page picture",
      "pinyin": "chē hòu xì luó lǘ èr tóu, yù xià jùnxiǎn qiáo lù, yǐ biān xià zhī, shǐ dào zuò chuò chē, lìng huǎn xíng yě",
      "translation": "behind the cart two mules or donkeys are tied; going down a steep, dangerous bridge or road, they are frightened with the whip so that they sit back and drag on the cart, making it go slowly",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "If a big cart comes down a steep bridge or bank, tie two animals behind it. On the way down they lean back with stiff legs, and the cart creeps. On the flat they simply follow on slack ropes. Only add them where they are painted or where a cart must go down a slope.",
@@ -103,7 +103,7 @@
      "read": "page picture",
      "pinyin": "yè zhōngjiān xuán yì tiělíng, xíng jí yǒu shēng, shǐ yuǎn lái zhě chē xiāng bì",
      "translation": "at night an iron bell is hung in the middle; it sounds as the cart moves, so that carts coming from afar keep clear",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Night view only: one low iron bell under each big cart, ringing with its step. Other carts pull aside when they hear it."
@@ -122,7 +122,7 @@
      "read": "page picture",
      "pinyin": "cì yǒu píngtóuchē, yì rú tàipíngchē ér xiǎo, liǎng lún qián chū cháng mù zuò yuán, mùshāo héng yí mù, yǐ dú niú zài yuán nèi, xiàng fù héng mù",
      "translation": "next is the flat-headed cart, like the taiping cart but small; before the two wheels long timbers stand out as shafts, with a crosspiece at the tips; a single ox stands inside the shafts and bears the crosspiece on its neck",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "One ox, two shafts, one crosspiece resting on the neck in front of the hump. The driver walks beside the ox's head, on the left or as painted, never riding."
@@ -141,7 +141,7 @@
      "read": "page picture",
      "pinyin": "shāotǒng rú cháng shuǐtǒng, miàn ān yèkǒu, měi shāo sān dǒu xǔ",
      "translation": "a tub is like a long water bucket, with a dimpled mouth set in its top; each holds about three dou",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "hansen-1996",
@@ -167,7 +167,7 @@
      "read": "page picture",
      "pinyin": "zháijuàn zuò chēzi yǔ píngtóuchē dàdǐ xiāngsì, dàn zōng zuò gài jí qiánhòu yǒu gōulán mén, chuí lián",
      "translation": "the carts that ladies of a household ride in are mostly like the flat-headed cart, but palm fibre makes the cover, and before and behind are railed doors with hanging blinds",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "dongjing-meng-hua-lu",
@@ -177,7 +177,7 @@
      "read": "page picture",
      "pinyin": "yì kě róng liù rén, qiánhòu yǒu xiǎo gōulán, dǐxià zhóu guàn liǎng xié zhūlún, qián chū cháng yuán yuē qī bā chǐ, dú niú jià zhī",
      "translation": "it can also hold six people; before and behind are small railings, below an axle runs through red wheels on both sides, in front stand out long shafts of some seven or eight feet, and a single ox draws it",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "A closed cart with a brown, shaggy palm-fibre roof, a small railing and a blind at front and back. Slow. Attendants walk beside. A larger kind, open to all and also for hire, held six people, with a small railing before and behind, an axle under the floor, red wheels, shafts of seven or eight feet and one ox. Build only where one is painted."
@@ -196,7 +196,7 @@
      "read": "page picture",
      "pinyin": "liǎng lún, yòng zhúbiān dāchéng bàn tǒng xíng de chēdǐng",
      "translation": "two wheels, with a half-cylinder roof made of woven bamboo",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "liang-2015",
@@ -206,7 +206,7 @@
      "read": "page picture",
      "pinyin": "liǎng liàng huòchē gèzì yòng sān tóu niú lādòng qiánxíng",
      "translation": "the two goods carts are each drawn forward by three oxen",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "liang-2015",
@@ -237,7 +237,7 @@
      "read": "page picture",
      "pinyin": "yòu yǒu dúlúnchē, qiánhòu èr rén bǎ jià, liǎng páng liǎng rén fú guǎi, qián yǒu lǘ yè, wèi zhī chuànchē",
      "translation": "there is also a one-wheeled cart; two men, front and back, hold and drive it, two men at the sides support the handles, and a donkey pulls in front; it is called a chuan cart",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "hansen-1996",
@@ -268,11 +268,11 @@
      "read": "page picture",
      "pinyin": "měi chēzi zhuāng wù zhòng èrbǎi jīn",
      "translation": "each barrow is loaded with goods weighing 200 jin",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "About 120 to 130 kg for a two-man barrow. It should look heavy: slow start, wide steps, a rest every so often. The load sits on both sides of the wheel, evenly.",
-   "to_check": "A Song jin is taken here as a little over 600 grams: Claude's working value, with no source yet."
+   "to_check": "A Song jin is taken here as a little over 600 grams: our working value, with no source yet."
   },
   {
    "id": "carts-barrow-single",
@@ -288,7 +288,7 @@
      "read": "page picture",
      "pinyin": "dàn wú qián yuán, zhǐ yì rén huò liǎng rén tuī zhī, cǐ chē wǎngwǎng mài gāo",
      "translation": "but without front shafts, pushed by only one man or two; this cart is often used to sell cakes",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "For cake sellers and peddlers: one man behind, a small flat top with trays or steamers, a cloth over them. He stops, sets down two legs, and sells."
@@ -307,7 +307,7 @@
      "read": "page picture",
      "pinyin": "píngpán liǎng lún, wèi zhī làngzichē, wéi yòng rén yè",
      "translation": "a flat tray on two wheels is called a wanderer’s cart; only men pull it",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Two-wheeled hand cart: a man between or before the shafts with a strap over the shoulder. The wheel-less one is a sledge; do not add it unless painted."
@@ -326,7 +326,7 @@
      "read": "page picture",
      "pinyin": "měi chē zhuāng wù zhòng bābǎi wǔshí jīn wéi yí yùn",
      "translation": "each cart is loaded with goods weighing 850 jin, which makes one trip",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "About half a ton for a donkey cart. Use it to judge how full a cart may look.",
@@ -346,7 +346,7 @@
      "read": "page picture",
      "pinyin": "liǎng dā bèi shàng, húdǒu zé yòng bùdài tuó zhī",
      "translation": "two laid over the back; grain is carried in cloth sacks",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Two flat square baskets, one on each side, hanging from a pad on the back, level with each other. For grain, a long cloth sack folded across the back. The animal walks with its head low; a man walks behind or at its head.",
@@ -394,7 +394,7 @@
      "read": "page picture",
      "pinyin": "cè jiǎn fùnǚ jūn tóu dài wéimào, zài zhānlì zhōuwéi xià chuí bóshā",
      "translation": "the women riding donkeys all wear veiled hats, with thin gauze hanging down round a felt hat",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "A rider sits well back on a pad, feet hanging. The leader walks at the head with a slack rope. A short quick step, faster than a man's walk only by a little."
@@ -442,7 +442,7 @@
      "read": "page picture",
      "pinyin": "yánzi yuē gāo wǔ chǐ xǔ, shēn bā chǐ, kuò sì chǐ xǔ",
      "translation": "the chair is some five feet high, eight feet deep and four feet wide",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Two bearers in step, the poles held at the sides in the hands with a strap over the shoulders where painted. The box sways very little. To set down, both bend their knees together. A window with a blind on each side, door in front.",
@@ -469,7 +469,7 @@
      "read": "typed copy, not yet checked against the printed page",
      "pinyin": "yīng shì běndì xiǎoshāng huò wēixíng guānfāng tuóduì",
      "translation": "they should be those of a small local trader, or a tiny government team",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Two-humped camels in file, nose ropes from one to the next, one man leading on foot, loads on both sides. They are going out. Say nothing on screen about foreign merchants as fact. People do not stop to stare: Cheng notes that no one near looks at them.",
@@ -489,7 +489,7 @@
      "read": "page picture",
      "pinyin": "měi rì zhì wǎn, měi qún wàn shù, zhǐ shí shù rén qūzhú, wú yǒu luàn xíng zhě",
      "translation": "every day until evening, each herd counted in ten thousands, only some ten men driving them, and none going astray",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     },
     {
      "id": "hansen-1996",
@@ -516,7 +516,7 @@
      "read": "page picture",
      "pinyin": "niúchē tiánsè dàolù, chēwěi xiāng xián",
      "translation": "ox carts choke the roads, each touching the tail of the next",
-     "translated_by": "Claude"
+     "translated_by": "an AI assistant"
     }
    ],
    "for_the_builder": "Slow carts bunch up. When one stops, those behind stop close to its tail and wait; they do not pass. Use this for carts at the gate and at the foot of the bridge."
