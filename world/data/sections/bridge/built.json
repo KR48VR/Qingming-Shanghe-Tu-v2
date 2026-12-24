@@ -1220,6 +1220,21 @@
      }
     },
     {
+     "id": "back-window",
+     "name": {
+      "en": "Barred window in the back wall",
+      "zh": "后墙上的直棂窗"
+     },
+     "shown": "bar-window",
+     "not_shown": "bar-window",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
+     "faces": {
+      "bar-window": 104
+     }
+    },
+    {
      "id": "back-door",
      "name": {
       "en": "Back wall with a doorway",
@@ -1232,21 +1247,6 @@
      "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
       "door": 58
-     }
-    },
-    {
-     "id": "back-window",
-     "name": {
-      "en": "Barred window in the back wall",
-      "zh": "后墙上的直棂窗"
-     },
-     "shown": "bar-window",
-     "not_shown": "bar-window",
-     "mark": "documented",
-     "source": "yzfs-siku",
-     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
-     "faces": {
-      "bar-window": 64
      }
     },
     {
@@ -2558,21 +2558,6 @@
      "faces": {}
     },
     {
-     "id": "back-wall",
-     "name": {
-      "en": "Back wall",
-      "zh": "后墙"
-     },
-     "shown": "back-wall",
-     "not_shown": "back-wall",
-     "mark": "documented",
-     "source": "yzfs-siku",
-     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
-     "faces": {
-      "back-wall": 14
-     }
-    },
-    {
      "id": "jar",
      "name": {
       "en": "Water jars",
@@ -2599,9 +2584,9 @@
      "source": null,
      "where": "painting dots 17420 30 17548 160",
      "faces": {
-      "seen": 23,
+      "seen": 25,
       "back": 42,
-      "hidden": 3
+      "hidden": 1
      }
     }
    ],
@@ -4672,7 +4657,7 @@
    "census_box": [18640, 1145, 19700, 1757],
    "fitted_dots": {
     "shows": [18724, 1138, 19846, 1758],
-    "whole": [18706, 1138, 19930, 2084]
+    "whole": [18706, 1138, 19930, 2170]
    },
    "fit": {
     "cover": 0.921,
@@ -4987,9 +4972,10 @@
      "source": null,
      "where": "painting dots 18640 1145 19700 1757",
      "faces": {
-      "seen": 6,
+      "seen": 4,
       "under-roof": 10,
-      "off-picture": 5
+      "off-picture": 5,
+      "hidden": 2
      }
     },
     {
@@ -5494,8 +5480,8 @@
     {
      "id": "left-wall",
      "name": {
-      "en": "Left end wall",
-      "zh": "左山墙"
+      "en": "Left end wall with a doorway",
+      "zh": "开有门洞的左山墙"
      },
      "shown": "back-wall",
      "not_shown": "back-wall",
@@ -5503,7 +5489,7 @@
      "source": "yzfs-siku",
      "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
      "faces": {
-      "back-wall": 56
+      "back-wall": 88
      }
     },
     {
