@@ -1688,7 +1688,9 @@
     "en": "Tavern with a woven fence",
     "zh": "编篱酒家"
    },
-   "ground": [],
+   "ground": [
+    "bridge-building-3"
+   ],
    "census_box": [16595, 0, 17078, 160],
    "fitted_dots": {
     "shows": [16580, 0, 17090, 166],
