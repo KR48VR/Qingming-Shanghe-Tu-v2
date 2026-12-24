@@ -21,6 +21,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 16, on general labour (總雜功): part 06051721.cn, PDF page 35",
+     "where_zh": "卷十六“總雜功”：分册06051721.cn，PDF第35页",
      "words": "諸於三十里外般運物一擔往復一功",
      "read": "page picture",
      "pinyin": "zhū yú sānshí lǐ wài bānyùn wù yí dàn wǎngfù yì gōng",
@@ -41,6 +42,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 16, on general labour: part 06051721.cn, PDF page 33",
+     "where_zh": "卷十六“總雜功”：分册06051721.cn，PDF第33页",
      "words": "諸土乾重六十斤為一擔",
      "read": "page picture",
      "pinyin": "zhū tǔ gān zhòng liùshí jīn wéi yí dàn",
@@ -60,6 +62,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 16, on hauling (般運功): part 06051721.cn, PDF page 40",
+     "where_zh": "卷十六“般運功”：分册06051721.cn，PDF第40页",
      "words": "泝流拽船每六十擔",
      "read": "page picture",
      "pinyin": "sù liú yè chuán, měi liùshí dàn",
@@ -69,6 +72,7 @@
     {
      "id": "yzfs-siku",
      "where": "the same, PDF page 40",
+     "where_zh": "同上：PDF第40页",
      "words": "順流駕放每一百五十擔",
      "read": "page picture",
      "pinyin": "shùn liú jiàfàng, měi yìbǎi wǔshí dàn",
@@ -77,7 +81,8 @@
     },
     {
      "id": "yzfs-siku",
-     "where": "chapter 16, on general labour: part 06051721.cn, PDF page 35, small print: boats, carts and rafts by the same distances"
+     "where": "chapter 16, on general labour: part 06051721.cn, PDF page 35, small print: boats, carts and rafts by the same distances",
+     "where_zh": "卷十六“總雜功”：分册06051721.cn，PDF第35页，小字：船、车、筏按同样里程计"
     }
    ],
    "for_the_builder": "A hauled boat goes no faster than a loaded man, about 0.6 to 0.8 metres a second, and slower at the bridge. A boat going down moves with the current plus the push of its oars, and needs fewer men for its load.",
@@ -92,6 +97,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 1, on the outer offices (外諸司): image 15, right page",
+     "where_zh": "卷一“外諸司”：图像第15幅右页",
      "words": "即有袋家每人肩兩石布袋",
      "read": "page picture",
      "pinyin": "jí yǒu dàijiā, měi rén jiān liǎng shí bùdài",
@@ -111,6 +117,7 @@
     {
      "id": "yuhui-2012",
      "where": "the part comparing the three scrolls",
+     "where_zh": "比较三幅画卷的部分",
      "words": "背米工每人手里拿着一根长签，一个监工在发签条",
      "read": "publisher's own page",
      "pinyin": "bēi mǐ gōng měi rén shǒu lǐ názhe yì gēn chángqiān, yí gè jiāngōng zài fā qiāntiáo",
@@ -130,6 +137,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 4, on repairs and hiring monks (修整雜貨及齋僧請道): image 38, right page",
+     "where_zh": "卷四“修整雜貨及齋僧請道”：图像第38幅右页",
      "words": "即早辰橋市街巷口皆有木竹匠人",
      "read": "page picture",
      "pinyin": "jí zǎochén qiáoshì jiēxiàng kǒu jiē yǒu mùzhú jiàngrén",
@@ -139,6 +147,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "the same: image 38, right page",
+     "where_zh": "同上：图像第38幅右页",
      "words": "羅立會聚候人請喚",
      "read": "page picture",
      "pinyin": "luólì huìjù, hòu rén qǐnghuàn",
@@ -157,6 +166,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 4, on hire (雜賃): image 38, right page",
+     "where_zh": "卷四“雜賃”：图像第38幅右页",
      "words": "逐坊巷橋市自有假賃鞍馬者不過百錢",
      "read": "page picture",
      "pinyin": "zhú fāngxiàng qiáoshì zì yǒu jiǎlìn ānmǎ zhě, bú guò bǎi qián",
@@ -176,6 +186,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 4, on eating shops (食店): image 39, left page",
+     "where_zh": "卷四“食店”：图像第39幅左页",
      "words": "客坐則一人執筯紙遍問坐客",
      "read": "page picture",
      "pinyin": "kè zuò, zé yì rén zhí zhù zhǐ, biàn wèn zuòkè",
@@ -185,6 +196,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "the same: image 40, right page",
+     "where_zh": "同上：图像第40幅右页",
      "words": "從頭唱念報與局內",
      "read": "page picture",
      "pinyin": "cóng tóu chàngniàn bào yǔ jú nèi",
@@ -203,6 +215,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 4, on eating shops: image 40, right page",
+     "where_zh": "卷四“食店”：图像第40幅右页",
      "words": "左手杈三椀右臂自手至肩馱疊約二十碗",
      "read": "page picture",
      "pinyin": "zuǒ shǒu chā sān wǎn, yòu bì zì shǒu zhì jiān tuódié yuē èrshí wǎn",
@@ -221,6 +234,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 4, on eating shops: image 40, right page",
+     "where_zh": "卷四“食店”：图像第40幅右页",
      "words": "舊只用匙今皆用筯矣",
      "read": "page picture",
      "pinyin": "jiù zhǐ yòng chí, jīn jiē yòng zhù yǐ",
@@ -239,6 +253,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 3, on the shops of Horse Guild Street (馬行街鋪席): image 31, right page",
+     "where_zh": "卷三“馬行街鋪席”：图像第31幅右页",
      "words": "只于市店旋置飲食不置家蔬",
      "read": "page picture",
      "pinyin": "zhǐ yú shìdiàn xuán zhì yǐnshí, bú zhì jiāshū",
@@ -248,6 +263,7 @@
     {
      "id": "hansen-1996",
      "where": "section 15, PDF page 39 of the booklet on the journal’s site",
+     "where_zh": "第15节，学刊网站小册子PDF第39页",
      "words": "a man brings two bowls and chopsticks to someone who has ordered take-out food.",
      "read": "page picture"
     }
@@ -263,6 +279,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 2, on the night market at Zhou Bridge (州橋夜市): image 19, left page",
+     "where_zh": "卷二“州橋夜市”：图像第19幅左页",
      "words": "雞皮腰腎雞碎每個不過十五文",
      "read": "page picture",
      "pinyin": "jīpí yāoshèn jīsuì, měi gè bú guò shíwǔ wén",
@@ -271,7 +288,8 @@
     },
     {
      "id": "dongjing-meng-hua-lu",
-     "where": "chapter 4, on cake shops (餅店): images 40 and 41"
+     "where": "chapter 4, on cake shops (餅店): images 40 and 41",
+     "where_zh": "卷四“餅店”：图像第40、41幅"
     }
    ],
    "for_the_builder": "Fill trays only with plain shapes: round cakes, buns in steamers, bowls of soup, skewered or chopped meat, bundles of greens, fruit. Follow the painter's own shapes on each stall.",
@@ -286,6 +304,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 4, on the meat trade (肉行): image 40, left page",
+     "where_zh": "卷四“肉行”：图像第40幅左页",
      "words": "皆有肉案列三五人操刀",
      "read": "page picture",
      "pinyin": "jiē yǒu ròu’àn, liè sān wǔ rén cāo dāo",
@@ -305,6 +324,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 4, on the fish trade (魚行): image 41, right page",
+     "where_zh": "卷四“魚行”：图像第41幅右页",
      "words": "賣生魚則用淺抱桶以柳葉間串清水中浸或循街出賣",
      "read": "page picture",
      "pinyin": "mài shēngyú zé yòng qiǎn bàotǒng, yǐ liǔyè jiàn chuàn, qīngshuǐ zhōng jìn, huò xún jiē chūmài",
@@ -323,6 +343,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 4, on cake shops: image 41, right page",
+     "where_zh": "卷四“餅店”：图像第41幅右页",
      "words": "自五更卓案之聲遠近相聞",
      "read": "page picture",
      "pinyin": "zì wǔ gēng, zhuó’àn zhī shēng yuǎnjìn xiāng wén",
@@ -332,6 +353,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 3, on the market at dawn (天曉諸人入市): image 34, right page",
+     "where_zh": "卷三“天曉諸人入市”：图像第34幅右页",
      "words": "趂朝賣藥及飲食者吟呌百端",
      "read": "page picture",
      "pinyin": "chèn cháo mài yào jí yǐnshí zhě yínjiào bǎi duān",
@@ -341,6 +363,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "the same: image 33, left page",
+     "where_zh": "同上：图像第33幅左页",
      "words": "諸寺院行者打鐵牌子或木魚循門報曉",
      "read": "page picture",
      "pinyin": "zhū sìyuàn xíngzhě dǎ tiěpáizi huò mùyú, xún mén bàoxiǎo",
@@ -360,6 +383,7 @@
     {
      "id": "huang-2017",
      "where": "the part on the hardships of the haulers",
+     "where_zh": "论纤夫之苦的部分",
      "words": "张哥哥李哥哥，大家着力一齐拖",
      "read": "typed copy, not yet checked against the printed page",
      "pinyin": "Zhāng gēge, Lǐ gēge, dàjiā zhuólì yìqí tuō",
@@ -378,11 +402,13 @@
    "sources": [
     {
      "id": "yuhui-2012b",
-     "where": "printed page 132: the edict of 1008, and the two parties on the bridge"
+     "where": "printed page 132: the edict of 1008, and the two parties on the bridge",
+     "where_zh": "印刷页码第132页：1008年的诏令，以及桥上的两队人"
     },
     {
      "id": "hansen-1996",
      "where": "section 14, PDF page 37 of the booklet on the journal’s site",
+     "where_zh": "第14节，学刊网站小册子PDF第37页",
      "words": "a man on horseback refuses to give way to a sedan-chair accompanied by several adamant servants.",
      "read": "page picture"
     }
@@ -399,6 +425,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 5, on customs (民俗): image 41, left page",
+     "where_zh": "卷五“民俗”：图像第41幅左页",
      "words": "若見外方之人爲都人凌欺衆必救護之",
      "read": "page picture",
      "pinyin": "ruò jiàn wàifāng zhī rén wéi dūrén língqī, zhòng bì jiùhù zhī",
@@ -417,6 +444,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 5, on customs: image 42, right page",
+     "where_zh": "卷五“民俗”：图像第42幅右页",
      "words": "更有提茶瓶之人每日隣里互相支茶相問動靜",
      "read": "page picture",
      "pinyin": "gèng yǒu tí chápíng zhī rén, měi rì línlǐ hùxiāng zhī chá, xiāng wèn dòngjìng",
@@ -435,6 +463,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 3, on peddlers and services (諸色雜賣): image 34, left page",
+     "where_zh": "卷三“諸色雜賣”：图像第34幅左页",
      "words": "其供人家打水者各有地分坊巷",
      "read": "page picture",
      "pinyin": "qí gōng rénjiā dǎshuǐ zhě, gè yǒu dìfèn fāngxiàng",
@@ -444,6 +473,7 @@
     {
      "id": "hansen-1996",
      "where": "section 25, PDF page 59 of the booklet on the journal’s site",
+     "where_zh": "第25节，学刊网站小册子PDF第59页",
      "words": "a peddler walks by carrying a wooden back-frame laden with toys.",
      "read": "page picture"
     }
@@ -459,6 +489,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 3, on the market at dawn: image 34, right page",
+     "where_zh": "卷三“天曉諸人入市”：图像第34幅右页",
      "words": "用太平車或驢馬馱之從城外守門入城貨賣至天明不絕",
      "read": "page picture",
      "pinyin": "yòng tàipíngchē huò lǘmǎ tuó zhī, cóng chéng wài shǒu mén rù chéng huòmài, zhì tiānmíng bù jué",
@@ -478,6 +509,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 3, on strings of cash (都市錢陌): image 32, left page",
+     "where_zh": "卷三“都市錢陌”：图像第32幅左页",
      "words": "官用七十七街市通用七十五",
      "read": "page picture",
      "pinyin": "guān yòng qīshíqī, jiēshì tōngyòng qīshíwǔ",
@@ -496,6 +528,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 3, on guarding against fire (防火): image 33, right page",
+     "where_zh": "卷三“防火”：图像第33幅右页",
      "words": "又于高處磚砌望火樓樓上有人卓望",
      "read": "page picture",
      "pinyin": "yòu yú gāochù zhuān qì wànghuǒlóu, lóu shàng yǒu rén zhuówàng",
@@ -504,7 +537,8 @@
     },
     {
      "id": "yuhui-2012b",
-     "where": "printed page 129"
+     "where": "printed page 129",
+     "where_zh": "印刷页码第129页"
     }
    ],
    "for_the_builder": "Leave the painted tower empty. Do not add a watchman. The tools may hang inside, as an addition.",
@@ -518,11 +552,13 @@
    "sources": [
     {
      "id": "yuhui-2012b",
-     "where": "printed pages 134 and 135"
+     "where": "printed pages 134 and 135",
+     "where_zh": "印刷页码第134、135页"
     },
     {
      "id": "hansen-1996",
      "where": "section 25, PDF page 59 of the booklet on the journal’s site",
+     "where_zh": "第25节，学刊网站小册子PDF第59页",
      "words": "a group of literati stands by a pawnshop, whose sign reads “release”",
      "read": "page picture"
     }
@@ -537,17 +573,20 @@
    "sources": [
     {
      "id": "yuhui-2012",
-     "where": "the part on why he painted it"
+     "where": "the part on why he painted it",
+     "where_zh": "论画家为何作此画的部分"
     },
     {
      "id": "hansen-1996",
      "where": "introduction, printed page 4, PDF page 6",
+     "where_zh": "导言，印刷页码第4页，PDF第6页",
      "words": "The scroll does show a small procession of people with willow brooms wedged into a sedan-chair (section 5), who may be returning from sweeping graves in the countryside.",
      "read": "page picture"
     },
     {
      "id": "hansen-1996",
-     "where": "the same page: no one buys at the paper shop"
+     "where": "the same page: no one buys at the paper shop",
+     "where_zh": "同一页：纸马店里没有人买东西"
     }
    ],
    "for_the_builder": "Add no festival customs: no willow bunches on roofs or in women's hair, no swings, no tomb sweeping. Keep the willow where it is painted, on the sedan chair."
@@ -561,12 +600,14 @@
     {
      "id": "hansen-1996",
      "where": "section 1, PDF page 11 of the booklet on the journal’s site",
+     "where_zh": "第1节，学刊网站小册子PDF第11页",
      "words": "The scroll opens in the early morning with a small procession of donkeys carrying fuel in baskets.",
      "read": "page picture"
     },
     {
      "id": "hansen-1996",
      "where": "section 18, PDF page 45 of the booklet on the journal’s site",
+     "where_zh": "第18节，学刊网站小册子PDF第45页",
      "words": "It must be lunchtime because a woman servant with her hair in a bun brings a bowl from the restaurant",
      "read": "page picture"
     }
@@ -583,6 +624,7 @@
     {
      "id": "yuhui-2012",
      "where": "the part on the boat at the bridge",
+     "where_zh": "论桥下那条船的部分",
      "words": "他们大声呼叫，要船工赶紧放下桅杆",
      "read": "publisher's own page",
      "pinyin": "tāmen dàshēng hūjiào, yào chuángōng gǎnjǐn fàngxià wéigān",

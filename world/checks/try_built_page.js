@@ -63,7 +63,7 @@ const groups = {
     say('S7', calls < 120 && tri < 400000, `at 390 by 844, everything drawn, the other builders' figures and ground included: most draw calls ${calls} (allowed 120), most triangles ${tri} (allowed 400,000). ${r.out.map(v => `${v[0]} ${v[1]} / ${v[2]}`).join('; ')}. About ${r.fps.toFixed(1)} pictures a second here: a rough guide only, this browser has no graphics chip`); await p.context().close();
   },
   async tap() {
-    const p = await open(DESK); await p.evaluate(() => { atlas.clock.running = false; }); await p.click('#painter'); await p.waitForFunction('!!atlas.paint'); await p.waitForTimeout(700);
+    const p = await open(DESK); await p.evaluate(() => { atlas.clock.running = false; }); await p.click('#painter'); await p.waitForFunction('!!atlas.paint'); await p.evaluate(() => atlas.setSide('world')); await p.waitForTimeout(700);
     const r = await p.evaluate(async () => {
       const { world, P, Q } = atlas, out = { none: [], words: [], n: 0 }, kinds = (await import('./kinds/index.js')).kinds, MARKS = atlas.painted.MARKS, people = world.scene.children.filter(o => o.visible && !world.parts.includes(o)); const wait = ms => new Promise(f => setTimeout(f, ms));
       // every part has words in both languages, a mark and its source, for each mark it shows

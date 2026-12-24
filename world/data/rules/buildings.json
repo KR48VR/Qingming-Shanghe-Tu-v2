@@ -21,6 +21,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 13, “ridges” (壘屋脊): part 06051720.cn, PDF page 105",
+     "where_zh": "卷十三“壘屋脊”：分册06051720.cn，PDF第105页",
      "words": "常行散屋若六椽用大當溝瓦者正脊高七層",
      "read": "page picture",
      "pinyin": "chángxíng sǎnwū ruò liù chuán, yòng dà dānggōu wǎ zhě, zhèngjǐ gāo qī céng",
@@ -29,7 +30,8 @@
     },
     {
      "id": "liudiyu-2015",
-     "where": "the answer on whether the painting shows real city life"
+     "where": "the answer on whether the painting shows real city life",
+     "where_zh": "关于画中是否为真实城市生活的回答"
     }
    ],
    "for_the_builder": "Use the smallest, plainest size the manual gives. Never put palace features on shops: no bracket clusters, no ridge dragons, no glazed tiles, unless painted.",
@@ -44,12 +46,14 @@
     {
      "id": "hansen-1996",
      "where": "section 2, PDF page 13 of the booklet on the journal’s site",
+     "where_zh": "第2节，学刊网站小册子PDF第13页",
      "words": "an open shed, whose simple wooden benches remain unoccupied",
      "read": "page picture"
     },
     {
      "id": "dpm-record",
      "where": "the paragraph on the last section: small shops are only an open shed",
+     "where_zh": "论末段的一段：小店只是一间敞棚",
      "words": "小店铺只是一个敞棚",
      "read": "publisher's own page",
      "pinyin": "xiǎo diànpù zhǐ shì yí gè chǎngpéng",
@@ -68,6 +72,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "where_zh": "卷五“柱”：分册06051719.cn，PDF第14页",
      "words": "每屋正面隨柱之長每一尺即側脚一分",
      "read": "page picture",
      "pinyin": "měi wū zhèngmiàn, suí zhù zhī cháng, měi yì chǐ jí cèjiǎo yì fēn",
@@ -87,6 +92,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29",
+     "where_zh": "卷五“舉折”：分册06051719.cn，PDF第28、29页",
      "words": "即四分中舉起一分",
      "read": "page picture",
      "pinyin": "jí sì fēn zhōng jǔqǐ yì fēn",
@@ -96,6 +102,7 @@
     {
      "id": "yzfs-siku",
      "where": "the same, small print: part 06051719.cn, PDF page 29",
+     "where_zh": "同上，小字：分册06051719.cn，PDF第29页",
      "words": "若兩椽屋不加",
      "read": "page picture",
      "pinyin": "ruò liǎng chuán wū bù jiā",
@@ -115,6 +122,7 @@
     {
      "id": "yuhui-2012b",
      "where": "printed page 128",
+     "where_zh": "印刷页码第128页",
      "words": "房顶上的各种天窗",
      "read": "publisher's own page",
      "pinyin": "fángdǐng shàng de gè zhǒng tiānchuāng",
@@ -124,6 +132,7 @@
     {
      "id": "yuhui-2012b",
      "where": "printed page 127",
+     "where_zh": "印刷页码第127页",
      "words": "饭店里面或门口放置有垃圾桶",
      "read": "publisher's own page",
      "pinyin": "fàndiàn lǐmiàn huò ménkǒu fàngzhì yǒu lājītǒng",
@@ -143,12 +152,14 @@
     {
      "id": "hansen-1996",
      "where": "section 2, PDF page 13 of the booklet on the journal’s site",
+     "where_zh": "第2节，学刊网站小册子PDF第13页",
      "words": "a house with a tiled roof",
      "read": "page picture"
     },
     {
      "id": "hansen-1996",
      "where": "section 3, PDF page 15 of the booklet on the journal’s site",
+     "where_zh": "第3节，学刊网站小册子PDF第15页",
      "words": "another farm with thatched roofs",
      "read": "page picture"
     }
@@ -165,6 +176,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 13, “laying tiles” (結瓦): part 06051720.cn, PDF page 99",
+     "where_zh": "卷十三“結瓦”：分册06051720.cn，PDF第99页",
      "words": "二曰瓪瓦施之於廳堂及常行屋舍等",
      "read": "page picture",
      "pinyin": "èr yuē bǎnwǎ, shī zhī yú tīngtáng jí chángxíng wūshè děng",
@@ -174,6 +186,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 13, “tile sizes” (用瓦): part 06051720.cn, PDF page 102",
+     "where_zh": "卷十三“用瓦”：分册06051720.cn，PDF第102页",
      "words": "散屋用瓪瓦長一尺二寸廣六寸五分",
      "read": "page picture",
      "pinyin": "sǎnwū yòng bǎnwǎ cháng yì chǐ èr cùn, guǎng liù cùn wǔ fēn",
@@ -193,6 +206,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 13, “tile sizes”: part 06051720.cn, PDF page 103",
+     "where_zh": "卷十三“用瓦”：分册06051720.cn，PDF第103页",
      "words": "散屋用葦箔三重或兩重",
      "read": "page picture",
      "pinyin": "sǎnwū yòng wěibó sān chóng huò liǎng chóng",
@@ -211,6 +225,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 13, “ridges”: part 06051720.cn, PDF page 105",
+     "where_zh": "卷十三“壘屋脊”：分册06051720.cn，PDF第105页",
      "words": "營房屋若兩椽脊高三層",
      "read": "page picture",
      "pinyin": "yíngfáng wū ruò liǎng chuán, jǐ gāo sān céng",
@@ -230,6 +245,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 5, “gable boards” (搏風版): part 06051719.cn, PDF page 22",
+     "where_zh": "卷五“搏風版”：分册06051719.cn，PDF第22页",
      "words": "於屋兩際出槫頭之外安搏風版",
      "read": "page picture",
      "pinyin": "yú wū liǎng jì chū tuántóu zhī wài ān bófēngbǎn",
@@ -249,6 +265,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92",
+     "where_zh": "卷十二“隔截編道”：分册06051720.cn，PDF第91、92页",
      "words": "並橫經縱緯相交織之",
      "read": "page picture",
      "pinyin": "bìng héng jīng zòng wěi xiāng jiāozhī zhī",
@@ -268,6 +285,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 13, plaster work, “mixing plaster” (用泥): part 06051720.cn, PDF page 117",
+     "where_zh": "卷十三“用泥”：分册06051720.cn，PDF第117页",
      "words": "散屋內外先用麤泥次用細泥",
      "read": "page picture",
      "pinyin": "sǎnwū nèiwài xiān yòng cūní, cì yòng xìní",
@@ -286,6 +304,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 13, plaster work, “building walls” (壘牆): part 06051720.cn, PDF page 115",
+     "where_zh": "卷十三“壘牆”：分册06051720.cn，PDF第115页",
      "words": "每牆高四尺則厚一尺",
      "read": "page picture",
      "pinyin": "měi qiáng gāo sì chǐ zé hòu yì chǐ",
@@ -305,6 +324,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
+     "where_zh": "卷六“破子欞窗”：分册06051719.cn，PDF第46页",
      "words": "如間廣一丈用一十七欞",
      "read": "page picture",
      "pinyin": "rú jiān guǎng yí zhàng, yòng yīshíqī líng",
@@ -313,7 +333,8 @@
     },
     {
      "id": "yzfs-siku",
-     "where": "chapter 6, “flat-bar windows” (版欞窗): part 06051719.cn, PDF page 49"
+     "where": "chapter 6, “flat-bar windows” (版欞窗): part 06051719.cn, PDF page 49",
+     "where_zh": "卷六“版欞窗”：分册06051719.cn，PDF第49页"
     }
    ],
    "for_the_builder": "Fixed windows of upright bars at chest height above a plastered or boarded panel. Let light and shapes through. Paper behind them is an addition: mark it uncertain. Finer lattice only where painted."
@@ -326,11 +347,13 @@
    "sources": [
     {
      "id": "yzfs-siku",
-     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38"
+     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38",
+     "where_zh": "卷六“版門”：分册06051719.cn，PDF第34至38页"
     },
     {
      "id": "yuhui-2012",
      "where": "the part on flaws of detail",
+     "where_zh": "论细节疏漏的部分",
      "words": "他所画的房屋大多没有基座，也没有门槛",
      "read": "publisher's own page",
      "pinyin": "tā suǒ huà de fángwū dàduō méiyǒu jīzuò, yě méiyǒu ménkǎn",
@@ -350,7 +373,8 @@
    "sources": [
     {
      "id": "yzfs-siku",
-     "where": "chapter 6, “panelled partitions” (截間版帳): part 06051719.cn, PDF page 51, read only to see that walls of upright boards were known"
+     "where": "chapter 6, “panelled partitions” (截間版帳): part 06051719.cn, PDF page 51, read only to see that walls of upright boards were known",
+     "where_zh": "卷六“截間版帳”：分册06051719.cn，PDF第51页，只用来说明当时已有竖板墙"
     }
    ],
    "for_the_builder": "If a shop must be shown shut, use plain upright boards and mark them uncertain. By day show no boards unless painted; a stack leaning inside the side wall is allowed as an addition."
@@ -364,6 +388,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 2, on wine towers (酒樓): image 22",
+     "where_zh": "卷二“酒樓”：图像第22幅",
      "words": "三層相高五樓相向各有飛橋欄檻明暗相通",
      "read": "page picture",
      "pinyin": "sān céng xiāng gāo, wǔ lóu xiāng xiàng, gè yǒu fēiqiáo lánjiàn, míng’àn xiāng tōng",
@@ -373,6 +398,7 @@
     {
      "id": "hansen-1996",
      "where": "section 16, PDF page 41 of the booklet on the journal’s site",
+     "where_zh": "第16节，学刊网站小册子PDF第41页",
      "words": "the customers who sit around a table in second-floor room of the branch wineshop.",
      "read": "page picture"
     }
@@ -388,6 +414,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 7, “stairs” (胡梯): part 06051719.cn, PDF page 92",
+     "where_zh": "卷七“胡梯”：分册06051719.cn，PDF第92页",
      "words": "造胡梯之制高一丈拽脚長隨高廣三尺分作十二級",
      "read": "page picture",
      "pinyin": "zào hútī zhī zhì: gāo yí zhàng, zhuàijiǎo cháng suí gāo, guǎng sān chǐ, fēn zuò shí’èr jí",
@@ -407,6 +434,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 8, “railings” (鉤闌): part 06051719.cn, PDF page 116",
+     "where_zh": "卷八“鉤闌”：分册06051719.cn，PDF第116页",
      "words": "二曰單鉤闌高三尺至三尺六寸",
      "read": "page picture",
      "pinyin": "èr yuē dān gōulán, gāo sān chǐ zhì sān chǐ liù cùn",
@@ -426,6 +454,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 2, on wine towers (酒樓): image 22, right page",
+     "where_zh": "卷二“酒樓”：图像第22幅右页",
      "words": "凡京師酒店門首皆縛綵樓歡門",
      "read": "page picture",
      "pinyin": "fán jīngshī jiǔdiàn ménshǒu jiē fù cǎilóu huānmén",
@@ -435,12 +464,14 @@
     {
      "id": "hansen-1996",
      "where": "section 10, PDF page 29 of the booklet on the journal’s site",
+     "where_zh": "第10节，学刊网站小册子PDF第29页",
      "words": "an ornate bamboo trellis decked with a three-strip hanging flag, a characteristic feature of wine shops at the time.",
      "read": "page picture"
     },
     {
      "id": "zhang-linsheng-2015",
-     "where": "the part on the five-star hotels of the Song: cranes twisted into S shapes on the great wineshop’s frame"
+     "where": "the part on the five-star hotels of the Song: cranes twisted into S shapes on the great wineshop’s frame",
+     "where_zh": "论宋代“五星级酒店”的部分：大酒店门楼上扭成S形的鹤"
     }
    ],
    "for_the_builder": "Bare poles lashed with cord, standing in front of the shop and rising above its roof, with ribbons, balls of cloth and flower shapes. From behind it is open: you see the poles, the knots and the back of the cloth. Cloth moves in the wind; poles do not.",
@@ -455,12 +486,14 @@
     {
      "id": "hansen-1996",
      "where": "section 15, PDF page 39 of the booklet on the journal’s site",
+     "where_zh": "第15节，学刊网站小册子PDF第39页",
      "words": "From the gate, a pole extends horizontally bearing the three-strip flag marking a tavern.",
      "read": "page picture"
     },
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 2, on wine towers: image 23, right page",
+     "where_zh": "卷二“酒樓”：图像第23幅右页",
      "words": "綵樓相對繡旆相招掩翳天日",
      "read": "page picture",
      "pinyin": "cǎilóu xiāng duì, xiùpèi xiāng zhāo, yǎnyì tiānrì",
@@ -479,6 +512,7 @@
     {
      "id": "yuhui-2012",
      "where": "the part on shop names",
+     "where_zh": "论店名的部分",
      "words": "外面蒙上白纸，写上店名，晚上在箱内点上蜡烛",
      "read": "publisher's own page",
      "pinyin": "wàimiàn méngshàng báizhǐ, xiě shàng diànmíng, wǎnshang zài xiāng nèi diǎnshàng làzhú",
@@ -498,6 +532,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 12, bamboo work, “sun-screen mats” (障日䈴等簟): part 06051720.cn, PDF page 95",
+     "where_zh": "卷十二“障日䈴等簟”：分册06051720.cn，PDF第95页",
      "words": "以青白篾相雜用",
      "read": "page picture",
      "pinyin": "yǐ qīng bái miè xiāng zá yòng",
@@ -507,6 +542,7 @@
     {
      "id": "hansen-1996",
      "where": "section 14, PDF page 37 of the booklet on the journal’s site",
+     "where_zh": "第14节，学刊网站小册子PDF第37页",
      "words": "three lightly clad workmen put their loads down as they buy refreshments from a stand",
      "read": "page picture"
     }
@@ -522,6 +558,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 4, on eating shops (食店): image 39, left page",
+     "where_zh": "卷四“食店”：图像第39幅左页",
      "words": "近裏門面窻戶皆朱綠裝飾謂之驩門",
      "read": "page picture",
      "pinyin": "jìn lǐ ménmiàn chuānghù jiē zhū lǜ zhuāngshì, wèi zhī huānmén",
@@ -531,6 +568,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 14, painting, “houses finished in red and white” (丹粉刷飾屋舍): part 06051720.cn, PDF page 151",
+     "where_zh": "卷十四“丹粉刷飾屋舍”：分册06051720.cn，PDF第151页",
      "words": "應材木之類面上用土朱通刷",
      "read": "page picture",
      "pinyin": "yīng cáimù zhī lèi, miàn shàng yòng tǔzhū tōng shuā",
@@ -539,11 +577,13 @@
     },
     {
      "id": "cheng-colours",
-     "where": "the part on red and white in the city, and on shops"
+     "where": "the part on red and white in the city, and on shops",
+     "where_zh": "论城中红白二色及店铺的部分"
     },
     {
      "id": "yuhui-2012b",
-     "where": "printed page 123, on the painter’s use of dark red"
+     "where": "printed page 123, on the painter’s use of dark red",
+     "where_zh": "印刷页码第123页，论画家用暗红色"
     }
    ],
    "for_the_builder": "Painted look: follow the painting. Lifelike look: white or earth-coloured walls, bare brown wood on small shops, dull red earth on official and temple columns and gates, and red with green on the door and window frames of eating houses and wineshops. Mark every colour the painting does not show as an addition. No gold, no blue-and-green palace patterns.",
@@ -558,6 +598,7 @@
     {
      "id": "yuhui-2012",
      "where": "the part on customs and craft",
+     "where_zh": "论风俗与手工业的部分",
      "words": "为了适应商业发展的需求，还出现了长条凳",
      "read": "publisher's own page",
      "pinyin": "wèile shìyìng shāngyè fāzhǎn de xūqiú, hái chūxiànle chángtiáodèng",
@@ -567,6 +608,7 @@
     {
      "id": "yuhui-2012",
      "where": "the same: folding stands for stalls",
+     "where_zh": "同上：摊位用的折叠支架",
      "words": "像用折叠架来摆摊",
      "read": "publisher's own page",
      "pinyin": "xiàng yòng zhédiéjià lái bǎitān",
@@ -586,6 +628,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 13, plaster work, “standing stoves” (立竈): part 06051720.cn, PDF page 119",
+     "where_zh": "卷十三“立竈”：分册06051720.cn，PDF第119页",
      "words": "造立竈之制并臺共高二尺五寸",
      "read": "page picture",
      "pinyin": "zào lìzào zhī zhì: bìng tái gòng gāo èr chǐ wǔ cùn",
@@ -595,6 +638,7 @@
     {
      "id": "yzfs-siku",
      "where": "the same: part 06051720.cn, PDF page 121",
+     "where_zh": "同上：分册06051720.cn，PDF第121页",
      "words": "凡竈突高視屋身出屋外三尺",
      "read": "page picture",
      "pinyin": "fán zàotū gāo shì wūshēn, chū wū wài sān chǐ",
@@ -614,6 +658,7 @@
     {
      "id": "yzfs-siku",
      "where": "chapter 13, plaster work, “tea stoves” (茶鑪): part 06051720.cn, PDF pages 124 and 125",
+     "where_zh": "卷十三“茶鑪”：分册06051720.cn，PDF第124、125页",
      "words": "造茶鑪之制高一尺五寸",
      "read": "page picture",
      "pinyin": "zào chálú zhī zhì: gāo yì chǐ wǔ cùn",
@@ -633,6 +678,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 2, on food and drink (飲食果子): image 25, left page",
+     "where_zh": "卷二“飲食果子”：图像第25幅左页",
      "words": "諸酒店必有廳院廊廡掩映排列小閣子弔窗花竹各垂簾幙",
      "read": "page picture",
      "pinyin": "zhū jiǔdiàn bì yǒu tīngyuàn lángwǔ, yǎnyìng páiliè xiǎo gézi, diàochuāng huāzhú, gè chuí liánmù",
@@ -642,6 +688,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 2, on wine towers: image 22, right page",
+     "where_zh": "卷二“酒樓”：图像第22幅右页",
      "words": "入其門一直主廊約百餘步南北天井兩廊皆小閤子",
      "read": "page picture",
      "pinyin": "rù qí mén, yì zhí zhǔláng yuē bǎi yú bù, nánběi tiānjǐng, liǎng láng jiē xiǎo gézi",
@@ -661,12 +708,14 @@
     {
      "id": "hansen-1996",
      "where": "section 26, PDF page 61 of the booklet on the journal’s site",
+     "where_zh": "第26节，学刊网站小册子PDF第61页",
      "words": "an armchair placed in front of a calligraphic screen",
      "read": "page picture"
     },
     {
      "id": "zhang-linsheng-2015",
-     "where": "the part on the tax office: a screen with a famous hand behind the officer"
+     "where": "the part on the tax office: a screen with a famous hand behind the officer",
+     "where_zh": "论税务所的部分：官员身后有一架名家书法屏风"
     }
    ],
    "for_the_builder": "Repeat what the front shows, one row deeper, and stop. A plain back wall with one door to a yard. Mark everything behind the painted part as an addition.",
@@ -681,6 +730,7 @@
     {
      "id": "yuhui-2012",
      "where": "the part on the city seen from the air",
+     "where_zh": "论从空中俯看城市的部分",
      "words": "摊贩甚至往桥中间挤，占道经营在当时是很严重的",
      "read": "publisher's own page",
      "pinyin": "tānfàn shènzhì wǎng qiáo zhōngjiān jǐ, zhàndào jīngyíng zài dāngshí shì hěn yánzhòng de",
@@ -690,6 +740,7 @@
     {
      "id": "hansen-1996",
      "where": "section 14, PDF page 37 of the booklet on the journal’s site",
+     "where_zh": "第14节，学刊网站小册子PDF第37页",
      "words": "Food stands run along the two sides of the bridge, leaving little room for traffic.",
      "read": "page picture"
     }
@@ -705,6 +756,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 3, on peddlers and services (諸色雜賣): image 35, right page",
+     "where_zh": "卷三“諸色雜賣”：图像第35幅右页",
      "words": "每遇春時官差人夫監淘在城渠",
      "read": "page picture",
      "pinyin": "měi yù chūn shí, guān chāi rénfū jiān táo zài chéng qú",
@@ -714,6 +766,7 @@
     {
      "id": "yuhui-2012",
      "where": "the part on the city seen from the air",
+     "where_zh": "论从空中俯看城市的部分",
      "words": "当时是用明渠排水，雨水由沟排到渠里，再由渠排到河里",
      "read": "publisher's own page",
      "pinyin": "dāngshí shì yòng míngqú páishuǐ, yǔshuǐ yóu gōu pái dào qú lǐ, zài yóu qú pái dào hé lǐ",

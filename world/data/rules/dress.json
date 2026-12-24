@@ -21,6 +21,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 5, on customs (民俗): image 41, left page",
+     "where_zh": "卷五“民俗”：图像第41幅左页",
      "words": "其士農工商諸行百戶衣裝各有本色不敢越外",
      "read": "page picture",
      "pinyin": "qí shì nóng gōng shāng zhū háng bǎi hù, yīzhuāng gè yǒu běnsè, bù gǎn yuè wài",
@@ -29,7 +30,8 @@
     },
     {
      "id": "yuhui-2012b",
-     "where": "printed page 136, on men’s dress following their trade"
+     "where": "printed page 136, on men’s dress following their trade",
+     "where_zh": "印刷页码第136页，论男子衣着随行业而异"
     }
    ],
    "for_the_builder": "Make a small set of dresses, one for each trade, and keep every man of a trade close to it: same hat, same length, same colours, with small differences of wear and size. Do not mix at random."
@@ -43,6 +45,7 @@
     {
      "id": "huang-liu-2023",
      "where": "the part on the whole scroll",
+     "where_zh": "论整幅画卷的部分",
      "words": "各式头巾配以短衣、腰带、长裤、麻鞋等",
      "read": "publisher's own page",
      "pinyin": "gèshì tóujīn pèi yǐ duǎnyī, yāodài, chángkù, máxié děng",
@@ -52,6 +55,7 @@
     {
      "id": "hansen-1996",
      "where": "section 21, PDF page 51 of the booklet on the journal’s site",
+     "where_zh": "第21节，学刊网站小册子PDF第51页",
      "words": "the laborers wear trousers so they can more easily pull their loads.",
      "read": "page picture"
     }
@@ -67,6 +71,7 @@
     {
      "id": "huang-liu-2023",
      "where": "the part comparing the scroll with other paintings",
+     "where_zh": "与其他画作比较的部分",
      "words": "衣摆提起系于腰间",
      "read": "publisher's own page",
      "pinyin": "yībǎi tíqǐ jì yú yāojiān",
@@ -76,6 +81,7 @@
     {
      "id": "yuhui-2012b",
      "where": "printed page 136",
+     "where_zh": "印刷页码第136页",
      "words": "下摆卷起系在腰间，以便于腿脚运动",
      "read": "page picture",
      "pinyin": "xiàbǎi juǎnqǐ jì zài yāojiān, yǐbiàn yú tuǐjiǎo yùndòng",
@@ -94,6 +100,7 @@
     {
      "id": "yuhui-2012b",
      "where": "printed page 136",
+     "where_zh": "印刷页码第136页",
      "words": "船工的衣着几乎都是浅色短打",
      "read": "page picture",
      "pinyin": "chuángōng de yīzhuó jīhū dōu shì qiǎnsè duǎndǎ",
@@ -113,6 +120,7 @@
     {
      "id": "yuhui-2012b",
      "where": "printed page 136, with note 4",
+     "where_zh": "印刷页码第136页及注4",
      "words": "码头搬运工皆着白色坎肩",
      "read": "page picture",
      "pinyin": "mǎtóu bānyùngōng jiē zhuó báisè kǎnjiān",
@@ -132,6 +140,7 @@
     {
      "id": "yuhui-2012b",
      "where": "printed page 136",
+     "where_zh": "印刷页码第136页",
      "words": "头戴黑巾，身着灰色盘领长衫",
      "read": "page picture",
      "pinyin": "tóu dài hēijīn, shēn zhuó huīsè pánlǐng chángshān",
@@ -151,6 +160,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 5, on customs: image 41, left page",
+     "where_zh": "卷五“民俗”：图像第41幅左页",
      "words": "香鋪裹香人即頂披背質庫掌事即着皂衫角帶不頂帽之類",
      "read": "page picture",
      "pinyin": "xiāngpù guǒ xiāng rén jí dǐng pībèi, zhìkù zhǎngshì jí zhuó zàoshān jiǎodài bù dǐng mào zhī lèi",
@@ -170,6 +180,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 5, on customs: image 41, left page",
+     "where_zh": "卷五“民俗”：图像第41幅左页",
      "words": "其賣藥賣卦皆具冠帶",
      "read": "page picture",
      "pinyin": "qí mài yào mài guà jiē jù guāndài",
@@ -188,6 +199,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 2, on food and drink: image 24, left page",
+     "where_zh": "卷二“飲食果子”：图像第24幅左页",
      "words": "又有小兒子着白虔布衫青花手巾挾白磁缸子賣辣菜",
      "read": "page picture",
      "pinyin": "yòu yǒu xiǎo érzi zhuó bái qiánbù shān, qīnghuā shǒujīn, xié bái cí gāngzi mài làcài",
@@ -206,6 +218,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 2, on food and drink: image 23, left page",
+     "where_zh": "卷二“飲食果子”：图像第23幅左页",
      "words": "更有街坊婦人腰繫青花布手巾綰危髻爲酒客換湯斟酒",
      "read": "page picture",
      "pinyin": "gèng yǒu jiēfāng fùrén, yāo xì qīnghuā bù shǒujīn, wǎn wēijì, wèi jiǔkè huàn tāng zhēn jiǔ",
@@ -224,12 +237,14 @@
     {
      "id": "hansen-1996",
      "where": "section 11, PDF page 31 of the booklet on the journal’s site",
+     "where_zh": "第11节，学刊网站小册子PDF第31页",
      "words": "Low-level officials, clerks, students, and examination candidates all wore such kerchiefs tied over a stiff black form.",
      "read": "page picture"
     },
     {
      "id": "huang-zhigao-2024",
      "where": "the part on head-dress",
+     "where_zh": "论首服的部分",
      "words": "士人群体此时出现了专门的、群体象征性鲜明的高桶状头巾",
      "read": "publisher's own page",
      "pinyin": "shìrén qúntǐ cǐshí chūxiànle zhuānmén de, qúntǐ xiàngzhēngxìng xiānmíng de gāotǒngzhuàng tóujīn",
@@ -238,7 +253,8 @@
     },
     {
      "id": "huang-liu-2023",
-     "where": "the part on the whole scroll: long robes with crossed or round collars"
+     "where": "the part on the whole scroll: long robes with crossed or round collars",
+     "where_zh": "论整幅画卷的部分：交领或圆领长袍"
     }
    ],
    "for_the_builder": "Long robe to the ankle, wide sleeves, belt or sash, black kerchief that keeps its shape. They walk slowly with hands in sleeves or holding a round fan. Never tuck their hems up."
@@ -252,6 +268,7 @@
     {
      "id": "huang-zhigao-2024",
      "where": "the part on head-dress",
+     "where_zh": "论首服的部分",
      "words": "硬型头衣拿取有力，戴用方便",
      "read": "publisher's own page",
      "pinyin": "yìngxíng tóuyī náqǔ yǒulì, dàiyòng fāngbiàn",
@@ -270,6 +287,7 @@
     {
      "id": "cheng-qing",
      "where": "the part on the dress of officials and people",
+     "where_zh": "论官民服饰的部分",
      "words": "平民男子通常戴青巾",
      "read": "typed copy, not yet checked against the printed page",
      "pinyin": "píngmín nánzǐ tōngcháng dài qīngjīn",
@@ -288,11 +306,13 @@
    "sources": [
     {
      "id": "huang-liu-2023",
-     "where": "the part quoting the Song History, chapter on dress (宋史·舆服五)"
+     "where": "the part quoting the Song History, chapter on dress (宋史·舆服五)",
+     "where_zh": "引《宋史·舆服五》的部分"
     },
     {
      "id": "cheng-colours",
-     "where": "the first parts, on the colours of the capital"
+     "where": "the first parts, on the colours of the capital",
+     "where_zh": "开头几部分，论京城的色彩"
     }
    ],
    "for_the_builder": "For the crowd: undyed white, off-white, grey, brown and black, with dark blue for head cloths and women's skirts. A little colour on women, children, the rich and entertainers. Purple only for high officials.",
@@ -307,6 +327,7 @@
     {
      "id": "huang-zhigao-2024",
      "where": "the parts on body dress and footwear",
+     "where_zh": "论衣裳与鞋履的部分",
      "words": "宋人以圆领或交领短衫搭配长裤、低帮鞋",
      "read": "publisher's own page",
      "pinyin": "Sòng rén yǐ yuánlǐng huò jiāolǐng duǎnshān dāpèi chángkù, dībāngxié",
@@ -325,6 +346,7 @@
     {
      "id": "yuhui-2012",
      "where": "the part on customs and craft",
+     "where_zh": "论风俗与手工业的部分",
      "words": "还有很多人的背后都有一条竖线，当时的手工纺织布料的门面也就两三尺宽",
      "read": "publisher's own page",
      "pinyin": "hái yǒu hěn duō rén de bèihòu dōu yǒu yì tiáo shùxiàn, dāngshí de shǒugōng fǎngzhī bùliào de ménmiàn yě jiù liǎng sān chǐ kuān",
@@ -333,7 +355,8 @@
     },
     {
      "id": "yuhui-2012b",
-     "where": "printed page 137"
+     "where": "printed page 137",
+     "where_zh": "印刷页码第137页"
     }
    ],
    "for_the_builder": "Every upper garment gets a centre seam down the back. This is one detail of backs that the painting itself gives us."
@@ -347,6 +370,7 @@
     {
      "id": "yuhui-2012b",
      "where": "printed page 114",
+     "where_zh": "印刷页码第114页",
      "words": "中的妇女上身着褙子，两侧开跨，腰束长裙或长裤",
      "read": "page picture",
      "pinyin": "zhōng de fùnǚ shàngshēn zhuó bèizi, liǎng cè kāi kuà, yāo shù chángqún huò chángkù",
@@ -356,6 +380,7 @@
     {
      "id": "yuhui-2012b",
      "where": "printed page 114",
+     "where_zh": "印刷页码第114页",
      "words": "三处出现较短 较宽松的对襟褙子，皆裁在膝盖以上",
      "read": "page picture",
      "pinyin": "sān chù chūxiàn jiào duǎn jiào kuānsōng de duìjīn bèizi, jiē cái zài xīgài yǐshàng",
@@ -375,6 +400,7 @@
     {
      "id": "cheng-qing",
      "where": "the part on the dress of officials and people",
+     "where_zh": "论官民服饰的部分",
      "words": "宋代女子多穿青裙",
      "read": "typed copy, not yet checked against the printed page",
      "pinyin": "Sòngdài nǚzǐ duō chuān qīngqún",
@@ -394,12 +420,14 @@
     {
      "id": "hansen-1996",
      "where": "section 18, PDF page 45 of the booklet on the journal’s site",
+     "where_zh": "第18节，学刊网站小册子PDF第45页",
      "words": "Because married women put their hair up, she is probably unmarried.",
      "read": "page picture"
     },
     {
      "id": "yuhui-2012b",
-     "where": "printed pages 114 and 115"
+     "where": "printed pages 114 and 115",
+     "where_zh": "印刷页码第114、115页"
     }
    ],
    "for_the_builder": "Broad low knot for the women by the sedan chair and before the main wineshop. High or simple knots for others. A braid only for the painted rider."
@@ -413,6 +441,7 @@
     {
      "id": "yuhui-2012b",
      "where": "printed page 114",
+     "where_zh": "印刷页码第114页",
      "words": "策蹇妇女均头戴帷帽，在毡笠周围下垂薄纱",
      "read": "page picture",
      "pinyin": "cè jiǎn fùnǚ jūn tóu dài wéimào, zài zhānlì zhōuwéi xià chuí bóshā",
@@ -422,6 +451,7 @@
     {
      "id": "hansen-1996",
      "where": "section 12, PDF page 33 of the booklet on the journal’s site",
+     "where_zh": "第12节，学刊网站小册子PDF第33页",
      "words": "a woman, who is wearing a veiled traveling hat, rides into the city.",
      "read": "page picture"
     }
@@ -437,12 +467,14 @@
     {
      "id": "hansen-1996",
      "where": "section 25, PDF page 59 of the booklet on the journal’s site",
+     "where_zh": "第25节，学刊网站小册子PDF第59页",
      "words": "two figures in long white robes, whose hair pins and hairstyle identify them as Daoists.",
      "read": "page picture"
     },
     {
      "id": "hansen-1996",
      "where": "section 20, PDF page 49 of the booklet on the journal’s site",
+     "where_zh": "第20节，学刊网站小册子PDF第49页",
      "words": "a robed Buddhist monk with a shaved head.",
      "read": "page picture"
     }
@@ -459,6 +491,7 @@
     {
      "id": "hansen-1996",
      "where": "section 12, PDF page 33 of the booklet on the journal’s site",
+     "where_zh": "第12节，学刊网站小册子PDF第33页",
      "words": "The middle figure wears the type of round hat and straw rain coat that hang on so many of the boats.",
      "read": "page picture"
     }
@@ -474,18 +507,21 @@
     {
      "id": "hansen-1996",
      "where": "section 25, PDF page 59 of the booklet on the journal’s site",
+     "where_zh": "第25节，学刊网站小册子PDF第59页",
      "words": "One figure guides a small child learning to walk.",
      "read": "page picture"
     },
     {
      "id": "hansen-1996",
      "where": "section 20, PDF page 49 of the booklet on the journal’s site",
+     "where_zh": "第20节，学刊网站小册子PDF第49页",
      "words": "a child with outstretched arms stands at their feet.",
      "read": "page picture"
     },
     {
      "id": "yuhui-2012b",
-     "where": "printed page 135: four children among those listening to the storyteller"
+     "where": "printed page 135: four children among those listening to the storyteller",
+     "where_zh": "印刷页码第135页：听说书的人群中有四个孩童"
     }
    ],
    "for_the_builder": "Short jacket and trousers or a bare lower body where painted; hair in tufts or cropped where painted. A child stays within a few steps of its grown-up.",
@@ -500,6 +536,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 5, on customs: image 41, left page",
+     "where_zh": "卷五“民俗”：图像第41幅左页",
      "words": "至於乞丐者亦有規格稍似懈怠衆所不容",
      "read": "page picture",
      "pinyin": "zhì yú qǐgài zhě yì yǒu guīgé, shāo sì xièdài, zhòng suǒ bù róng",

@@ -35,6 +35,16 @@ def figures():                                            # the people: what the
     left = {r['id'] for r in f['left_out']}; out['doubtful'] = [{k: e[k] for k in ('id', 'kind', 'box', 'foot', 'foot_hidden', 'on', 'doing', 'seen') if k in e} for e in c['entries'] if e['id'] in left]      # the count could not tell: kinds/doubtful.js
     json.dump(out, open(os.path.join(OUT, 'data', 'figures-bridge.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 
+def sources():                                            # the sources in words, for the cards: each one's name, where in it (in both languages), and which places a rule rests on
+    book = {'names': {}, 'where': {}, 'rules': {}}
+    for q in json.load(open(os.path.join(ROOT, 'content', 'sources.json'))): book['names'][q['id']] = {**q['name'], 'from': 'en' if '英文' in q['cite']['zh'] or 'Claude' in q['cite']['zh'] else 'zh'}      # from: the language it is written in, for the line on who translated
+    def places(o):
+        for v in (o.values() if isinstance(o, dict) else o if isinstance(o, list) else []): places(v)
+        if isinstance(o, dict) and o.get('where') and o.get('where_zh'): book['where'][o['where']] = o['where_zh']
+        if isinstance(o, dict) and o.get('id') and isinstance(o.get('sources'), list): book['rules'][o['id']] = [{'id': q['id'], 'where': q.get('where')} for q in o['sources']]
+    for n in sorted(os.listdir(os.path.join(W, 'data', 'rules'))): places(json.load(open(os.path.join(W, 'data', 'rules', n))))
+    json.dump(book, open(os.path.join(OUT, 'data', 'sources.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+
 def near():                                               # the three samples of the second kit of people, with the words of the rules their dress rests on
     n = json.load(open(os.path.join(W, 'data', 'sections', 'bridge', 'figures-near.json'))); rules = json.load(open(os.path.join(W, 'data', 'rules', 'dress.json'))); rules = rules if isinstance(rules, list) else next(v for v in rules.values() if isinstance(v, list))
     used = {p[k]['rule'] for s in n['samples'].values() for r in s['people'] for p in r['parts'] for k in ('rest', 'seam') if p.get(k, {}).get('rule')}
@@ -49,7 +59,7 @@ def main():
         d = json.load(open(os.path.join(W, 'data', n + '.json')))
         if n == 'painter': d.pop('measurements')          # the page needs the result, not the working; that stays in world/data
         json.dump(d, open(os.path.join(OUT, 'data', n + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
-    figures(); near()
+    figures(); near(); sources()
     shutil.copy(os.path.join(W, 'data', 'river.png'), os.path.join(OUT, 'data', 'river.png'))      # the painter's water lines (checks/make_river.py)
     for n in ('behaviour', 'walk'): json.dump(json.load(open(os.path.join(W, 'data', 'sections', 'bridge', n + '.json'))), open(os.path.join(OUT, 'data', n + '-bridge.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     B = os.path.join(W, 'data', 'sections', 'bridge'); have = os.path.exists(os.path.join(B, 'place.json')); q = json.load(open(os.path.join(B, 'place.json'))) if have else {}      # where things stand: src/place.js
