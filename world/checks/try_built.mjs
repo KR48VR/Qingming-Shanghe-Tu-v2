@@ -8,10 +8,12 @@
    between them filled along each row, is printed beside it: a post, a slanting mat or a frame of poles cannot fill a box. */
 import fs from 'fs'; import path from 'path';
 import { built, fill, trace, W, H, STEP, X0, RULES, P, ROOT, read } from './raster.mjs';
-import { PLATES } from '../src/kinds/rainbow.js'; import { isCarried, carried } from '../src/kinds/figure/carried.js'; import { SOURCES } from '../src/kinds/evidence.js';
+import { PLATES } from '../src/kinds/rainbow.js'; import { isCarried, carried } from '../src/kinds/figure/carried.js'; import { SOURCES } from '../src/kinds/evidence.js'; import { Places } from '../src/place.js';
 const census = read('world/data/sections/bridge/census.json'), sources = read('content/sources.json'), ids = new Set(sources.map(s => s.id)); let bad = 0;
 const say = (id, ok, text) => { if (!ok) bad++; console.log(`${ok ? 'pass' : 'FAIL'}  ${id}  ${text}`); };
 const things = new Map(built.things.map(t => [t.id, t])), want = census.entries.filter(e => ['structure', 'boat', 'bridge'].includes(e.kind)), loose = census.entries.filter(e => e.kind === 'object');
+
+const W0 = new Places(read('site/world/data/place-bridge.json'), read('world/data/sections/bridge/bridge-frame.json'), read('world/data/sections/bridge/painted-deck.json'));
 
 /* S1 */
 const partOf = new Map(); for (const t of built.things) for (const p of t.parts) if (p.move && p.move.census) partOf.set(p.move.census, [...(partOf.get(p.move.census) || []), p.id]);
@@ -69,7 +71,8 @@ if (process.argv.includes('--write')) {
     counted_elsewhere: { ...NOT, ...Object.fromEntries([...partOf].map(([k, v]) => [k, 'part of a boat: ' + v.join(', ')])) },
     drawn_with_the_figures: { why: 'Held or carried by a person at the painted moment: the figures draw them (world/src/kinds/figure/carried.js), and the shapes recorded here are kept but not drawn.', ids: [...carried] },
     not_built: { trees: 'The eight trees stand already, built with the ground.', vehicles: 'The wheelbarrows and the sedan chair are built with the figures. The loaded cart, bridge-v-04, is here.' },
-    things: built.things.filter(t => !t.sitter).map(t => { const f = F.get(t.id), xs = []; for (const p of t.parts) for (const q of p.faces.concat(p.inks)) for (const v of q.rest || q.p) xs.push(P.toPainting(...v)); return { census: t.id, kind: t.kind, name: t.name, ground: t.ground, census_box: t.box, fitted_dots: { shows: f.box.map(Math.round), whole: [Math.min(...xs.map(q => q[0])), Math.min(...xs.map(q => q[1])), Math.max(...xs.map(q => q[0])), Math.max(...xs.map(q => q[1]))].map(Math.round) }, fit: { cover: r2(f.cover), outside: r2(f.outside) }, notes: t.notes || undefined, true_size: t.placed ? moved(t) : undefined,
+    seats: built.things.filter(t => t.sitter).flatMap(t => t.parts.map(p => { const v = p.faces.flatMap(f => f.p), l = W0.built(t), q = l ? v.map(x => l.point(x)) : v, r1 = x => Math.round(x * 100) / 100, m = {}; for (const f of p.faces) m[RULES[f.r].mark] = (m[RULES[f.r].mark] || 0) + 1; return { id: p.id, for: t.sitter, name: p.name, on_true_place: [0, 2].map(k => r1((Math.min(...q.map(x => x[k])) + Math.max(...q.map(x => x[k]))) / 2)), top_metres: r1(Math.max(...q.map(x => x[1]))), rule: p.r, faces_by_mark: m }; })),
+    things: built.things.filter(t => !t.sitter).map(t => { const f = F.get(t.id), xs = []; for (const p of t.parts) for (const q of p.faces.concat(p.inks)) for (const v of q.rest || q.p) xs.push(P.toPainting(...v)); return { census: t.id, kind: t.kind, name: t.name, about: t.about || undefined, ground: t.ground, census_box: t.box, fitted_dots: { shows: f.box.map(Math.round), whole: [Math.min(...xs.map(q => q[0])), Math.min(...xs.map(q => q[1])), Math.max(...xs.map(q => q[0])), Math.max(...xs.map(q => q[1]))].map(Math.round) }, fit: { cover: r2(f.cover), outside: r2(f.outside) }, notes: t.notes || undefined, true_size: t.placed ? moved(t) : undefined,
       parts: t.parts.map(p => { const c = {}; for (const q of p.faces) c[q.r] = (c[q.r] || 0) + 1; return { id: p.key, name: p.name, shown: p.r, not_shown: p.b, mark: RULES[p.r].mark, source: RULES[p.r].src, where: RULES[p.r].where || (RULES[p.r].mark === 'seen' ? 'painting dots ' + t.box.join(' ') : null), faces: c }; }),
       moving: t.parts.filter(p => p.move).map(p => ({ part: p.id, kind: p.move.kind, pivot: dots(p.move.at), axis: p.move.axis.map(r2), range: p.move.range, rest: 0, with: p.move.with, census: p.move.census, how: p.move.en })) }; }) };
   fs.writeFileSync(path.join(ROOT, 'world/data/sections/bridge/built.json'), JSON.stringify(rec, null, 1).replace(/\[\s+(-?[\d.]+(?:,\s+-?[\d.]+)*)\s+\]/g, (m, a) => '[' + a.replace(/\s+/g, ' ') + ']') + '\n'); console.log('      built.json written');

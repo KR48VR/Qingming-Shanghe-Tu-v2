@@ -13,6 +13,7 @@ import * as seats from './seats.js';
 import { isCarried } from './figure/carried.js';
 import { unseen } from './unseen.js';
 import { groups, showsFrom } from './inside.js';
+import { about } from './about.js';
 
 export const name = { en: 'Part of a building', zh: '建筑的一部分' };
 let made = null;
@@ -24,6 +25,7 @@ export function make(P) {
   const entries = [], replaced = new Set(), floors = [], walls = [], parts = new Map();
   for (const t of c.things) {
     for (const g of t.ground) replaced.add(g);
+    t.about = about(t.id);                               // what the whole of it is (about.js)
     t.parts = t.parts.filter(p => p.faces.length || p.inks.length);
     for (const p of t.parts) { const [a, b, x, y] = t.box, e = { id: p.id, kind: 'built', thing: t, part: p, mark: RULES[p.r].mark, name: t.name, at: [(a + x) / 2, Math.min(y, 1750)], shape: [[a, b], [x, b], [x, y], [a, y]] }; parts.set(p.id, p); entries.push(e); }
     const first = entries.find(e => e.thing === t); for (const w of t.walls) walls.push({ e: first, b: w }); for (const f of t.floors) floors.push({ e: first, d: f, floor: true }); if (t.deck) floors.push({ e: first, d: t.deck });
