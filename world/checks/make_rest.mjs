@@ -73,6 +73,7 @@ const work = (n, o = {}) => { const f = get(n), z = f.size; let b = null; for (l
 /* a stool that is not built: they get up and work standing, or settle on the ground */
 for (const n of ['144', '183', '213', '155']) if (!work(n, { go: .9 })) console.log(n, 'nothing to work at');
 for (const n of ['024', '100', '129', '159', '169', '170', '057']) say(n, 'on-ground', { at: 'talk' }); say('177', 'on-ground', { at: 'work', low: .02 });
+work('179', { low: .6, go: 1 });
 for (const n of ['054', '083', '151', '142', '128', '133', '139', '127', '154', '162', '161', '163', '119', '145', '075', '179', '199', '202', '194', '148']) if (!out[id(n)] && !work(n)) console.log(n, 'stands: nothing within reach to work at');
 for (const n of ['174', '197', '001', '003', '173', '193', '195']) { const f = get(n), h = f.heading, X = f.X + sin(h) * .24 * f.size, Z = f.Z + cos(h) * .24 * f.size, q = H.under([X, f.Y + .5, Z], 0, .75, .02); say(n, 'crouch', { low: q ? max(-.02, (q.Y - f.Y) / f.size) : 0 }); told[id(n)] = q?.id || 'the ground'; }
 { const f = get('004'); say('004', 'crouch', { low: .02, at: 'duck' }); void f; } say('023', 'on-ground', { at: 'rest' }); say('022', 'on-ground', { at: 'rest' });

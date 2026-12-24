@@ -21,7 +21,7 @@
         and stays a little longer, though not for ever, where the deck would grow thin without them; staying on, they stroll now and then to another place near by. What we aim at once time runs
         is about 36 staying on the near part, 20 over the middle and 29 on the far part, besides those who only pass; the painter has 52, 29 and 8. That is
         our reading: about one person on every 4 square metres of the far part, half the painter's own crowding on the near part.
-    13  Nobody sets out over the top toward the far end while five others are on their way: they go one by one, not in a column.
+    13  Nobody sets out over the top toward the far end while six others are on their way: they go one by one, not in a column.
     14  A chair, a rider or a string of animals waits on the bank until no other such party is crossing. (At the painted moment several are on the bridge already.)
     15  Nobody stays as a statue. Within a few seconds everyone eases from the painted pose into one they could keep up: on the seat, the rail or the ground that holds them, at their work, or on their feet; and there they go on living a little.
 
@@ -31,9 +31,9 @@ import { WalkMap } from './walkmap.js';
 import { Passage } from './boat.js';
 import { People } from './people.js';
 
-const CALM = { rest: 6, stand: 6, sit: 6, squat: 6, lean: 6, 'stand-pole': 6, pull: 2, push: 2, bend: 2, call: 2, point: 2, lead: 2, easy: 6, 'at-rail': 6, seated: 6, 'on-ground': 6, tend: 3, crouch: 3, order: 6, waits: 4, 'back-rest': 6 };
+const CALM = { rest: 6, stand: 6, sit: 6, squat: 6, lean: 6, 'stand-pole': 6, pull: 2, push: 2, bend: 2, call: 2, point: 2, lead: 2, easy: 9, 'at-rail': 9, seated: 9, 'on-ground': 9, tend: 5, crouch: 5, order: 9, waits: 5, 'back-rest': 9 };
 /** Someone who only breathes, or works slowly on the spot: nothing of theirs moves fast enough to need every step of the clock. */
-const calm = f => f.kind !== 'thing' && CALM[f.doing] && f.b >= 1 && !f.job.length && !f.lag && f.sink - f.need < 1e-4 && f.faceTo === null && !f.goal && f.v < 1e-6 && !(f.mount && (f.mount.v > 1e-6 || f.mount.goal || f.mount.doing.startsWith('walk'))) && (f.mount || f.feet.every(q => !q.swing)) ? (f.brisk || f.turns ? min(3, CALM[f.doing]) : CALM[f.doing]) : 1, min = Math.min, OUT = [180, 233];      // beyond the stretch by a few metres, people on foot are stepped every second time: they are far from whatever a visitor came to see
+const calm = f => f.kind !== 'thing' && CALM[f.doing] && !f.job.length && !f.lag && f.sink - f.need < 1e-4 && f.faceTo === null && !f.goal && f.v < 1e-6 && !(f.mount && (f.mount.v > 1e-6 || f.mount.goal || f.mount.doing.startsWith('walk'))) && (f.mount || f.feet.every(q => !q.swing)) ? (f.b < 1 ? 2 : f.brisk ? min(3, CALM[f.doing]) : f.turns ? min(4, CALM[f.doing]) : CALM[f.doing]) : 1, min = Math.min, OUT = [180, 233];      // beyond the stretch by a few metres, people on foot are stepped every second time: they are far from whatever a visitor came to see
 
 /* No joint turns faster than a body can. The figures' walk straightens a knee by up to 27 degrees in one step of the clock; what is
    over the limit is made up in the next step or two. Nor does a body drop at once: on a slope an animal's back comes down as its legs do. (LIMIT is a little under the 12 degrees of the pass mark.) */
@@ -51,7 +51,7 @@ export function addLife(world, data, walk) {
   crowd.step = (dt, t, draw) => { n++; for (let i = 0; i < list.length; i++) { const q = list[i], f = q.f; if (f.exact && f.doing === 'painted' && !f.mount?.moved) { q.left = 0; continue; } q.left++; const every = q.a && Math.abs(q.a.wants - q.a.turned) > .03 && calm(f) > 1 ? 2 : f.mount ? (f.mount.stepped === n ? 1 : calm(f)) : Math.max(calm(f), f.kind === 'person' && (f.X < OUT[0] || f.X > OUT[1]) ? 2 : 1); if (every > 1 && (n + i) % every) continue; const k = every > 1 ? q.left : 1; q.left = 0; f.stepped = n; if (f.kind === 'thing' || f.exact) { f.step(dt * k, t, draw); continue; } const was = f.pose; f.step(dt * k, t, draw); if (q.a && f.kind === 'person') people.head(q.a, dt * k); gently(f, was, k); } for (const h of crowd.after || []) h(dt, t); };
   const life = {
     boat, people, speed: 1,
-    reset(draw) { n = 0; for (const q of list) { q.left = 0; q.f.stepped = q.f.spin = q.f.spinAt = q.f.moved = q.f.T = undefined; } for (const a of people.list) a.f.size = a.size0; people.reset(draw); for (const { t } of people.things) { t.reset(); t.heldBy(...t.by); } crowd.reset(); boat.reset(); },
+    reset(draw) { n = 0; for (const q of list) { q.left = 0; q.f.stepped = q.f.brisk = q.f.turns = q.f.spin = q.f.spinAt = q.f.moved = q.f.T = undefined; } for (const a of people.list) a.f.size = a.size0; people.reset(draw); for (const { t } of people.things) { t.reset(); t.heldBy(...t.by); } crowd.reset(); boat.reset(); },
     step(dt, t, draw) { boat.step(dt, t); people.step(dt, t, draw); },
     state() { return [boat.state(), people.state()]; },
     /** What this person or animal is doing now, what comes next, and what each rests on; then what the painting tells of them. */

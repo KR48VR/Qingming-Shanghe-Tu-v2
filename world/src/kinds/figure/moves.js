@@ -14,14 +14,17 @@ const hang = { armR: [-3, 0, -7], foreR: [-14, 12, 0], armL: [-3, 0, 7], foreL: 
 
 /* small life: every `gap` seconds or so one little thing, drawn by number: 0 nothing, 1 to 4; `k` is how far into it we are, 0 to 1 and back */
 const draw = n => { let t = Math.imul(n ^ 0x9E37, 0x5bd1e995); t ^= t >>> 13; t = Math.imul(t, 0x5bd1e995); return ((t ^ (t >>> 15)) >>> 0) / 4294967296; };
-const small = (s, q, gap, f = {}) => { const i = Math.floor(s / gap), u = s - i * gap, n = Math.floor(draw(i * 31 + Math.floor(q * 9973)) * 5), last = Math.min(gap - .4, 3.4), k = ease(.1, 1.1, u) * (1 - ease(last - 1.1, last, u)); f.brisk = n > 0 && k > 0; return { n, k }; };
+const small = (s, q, gap, f = {}) => { const i = Math.floor(s / gap), u = s - i * gap, n = Math.floor(draw(i * 31 + Math.floor(q * 9973)) * 5), last = Math.min(gap - .4, 3.4), k = ease(.1, 1.1, u) * (1 - ease(last - 1.1, last, u)); f.brisk = k > .002 && n > 0 && (k < .998 || n === 3); return { n, k }; };
 /* where the head and shoulders are turned: to one side or the other, and there for a while. (f.brisk, f.turns: a hand or the head is on its way, so life.js steps this figure more often.) */
 const LOOKS = [-.9, .1, .8, -.45, .4];      // never twice the same way
 const side = (s, q, gap, f = {}) => { const at = i => { const v = draw(i * 17 + 5 + Math.floor(q * 7919)); return LOOKS[(2 * i + Math.floor(2 * v) + Math.floor(q * 5)) % 5] * (.8 + .4 * v); }, i = Math.floor(s / gap), u = s - i * gap; f.turns = u > gap - 1.6; return at(i) + (at(i + 1) - at(i)) * ease(gap - 1.6, gap, u); };
 /* how far the trunk must come down, in degrees at the shoulders, for the hands to reach a place h up and z ahead, the pelvis at `at(d)` = [height, place ahead]; the least from `lo` that does. An arm is .30 long, and the shoulders are .275 over the pelvis. */
 const down = (o, h, z, lo, hi, at) => { if (o.d !== undefined) return o.d; for (let d = lo; ; d += 2) { const [y, x] = at(d), a = .70 * d * PI / 180; if (d >= hi || Math.hypot(y + .275 * cos(a) - h, x + .275 * sin(a) - z) < .288) return o.d = d; } };
+/* ways of keeping the arms when standing at ease, as angles, and where the hands then are: 1 together at the waist, in the sleeves, 2 behind the back, 3 one on the hip, 4 folded */
+const ARMS = { 1: { armR: [-16, 1, -3], foreR: [-47, -2, 41], armL: [-19, -2, 4], foreL: [-51, 5, -43] }, 2: { armR: [26, -4, -7], foreR: [-28, 5, 47], armL: [25, 2, 3], foreL: [-20, -10, -31] }, 3: { armL: [-5, -1, 38], foreL: [-45, 19, -83] }, 4: { armR: [-38, 0, 6], foreR: [-104, 62, 0], armL: [-34, 0, -4], foreL: [-100, -62, 0] } };
+const HANDS = { 1: { R: [-.018, .575, .135], L: [.022, .588, .148] }, 2: { R: [-.020, .545, -.085], L: [.030, .530, -.100] }, 3: { L: [.105, .575, .065] }, 4: { R: [.035, .731, .122], L: [-.033, .712, .126] } };
 /* one hand leaves what it was doing for another place, by k */
-const hand = (m, s, to, k) => { if (!k) return; const w = m.hands?.[s]; if (!w) { m.hands = { ...m.hands }; const x = s === 'R' ? -1 : 1, rest = [x * .115, .475, .05]; m.hands[s] = rest.map((v, i) => v + (to[i] - v) * k); return; } m.hands[s] = w.map((v, i) => v + (to[i] - v) * k); };
+const hand = (m, s, to, k, from) => { if (!k) return; const w = m.hands?.[s]; if (!w) { m.hands = { ...m.hands }; const rest = from?.[s] || (s === 'R' ? [-.127, .492, .036] : [.127, .492, .036]); m.hands[s] = rest.map((v, i) => v + (to[i] - v) * k); return; } m.hands[s] = w.map((v, i) => v + (to[i] - v) * k); };
 
 /** Legs that go: the arms swing against the legs, the trunk leans a little. p: where in the two steps, 0 to 1. */
 const going = (f, { lean = 4, swing = 1, arms = {} } = {}) => {
@@ -66,8 +69,8 @@ export const MOVES = {
   easy: (f, s, o) => {
     const q = o.seed ?? .5, k = ease(0, 2, s), w = wave(s, 10.5 + 5 * q, q) * k, g = small(s, q, 7.5 + 4 * q, f), v = o.v ?? 0, look = side(s, q, 7 + 5 * q, f) * k, nod = wave(s, 5.3 + 2 * q, q) * k, m = { at: [.016 * w, .515, 0], feet: [[-.058, -.012 + .02 * q, -12], [.058, .012 - .02 * q, 14]], elbow: [.6, -.7, -.35],
       turn: { ...hang, pelvis: [0, 2 * w + 4 * look, 2.4 * w], spine: [1, 4 * look, -2.4 * w], chest: [2 + .6 * wave(s, 4.1), 8 * look, -.8 * w], neck: [3, 8 * look, 0], head: [2 + 3 * nod, 22 * look, 1.5 * w] } };
-    if (v === 1) m.hands = { R: [-.022, .505 + .004 * nod, .125], L: [.030, .515 + .004 * nod, .135] }; else if (v === 2) { m.hands = { R: [-.03, .475, -.105], L: [.035, .465, -.115] }; m.elbow = [.9, -.2, -.5]; } else if (v === 3) { m.hands = { L: [.115, .525, .055] }; m.elbow = [1, -.1, -.3]; } else if (v === 4) { m.turn.armR = [-38, 0, 6]; m.turn.foreR = [-104, 62, 0]; m.turn.armL = [-34, 0, -4]; m.turn.foreL = [-100, -62, 0]; } else if (o.hands) { m.hands = {}; for (const n in o.hands) m.hands[n] = [o.hands[n][0], o.hands[n][1] + .004 * nod, o.hands[n][2]]; }
-    if (o.hands?.R && g.n !== 2 || o.hands?.L && g.n === 2) return m; if (g.n === 1) hand(m, 'R', [-.03, .845, .115], g.k); else if (g.n === 2) hand(m, 'L', [.05, .60, .16], g.k); else if (g.n === 3) hand(m, 'R', [-.12, .66 + .03 * wave(s, 1.7) * g.k, .24], g.k * .9); else if (g.n === 4) hand(m, 'R', [-.045, .975, .03], g.k); return m;
+    if (ARMS[v]) Object.assign(m.turn, ARMS[v]); else if (o.hands) { m.hands = {}; for (const n in o.hands) m.hands[n] = [o.hands[n][0], o.hands[n][1] + .004 * nod, o.hands[n][2]]; }
+    if (o.hands?.R && g.n !== 2 || o.hands?.L && g.n === 2) return m; if (g.n === 1) hand(m, 'R', [-.03, .845, .115], g.k, HANDS[v]); else if (g.n === 2) hand(m, 'L', [.05, .60, .16], g.k, HANDS[v]); else if (g.n === 3) hand(m, 'R', [-.12, .66 + .03 * wave(s, 1.7) * g.k, .24], g.k * .9, HANDS[v]); else if (g.n === 4) hand(m, 'R', [-.045, .975, .03], g.k, HANDS[v]); return m;
   },
   /** At a rail: a forearm or both on it. rail: its height, reach: how far ahead, tilt: how much it rises toward the left, all in body lengths. Now and then a hand points, or the body comes up and the head turns to a neighbour. */
   'at-rail': (f, s, o) => {
@@ -95,7 +98,7 @@ export const MOVES = {
     if (g.n === 1) hand(m, 'R', [-.10, Math.max(h + .12, .58), z + .04], g.k); else if (up && full > 24) hand(m, 'R', [-.05, h + .16, z - .08], up); return m;      // (bent low, one hand stays down)
   },
   /** Giving orders: an arm goes out to point, comes down, and goes out again. */
-  order: (f, s, o) => { const q = o.seed ?? .5, m = MOVES.easy(f, s, { ...o, v: 3 }), u = (s + 3 * q) % (7 + 3 * q), k = ease(0, .8, u) * (1 - ease(3.4, 4.4, u)) * ease(0, .6, s); f.brisk = f.brisk || k > 0 && k < 1; delete m.hands.R; hand(m, 'R', [-.13, .80 + .012 * wave(s, 1.3), .29], k); m.turn.chest[1] += 8 * k; m.turn.head[1] *= 1 - .7 * k; return m; },
+  order: (f, s, o) => { const q = o.seed ?? .5, m = MOVES.easy(f, s, { ...o, v: 3 }), u = (s + 3 * q) % (7 + 3 * q), k = ease(0, .8, u) * (1 - ease(3.4, 4.4, u)) * ease(0, .6, s); f.brisk = f.brisk || k > 0 && k < 1; if (m.hands) delete m.hands.R; hand(m, 'R', [-.13, .80 + .012 * wave(s, 1.3), .29], k); m.turn.chest[1] += 8 * k; m.turn.head[1] *= 1 - .7 * k; return m; },
   /** Down on the heels, the hands at work on something low, or one set on the floor to steady oneself (at: 'duck'). low: its height. */
   crouch: (f, s, o) => {
     const q = o.seed ?? .5, k = ease(0, 1.6, s), a = wave(s, 2.6 + 1.2 * q, q) * k, look = side(s, q, 11 + 6 * q, f) * k, h = o.low ?? .02, duck = o.at === 'duck', g = small(s, q, 9 + 4 * q, f), d = down(o, h + .03, .235, 58, 110, () => [.175, -.05]);
