@@ -26,7 +26,7 @@ export const MOVES = {
   walk: f => going(f),
   'walk-pole': (f, s, o) => ({ ...going(f, { lean: 7, swing: .7, arms: { [o.hand === 'L' ? 'armL' : 'armR']: [-70, 0, o.hand === 'L' ? 12 : -12], [o.hand === 'L' ? 'foreL' : 'foreR']: [-95, 0, 0] } }), hands: { [o.hand || 'R']: 'pole' } }),
   'walk-pack': f => going(f, { lean: 15, swing: .5, arms: { armR: [-28, 0, -6], foreR: [-118, 30, 0], armL: [-28, 0, 6], foreL: [-118, -30, 0] } }),
-  'walk-chair': f => ({ ...going(f, { lean: 6, swing: 0, arms: { armR: [4, 0, -11], foreR: [-16, 0, 0], armL: [4, 0, 11], foreL: [-16, 0, 0] } }), hands: { R: [-.205, .475, .04], L: [.205, .475, .04] }, elbow: [.5, -.2, -.9] }),
+  'walk-chair': f => { const g = going(f, { lean: 21, swing: 0, arms: { armR: [4, 0, -11], foreR: [-16, 0, 0], armL: [4, 0, 11], foreL: [-16, 0, 0] } }); g.turn.neck = [-5, 0, 0]; g.turn.head = [-9, 0, 0]; for (const n of ['spine', 'chest', 'pelvis']) g.turn[n] = [g.turn[n][0], 0, 0]; return g; },      // the shoulders stay level and square under the poles; the hands go to them: Figure.holdPoles
   'walk-barrow': f => { const g = going(f, { lean: 24, swing: 0, arms: { armR: [-26, 0, -14], foreR: [-16, 0, 0], armL: [-26, 0, 14], foreL: [-16, 0, 0] } }); g.at[1] -= .035; g.at[2] -= .02; g.hands = { R: [-.17, .50, .24], L: [.17, .50, .24] }; g.elbow = [.5, -.2, -.9]; return g; },
   'walk-pull': f => { const g = going(f, { lean: 26, swing: 0, arms: { armR: [10, 0, -10], foreR: [-38, 0, 0], armL: [-34, 0, 8], foreL: [-96, -40, 0] } }); g.at[1] -= .04; return g; },
   'walk-lead': f => going(f, { swing: .8, arms: { armR: [14, 0, -24], foreR: [-46, -20, 0] } }),

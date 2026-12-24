@@ -55,7 +55,7 @@ function headOf(s, d) {
   /* nose, ears */
   const nz = .0635 * k + .004, nose = [[0, Y(.944), nz - .002], [-.0085 * k, Y(.917), nz - .004], [0, Y(.914), nz + .0125 * k], [.0085 * k, Y(.917), nz - .004]];
   if (fine) { s.sheet([nose[0], nose[1], nose[2]], H); s.sheet([nose[0], nose[2], nose[3]], H); s.sheet([nose[1], nose[3], nose[2]], H, .3); }
-  if (fine) for (const x of [-1, 1]) s.loft([{ c: [x * .056 * k, Y(.945), -.004], r: [.006, .010], b: H }, { c: [x * .061 * k, Y(.93), -.006], r: [.006, .011], b: H }, { c: [x * .055 * k, Y(.912), -.002], r: [.004, .006], b: H }], { n: 4, caps: 'tb' });
+  if (fine) for (const x of [-1, 1]) s.loft([{ c: [x * .050 * k, Y(.948), -.004], r: [.012 * k, .010], b: H }, { c: [x * .054 * k, Y(.93), -.006], r: [.013 * k, .011], b: H }, { c: [x * .047 * k, Y(.910), -.002], r: [.012 * k, .006], b: H }], { n: 4, caps: 'tb' });
   /* the face: a few strokes, as he draws it */
   const f = (a, y) => [a, Y(y)], w = .0062 * k, q = () => s.draw() - .5, eye = q() * .006, tilt = q() * .012, wide = 1 + q() * .5, set = q() * .02;   // no two faces quite alike
   for (const x of [-1, 1]) {
@@ -177,17 +177,28 @@ export function armOf(s, d, side, B) {
   if (s.fine) s.loft([{ c: [X, .474, .016], r: [.007, .007], b: [Hn] }, { c: [X - x * .003, .455, .030], r: [.006, .006], b: [Hn] }, { c: [X - x * .006, .437, .036], r: [.003, .003], b: [Hn] }], { n: 4, caps: 'b' });
 }
 
+/** How far down the cloth over the legs reaches, on the standing body. */
+export const hem = d => d.top === 'robe' || d.top === 'loose-robe' || d.legs === 'skirt' ? .055 : d.hips === 'short-skirt' ? .33 : d.hips === 'cloth' ? .415 : d.top === 'bare' ? .555 : .435;
+/* A leg is built only from a little above that hem downward, and narrower there: what cloth hides is not made, and so cannot
+   come through the cloth when the leg bends (a pale knee through a dark robe looks like a hole in it). */
+const fromHem = (rings, d) => {
+  const cut = hem(d) + (d.top === 'bare' && !d.hips && d.legs !== 'skirt' ? 1 : .03), k = rings.findIndex(r => r.c[1] <= cut); if (k < 0) return null; if (!k) return rings; const a = rings[k - 1], b = rings[k], t = (a.c[1] - cut) / (a.c[1] - b.c[1]), m = (u, v) => u.map((q, i) => q + (v[i] - q) * t), w = m(a.r, b.r);
+  return [{ ...b, c: m(a.c, b.c), r: w.map(q => q * .66), hang: 0, shade: .2, b: legAt(cut, b.side) }, ...rings.slice(k)];
+};
+const legAt = (y, L) => y > .33 ? [pelvis, I['thigh' + L], ease(.54, .46, y)] : y > .20 ? [I['thigh' + L], I['shin' + L], ease(.32, .225, y)] : [I['shin' + L]];
+
 /* ---- legs and feet ---- */
 export function legOf(s, d, side, B, robe) {
   const x = side === 'L' ? 1 : -1, T = I['thigh' + side], S = I['shin' + side], Ft = I['foot' + side], X = x * .052, k = (.8 + .2 * B) * 1.08, kind = d.legs || 'trousers', boots = d.feet === 'boots', part = 'leg' + side;
-  const carry = y => y > .33 ? [pelvis, T, ease(.54, .46, y)] : y > .20 ? [T, S, ease(.32, .225, y)] : y > .06 ? [S] : [S, Ft, .5], R = (y, a, z, c = 0, more) => ({ c: [X + x * (more?.out || 0), y, c], r: [a * k, z * k], b: carry(y), ...more });
+  const carry = y => y > .33 ? [pelvis, T, ease(.54, .46, y)] : y > .20 ? [T, S, ease(.32, .225, y)] : y > .06 ? [S] : [S, Ft, .5], R = (y, a, z, c = 0, more) => ({ c: [X + x * (more?.out || 0), y, c], r: [a * k, z * k], b: carry(y), side, ...more });
+  const ink = (l, at, o) => at.every(([, y]) => y <= l.rings[0].c[1]) && s.ink(l, at, o);      // no stroke on what the cloth hides
   const cloth = kind === 'trousers' || kind === 'under-robe', short = kind === 'short-trousers', bare = kind === 'bare' || kind === 'skirt', calf = [R(.27, .0265, .029, .002), R(.215, .027, .032, -.006), R(.14, .021, .024, -.006), R(.075, .0145, .017, -.006), R(.03, .016, .019, -.004)];
-  if (bare || short) { s.as(part, 'skin'); const l = s.loft([...(bare ? [R(.53, .040, .050, 0, { out: -.010 }), R(.43, .043, .050), R(.33, .034, .037, .002)] : [R(.31, .030, .032, .002)]), ...calf], { n: 7 }); s.ink(l, [[-.10, .285], [0, .275], [.10, .285]], { width: .006, dark: .5 }); s.ink(l, [[.42, .24], [.40, .19], [.45, .15]], { width: .006, dark: .45, taper: .7 }); }
+  if (bare || short) { s.as(part, 'skin'); const l = s.loft(fromHem([...(bare ? [R(.53, .040, .050, 0, { out: -.010 }), R(.43, .043, .050), R(.33, .034, .037, .002)] : [R(.31, .030, .032, .002)]), ...calf], d), { n: 7 }); ink(l, [[-.10, .285], [0, .275], [.10, .285]], { width: .006, dark: .5 }); ink(l, [[.42, .24], [.40, .19], [.45, .15]], { width: .006, dark: .45, taper: .7 }); }
   if (cloth || short) {
     s.as(part, 'legs'); const rings = [...(kind === 'under-robe' ? [] : [R(.555, .040, .054, 0, { out: -.014 }), R(.48, .049, .060, 0, { out: -.002 })]), R(.38, .049, .056, .001, { hang: .004 }), R(.29, .046, .052, .002, { hang: .004 })];
     if (short) rings.push(R(.245, .047, .051, .001, { shade: .1 })); else rings.push(R(.20, .044, .049, -.002), R(.12, .043, .048, -.004), R(.062, .043, .049, -.004, { shade: .1, b: [S] }));
-    const l = s.loft(rings, { n: 8 }), r = s.draw, e = short ? .247 : .064; s.ink(l, Array.from({ length: 8 }, (_, i) => [i / 7, e]), { width: .0105, dark: .85, far: true });
-    s.ink(l, [[.0, .46], [.02, .38], [0, .31]], { width: .008, dark: .55, taper: .8 }); for (const c of [.35, .6]) { const j = (r() - .5) * .04; s.ink(l, [[c + j, .30], [c + .08, .285], [c + .13, .295]], { width: .007, dark: .6, taper: .7 }); } if (!short) { s.ink(l, [[.25 * x, .25], [.25 * x + .02, .16], [.25 * x, .08]], { width: .007, dark: .5, taper: .7 }); s.ink(l, [[.5, .10], [.6, .085], [.7, .092]], { width: .007, dark: .55 }); if (s.fine) { s.as(part, 'skin'); s.loft([R(.075, .0155, .018, -.006), R(.03, .016, .019, -.004)], { n: 6 }); } }
+    const own = fromHem(rings, d), l = own && s.loft(own, { n: 8 }), r = s.draw, e = short ? .247 : .064; if (l) { s.ink(l, Array.from({ length: 8 }, (_, i) => [i / 7, e]), { width: .0105, dark: .85, far: true });
+    ink(l, [[.0, .46], [.02, .38], [0, .31]], { width: .008, dark: .55, taper: .8 }); for (const c of [.35, .6]) { const j = (r() - .5) * .04; ink(l, [[c + j, .30], [c + .08, .285], [c + .13, .295]], { width: .007, dark: .6, taper: .7 }); } if (!short) { ink(l, [[.25 * x, .25], [.25 * x + .02, .16], [.25 * x, .08]], { width: .007, dark: .5, taper: .7 }); ink(l, [[.5, .10], [.6, .085], [.7, .092]], { width: .007, dark: .55 }); if (s.fine) { s.as(part, 'skin'); s.loft([R(.075, .0155, .018, -.006), R(.03, .016, .019, -.004)], { n: 6 }); } } }
   }
   /* the foot */
   const f = d.feet || 'shoes', Fz = (z, w, h, y) => ({ c: [X + x * z * .10, y, z], r: [w, h], u: [w, 0, 0], v: [0, h, 0], b: [Ft] }); s.as('foot' + side, f === 'bare' || f === 'sandals' ? 'skin' : 'shoe');
@@ -201,8 +212,7 @@ export function legOf(s, d, side, B, robe) {
 /* ---- what is worn round the hips ---- */
 export function hipsOf(s, d, B, robe) {
   const r = s.draw, k = robe ? 1.12 : 1, R = (y, x, z, more) => ({ c: [0, y, 0], r: [x * B * k * 1.07, z * B * k * 1.09], b: skirt, ...more });
-  if (!robe && d.top !== 'bare' || d.hips) { /* a seat under the hem, so that nothing gapes */ }
-  s.as('legs', d.legs === 'bare' ? 'legs' : d.legs === 'skirt' ? 'legs' : 'legs'); if (!robe && d.legs !== 'skirt') s.loft([{ c: [0, .575, 0], r: [.064 * B, .050 * B], b: [pelvis] }, { c: [0, .50, -.004], r: [.080 * B, .060 * B], b: [pelvis] }, { c: [0, .452, -.002], r: [.060 * B, .058 * B], b: [pelvis] }, { c: [0, .43, 0], r: [.02, .03], b: [pelvis] }], { n: 8, caps: 'b' });
+  s.as('legs', d.legs === 'bare' ? 'legs' : d.legs === 'skirt' ? 'legs' : 'legs'); if (d.top === 'bare' && !d.hips && d.legs !== 'skirt') s.loft([{ c: [0, .575, 0], r: [.064 * B, .050 * B], b: [pelvis] }, { c: [0, .50, -.004], r: [.080 * B, .060 * B], b: [pelvis] }, { c: [0, .452, -.002], r: [.060 * B, .058 * B], b: [pelvis] }, { c: [0, .43, 0], r: [.02, .03], b: [pelvis] }], { n: 8, caps: 'b' });
   if (d.legs === 'skirt') {
     s.as('legs', 'legs'); const q = s.loft([R(.595, .072, .056, { b: [pelvis] }), R(.54, .094, .076), R(.42, .108, .092), R(.28, .108, .094), R(.14, .114, .100), R(.05, .118, .104, { shade: .1, wave: a => [1 + .04 * Math.sin(a * 9), 0] })], { n: 14 });
     for (let i = 0; i < 26; i++) { const a = (i + r() * .4) / 26; s.ink(q, [[a, .575 - r() * .02], [a + (r() - .5) * .012, .32], [a + (r() - .5) * .01, .055]], { width: .008, dark: .72, far: i % 3 === 0 }); } s.ink(q, Array.from({ length: 13 }, (_, i) => [i / 12, .053]), { width: .0105, dark: .85, far: true });

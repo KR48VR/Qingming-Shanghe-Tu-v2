@@ -90,7 +90,7 @@ def leave(by, b='off', away=(4, 24), **k): return {'do': 'leave', 'by': by, 'awa
 def pause(secs=(70, 180)): return {'do': 'pause', 'mid': False, 'for': list(secs), 'en': 'Goes where there is room on the bridge, by the rail if there is a place, and stops to look at the river.', 'zh': '到桥上宽敞处停下来看河，能靠栏杆就靠栏杆。', 'because': 'pause'}
 def stop(secs=(50, 140)): return {'do': 'pause', 'mid': True, 'for': list(secs), 'en': 'Goes where there is room on the bridge, and stops there to look about.', 'zh': '到桥上宽敞处停下来，四处看看。', 'because': 'pause'}
 # the three parts of the deck: metres along from the near foot, and about how many people rule 12 keeps on each (the painted moment has 52, 29 and 8)
-PARTS = [{'from': -5.56, 'to': 6.17, 'want': 35}, {'from': 6.17, 'to': 12.33, 'want': 20}, {'from': 12.33, 'to': 24.07, 'want': 29}]
+PARTS = [{'from': -5.56, 'to': 6.17, 'want': 36}, {'from': 6.17, 'to': 12.33, 'want': 20}, {'from': 12.33, 'to': 24.07, 'want': 29}]
 def over(at, secs=(70, 170)): return [keep('neighbour', 'Looks round for a place with more room.', '四下看看，找个宽敞些的地方。', **{'for': [at, at + 3]}), {'do': 'pause', 'part': 2, 'for': list(secs), 'en': 'Goes over the top to the far part of the bridge, where there is more room, and stops there.', 'zh': '走过桥顶，到桥的远端宽敞些的地方停下来。', 'because': 'thin'}]
 REST = {'do': 'pause', 'part': 2, 'for': [35, 80], 'en': 'Carries the load over the top, and rests with it on the far part of the bridge, where there is room.', 'zh': '背着货走过桥顶，在桥的远端宽敞处歇一歇。', 'because': 'thin'}
 WAITS = {'p-072': 2, 'p-116': 1, 'p-101': 5, 'p-105': 7, 'p-120': 9, 'p-082': 4}

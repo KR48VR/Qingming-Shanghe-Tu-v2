@@ -2,17 +2,18 @@
    batch, and moved on the world's clock. */
 import * as P from '../../painter.js';
 import * as Q from '../../place.js';
-import { qYaw, qRot, qMul, RAD } from './bones.js';
+import { qYaw, qRot, qMul, qInv, qTurn, fromRecord, sub, copy, place, RAD } from './bones.js';
 import { person } from './body.js';
 import { near } from './near.js';
 import { beast } from './beast.js';
 import { Batch, skinned, hexRgb } from './batch.js';
 import { Figure, Thing } from './mover.js';
-import { vehicle } from './things.js';
+import { vehicle, CHAIR } from './things.js';
 
 /* colours where the painting shows none of a part: the undyed cloth, ink and wood of its neighbours */
 /* Metres at the shoulder within which each kind of animal is kept, whatever the brush made of it: plain limits of ours, a reading. */
 const HIGH = { horse: [1.25, 1.45], donkey: [.9, 1.15], mule: [1.1, 1.35], ox: [1.15, 1.4], pig: [.5, .8], dog: [.4, .65] };
+const SPOTS = [[0, 0], [1, 0], [0, 1], [.5, .5], [.5, 0], [0, .5], [.33, .33], [.2, .2], [.6, .2], [.2, .6]];      // places on a face, for measuring what lies on it
 const FINE = 6, PLAINS = 12;                              // at most so many figures at once in the fine shape, and in the plain one
 const PLAIN = { skin: '#a68a68', top: '#ab9069', legs: '#ab9069', hips: '#7a6551', head: '#544b40', body: '#8a7050', mane: '#55493c', load: '#937549', cloth: '#6e5c50', wood: '#8a6d47', shoe: '#5b5044' };
 const MARKS = ['none', 'seen', 'documented', 'reading', 'uncertain', 'disagree'], LIFT = 1.05;    // the silk's dark threads are drawn by the look, so the wash itself is a little lighter
@@ -20,7 +21,7 @@ const soft = h => '#' + hexRgb(h).map((v, i) => Math.round(v * .4 + [180, 148, 1
 const lift = h => hexRgb(h).map(v => Math.min(255, Math.round(v * LIFT)));
 
 export function coloursOf(r) {
-  if (r.kind === 'thing') return { wood: lift(r.type === 'chair' ? '#86694a' : PLAIN.wood), hat: hexRgb('#4c443b'), load: lift(PLAIN.load), top: lift(PLAIN.wood) };
+  if (r.kind === 'thing') return { wood: lift(r.type === 'chair' ? '#86694a' : PLAIN.wood), hat: hexRgb(r.type === 'chair' ? '#5a5045' : '#4c443b'), cloth: lift('#7d5f4c'), load: lift(PLAIN.load), top: lift(r.type === 'chair' ? '#a58a63' : PLAIN.wood) };
   if (r.kind === 'animal') { const c = r.colours || {}; return Object.fromEntries(Object.entries({ body: c.body || PLAIN.body, mane: c.mane || PLAIN.mane, load: c.load || PLAIN.load, cloth: PLAIN.cloth, top: PLAIN.body }).map(([k, v]) => [k, lift(v)])); }
   const of = n => r.parts.find(p => p.part === n)?.colour, top = of('top') || PLAIN.top, head = of('head') || PLAIN.head, dark = h => { const c = hexRgb(h), l = (c[0] + c[1] + c[2]) / 3; return l > 105 ? c.map(v => Math.round(v * 80 / l)) : c; }, hat = r.dress.head;
   const c = Object.fromEntries(Object.entries({ skin: soft(of('face') || of('hands') || PLAIN.skin), top, sleeve: of('armR') || of('armL') || top, legs: of('legs') || PLAIN.legs, hips: of('hips') || PLAIN.hips, load: PLAIN.load, wood: PLAIN.wood, shoe: PLAIN.shoe }).map(([k, v]) => [k, lift(v)]));
@@ -56,14 +57,29 @@ export class Crowd {
     this.world = world; this.placed = place; this.list = []; this.byId = new Map(); this.census = new Map(census.entries.map(e => [e.id, e])); this.running = true;
     const order = [...figures].sort((a, b) => (a.kind === 'animal' ? 0 : 1) - (b.kind === 'animal' ? 0 : 1));
     for (const r of order) {
-      const lay = this.layoutOf(r), f = new Figure(r, this.placeOf(r, lay), this.sizeOf(r, lay), null); f.layout = lay; f.floor = this.floorFor(f); f.reset(); this.list.push(f); this.byId.set(r.id, f);
+      const lay = this.layoutOf(r), f = new Figure(r, this.placeOf(r, lay), this.sizeOf(r, lay), null); f.layout = lay; f.floor = this.floorFor(f); f.reset(); f.asPainted = f.now; if (r.aboard && !this.placed) { const a = r.aboard, p = f.painted; p.X += a.move[0]; p.Y += a.move[1]; p.Z += a.move[2]; p.pose = fromRecord(f.f, a.pose); p.feet = null; f.reset(); }      /* what bears one of the crew: checks/make_crew.mjs */ this.list.push(f); this.byId.set(r.id, f);
       const c = this.census.get(r.id), b = c.box, e = { id: r.id, kind: 'figure', figure: f, count: c, mark: 'seen', shape: [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], at: r.foot }; e.name = nameOf(r, c); world.entries.push(e); e.number = world.entries.length; world.byId.set(e.id, e); f.entry = e;
     }
     for (const r of things) if (!world.byId.has(r.id)) {      // chair and barrows, unless someone has built them already
-      const lay = this.layoutOf(r), t = new Thing(r, this.placeOf(r, lay), this.sizeOf(r, lay)), c = this.census.get(r.id), b = c.box; t.layout = lay; this.list.push(t); this.byId.set(r.id, t); const e = { id: r.id, kind: 'figure', figure: t, count: c, mark: 'seen', shape: [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], at: r.foot, name: { en: r.name[0], zh: r.name[1] } }; world.entries.push(e); e.number = world.entries.length; world.byId.set(e.id, e); t.entry = e; if (r.by?.length) t.heldBy(...r.by.map(i => this.byId.get(i)));
+      const lay = this.layoutOf(r), t = new Thing(r, this.placeOf(r, lay), this.sizeOf(r, lay)), c = this.census.get(r.id), b = c.box; t.layout = lay; if (r.type === 'chair' && r.by?.length === 2) this.shoulder(t, ...r.by.map(i => this.byId.get(i))); this.list.push(t); this.byId.set(r.id, t); const e = { id: r.id, kind: 'figure', figure: t, count: c, mark: 'seen', shape: [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], at: r.foot, name: { en: r.name[0], zh: r.name[1] } }; world.entries.push(e); e.number = world.entries.length; world.byId.set(e.id, e); t.entry = e; if (r.by?.length) t.heldBy(...r.by.map(i => this.byId.get(i)));
     }
     for (const f of this.list) if (f.r.rides) f.ride(this.byId.get(f.r.rides));
     this.items = this.list.map(f => this.item(f)); this.make(); if (world.rememberPlaces) this.stillCopy();
+  }
+  /** Put a sedan chair on its two bearers. Where the cross-piece lies is found on each one's own cloth, behind the neck; at
+      the painted moment the chair stays where it is and they stand where its cross-pieces are, upright enough to bear it. */
+  shoulder(t, ...by) {
+    for (const f of by) {
+      const p = f.painted.pose, I = f.f.index, s = shapesOf(f.r)[0], up = new Set(['top', 'armR', 'armL', 'neck']); for (const [n, a] of [['pelvis', 3], ['spine', 9], ['chest', 12]]) p.q[I[n]] = n === 'pelvis' ? qTurn([a, 0, 0]) : qMul(qYaw(Math.atan2(Math.sin(t.painted.heading - f.heading), Math.cos(t.painted.heading - f.heading)) / 2), qTurn([a, 0, 0]));      // he bends under it, and so do they
+      p.q[I.neck] = qTurn([-5, 0, 0]); p.q[I.head] = qTurn([-9, 0, 0]); f.painted.feet = null; f.reset(); const zA = -.070, r = CHAIR.barR, near = (yA, now) => { f.yoke = [yA, zA]; const c = f.shoulders(now), Q = qYaw(f.heading), pts = skinned(s, now, f.f.rest); let d = 1; for (const t of s.tris) { if (!up.has(s.part[t[0]])) continue; const T = t.map(i => qRot(qInv(Q), sub(pts[i], c))); for (const [u, v] of SPOTS) { const y = T[0][1] * (1 - u - v) + T[1][1] * u + T[2][1] * v, z = T[0][2] * (1 - u - v) + T[1][2] * u + T[2][2] * v, x = T[0][0] * (1 - u - v) + T[1][0] * u + T[2][0] * v; if (Math.abs(x) < .13) d = Math.min(d, Math.hypot(y, z) - r); } } return d; };
+      f.yoke = [.84, zA]; f.lay = () => { let y = .90; for (let n = 0; n < 60; n++) { const d = near(y, f.now); if (d < -.004) break; y -= Math.max(.0008, Math.min(.010, d * .8)); }      /* it presses the cloth a little behind the neck, and so lies on both shoulders */ f.yoke = [y, zA]; };
+    }
+    /* where they stand: on the line of the chair, a cross-piece's distance before and behind it */
+    const a = by[0], b = by[1], lean = () => { const p = this.world.standAt(t.X + Math.sin(t.painted.heading), t.Z + Math.cos(t.painted.heading), t.Y).Y - this.world.standAt(t.X - Math.sin(t.painted.heading), t.Z - Math.cos(t.painted.heading), t.Y).Y; return 2 / Math.hypot(2, p); }, span = 2 * CHAIR.half; if (this.placed) { t.size = Math.hypot(a.X - b.X, a.Z - b.Z) / span || t.size; } else {
+      t.size = (a.size + b.size) / 2; const h = t.painted.heading, near = lean(); for (const [f, e] of [[a, 1], [b, -1]]) { for (let n = 0; n < 3; n++) { const c = f.shoulders(), X = t.X + Math.sin(h) * e * CHAIR.half * near * t.size - c[0] * f.size, Z = t.Z + Math.cos(h) * e * CHAIR.half * near * t.size - c[2] * f.size; Object.assign(f.painted, { X, Z, Y: this.world.standAt(X, Z, f.painted.Y).Y, feet: null }); f.reset(); } f.floor = this.floorFor(f); }
+    }
+    /* feet flat on what is under them, and both hands on the poles */
+    t.by = by; t.pair = true; t.hung(); for (const f of by) { f.holds = t; for (let n = 0; n < 3; n++) { const p = copy(f.painted.pose), now = place(f.f, { at: qRot(qYaw(f.heading), p.at), q: p.q.map((q, i) => i ? q : qMul(qYaw(f.heading), q)) }); f.holdPoles(p, now); f.painted.pose = p; f.reset(); f.lay(); t.hung(); } }
   }
   /** Metres to a body length, at true size: what the painter drew, over the size at which he draws people there. An adult
       is kept between 1.45 and 1.75 m: his brush is not a measuring rod. A size set in place.json goes before both. */
@@ -115,7 +131,7 @@ export class Crowd {
   floorFor(f) { return (X, Z, Y) => { const p = f.painted, s = this.world.standAt(X, Z, Y).Y; if (Math.hypot(X - p.X, Z - p.Z) < 1.1 * f.size && (f.r.on !== 'ground' && f.r.on !== 'bridge' || Math.abs(s - p.Y) > .3 * f.size)) return p.Y; return s; }; }
   item(f) {
     const r = f.r, c = this.census.get(r.id), shapes = shapesOf(r), marked = new Map(), rest = f.f.rest, was = { ...f }, lay = f.layout; f.reset();
-    const mk = s => { if (!marked.has(s)) marked.set(s, markShape(r, c?.box, s, skinned(s, f.now, rest).map(p => [lay.X + p[0] * lay.size, lay.Y + p[1] * lay.size, lay.Z + p[2] * lay.size]))); return marked.get(s); };
+    const mk = s => { if (!marked.has(s)) marked.set(s, markShape(r, c?.box, s, skinned(s, f.asPainted || f.now, rest).map(p => [lay.X + p[0] * lay.size, lay.Y + p[1] * lay.size, lay.Z + p[2] * lay.size]))); return marked.get(s); };
     shapes.forEach(mk); Object.assign(f, was, { painted: f.painted, changed: true });      // whatever it was doing, it goes on doing
     return { number: f.entry.number, frame: f.f, shapes, colours: coloursOf(r), marks: mk, homes: s => mk(s).homes };
   }

@@ -4,6 +4,7 @@ import { person as FP, beast as FB, thing as FT, place, fromRecord, copy, reach,
 import { MOVES, BEAST_MOVES, GAIT, goingWith } from './moves.js';
 import { ease, clamp } from './shape.js';
 import { grasp } from './grasp.js';
+import { CHAIR } from './things.js';
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), yawOf = q => { const f = qRot(q, [0, 0, 1]); return Math.atan2(f[0], f[2]); };
 const LIMBS = { person: [['thighR', 'shinR', 'footR'], ['thighL', 'shinL', 'footL']], beast: ['fr', 'fl', 'hr', 'hl'].map(n => [n + 'Top', n + 'Knee', n + 'Hoof']) };
 const SOLE = { person: { up: .042, toe: .10, heel: -.036 }, beast: { up: .07, toe: 0, heel: 0 } };
@@ -86,7 +87,7 @@ export class Figure {
       else if (d < .015 * this.size) this.turn(this.follows.towards ?? this.follows.other.heading, dt, 2);
     } else if (walks && !this.o.spot) { want = top; if (this.faceTo !== null) this.turn(this.faceTo, dt, 1.6); this.X += Math.sin(this.heading) * this.v * dt; this.Z += Math.cos(this.heading) * this.v * dt; }
     else if (this.doing === 'painted') this.turn(this.painted.heading, dt, this.kind === 'beast' ? .7 : 2.4); else if (this.faceTo !== null && !walks) { if (this.turn(this.faceTo, dt, this.kind === 'beast' ? .7 : 2)) this.faceTo = null; }
-    const rate = .9 * this.size; this.v += clamp(want - this.v, -rate * 1.6 * dt, rate * dt); this.pace = this.v / this.size;
+    if (this.holds?.pair && want > 0 && !this.home) want *= this.together(); const rate = .9 * this.size; this.v += clamp(want - this.v, -rate * 1.6 * dt, rate * dt); this.pace = this.v / this.size;
     const lively = this.o.spot ? 1 : clamp(this.pace / .22, 0, 1); this.going += clamp((walks ? lively : 0) - this.going, -dt * 3, dt * 3);
     const y = this.floor(this.X, this.Z, this.Y); if (this.doing === 'painted' && !walks && Math.hypot(this.X - this.painted.X, this.Z - this.painted.Z) < .03 * this.size) { this.X += (this.painted.X - this.X) * Math.min(1, dt * 6); this.Z += (this.painted.Z - this.Z) * Math.min(1, dt * 6); this.Y += (this.painted.Y - this.Y) * Math.min(1, dt * 6); } else if (Math.hypot(this.X - this.painted.X, this.Z - this.painted.Z) > 1e-9) this.Y += (y - this.Y) * Math.min(1, dt * 9);
     if (walks && (this.v > .01 * this.size || this.o.spot)) { const L = this.o.spot ? .34 : this.gait.step(this.pace), T = this.o.spot ? 1.15 : clamp(2 * L / Math.max(this.pace, .05), .55, 3); this.T = T; this.phase = (this.phase + dt / T) % 1; }
@@ -111,6 +112,7 @@ export class Figure {
       const s = this.size, at = d => this.floor(this.X + Math.sin(this.heading) * d * s, this.Z + Math.cos(this.heading) * d * s, this.Y), k = still ? 0 : clamp((at(.38) - at(-.46)) / (.84 * s), -1, 1); this.tilt += (k - this.tilt) * Math.min(1, dt * 6); if (Math.abs(this.tilt - k) < .0008) this.tilt = k;
       if (this.tilt) { pose.at[1] += (pose.at[2] + .04) * this.tilt; pose.q[0] = qMul(qTurn([-Math.atan(this.tilt) / RAD, 0, 0]), pose.q[0]); }
     }
+    if (this.holds?.pair && !still) { const w = qYaw(clamp(wrap(this.holds.heading - this.heading), -.9, .9) / 2); for (const n of [I.spine, I.chest]) pose.q[n] = qMul(w, pose.q[n]); }      // under a chair the shoulders stay square to its poles, whichever way the feet go
     const body = { at: pose.at, q: pose.q }; let now = this.placed(body);
     if (!hung) {
       const reachOf = this.limbs.map(([a, b, c]) => len(this.f.step[b]) + len(this.f.step[c])); let drop = 0;
@@ -118,14 +120,24 @@ export class Figure {
       this.need = drop; this.sink = Math.max(drop, (this.sink || 0) - .22 * dt); if (this.sink > 0) { pose.at[1] -= this.sink; now = this.placed(body); }      // down as far as the legs need at once, up again gently
     }
     /* 3. hands that hold something */
-    if (this.kind === 'person') this.carry(now, dt, name); if (m?.hands) for (const s of ['R', 'L']) { let w = m.hands[s]; if (!w || this.r.grips?.[s]?.on && !this.down) continue; const h = this.holds?.r.type === 'chair' && name === 'walk-chair' ? this.holds : null; const l = ['arm', 'fore', 'hand'].map(n => I[n + s]), sx = s === 'R' ? -1 : 1, el = m.elbow || [.35, -.8, -.4]; if (w === 'pole') { if (!this.ends) continue; w = add(this.ends.at, add(mul(this.ends.dir, .15), [0, -.045, 0])); } else w = h ? h.pole(this, s === 'R' ? -1 : 1) : qRot(R, w); const q0 = l.map(i => pose.q[i].slice()), was = l.map(i => now.Q[i]); reach(this.f, pose, now, l, w, qRot(R, [el[0] * sx, el[1], el[2]])); void was; for (let i = 0; i < 3; i++) pose.q[l[i]] = qMix(q0[i], pose.q[l[i]], e); now = this.redo(pose, now); }
+    if (this.kind === 'person') this.carry(now, dt, name); if (m?.hands) for (const s of ['R', 'L']) { let w = m.hands[s]; if (!w || this.r.grips?.[s]?.on && !this.down) continue; if (this.holds?.r.type === 'chair') continue; const l = ['arm', 'fore', 'hand'].map(n => I[n + s]), sx = s === 'R' ? -1 : 1, el = m.elbow || [.35, -.8, -.4]; if (w === 'pole') { if (!this.ends) continue; w = add(this.ends.at, add(mul(this.ends.dir, .15), [0, -.045, 0])); } else w = qRot(R, w); const q0 = l.map(i => pose.q[i].slice()), was = l.map(i => now.Q[i]); reach(this.f, pose, now, l, w, qRot(R, [el[0] * sx, el[1], el[2]])); void was; for (let i = 0; i < 3; i++) pose.q[l[i]] = qMix(q0[i], pose.q[l[i]], e); now = this.redo(pose, now); }
     if (this.r.grips && !this.down) for (const [s, g] of Object.entries(this.r.grips)) { const c = g.on && now.carried?.[g.on]; if (c) this.closeHand(pose, now, s, g, c, R); }      // the second kit: a hand closed round a cord or a pole stays closed round it
+    if (this.holds?.r.type === 'chair' && (still || name === 'stand' || name.startsWith('walk'))) { this.holdPoles(pose, now); now = this.redo(pose, now); }
     /* 4. legs to the feet */
     if (!hung) this.limbs.forEach((l, i) => { const f = this.feet[i], a = local(f.p), to = f.own && still ? f.knee : this.knee(i, f), near = 1 - Math.exp(-dt * 7); this.bend[i] = unit(mix(this.bend[i], to, near)); if (len(sub(this.bend[i], to)) < .004) this.bend[i] = to; reach(this.f, pose, now, l, a, this.bend[i]); pose.q[l[2]] = qMul(qInv(now.Q[l[1]]), f.q); });
     now = this.redo(pose, now); this.pose = pose; if (this.kind === 'person') this.carry(now, 0, name, pose); if (m?.pole === 'hands') this.poleInHands(now, pose, e); this.now = now;
   }
   /** The hand goes to the thing it holds wherever that swings: g: { on: 'loadA' | 'loadB', drop: how far down its cord, elbow }. */
   closeHand(pose, now, s, g, c, R) { grasp(this.f, pose, now, s, { at: add(c.at, qRot(c.q, [0, -g.drop, 0])), along: qRot(c.q, [0, 1, 0]), elbow: qRot(R, g.elbow || [s === 'R' ? -.6 : .6, -.8, -.3]) }); }
+  /** Where the cross-piece of a sedan chair lies on this bearer's shoulders: from where they stand, in body lengths. */
+  shoulders(now = this.now) { const c = this.f.index.chest, r = this.f.rest[c], at = this.yoke; return add(now.P[c], qRot(now.Q[c], [0, at[0] - r[1], at[1] - r[2]])); }
+  /** Two who carry one chair cannot draw apart or run into it: the one who would, waits for the other. 1: free to go, 0: held. */
+  together() { const h = this.holds, o = h.by[0] === this ? h.by[1] : h.by[0], x = this.X - o.X, z = this.Z - o.Z, d = Math.hypot(x, z), on = (Math.sin(this.heading) * x + Math.cos(this.heading) * z) / (d || 1), span = h.apart; return on > .15 ? clamp((span + .16 - d) / .12, 0, 1) : on < -.15 ? clamp((d - span + .16) / .12, 0, 1) : 1; }
+  /** Both hands on the poles, a little before the shoulders. */
+  holdPoles(pose, now) {
+    const h = this.holds, q = h.now.Q[0], k = h.size / this.size, at = this.shoulders(now), R = qYaw(this.heading), along = qRot(q, [0, 0, 1]);
+    for (const [s, x] of [['R', -1], ['L', 1]]) grasp(this.f, pose, now, s, { at: add(at, qRot(q, [x * CHAIR.x * k, (CHAIR.pole - CHAIR.bar) * k, .10])), along, elbow: qRot(R, [x * .55, -.8, .1]) });
+  }
   redo(pose, now) { const c = {}; for (const n of ['pole', 'loadA', 'loadB']) if (now.carried?.[n]) c[n] = now.carried[n]; const q = place(this.f, { at: qRot(qYaw(this.heading), pose.at), q: pose.q.map((v, i) => i ? v : qMul(qYaw(this.heading), v)), carry: c }); q.carried = now.carried; return q; }
   knee(i, f) { const h = f.swing ? this.heading : yawOf(f.q) * .5 + this.heading * .5 + (Math.abs(wrap(yawOf(f.q) - this.heading)) > 2 ? 0 : 0); if (this.kind === 'beast') return [Math.sin(this.heading) * (i < 2 ? 1 : -1), 0, Math.cos(this.heading) * (i < 2 ? 1 : -1)]; const off = wrap(yawOf(f.q) - this.heading) * .5 + (i ? .10 : -.10); void h; return [Math.sin(this.heading + off), .05, Math.cos(this.heading + off)]; }
 
@@ -218,18 +230,21 @@ export class Figure {
 /** A sedan chair or a barrow: it has no will of its own, but goes where the people who hold it go. */
 export class Thing {
   constructor(r, where, size) { this.r = r; this.id = r.id; this.kind = 'thing'; this.f = FT; this.size = size; this.painted = { ...where, heading: r.facing * RAD }; this.by = []; this.reset(); }
-  reset() { const p = this.painted; Object.assign(this, { X: p.X, Y: p.Y, Z: p.Z, heading: p.heading, roll: 0, tip: 0, v: 0, changed: true }); this.set(); }
+  reset() { const p = this.painted; Object.assign(this, { X: p.X, Y: p.Y, Z: p.Z, heading: p.heading, roll: 0, tip: 0, v: 0, changed: true }); this.set(); if (this.pair) this.hung(); }
   /** Carried by two (front, back) or pushed by one: call while they stand to it as they should. */
-  heldBy(...by) { this.by.forEach(f => { f.holds = null; }); this.by = by; by.forEach(f => { f.holds = this; }); const w = this.mid(); this.rel = { h: wrap(this.heading - w.h), at: mul(qRot(qYaw(-w.h), [this.X - w.X, this.Y - w.Y, this.Z - w.Z]), 1 / this.size) }; return this; }
+  heldBy(...by) { this.by.forEach(f => { f.holds = null; }); this.by = by; this.pair = this.r.type === 'chair' && by.length === 2; by.forEach(f => { f.holds = this; if (this.pair) f.yoke ||= [.828, -.070]; }); if (this.pair) this.apart = Math.hypot(by[0].X - by[1].X, by[0].Z - by[1].Z); const w = this.mid(); this.rel = { h: wrap(this.heading - w.h), at: mul(qRot(qYaw(-w.h), [this.X - w.X, this.Y - w.Y, this.Z - w.Z]), 1 / this.size) }; return this; }
   mid() { const [a, b] = this.by; return b ? { h: Math.atan2(a.X - b.X, a.Z - b.Z), X: (a.X + b.X) / 2, Y: (a.Y + b.Y) / 2, Z: (a.Z + b.Z) / 2 } : { h: a.heading, X: a.X, Y: a.Y, Z: a.Z }; }
-  /** Where a bearer's hand takes the pole on that side: in the bearer's own lengths from where they stand. */
-  pole(f, side) { const c = Math.cos(this.heading), s = Math.sin(this.heading), dx = f.X - this.X, dz = f.Z - this.Z, on = dx * s + dz * c + .04 * f.size, a = side * .21 * this.size, X = this.X + s * on + c * a, Z = this.Z + c * on - s * a; return [(X - f.X) / f.size, (this.Y - f.Y + (.475 + this.tip) * this.size) / f.size, (Z - f.Z) / f.size]; }
-  isPainted() { const p = this.painted; return this.X === p.X && this.Z === p.Z && this.heading === p.heading && !this.roll; }
+  /** A chair hangs from its bearers' shoulders: its two cross-pieces lie on them, wherever they are. by: front, back. */
+  hung() {
+    const [A, B] = this.by.map(f => add([f.X, f.Y, f.Z], mul(f.shoulders(), f.size))), d = sub(A, B), M = mul(add(A, B), .5), flat = Math.hypot(d[0], d[2]), q = qMul(qYaw(Math.atan2(d[0], d[2])), qTurn([-Math.atan2(d[1], flat) / RAD, 0, 0])), y = CHAIR.bar, slide = len(d) / 2 / this.size - CHAIR.half, joint = (c, z) => { const v = qRot(q, [c[0], c[1] - y, c[2] + z]); return [v[0], v[1] + y, v[2]]; }, was = [this.X, this.Y, this.Z];
+    this.X = M[0]; this.Z = M[2]; this.Y = M[1] - y * this.size; this.heading = this.by.every(f => f.exact) ? this.painted.heading : Math.atan2(d[0], d[2]); this.now = { P: [joint(this.f.rest[0], 0), joint(this.f.rest[1], slide), joint(this.f.rest[2], -slide)], Q: [q, q, q] }; this.slide = slide; this.pose = { at: [this.X, this.Y, this.Z], q: this.now.Q }; if (len(sub(was, [this.X, this.Y, this.Z])) > 1e-7) this.changed = true;
+  }
+  isPainted() { const p = this.painted; if (this.pair) return this.by.every(f => f.isPainted()); return this.X === p.X && this.Z === p.Z && this.heading === p.heading && !this.roll; }
   play() { return this; }
   step(dt) {
-    if (!this.by.length) return; if (this.by.every(f => f.exact || f.doing === 'rest')) { if (!this.isPainted()) this.reset(); this.v = 0; return; }
+    if (!this.by.length) return; if (this.pair) { const X = this.X, Z = this.Z; this.hung(); this.v = dt ? Math.hypot(this.X - X, this.Z - Z) / dt : 0; return; } if (this.by.every(f => f.exact || f.doing === 'rest')) { if (!this.isPainted()) this.reset(); this.v = 0; return; }
     const a = this.by[0], w = this.mid(), o = qRot(qYaw(w.h), this.rel.at), was = [this.X, this.Z]; this.X = w.X + o[0] * this.size; this.Z = w.Z + o[2] * this.size; this.Y = w.Y + o[1] * this.size; this.heading = w.h + this.rel.h;
     const d = Math.hypot(this.X - was[0], this.Z - was[1]); this.v = d / dt; this.roll += d / this.size / .30; this.tip = Math.sin(4 * Math.PI * (a.phase || 0)) * .006 * (a.going || 0); this.set(); this.changed = true;
   }
-  set() { const q = qYaw(this.heading); this.now = { P: [[0, this.tip, 0], [0, .30 + this.tip, 0]], Q: [q, qMul(q, qTurn([this.roll / RAD, 0, 0]))] }; this.pose = { at: [this.X, this.Y, this.Z], q: this.now.Q }; }
+  set() { const q = qYaw(this.heading); this.now = { P: [[0, this.tip, 0], [0, .30 + this.tip, 0], [0, .30 + this.tip, 0]], Q: [q, qMul(q, qTurn([this.roll / RAD, 0, 0])), q] }; this.pose = { at: [this.X, this.Y, this.Z], q: this.now.Q }; }
 }
