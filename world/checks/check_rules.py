@@ -20,8 +20,8 @@ fails = {k: [] for k in ('R1', 'R2', 'R3', 'R5', 'R6')}
 quotes, count = [], 0
 
 for f in sorted(RULES.glob('*.json')):
-    if f.name in ('bridge.json', 'sources-proposed.json'):
-        continue                      # bridge.json is the lead's; it came before these marks
+    if f.name == 'sources-proposed.json':
+        continue
     book, name, used, ids = json.loads(f.read_text()), f.stem, set(), set()
     if not book.get('not_yet_read'):
         fails['R1'].append(f'{name}: no not_yet_read')
@@ -34,7 +34,7 @@ for f in sorted(RULES.glob('*.json')):
         if not han(r.get('zh')): fails['R1'].append(f'{at}: zh')
         if r.get('mark') not in MARKS: fails['R1'].append(f"{at}: mark {r.get('mark')}")
         if r.get('mark') == 'reading' and not r.get('whose'): fails['R1'].append(f'{at}: a reading with no name')
-        if not r.get('sources'): fails['R1'].append(f'{at}: no source')
+        if not r.get('sources') and not (r.get('mark') == 'seen' and r.get('seen_at')): fails['R1'].append(f'{at}: no source')      # what is seen in the painting may give its place there in place of a source
         if len((r.get('for_the_builder') or '').split()) < 5: fails['R6'].append(f'{at}: nothing for the builder to do')
         for s in r.get('sources', []):
             if s['id'] not in known: fails['R1'].append(f"{at}: unknown source {s['id']}")
