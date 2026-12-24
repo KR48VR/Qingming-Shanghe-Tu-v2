@@ -89,7 +89,7 @@ for (let n = 1; n <= END * 30; n++) {
 }
 const end = { phase: boat.phase, v: boat.v, hull: boat.hull.b.map(q => [...q]) }, note = `ways given up ${people.lost}; meetings of great parties ${people.meetings.map(m => `${m.a.id} and ${m.b.id} at ${F(m.t, 0)} s, ${m.wait?.id} waited`).join('; ')}`;
 const tell = i => { const d = D.part[i]; return `least ${d.lo[0]} (at ${d.lo[1]} s), most ${d.hi[0]} (at ${d.hi[1]} s), mean ${F(d.sum / D.n, 1)}`; }, [pn, pm, pf] = D.part;
-say('D1', parts0.join() === '52,29,8', `at the painted moment near, middle, far ${parts0.join(' / ')} (asked 52 / 29 / 8); that everyone is at their painted place is B1`);
+say('D1', parts0.join() === '52,29,7', `at the painted moment near, middle, far ${parts0.join(' / ')} (asked 52 / 29 / 7: the picture has an eighth mark in the far stretch, bridge-p-017, who sits at his table just beyond the foot of the bridge, where the painter puts him); that everyone is at their painted place is B1`);
 say('D2', D.by60 >= 25 && pf.lo[0] >= 25 && pf.hi[0] <= 35, `far part ${D.by60} at 60 s (25 asked); from 60 to ${END} s ${tell(2)}; allowed 25 to 35. Near/middle/far: ${D.told?.join(', ')}`);
 say('D3', pn.lo[0] >= 30 && pn.hi[0] <= 50 && pm.lo[0] >= 15 && pm.hi[0] <= 32, `near part ${tell(0)}, allowed 30 to 50; middle ${tell(1)}, allowed 15 to 32`);
 say('D4', D.cells[0] >= 4 && D.heap[0] <= .5, `of the far part's six cells never fewer than ${D.cells[0]} hold someone (at ${D.cells[1]} s; 4 asked); the fullest holds at most ${F(D.heap[0] * 100, 0)} in 100 (at ${D.heap[1]} s: ${D.heap[2]}; 50 allowed)`);

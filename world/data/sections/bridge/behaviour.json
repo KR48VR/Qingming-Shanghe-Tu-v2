@@ -126,19 +126,8 @@
 },
 "passenger":{
 "mark":"reading",
-"rule":"boats-passengers",
-"sources":[
-{
-"id":"yuhui-2012b",
-"where":"printed page 130"
-},
-{
-"id":"yuhui-2012b",
-"where":"printed page 131: the crew at their meal, the rudder, the pole against the bridge"
-}
-],
-"en":"Yu Hui takes this for a passenger boat, with people sitting inside; the museum calls it a grain boat.",
-"zh":"余辉认为这是客船，舱里坐着人；故宫条目称它为漕船。"
+"en":"They take no part in the crew’s work, so we let them keep out of its way.",
+"zh":"他们不干船工的活，所以我们让他们待着，不妨碍船工。"
 },
 "duck":{
 "mark":"uncertain",
@@ -242,8 +231,8 @@
 "where":"section 14, PDF page 37 of the booklet on the journal’s site"
 }
 ],
-"en":"Ordinary people step aside for riders, chairs and carts. This is our working rule, not a source’s.",
-"zh":"寻常行人给骑马的、坐轿的和车辆让路。这是我们定的规则，不是出自文献。"
+"en":"An edict of 1008 let rank decide who gives way. That people on foot make way for riders, chairs, carts and loaded animals is our own rule, drawn from that.",
+"zh":"1008年的诏令规定按身份高低让路。行人给骑马的、坐轿的、车辆和驮货的牲口让路，是我们据此定的规则。"
 },
 "groom":{
 "mark":"reading",
@@ -360,6 +349,16 @@
 ],
 "en":"One man holds the barrow behind, one goes before, and a donkey pulls ahead. A heavy load rests every so often.",
 "zh":"串车一人在后扶把，一人在前，驴在最前面拉。载重时走一段歇一段。"
+},
+"cart":{
+"mark":"uncertain",
+"en":"The painter shows them busy at the big cart. No source says that they go on working there.",
+"zh":"画中他们正在大车旁忙着。没有资料说接着还在那里干活。"
+},
+"look":{
+"mark":"uncertain",
+"en":"Tools are laid out for sale close by. No source says that this person goes over to look.",
+"zh":"近旁地上摆着工具在卖。没有资料说此人会走过去看。"
 },
 "stall":{
 "mark":"reading",
@@ -2610,6 +2609,10 @@
 ],
 "again":0,
 "pace":1.0,
+"tells":[
+"kind-yuhui",
+"kind-museum"
+],
 "rest":{
 "move":"on-ground",
 "how":{
@@ -2675,6 +2678,10 @@
 ],
 "again":0,
 "pace":1.0,
+"tells":[
+"kind-yuhui",
+"kind-museum"
+],
 "rest":{
 "move":"on-ground",
 "how":{
@@ -3512,6 +3519,10 @@
 ],
 "again":0,
 "pace":1.0,
+"tells":[
+"kind-yuhui",
+"kind-museum"
+],
 "rest":{
 "move":"easy",
 "how":{
@@ -3642,6 +3653,10 @@
 ],
 "again":0,
 "pace":1.0,
+"tells":[
+"kind-yuhui",
+"kind-museum"
+],
 "rest":{
 "move":"easy",
 "how":{
@@ -6230,9 +6245,9 @@
 "role":{
 "en":"porter",
 "zh":"脚夫",
-"mark":"uncertain",
-"why":"judged only by where they are and what they do; the painting does not say",
-"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
+"mark":"reading",
+"why":"a load at the back",
+"why_zh":"背上有货"
 },
 "now":{
 "en":"Behind the ridden animal, back partly to the viewer, with a striped load at the back.",
@@ -9135,9 +9150,9 @@
 "role":{
 "en":"porter",
 "zh":"脚夫",
-"mark":"uncertain",
-"why":"judged only by where they are and what they do; the painting does not say",
-"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
+"mark":"reading",
+"why":"carries a pole",
+"why_zh":"扛着杆子"
 },
 "now":{
 "en":"Back mostly to the viewer, a pole on the shoulder.",
@@ -12997,7 +13012,7 @@
 "do":"keep",
 "en":"Works at the load of the big cart.",
 "zh":"在大车边收拾货物。",
-"because":"barrow"
+"because":"cart"
 }
 ],
 "again":0,
@@ -13015,9 +13030,9 @@
 "role":{
 "en":"carter",
 "zh":"车夫",
-"mark":"uncertain",
-"why":"judged only by where they are and what they do; the painting does not say",
-"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
+"mark":"reading",
+"why":"handles gear at the cart",
+"why_zh":"在大车旁收拾用具"
 },
 "now":{
 "en":"Leans over the side of the big cart with one bare arm stretched out to the left.",
@@ -13033,7 +13048,7 @@
 "do":"keep",
 "en":"Works at the load of the big cart.",
 "zh":"在大车边收拾货物。",
-"because":"barrow"
+"because":"cart"
 }
 ],
 "again":0,
@@ -13153,9 +13168,9 @@
 "role":{
 "en":"carter",
 "zh":"车夫",
-"mark":"uncertain",
-"why":"judged only by where they are and what they do; the painting does not say",
-"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
+"mark":"reading",
+"why":"handles gear at the cart",
+"why_zh":"在大车旁收拾用具"
 },
 "now":{
 "en":"Stands at the front of the big cart, a thick dark rope or rolled cloth held out toward it.",
@@ -13171,7 +13186,7 @@
 "do":"keep",
 "en":"Works at the load of the big cart.",
 "zh":"在大车边收拾货物。",
-"because":"barrow"
+"because":"cart"
 }
 ],
 "again":0,
@@ -13404,7 +13419,7 @@
 ],
 "en":"Walks over to look at the tools laid out for sale.",
 "zh":"走过去看地上摆的工具。",
-"because":"peddle"
+"because":"look"
 },
 {
 "do":"pause",
