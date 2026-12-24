@@ -58,7 +58,7 @@ B = {
  'outside': why('The painter puts this person on the outer side of the rail, holding on. We have no movement for climbing back over, so they stay.', '画家把此人画在栏杆外侧，用手扶着。我们还没有翻回栏杆的动作，所以他留在原处。'),
  'driverless': why('No driver is seen with this animal, so it waits.', '画中看不到赶它的人，所以它等着。'),
  'pause': why('The painting shows people leaning at both rails of the bridge. That those who pass over later stop there too is our reading.', '画中桥两侧栏杆边都倚着人。后来过桥的人也在那里停一停，是我们的解读。', 'reading'),
- 'thin': why('The painter leaves the far part of the bridge nearly empty: 8 people there against 52 on the near part. That it fills to about 30 once time runs is our reading, chosen by the person this is for, from pictures at 8, 19 and 29. It is half the painter\u2019s own crowding on the near part.', '画家在桥的远端只画了8人，近端有52人。时间走起来后远端聚到约30人，是我们的解读，由本作的委托者看过8、19、29人三种画面后选定，约为画中近端拥挤程度的一半。', 'reading'),
+ 'thin': why('That about 30 people stand on the far end once time runs is our reading. It is about one person on every 4 square metres, half the painter’s own crowding on the near end, because he paints no stalls there and the boat draws people to the top of the bridge.', '时间走起来后，桥的远端约有30人，是我们的解读：大约每4平方米一人，为画家笔下近端拥挤程度的一半；因为他在远端没有画摊铺，而那条船又把人引到桥顶。', 'reading'),
  'traffic': why('The painting shows the bridge full, with people, loads and animals going both ways. That it stays about as full for the next minutes is our reading; nobody counted.', '画中桥上人满，行人、货担、牲口两边都有。随后一阵子仍差不多这样热闹，是我们的解读，没有人数过。', 'reading'),
  'neighbour': why('A word to the person beside them: the smallest life, and a guess.', '和身旁的人说句话。只是一点小动作，是我们的猜想。'),
  'pressed': why('This is our rule for everyone: keep a body’s width from others, slow down, and go round.', '这是我们给所有人定的规则：与人隔开一身宽，放慢，绕行。'),
