@@ -21,6 +21,7 @@ float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32);
 float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
 `;
+export const REACH = [1.15, 1.75];                       // metres: nearer than the first a person is not drawn, beyond the second they are whole
 const POSE = `
 precision highp float; precision highp int; precision highp sampler2D;
 uniform sampler2D uBones; uniform vec3 uEye; uniform vec2 uSize; uniform float uMinInk;
@@ -29,11 +30,19 @@ mat4 joint(float b, float fig){ int x = int(b + .5) * 3, y = int(fig + .5);
   return transpose(mat4(r, s, t, vec4(0., 0., 0., 1.))); }
 mat4 posed(vec3 b, float fig){ mat4 m = joint(b.x, fig); return b.z > .001 ? m * (1. - b.z) + joint(b.y, fig) * b.z : m; }
 float size(mat4 m){ return length(m[1].xyz); }
+/* Someone right before a walker's eye would shut out everything: they give way as one comes within reach of them. 1: gone. By how far off the middle of the body is, on the level, so that all of a person goes at once. */
+uniform float uGrain;
+float givesWay(float fig, vec3 w){ if (uGrain <= 0. || uLensOn > 0. || distance(w, uEye) > 4.5) return 0.; vec2 at = vec2(texelFetch(uBones, ivec2(0, int(fig + .5)), 0).w, texelFetch(uBones, ivec2(2, int(fig + .5)), 0).w); return 1. - smoothstep(${REACH[0].toFixed(2)}, ${REACH[1].toFixed(2)}, distance(at, uEye.xz)); }
 /* the steady line: dots wide on the screen (times uMinInk), by how many dots tall the figure stands there */
 float weight(float tall){ return mix(.88, 1.6, smoothstep(90., 520., tall / uMinInk)); }
 /* metres that one dot of the screen covers at a place */
 float dotAt(vec3 w){ if (uLensOn >= 1.) { vec4 p = lensClip(w), q = lensClip(w + vec3(0., 1., 0.)); return 2. / max(1e-6, abs(q.y - p.y) * uSize.y); }
   vec4 c = projectionMatrix * viewMatrix * vec4(w, 1.); return 2. * c.w / (projectionMatrix[1][1] * uSize.y); }
+`;
+const YIELD = `
+flat varying float vWay;
+void yield_(){ if (vWay >= 1. || uShow >= 2 && vWay > .5) discard; }
+#define STAY (1. - vWay)      // given as how solid the dot is: the finer picture (smooth.js) turns it into so many of its samples, a clean seeing-through; on a device too slow for that a person goes at once
 `;
 const SHOW = `
 precision highp float; precision highp int;
@@ -53,17 +62,17 @@ export function figureMaterials({ bones, strokes, strokesWide, steady = false })
   const STEADY = steady ? '#define STEADY\n' : '';      // the second kit (figure/near.js): a line of one weight on the screen, near or far
   const u = extra => ({ ...lens, ...paint, ...shared, uClothed: clothed, uBones: { value: bones }, ...extra });
   const wash = new THREE.ShaderMaterial({
-    name: 'figure wash', uniforms: u(), side: THREE.DoubleSide,
+    name: 'figure wash', alphaToCoverage: true, uniforms: u(), side: THREE.DoubleSide,
     vertexShader: LENS_GLSL + DOT_GLSL + POSE + `
       attribute vec4 aBone; attribute vec4 aColour; attribute vec2 aTag; attribute float aHang; attribute vec3 aHome;
-      varying vec3 vColour, vHome, vWorld; varying float vShade, vDist; varying vec3 vRest; flat varying vec2 vTag; varying vec2 vDot;
+      varying vec3 vColour, vHome, vWorld; varying float vShade, vDist; varying vec3 vRest; flat varying vec2 vTag; varying vec2 vDot; flat varying float vWay;
       void main(){ mat4 m = posed(aBone.xyz, aBone.w); vec3 w = (m * vec4(position, 1.)).xyz; float z = size(m); vec3 n = normalize(mat3(m) * normal);
         w.y -= aHang * z * smoothstep(-.1, 1., -n.y);
-        vColour = aColour.rgb; vShade = aColour.a; vRest = position + aBone.w * .37; vTag = aTag; vHome = aHome; vDot = dotOf(aHome); vDist = distance(w, uEye); vWorld = w; gl_Position = seeWorld(w); }`,
-    fragmentShader: SHOW.replace('vec4 finish', 'uniform vec3 uEye;' + HATCH_GLSL + 'vec4 finish').replace('.9 * l), .62); }', `.9 * l), .62); c = mix(c, vec3(1.), gHatch * ${HATCH.white.toFixed(2)}); }`) + NOISE + PAINT_GLSL + BRUSH.replace('uniform vec3 uEye;', '') + `
+        vColour = aColour.rgb; vShade = aColour.a; vRest = position + aBone.w * .37; vTag = aTag; vHome = aHome; vDot = dotOf(aHome); vDist = distance(w, uEye); vWorld = w; vWay = givesWay(aBone.w, w); gl_Position = vWay >= 1. ? vec4(2., 2., 2., 1.) : seeWorld(w); }`,
+    fragmentShader: SHOW.replace('vec4 finish', 'uniform vec3 uEye;' + HATCH_GLSL + 'vec4 finish').replace('.9 * l), .62); }', `.9 * l), .62); c = mix(c, vec3(1.), gHatch * ${HATCH.white.toFixed(2)}); }`) + NOISE + PAINT_GLSL + BRUSH.replace('uniform vec3 uEye;', '') + YIELD + `
       uniform float uClothed; varying vec3 vWorld; varying vec3 vColour, vHome; varying float vShade, vDist; varying vec3 vRest; flat varying vec2 vTag; varying vec2 vDot;
       void main(){
-        if (uShow == 3) { gl_FragColor = vec4(0.); return; } bool saw = false; float mark = vTag.y;                              // picture 3, the painter's map, has a still copy of them all: see crowd.js
+        yield_(); if (uShow == 3) { gl_FragColor = vec4(0.); return; } bool saw = false; float mark = vTag.y;                              // picture 3, the painter's map, has a still copy of them all: see crowd.js
         vec2 q = vec2(vRest.x + vRest.z * .8, vRest.y - vRest.z * .3); float dots = max(length(dFdx(q)), length(dFdy(q))), near = (1. - smoothstep(4., 22., vDist * (1. - uLensOn))) * (1. - smoothstep(.004, .009, dots));      // dots: metres to one dot of the screen; threads finer than that only flicker
         vec3 c = vColour * (1.05 - .62 * vShade);
         if (uShow != 1) c *= .93 + .13 * noise(q * 9.) + (dots < .016 ? .06 * (noise(q * 31.) - .5) : 0.);                                   // the wash pools unevenly
@@ -78,16 +87,16 @@ export function figureMaterials({ bones, strokes, strokesWide, steady = false })
         }
         if (uShow == 4) { vec2 g = floor(clamp(vDot, 0., 65535.) + .5); float x = mod(g.x, 4096.); gl_FragColor = vec4(floor(x / 16.), mod(x, 16.) * 16. + floor(g.y / 256.), mod(g.y, 256.), saw ? 255. : 0.) / 255.; return; }
         if (uShow == 1) gHatch = hatch(int(mark + .5), vHome, vWorld, vDot);      // the marks' patterns (patterns.js)
-        gl_FragColor = finish(c, mark, vTag.x, vDist, false);
+        gl_FragColor = finish(c, mark, vTag.x, vDist, false); if (uShow < 2) gl_FragColor.a = STAY;
       }`,
   });
   /* the outline: the same skin a little fatter, only its far side drawn, in ink */
   const outline = new THREE.ShaderMaterial({
-    name: 'figure outline', uniforms: u(), side: THREE.BackSide,
+    name: 'figure outline', alphaToCoverage: true, uniforms: u(), side: THREE.BackSide,
     vertexShader: STEADY + LENS_GLSL + POSE + NOISE + BRUSH.replace('uniform vec3 uEye;', '') + `
       uniform float uClothed;
       attribute vec4 aBone; attribute vec4 aColour; attribute vec2 aTag; attribute float aHang;
-      varying float vDist, vThin; flat varying vec2 vTag; varying vec3 vColour;
+      varying float vDist, vThin; flat varying vec2 vTag; varying vec3 vColour; flat varying float vWay;
       void main(){ mat4 m = posed(aBone.xyz, aBone.w); vec3 w = (m * vec4(position, 1.)).xyz; float z = size(m); vec3 n = normalize(mat3(m) * normal);
         w.y -= aHang * z * smoothstep(-.1, 1., -n.y);
         float d = dotAt(w), line = .0064 * z * (.55 + .9 * noise(vec2(position.x + position.z, position.y) * 17. + aBone.w)), least = .62 * uMinInk * d;
@@ -96,10 +105,10 @@ export function figureMaterials({ bones, strokes, strokesWide, steady = false })
         #endif
         float worn = uClothed * (uLensOn >= 1. ? 1. : smoothstep(1.1, 1.85, d * 82.) * brushAt(w, 0.));      // where the figure wears the painting, the painter's own outline is on it
         vThin = clamp(line / least, .30, 1.); w += n * min(max(line, least), 4. * uMinInk * d) * (1. - worn);
-        vTag = aTag; vColour = aColour.rgb; vDist = distance(w, uEye); gl_Position = seeWorld(w); }`,
-    fragmentShader: SHOW + `
+        vTag = aTag; vColour = aColour.rgb; vDist = distance(w, uEye); vWay = givesWay(aBone.w, w); gl_Position = vWay >= 1. ? vec4(2., 2., 2., 1.) : seeWorld(w); }`,
+    fragmentShader: SHOW + YIELD + `
       varying float vDist, vThin; flat varying vec2 vTag; varying vec3 vColour;
-      void main(){ if (uShow > 2) { gl_FragColor = vec4(0.); return; } gl_FragColor = finish(mix(vColour * .8, vec3(${INK}), .25 + .75 * vThin), vTag.y, vTag.x, vDist, true); }`,
+      void main(){ yield_(); if (uShow > 2) { gl_FragColor = vec4(0.); return; } gl_FragColor = finish(mix(vColour * .8, vec3(${INK}), .25 + .75 * vThin), vTag.y, vTag.x, vDist, true); if (uShow < 2) gl_FragColor.a = STAY; }`,
   });
   const stroke = new THREE.ShaderMaterial({
     name: 'figure strokes', uniforms: u({ uStrokes: { value: strokes } }), side: THREE.DoubleSide, transparent: true, depthWrite: false,
@@ -110,13 +119,13 @@ export function figureMaterials({ bones, strokes, strokesWide, steady = false })
       #define LIFT .009
       #endif
       attribute float aStroke; uniform sampler2D uStrokes;
-      varying vec2 vAt; varying float vLong, vDist, vThin; flat varying vec4 vW; flat varying vec2 vTag;
+      varying vec2 vAt; varying float vLong, vDist, vThin; flat varying vec4 vW; flat varying vec2 vTag; flat varying float vWay;
       vec4 get(int k){ int i = int(aStroke + .5) * 6 + k; return texelFetch(uStrokes, ivec2(i % ${strokesWide}, i / ${strokesWide}), 0); }
       vec3 bone(float v){ float w = floor(v / 1024.), r = v - w * 1024., b = floor(r / 32.); return vec3(r - b * 32., b, w / 63.); }
       vec3 put(vec4 p, vec4 n, float fig, out float z, out vec3 nn){ mat4 m = posed(bone(p.w), fig); z = size(m); vec3 w = (m * vec4(p.xyz, 1.)).xyz; nn = length(n.xyz) > .01 ? normalize(mat3(m) * n.xyz) : vec3(0.); w.y -= n.w * z * smoothstep(-.1, 1., -nn.y); return w + (uLensOn >= 1. ? vec3(0., 0., 1.) : normalize(uEye - w)) * LIFT * z; }
       void main(){
         vec4 A = get(0), B = get(1), W = get(2), G = get(3), Na = get(4), Nb = get(5); float z; vec3 na, nb; vec3 wa = put(A, Na, G.x, z, na), wb = put(B, Nb, G.x, z, nb);
-        vec4 a = seeWorld(wa), b = seeWorld(wb); const float N = .06; vAt = position.xy; vW = W; vTag = G.yz; vDist = distance(mix(wa, wb, position.x), uEye);
+        vec4 a = seeWorld(wa), b = seeWorld(wb); const float N = .06; vAt = position.xy; vW = W; vTag = G.yz; vDist = distance(mix(wa, wb, position.x), uEye); vWay = givesWay(G.x, wa); if (vWay >= 1.) { gl_Position = vec4(2., 2., 2., 1.); return; }
         if (a.w < N || b.w < N) { gl_Position = vec4(2., 2., 2., 1.); return; }
         vec4 c = position.x < .5 ? a : b; vec2 sa = a.xy / a.w * uSize, sb = b.xy / b.w * uSize, d = sb - sa; float n = length(d); d = n > 1e-4 ? d / n : vec2(1., 0.);
         float px = W.x * z / dotAt(position.x < .5 ? wa : wb) * .5; vThin = clamp(px / (uMinInk * .5), .12, 1.); px = max(px, uMinInk * .5) + .5;
@@ -127,7 +136,7 @@ export function figureMaterials({ bones, strokes, strokesWide, steady = false })
 
         c.xy += vec2(-d.y, d.x) * position.y * px * (W.w > 0. ? mix(1., 1. - W.w, position.x) : 1.) / uSize * c.w;
         vLong = n / max(px, 1.); gl_Position = c; }`,
-    fragmentShader: STEADY + SHOW + NOISE + `
+    fragmentShader: STEADY + SHOW + YIELD + NOISE + `
       #ifdef STEADY
       #define EDGE .75
       #else
@@ -136,8 +145,8 @@ export function figureMaterials({ bones, strokes, strokesWide, steady = false })
       varying vec2 vAt; varying float vLong, vDist, vThin; flat varying vec4 vW; flat varying vec2 vTag;
       void main(){
         float dry = noise(vec2(vAt.x * vLong * .16 + vW.y * 91., vAt.y * 1.3 + vW.y * 37.)), edge = 1. - smoothstep(EDGE, 1., abs(vAt.y) + (dry - .5) * .4), a = edge * vW.z * (vW.z > .99 ? 1. : mix(.7, 1., dry)) * vThin;
-        if (uShow >= 2) discard;
-        vec4 f = finish(vec3(${INK}), vTag.y, vTag.x, vDist, true); f.a = a * (1. - .92 * smoothstep(uMistFar.x, uMistFar.y, vDist) * (1. - uLensOn)); gl_FragColor = f;
+        yield_(); if (uShow >= 2) discard;
+        vec4 f = finish(vec3(${INK}), vTag.y, vTag.x, vDist, true); f.a = a * STAY * (1. - .92 * smoothstep(uMistFar.x, uMistFar.y, vDist) * (1. - uLensOn)); gl_FragColor = f;
       }`,
   });
   return { wash, outline, stroke };
