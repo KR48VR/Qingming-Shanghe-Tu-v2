@@ -3,7 +3,7 @@
     python3 -I steps/build_world.py
 
 Nothing is worked out here about where things are: only world/src/painter.js turns painting dots into the world."""
-import json, os, shutil, sys
+import gzip, json, os, re, shutil, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 W, OUT = os.path.join(ROOT, 'world'), os.path.join(ROOT, 'site', 'world')
@@ -45,6 +45,19 @@ def sources():                                            # the sources in words
     for n in sorted(os.listdir(os.path.join(W, 'data', 'rules'))): places(json.load(open(os.path.join(W, 'data', 'rules', n))))
     json.dump(book, open(os.path.join(OUT, 'data', 'sources.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 
+def first():                                              # what loading has to bring, for the sign of progress (src/first.js), and the links that let a browser fetch every program file at once
+    main, seen = 'main.js', []
+    def follow(n):
+        if n in seen: return
+        seen.append(n); s = open(os.path.join(OUT, n), encoding='utf-8').read()
+        for m in re.findall(r"^(?:import|export)[^'\n]*?from '([^']+)'|^import '([^']+)'", s, re.M):
+            t = m[0] or m[1]; follow(os.path.normpath('vendor/three/three.module.js' if t == 'three' else os.path.join(os.path.dirname(n), t)))
+    follow(main); data = ['data/' + n for n in ('painter.json', 'ground.json', 'place-bridge.json', 'figures-bridge.json', 'behaviour-bridge.json', 'walk-bridge.json', 'sources.json', 'river.png')]
+    size = lambda n: len(gzip.compress(open(os.path.join(OUT, n), 'rb').read(), 6, mtime=0)) if not n.endswith('.png') else os.path.getsize(os.path.join(OUT, n))
+    p = os.path.join(OUT, 'first.js'); s = open(p, encoding='utf-8').read(); put = lambda a, d: s.replace(a + ' = {}', a + ' = ' + json.dumps(d, separators=(',', ':')), 1)
+    s = put('PARTS', {n: size(n) for n in seen + data}); s = put('WHOLE', {n: os.path.getsize(os.path.join(OUT, n)) for n in data}); open(p, 'w', encoding='utf-8').write(s)
+    p = os.path.join(OUT, 'index.html'); s = open(p, encoding='utf-8').read(); s = s.replace('<!-- the program files -->', ''.join(f'<link rel="modulepreload" href="{n}">' for n in seen)); open(p, 'w', encoding='utf-8').write(s)
+
 def near():                                               # the three samples of the second kit of people, with the words of the rules their dress rests on
     n = json.load(open(os.path.join(W, 'data', 'sections', 'bridge', 'figures-near.json'))); rules = json.load(open(os.path.join(W, 'data', 'rules', 'dress.json'))); rules = rules if isinstance(rules, list) else next(v for v in rules.values() if isinstance(v, list))
     used = {p[k]['rule'] for s in n['samples'].values() for r in s['people'] for p in r['parts'] for k in ('rest', 'seam') if p.get(k, {}).get('rule')}
@@ -64,6 +77,7 @@ def main():
     for n in ('behaviour', 'walk'): json.dump(json.load(open(os.path.join(W, 'data', 'sections', 'bridge', n + '.json'))), open(os.path.join(OUT, 'data', n + '-bridge.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     B = os.path.join(W, 'data', 'sections', 'bridge'); have = os.path.exists(os.path.join(B, 'place.json')); q = json.load(open(os.path.join(B, 'place.json'))) if have else {}      # where things stand: src/place.js
     json.dump({'moves': q.get('moves', {}), 'sizes': q.get('sizes', {}), 'parents': q.get('parents', {}), 'heights': q.get('heights', {}), 'frame': json.load(open(os.path.join(B, 'bridge-frame.json'))), 'deck': json.load(open(os.path.join(B, 'painted-deck.json')))}, open(os.path.join(OUT, 'data', 'place-bridge.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+    first()
     print(f'site/world built: {len(ground["entries"])} entries, every one with its id, kind, place, mark and reason')
 
 if __name__ == '__main__': main()
