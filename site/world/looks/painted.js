@@ -145,7 +145,7 @@ export function washMaterial({ pars = '', pose = '', rest = '' } = {}) {
     name: 'wash', uniforms: uniforms({ uRest: { value: new THREE.Matrix4() } }), side: THREE.DoubleSide,
     vertexShader: LENS_GLSL + DOT_GLSL + `
       attribute float aTone; attribute vec3 aTag; attribute vec4 aRest, aRest0, aRest1, aRest2, aRest3; uniform mat4 uRest; uniform int uShow; uniform vec3 uEye; flat varying vec2 vWear;
-      varying float vShade; flat varying int vTone; flat varying vec3 vTag; varying vec3 vWorld, vRest; varying float vDist; varying vec2 vDot;
+      varying float vShade; flat varying int vTone; flat varying vec3 vTag; varying vec3 vWorld, vNear; varying float vDist; varying vec2 vDot;
       ${pars}
       void main(){ vec4 p = vec4(position, 1.), q = p; ${pose} ${rest}
         #ifdef USE_INSTANCING
@@ -153,15 +153,16 @@ export function washMaterial({ pars = '', pose = '', rest = '' } = {}) {
         #endif
         p = modelMatrix * p; q = uRest * q; vWear = vec2(1., 1.); if (aRest.w > 1.5) { q = vec4(aRest.xyz, 1.); vWear = aRest.w < 3.99 ? vec2(1., 10. * (aRest.w - 2.)) : aRest.w < 5.99 ? vec2(0., 10. * (aRest.w - 4.)) : vec2(.7, 10. * (aRest.w - 6.)); }      // may it wear the painter's pixels; the size at which he drew it
         if (uShow == 3) p = q;
-        vWorld = p.xyz; vRest = q.xyz; vDot = dotOf(q.xyz); vDist = distance(p.xyz, uEye); vTone = int(floor(aTone)); vShade = fract(aTone); vTag = aTag; gl_Position = uLensOn > .5 && uShow != 3 && vTone == ${64 + names.indexOf('bark')} ? vec4(2., 2., 2., 1.) : seeWorld(p.xyz); }`,      // in the painter's view his own trees stand there, not ours
+        vWorld = p.xyz; vNear = q.xyz - uEye; vDot = dotOf(q.xyz); vDist = distance(p.xyz, uEye); vTone = int(floor(aTone)); vShade = fract(aTone); vTag = aTag; gl_Position = uLensOn > .5 && uShow != 3 && vTone == ${64 + names.indexOf('bark')} ? vec4(2., 2., 2., 1.) : seeWorld(p.xyz); }`,      // in the painter's view his own trees stand there, not ours
     fragmentShader: SHOW + NOISE + PAINT_GLSL + BRUSH + SHADE_GLSL + DRAWN_TONES() + `
-      uniform sampler2D uEdge; uniform float uTurn; flat varying vec2 vWear; uniform vec3 uTones[${names.length}]; varying float vShade; flat varying int vTone; flat varying vec3 vTag; varying vec3 vWorld, vRest; varying float vDist; varying vec2 vDot;
+      uniform sampler2D uEdge; uniform float uTurn; flat varying vec2 vWear; uniform vec3 uTones[${names.length}]; varying float vShade; flat varying int vTone; flat varying vec3 vTag; varying vec3 vWorld, vNear; varying float vDist; varying vec2 vDot;
       ` + ADDED_TONES() + `
       void main(){
+        vec3 vRest = vNear + uEye;      // measured from the eye, or close up the numbers run out of places and the drawing breaks into specks
         float entry = floor(vTag.x + .5), part = floor(vTag.z + .5); int mark = int(vTag.y + .5); bool wears = mark == 1, always = part > 7.5; if (always) { part -= 8.; wears = true; } if (vWear.x < .5 || vWear.x < .9 && uLensOn < 1.) wears = false;
         if (uShow == 3 && vWear.x < .5) discard;
         if (uShow == 3) { float d = clamp((nearness(vRest) + 200.) / 400., 0., 1.); d = floor(d * 16383. + .5) * 4. + part; gl_FragColor = vec4(floor(d / 256.), mod(d, 256.), floor(entry / 256.), mod(entry, 256.)) / 255.; return; }
-        vec3 rx = dFdx(vRest), ry = dFdy(vRest); vec2 dx = dFdx(vDot), dy = dFdy(vDot);
+        vec3 rx = dFdx(vNear), ry = dFdy(vNear); vec2 dx = dFdx(vDot), dy = dFdy(vDot);
         float open = abs(dx.x * dy.y - dx.y * dy.x) / max(length(cross(rx, ry)) * 7000., 1e-9);          // how squarely the face met the painter's eye
         vec4 t = vec4(0.); float his = wears && open > .07 ? brushAt(vWorld, uTurn) : 0., much = wears && uPaint > .5 && open > .07 && (his > 0. || uShow > 0) ? always ? 1. : painterSaw(vDot, vRest, entry, .22) : 0.; bool seen = much > .5; much *= his; bool saw = much > .5; if (much > 0.) t = tileColour(vDot, max(length(dx), length(dy)));
         if (uShow == 4) { vec2 g = floor(clamp(vDot, 0., 65535.) + .5); float x = mod(g.x, 4096.); gl_FragColor = vec4(floor(x / 16.), mod(x, 16.) * 16. + floor(g.y / 256.), mod(g.y, 256.), saw ? 255. : 0.) / 255.; return; }
