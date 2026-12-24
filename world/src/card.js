@@ -103,7 +103,7 @@ export function whole(e, name) {
   const a = e?.thing?.about || e?.about; if (a?.en && a?.zh) return { en: a.en, zh: a.zh, mark: a.mark || 'reading', src: a.src ? [{ id: a.src, where: a.where }] : [] };
   const w = WHOLE[e?.kind], n = e?.name || name; return w && n ? { en: w[0].replace('{name}', n.en), zh: w[1].replace('{name}', n.zh), src: [] } : null;
 }
-export const partOf = e => e?.part?.name ? { en: `The part you tapped: ${e.part.name.en[0].toLowerCase()}${e.part.name.en.slice(1)}.`, zh: `您点的部分：${e.part.name.zh}。` } : null;
+export const partOf = e => e?.part?.name ? { en: `You tapped: ${e.part.name.en[0].toLowerCase()}${e.part.name.en.slice(1)}.`, zh: `您点的是：${e.part.name.zh}。` } : null;
 
 const cap = s => s[0].toUpperCase() + s.slice(1);
 const short = (s, cut, most, few) => { const out = []; let n = 0; for (const q of s.split(cut).filter(Boolean)) { if (out.length && (n + q.length > most || (out.length > 1 && out[0].length > few))) break; out.push(q); n += q.length; if (out.length > 2 || (out.length === 2 && out[0].length > few)) break; } return out; };

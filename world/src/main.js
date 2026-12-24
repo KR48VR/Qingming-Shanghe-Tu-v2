@@ -395,7 +395,7 @@ function everything(a) {
   return tidy(e, list);
 }
 const make = (tag, cls, text) => { const q = document.createElement(tag); if (cls) q.className = cls; if (text) q.textContent = text; return q; };
-function badge(m, of) { const s = make('span', 'mark'), i = make('i', 'sw ' + m); i.style.backgroundColor = painted.MARK_COLOURS[m]; s.append(i, t(m)); if (!of) return s; const both = make('span', 'marked'); both.append(s, make('span', 'of', (lang === 'zh' ? '：' : ': ') + of)); return both; }
+function badge(m, of) { const s = make('span', 'mark'), i = make('i', 'sw ' + m); i.style.backgroundColor = painted.MARK_COLOURS[m]; s.append(i, t(m)); if (!of) return s; const both = make('span', 'marked'); both.append(s, make('span', 'of', ' ' + of)); return both; }
 /** The painting's own detail of a thing, drawn from the atlas's tiles. Never a thin slip: a little of what lies round it is kept. */
 function detail(a) {
   const e = a.e, pts = a.ground || !(e.shape || e.footprint) ? null : e.shape || e.footprint, xs = pts && pts.map(p => p[0]), ys = pts && pts.map(p => p[1]), W = P.PAINTING.w, H = P.PAINTING.h;
@@ -408,8 +408,8 @@ function detail(a) {
 function showCard() {
   const { a, x, y, all } = asking, box = $('card'), e = a.e, bare = a.off || a.mark === 'none' || !e, lines = everything(a), top = lead(bare ? null : e, lines, bare ? null : e.name || kinds[e.kind].name), i = lang === 'zh' ? 'zh' : 'en';
   const head = bare ? null : heading(e, e.name || kinds[e.kind].name, roleZh); panel(box, bare ? t(a.sky ? 'sky' : 'bare') : head[i]); if (head?.mark) box.querySelector('h2').append(badge(head.mark, t('who1'))); if (bare) delete box.dataset.entry; else box.dataset.entry = e.id; box.classList.toggle('all', all);
-  const short = make('div', 'short'), say = make('div', 'say'); if (top.first?.mark) say.append(badge(top.first.mark)); if (top.first) say.append(make('div', 'lead', top.first[i])); if (top.part) say.append(make('div', 'lead tapped', top.part[i])); if (top.then) say.append(badge(top.then.mark, head?.mark ? t('who2') : ''), make('div', 'lead', top.then[i]));      // each mark stands right before the words it speaks for
-  if (!bare) { const f = make('figure'); f.append(detail(a), make('figcaption', '', t('fromPainting'))); short.append(f); } short.append(say); box.append(short);
+  const short = make('div', 'short'), say = make('div', 'say'); if (top.first?.mark) say.append(badge(top.first.mark)); if (top.first) say.append(make('div', 'lead', top.first[i])); if (top.then && !top.part) say.append(badge(top.then.mark, head?.mark ? t('who2') : ''), make('div', top.first ? 'lead then' : 'lead', top.then[i]));      // each mark stands right before the words it speaks for
+  if (!bare) { const f = make('figure'); f.append(detail(a), make('figcaption', '', t('fromPainting'))); short.append(f); } short.append(say); box.append(short); if (top.part) box.append(make('div', 'lead tapped', top.part[i]));
   const rest = make('div', 'rest'); rest.hidden = !all; rest.id = 'card-rest';
   const told = new Set(), about = top.first?.mark ? [{ ...top.first }, ...lines] : lines; for (const l of about) { const p = make('p', l.note ? 'note' : ''); if (!l.note) p.append(badge(l.mark)); p.append(l[i] || l.en); const c = cite(l.src, i); if (c) p.append(make('span', 'src', t('source') + (told.has(c) ? t('asAbove').replace('{name}', cite(l.src.map(q => ({ id: q.id })), i)) : c))); told.add(c); rest.append(p); } rest.append(make('p', 'who', t('who')));
   const foot = make('div', 'foot'), more = make('button', '', t(all ? 'lessOf' : 'more')); more.type = 'button'; more.setAttribute('aria-expanded', String(all)); more.setAttribute('aria-controls', rest.id); more.onclick = () => { asking.all = !asking.all; showCard(); box.querySelector('.foot button').focus({ preventScroll: true }); };
