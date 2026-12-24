@@ -110,6 +110,16 @@ float drawnInk(int t, vec3 p, vec3 n){
 `;
 const ADDED = `
 /* The one rule for added faces: the thing's own painted colour, a little paler, on silk that pools unevenly. */
+/* bark, as the painter does it: blots of wet ink over bare silk, darker at their rims, and a dark lumpy edge where the trunk turns away. Drawn by the place alone, so no face of the shape shows. */
+float noise3(vec3 p){ float f = floor(p.y), t = p.y - f; t = t * t * (3. - 2. * t); return mix(noise(p.xz + f * vec2(17.3, 5.9)), noise(p.xz + (f + 1.) * vec2(17.3, 5.9)), t); }
+vec3 barkColour(vec3 p, vec3 n, vec3 eye){
+  vec3 w = p + .13 * (vec3(noise3(p * 5.), noise3(p * 5. + 9.), noise3(p * 5. + 21.)) - .5); float big = noise3(w * vec3(3.1, 1.7, 3.1) + 4.), mid = noise3(w * vec3(9., 6., 9.)), dab = noise3(w * vec3(27., 21., 27.)), fine = noise3(p * 74.), f = fwidth(p.x) + fwidth(p.y) + fwidth(p.z);
+  fine = mix(fine, .5, smoothstep(.008, .03, f)); dab = mix(dab, .5, smoothstep(.02, .09, f));
+  float wet = big * .55 + mid * .45, turn = 1. - abs(dot(n, eye));                        // where the ink pools; how far the trunk turns away here
+  float pool = smoothstep(.44, .60, wet + .34 * (dab - .5) + .16 * (fine - .5)), touch = smoothstep(.56, .70, dab + .5 * (mid - .5) + .2 * (fine - .5)), rim = smoothstep(.40, .46, wet + .3 * (dab - .5)) * (1. - smoothstep(.47, .56, wet + .3 * (dab - .5))), edge = smoothstep(.52, .86, turn + .5 * (dab - .5) + .25 * (mid - .5));
+  vec3 c = mix(vec3(.680, .560, .390), vec3(.530, .425, .300), .7 * noise3(p * 2.7) + .25 * (fine - .5)); c = mix(c, vec3(.300, .262, .222), pool * (.62 + .36 * dab)); c = mix(c, vec3(.300, .255, .210), touch * .42 * (1. - .5 * pool));
+  return mix(c, vec3(.150, .130, .115), clamp(.34 * rim * (.4 + dab) + .66 * edge, 0., .8));
+}
 vec3 addedColour(float entry, float part, int tone, float shade, vec3 where, vec4 beside, vec2 dot, bool front){
   if (tone == TRODDEN + 64) {                                     // the ways up to the bridge: planks that give way to the bank's own trodden earth. shade: how far, 0 to .9
     float w = shade / .9, patchy = .6 * noise(where.xz * 1.6) + .4 * noise(where.xz * 6.); w = w <= 0. ? 0. : smoothstep(.34, .72, w + .5 * (patchy - .5));
@@ -154,8 +164,8 @@ export function washMaterial({ pars = '', pose = '', rest = '' } = {}) {
         if (uShow == 4) { vec2 g = floor(clamp(vDot, 0., 65535.) + .5); float x = mod(g.x, 4096.); gl_FragColor = vec4(floor(x / 16.), mod(x, 16.) * 16. + floor(g.y / 256.), mod(g.y, 256.), saw ? 255. : 0.) / 255.; return; }
         vec3 c = t.rgb; if (much < 1. || t.a < .5) {
           bool front = vTone < 64 && vWear.x > .9 && open > .07 && uPaint > .5 && vDot.y > 9. && vDot.y < 1748.; if (front && mark != 1) { vec4 m = mapAt(vDot, ivec2(0)); front = abs(m.x - nearness(vRest)) < .6; }      // on the side the painter faced, and nothing much before it
-          vec3 face = normalize(cross(rx, ry)), w = addedColour(entry, part, vTone, vShade, vWorld, front ? besideTone(vDot, entry) : vec4(0.), vDot, front);
-          w = mix(w, vec3(.17, .135, .095), drawnInk(vTone >= 64 ? vTone - 64 : vTone, vRest / max(vWear.y, .1), face)); c = mix(w, t.rgb, much * t.a); }
+          vec3 face = normalize(cross(rx, ry)), w = vTone == ${64 + names.indexOf('bark')} && vShade < .001 ? barkColour(vWorld, normalize(cross(dFdx(vWorld), dFdy(vWorld))), normalize(uEye - vWorld)) : addedColour(entry, part, vTone, vShade, vWorld, front ? besideTone(vDot, entry) : vec4(0.), vDot, front);
+          w = mix(w, vec3(.17, .135, .095), vTone == ${64 + names.indexOf('bark')} && vShade < .001 ? 0. : drawnInk(vTone >= 64 ? vTone - 64 : vTone, vRest / max(vWear.y, .1), face)); c = mix(w, t.rgb, much * t.a); }
         gl_FragColor = finish(c, mark == 1 && !seen ? 3. : vTag.y, entry, vDist);
       }`,
   });
