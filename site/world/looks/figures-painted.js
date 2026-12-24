@@ -21,7 +21,7 @@ float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32);
 float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
 `;
-export const REACH = [1.15, 1.75];                       // metres: nearer than the first a person is not drawn, beyond the second they are whole
+export const BROAD = 1.1, REACH = [1.35, 1.95];                       // metres: nearer than the first a person is not drawn, beyond the second they are whole
 const POSE = `
 precision highp float; precision highp int; precision highp sampler2D;
 uniform sampler2D uBones; uniform vec3 uEye; uniform vec2 uSize; uniform float uMinInk;
@@ -30,9 +30,10 @@ mat4 joint(float b, float fig){ int x = int(b + .5) * 3, y = int(fig + .5);
   return transpose(mat4(r, s, t, vec4(0., 0., 0., 1.))); }
 mat4 posed(vec3 b, float fig){ mat4 m = joint(b.x, fig); return b.z > .001 ? m * (1. - b.z) + joint(b.y, fig) * b.z : m; }
 float size(mat4 m){ return length(m[1].xyz); }
-/* Someone right before a walker's eye would shut out everything: they give way as one comes within reach of them. 1: gone. By how far off the middle of the body is, on the level, so that all of a person goes at once. */
+/* Someone right before a walker's eye would shut out everything: they give way as one comes within reach of them. 1: gone. By how far off the middle of the body is, on the level, so that all of a person goes at once. A phone held upright shows a narrow slice of the place, and one person fills it from farther off: there they give way up to .65 m sooner. */
 uniform float uGrain;
-float givesWay(float fig, vec3 w){ if (uGrain <= 0. || uLensOn > 0. || distance(w, uEye) > 4.5) return 0.; vec2 at = vec2(texelFetch(uBones, ivec2(0, int(fig + .5)), 0).w, texelFetch(uBones, ivec2(2, int(fig + .5)), 0).w); return 1. - smoothstep(${REACH[0].toFixed(2)}, ${REACH[1].toFixed(2)}, distance(at, uEye.xz)); }
+uniform vec3 uBroad;      // the entries of the sedan chair and the barrows: half a chair broader than a person, so they give way from farther off
+float givesWay(float fig, vec3 w, float entry){ if (uGrain <= 0. || uLensOn > 0. || distance(w, uEye) > 6.) return 0.; vec2 at = vec2(texelFetch(uBones, ivec2(0, int(fig + .5)), 0).w, texelFetch(uBones, ivec2(2, int(fig + .5)), 0).w); float more = any(lessThan(abs(uBroad - entry), vec3(.5))) ? ${BROAD.toFixed(2)} : 0.; more += clamp((.4 - 1. / projectionMatrix[0][0]) * 4.5, 0., .65); return 1. - smoothstep(${REACH[0].toFixed(2)} + more, ${REACH[1].toFixed(2)} + more, distance(at, uEye.xz)); }
 /* the steady line: dots wide on the screen (times uMinInk), by how many dots tall the figure stands there */
 float weight(float tall){ return mix(.88, 1.6, smoothstep(90., 520., tall / uMinInk)); }
 /* metres that one dot of the screen covers at a place */
@@ -68,7 +69,7 @@ export function figureMaterials({ bones, strokes, strokesWide, steady = false })
       varying vec3 vColour, vHome, vWorld; varying float vShade, vDist; varying vec3 vRest; flat varying vec2 vTag; varying vec2 vDot; flat varying float vWay;
       void main(){ mat4 m = posed(aBone.xyz, aBone.w); vec3 w = (m * vec4(position, 1.)).xyz; float z = size(m); vec3 n = normalize(mat3(m) * normal);
         w.y -= aHang * z * smoothstep(-.1, 1., -n.y);
-        vColour = aColour.rgb; vShade = aColour.a; vRest = position + aBone.w * .37; vTag = aTag; vHome = aHome; vDot = dotOf(aHome); vDist = distance(w, uEye); vWorld = w; vWay = givesWay(aBone.w, w); gl_Position = vWay >= 1. ? vec4(2., 2., 2., 1.) : seeWorld(w); }`,
+        vColour = aColour.rgb; vShade = aColour.a; vRest = position + aBone.w * .37; vTag = aTag; vHome = aHome; vDot = dotOf(aHome); vDist = distance(w, uEye); vWorld = w; vWay = givesWay(aBone.w, w, aTag.x); gl_Position = vWay >= 1. ? vec4(2., 2., 2., 1.) : seeWorld(w); }`,
     fragmentShader: SHOW.replace('vec4 finish', 'uniform vec3 uEye;' + HATCH_GLSL + 'vec4 finish').replace('.9 * l), .62); }', `.9 * l), .62); c = mix(c, vec3(1.), gHatch * ${HATCH.white.toFixed(2)}); }`) + NOISE + PAINT_GLSL + BRUSH.replace('uniform vec3 uEye;', '') + YIELD + `
       uniform float uClothed; varying vec3 vWorld; varying vec3 vColour, vHome; varying float vShade, vDist; varying vec3 vRest; flat varying vec2 vTag; varying vec2 vDot;
       void main(){
@@ -105,7 +106,7 @@ export function figureMaterials({ bones, strokes, strokesWide, steady = false })
         #endif
         float worn = uClothed * (uLensOn >= 1. ? 1. : smoothstep(1.1, 1.85, d * 82.) * brushAt(w, 0.));      // where the figure wears the painting, the painter's own outline is on it
         vThin = clamp(line / least, .30, 1.); w += n * min(max(line, least), 4. * uMinInk * d) * (1. - worn);
-        vTag = aTag; vColour = aColour.rgb; vDist = distance(w, uEye); vWay = givesWay(aBone.w, w); gl_Position = vWay >= 1. ? vec4(2., 2., 2., 1.) : seeWorld(w); }`,
+        vTag = aTag; vColour = aColour.rgb; vDist = distance(w, uEye); vWay = givesWay(aBone.w, w, aTag.x); gl_Position = vWay >= 1. ? vec4(2., 2., 2., 1.) : seeWorld(w); }`,
     fragmentShader: SHOW + YIELD + `
       varying float vDist, vThin; flat varying vec2 vTag; varying vec3 vColour;
       void main(){ yield_(); if (uShow > 2) { gl_FragColor = vec4(0.); return; } gl_FragColor = finish(mix(vColour * .8, vec3(${INK}), .25 + .75 * vThin), vTag.y, vTag.x, vDist, true); if (uShow < 2) gl_FragColor.a = STAY; }`,
@@ -125,7 +126,7 @@ export function figureMaterials({ bones, strokes, strokesWide, steady = false })
       vec3 put(vec4 p, vec4 n, float fig, out float z, out vec3 nn){ mat4 m = posed(bone(p.w), fig); z = size(m); vec3 w = (m * vec4(p.xyz, 1.)).xyz; nn = length(n.xyz) > .01 ? normalize(mat3(m) * n.xyz) : vec3(0.); w.y -= n.w * z * smoothstep(-.1, 1., -nn.y); return w + (uLensOn >= 1. ? vec3(0., 0., 1.) : normalize(uEye - w)) * LIFT * z; }
       void main(){
         vec4 A = get(0), B = get(1), W = get(2), G = get(3), Na = get(4), Nb = get(5); float z; vec3 na, nb; vec3 wa = put(A, Na, G.x, z, na), wb = put(B, Nb, G.x, z, nb);
-        vec4 a = seeWorld(wa), b = seeWorld(wb); const float N = .06; vAt = position.xy; vW = W; vTag = G.yz; vDist = distance(mix(wa, wb, position.x), uEye); vWay = givesWay(G.x, wa); if (vWay >= 1.) { gl_Position = vec4(2., 2., 2., 1.); return; }
+        vec4 a = seeWorld(wa), b = seeWorld(wb); const float N = .06; vAt = position.xy; vW = W; vTag = G.yz; vDist = distance(mix(wa, wb, position.x), uEye); vWay = givesWay(G.x, wa, G.y); if (vWay >= 1.) { gl_Position = vec4(2., 2., 2., 1.); return; }
         if (a.w < N || b.w < N) { gl_Position = vec4(2., 2., 2., 1.); return; }
         vec4 c = position.x < .5 ? a : b; vec2 sa = a.xy / a.w * uSize, sb = b.xy / b.w * uSize, d = sb - sa; float n = length(d); d = n > 1e-4 ? d / n : vec2(1., 0.);
         float px = W.x * z / dotAt(position.x < .5 ? wa : wb) * .5; vThin = clamp(px / (uMinInk * .5), .12, 1.); px = max(px, uMinInk * .5) + .5;

@@ -52,7 +52,7 @@ export const toneIndex = (n, fixed) => Math.max(0, names.indexOf(n)) + (fixed ? 
 
 export const shared = {
   uShow: { value: 0 }, uMist: { value: rgb(MIST) }, uMistFar: { value: new THREE.Vector2(60, 260) }, uEye: { value: new THREE.Vector3() },
-  uSize: { value: new THREE.Vector2(1, 1) }, uMinInk: { value: 1 }, uTime: { value: 0 }, uFine: { value: 1 }, uGrain: { value: 1 }, uHatch: { value: 1 }, uSheet: { value: new THREE.Matrix3() }, uSheetAt: { value: new THREE.Vector2() },
+  uSize: { value: new THREE.Vector2(1, 1) }, uMinInk: { value: 1 }, uTime: { value: 0 }, uFine: { value: 1 }, uGrain: { value: 1 }, uHatch: { value: 1 }, uBroad: { value: new THREE.Vector3(-1, -1, -1) }, uSheet: { value: new THREE.Matrix3() }, uSheetAt: { value: new THREE.Vector2() },
   uMarks: { value: [new THREE.Vector3(), ...MARKS.slice(1).map(m => rgb(MARK_COLOURS[m]))] },
   uTones: { value: names.map(n => rgb(tones[n])) }, uTurn: { value: 0 }, uEdge: { value: null }, uRiver: { value: null }, uRiverFar: { value: null },
 };
