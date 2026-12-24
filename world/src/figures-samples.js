@@ -60,7 +60,15 @@ function solo(id) {
   const by = (r0.by || []).map(i => structuredClone(all.get(i))); [...list, ...by].forEach(r => { r.dots = (r.kind === 'animal' ? M : 1.65) * P.scaleAt(r.foot[0]); }); const crowd = addFigures(world, { figures: [...list.filter(r => r.kind !== 'thing'), ...by], things: list.filter(r => r.kind === 'thing'), place: () => ({ X: 0, Y: 0, Z: 0 }) }, { entries: [...list, ...by].map(r => ({ id: r.id, box: [0, -1e5, 1e6, 1e5] })) }); crowd.still = true;
   return { key: 'A', world, crowd, scene, list, main: crowd.byId.get(id) };
 }
-window.samples = { solo, many, crowdView, stage, of, shoot, cut, BOX, renderer, fresh, was, THREE };
+/** One body in one movement, with the plain things it needs (a rail, a seat, a table): for checks/moves_page.js.
+    body: an id, or { sample: 'A' | 'B' | 'C' } for one of the second kit. put: boxes [x0, x1, y0, y1, z0, z1] in body lengths. */
+function moving(body, move, o, put = []) {
+  const all = new Map([...old.figures].map(r => [r.id, r])), kit2 = body.sample && fresh.samples[body.sample].people[body.n || 0], r = { ...structuredClone(kit2 || all.get(body)), rides: undefined, facing: 0, loads: all.get(body)?.kind === 'animal' ? all.get(body).loads : [], grips: undefined, aboard: undefined }; delete r.pose.carry; const M = kit2 ? METRES[r.id] : r.kind === 'animal' ? { horse: 1.36, mule: 1.2 }[r.animal] || 1.05 : 1.6;
+  const scene = new THREE.Scene(), world = { scene, parts: [], entries: [], byId: new Map(), clock: new Clock(), addObject(e) { this.parts.push(e); scene.add(e); return e; }, standAt: () => ({ Y: 0 }), deckHeight: () => null }; r.dots = M * P.scaleAt(r.foot[0]); const crowd = addFigures(world, { figures: [r], things: [], place: () => ({ X: 0, Y: 0, Z: 0 }) }, { entries: [{ id: r.id, box: [0, -1e5, 1e6, 1e5] }] }), f = crowd.list[0], list = [r]; crowd.still = true;
+  for (const [x0, x1, y0, y1, z0, z1] of put) { const g = new THREE.BoxGeometry((x1 - x0) * M, (y1 - y0) * M, (z1 - z0) * M), m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#9c8055', transparent: true, opacity: .55 })), e = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: '#3a2f22' })); for (const q of [m, e]) { q.position.set((x0 + x1) / 2 * M, (y0 + y1) / 2 * M, (z0 + z1) / 2 * M); scene.add(q); } }
+  return { key: 'A', world, crowd, scene, list, main: f, start() { f.play('stand'); for (let i = 0; i < 60; i++) f.step(1 / 30, i / 30); f.play(move, o); }, run(secs) { for (let i = 0; i < secs * 30; i++) f.step(1 / 30, i / 30); f.changed = true; } };
+}
+window.samples = { moving, solo, many, crowdView, stage, of, shoot, cut, BOX, renderer, fresh, was, THREE };
 
 /* ---- the page ---- */
 const T = {

@@ -12,7 +12,7 @@ const SOLE = { person: { up: .042, toe: .10, heel: -.036 }, beast: { up: .07, to
 export class Figure {
   /** r: a record of figures.json. where: { X, Y, Z }, size: metres to a body length, floor(X, Z, Y): the height it would stand at. */
   constructor(r, where, size, floor) {
-    this.r = r; this.id = r.id; this.kind = r.kind === 'animal' ? 'beast' : 'person'; this.f = this.kind === 'beast' ? FB : FP; this.size = size; this.floor = floor; this.limbs = LIMBS[this.kind].map(l => l.map(n => this.f.index[n])); this.sole = SOLE[this.kind]; this.gait = GAIT[this.kind];
+    this.r = r; this.id = r.id; this.kind = r.kind === 'animal' ? 'beast' : 'person'; this.long = /robe/.test(r.dress?.top) || r.dress?.legs === 'skirt'; this.f = this.kind === 'beast' ? FB : FP; this.size = size; this.floor = floor; this.limbs = LIMBS[this.kind].map(l => l.map(n => this.f.index[n])); this.sole = SOLE[this.kind]; this.gait = GAIT[this.kind];
     this.painted = { ...where, heading: r.facing * RAD, pose: fromRecord(this.f, r.pose) }; this.moves = this.kind === 'beast' ? BEAST_MOVES : MOVES; this.reset();
   }
   /** At once as painted: place, heading, every joint. */
@@ -125,6 +125,7 @@ export class Figure {
     if (this.holds?.r.type === 'chair' && (still || name === 'stand' || name.startsWith('walk'))) { this.holdPoles(pose, now); now = this.redo(pose, now); }
     /* 4. legs to the feet */
     if (!hung) this.limbs.forEach((l, i) => { const f = this.feet[i], a = local(f.p), to = f.own && still ? f.knee : this.knee(i, f), near = 1 - Math.exp(-dt * 7); this.bend[i] = unit(mix(this.bend[i], to, near)); if (len(sub(this.bend[i], to)) < .004) this.bend[i] = to; reach(this.f, pose, now, l, a, this.bend[i]); pose.q[l[2]] = qMul(qInv(now.Q[l[1]]), f.q); });
+    if (this.long) this.drape(pose, now, R);
     now = this.redo(pose, now); this.pose = pose; if (this.kind === 'person') this.carry(now, 0, name, pose); if (m?.pole === 'hands') this.poleInHands(now, pose, e); this.now = now;
   }
   /** The hand goes to the thing it holds wherever that swings: g: { on: 'loadA' | 'loadB', drop: how far down its cord, elbow }. */
@@ -138,7 +139,11 @@ export class Figure {
     const h = this.holds, q = h.now.Q[0], k = h.size / this.size, at = this.shoulders(now), R = qYaw(this.heading), along = qRot(q, [0, 0, 1]);
     for (const [s, x] of [['R', -1], ['L', 1]]) grasp(this.f, pose, now, s, { at: add(at, qRot(q, [x * CHAIR.x * k, (CHAIR.pole - CHAIR.bar) * k, .10])), along, elbow: qRot(R, [x * .55, -.8, .1]) });
   }
-  redo(pose, now) { const c = {}; for (const n of ['pole', 'loadA', 'loadB']) if (now.carried?.[n]) c[n] = now.carried[n]; const q = place(this.f, { at: qRot(qYaw(this.heading), pose.at), q: pose.q.map((v, i) => i ? v : qMul(qYaw(this.heading), v)), carry: c }); q.carried = now.carried; return q; }
+  /** A long hem hangs: where the shin is thrown back further than a little, the cloth over it goes only part of the way. */
+  drape(pose, now, R) {
+    const I = this.f.index, fwd = qRot(R, [0, 0, 1]), side = qRot(R, [1, 0, 0]); for (const [c, n] of [[I.clothR, I.shinR], [I.clothL, I.shinL]]) { const Q = now.Q[n], d = qRot(Q, [0, -1, 0]), a = Math.atan2(-(d[0] * fwd[0] + d[2] * fwd[2]), -d[1]), up = Math.max(0, a - .10) * .42 * this.going; if (up < 1e-4) { pose.q[c] = [0, 0, 0, 1]; continue; } const h = -up / 2, s = Math.sin(h); pose.q[c] = qMul(qInv(Q), qMul([side[0] * s, 0, side[2] * s, Math.cos(h)], Q)); }
+  }
+  redo(pose, now) { const c = {}, cloth = this.long && this.going > 0; for (const n of ['pole', 'loadA', 'loadB']) if (now.carried?.[n]) c[n] = now.carried[n]; const q = place(this.f, { at: qRot(qYaw(this.heading), pose.at), q: pose.q.map((v, i) => i ? v : qMul(qYaw(this.heading), v)), carry: c, cloth }); q.carried = now.carried; return q; }
   knee(i, f) { const h = f.swing ? this.heading : yawOf(f.q) * .5 + this.heading * .5 + (Math.abs(wrap(yawOf(f.q) - this.heading)) > 2 ? 0 : 0); if (this.kind === 'beast') return [Math.sin(this.heading) * (i < 2 ? 1 : -1), 0, Math.cos(this.heading) * (i < 2 ? 1 : -1)]; const off = wrap(yawOf(f.q) - this.heading) * .5 + (i ? .10 : -.10); void h; return [Math.sin(this.heading + off), .05, Math.cos(this.heading + off)]; }
 
   /** The smallest life, laid on the painted pose: a breath, a shift of weight, now and then a look aside. */

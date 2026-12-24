@@ -35,6 +35,7 @@ const only = process.argv.slice(2), figures = [], left = [], NONE = 'Nothing rea
 /** The mark for what the painting does not show of a part: from a rule where one speaks, else a plain reason. */
 function rest(rule, why) { const r = rule && rules[rule]; if (rule && !r) throw new Error('no rule ' + rule); return r && r.ids.length ? { mark: 'reading', rule, sources: r.ids } : { mark: 'uncertain', why: why || NONE }; }
 const SEEN = { mark: 'seen', sources: ['dpm-record'] };
+const SPREAD = { 'bridge-p-052': 'R' };      // whose fingers he draws spread: the hand of the arm flung out
 function dressOf(m, e) {
   const d = m.dress, S = new Set(m.seen_parts), parts = [], put = (part, type, seen, words, rule, colour, why) => parts.push({ part, type, seen: !!seen, ...(colour && { colour }), en: words[0], zh: words[1], rest: rest(rule, why) });
   const c = m.colours, w = (k, t) => WORDS[k][t] || (() => { throw new Error(`${e.id}: no word for ${k} ${t}`); })(), headSeen = S.has('head');
@@ -59,7 +60,7 @@ for (const e of census.entries) {
     Object.assign(rec.turn, c.turn); if (Object.keys(c.carry).length) rec.carry = c.carry;
     const seat = /^animal:/.test(e.on);
     figures.push({ id: e.id, kind: 'person', on: e.on, foot: f.ground.map(round), dots: round(f.H), facing: +f.facing.toFixed(1), posture: e.posture, build: { age: child ? 'child' : 'grown', bulk: m.bulk || 1, head: +f.head.toFixed(3) }, pose: rec,
-      dress: { head: m.dress.head, beard: m.dress.beard || 'none', top: m.dress.top, sleeves: arms, legs, hips: m.dress.hips === 'none' ? null : m.dress.hips, belt: !!m.dress.belt, feet: m.dress.feet, cross: m.dress.cross, hands: m.hands },
+      dress: { head: m.dress.head, beard: m.dress.beard || 'none', top: m.dress.top, sleeves: arms, legs, hips: m.dress.hips === 'none' ? null : m.dress.hips, belt: !!m.dress.belt, feet: m.dress.feet, cross: m.dress.cross, hands: m.hands, ...(SPREAD[e.id] && { spread: SPREAD[e.id] }) },
       parts: [...parts, ...c.loads.map(l => ({ part: 'load', type: l.type, seen: true, en: THINGS[l.type][0], zh: THINGS[l.type][1], rest: rest(THINGS[l.type][2]) }))], ...(c.loads.length && { loads: c.loads }), ...(c.left.length && { not_drawn: c.left }), with: e.with, ...(seat && { rides: e.on.slice(7) }), ...(DIFFERS[e.id] && { differs_from_count: DIFFERS[e.id] }), sure: m.sure, pose_note: m.note, fit: { head_off: round(f.miss), cost: Math.round(f.cost) } });
   } else {
     const f = fitBeast(m, e), rec = toRecord(FB, f.pose), t = f.v, a = -f.facing * Math.PI / 180, [px, , pz] = f.pose.at; rec.at = [Math.cos(a) * px + Math.sin(a) * pz, f.pose.at[1], -Math.sin(a) * px + Math.cos(a) * pz].map(v => +v.toFixed(4)); if (Math.abs(t[4]) > .05) rec.turn.pelvis = [+t[4].toFixed(1), 0, 0]; else delete rec.turn.pelvis;

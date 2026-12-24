@@ -23,6 +23,8 @@ const PERSON = [
   ['thighL', 'pelvis', [.052, .50, 0]], ['shinL', 'thighL', [.052, .272, .004]], ['footL', 'shinL', [.052, .042, -.004]],
   /* things carried: placed by `carry` in moves.js, not by a parent's turn alone */
   ['pole', null, [0, 0, 0]], ['loadA', null, [0, 0, 0]], ['loadB', null, [0, 0, 0]], ['heldR', 'handR', [-.098, .445, -.004]], ['heldL', 'handL', [.098, .445, -.004]],
+  /* the lower part of a robe or a long skirt: it goes with the shin, but hangs down where a shin is thrown back in walking (Figure.drape) */
+  ['clothR', 'shinR', [-.052, .272, .004]], ['clothL', 'shinL', [.052, .272, .004]],
 ];
 const l4 = (n, x, z, hind) => hind
   ? [[n + 'Top', 'pelvis', [x, .74, z]], [n + 'Knee', n + 'Top', [x, .43, z - .06]], [n + 'Hoof', n + 'Knee', [x, .07, z - .02]]]
@@ -80,7 +82,7 @@ export const copy = p => ({ at: p.at.slice(), q: p.q.map(q => q.slice()) });
 export function place(f, pose) {
   const P = new Array(f.n), Q = new Array(f.n);
   for (let i = 0; i < f.n; i++) {
-    const p = f.parent[i];
+    const p = f.parent[i]; if (i > 21 && f === person && !pose.cloth) { P[i] = P[p]; Q[i] = Q[p]; continue; }
     if (p < 0) { const c = i && pose.carry?.[f.names[i]]; P[i] = i ? (c ? c.at : [0, 0, 0]) : pose.at; Q[i] = c ? c.q : pose.q[i]; } else {                                               // P + (Q turns step), Q times q: written out, since this runs many thousands of times a second
       const o = P[p], a = Q[p], x = a[0], y = a[1], z = a[2], w = a[3], v = f.step[i], b = pose.q[i], tx = 2 * (y * v[2] - z * v[1]), ty = 2 * (z * v[0] - x * v[2]), tz = 2 * (x * v[1] - y * v[0]);
       P[i] = [o[0] + (v[0] + w * tx + y * tz - z * ty), o[1] + (v[1] + w * ty + z * tx - x * tz), o[2] + (v[2] + w * tz + x * ty - y * tx)];

@@ -269,7 +269,8 @@
        "zh": "面部",
        "rest": {
         "mark": "uncertain",
-        "why": "The painter shows this person from behind or hidden; the face is a plain one, made in his manner."
+        "why": "The painter shows this person from behind or hidden; the face is a plain one, made in his manner.",
+        "why_zh": "画家画的是此人的背面，或者此人被遮住了；这张脸是照画家的手法做的一张普通的脸。"
        }
       },
       {
@@ -305,7 +306,8 @@
        "zh": "长袖",
        "rest": {
         "mark": "uncertain",
-        "why": "Nothing read so far tells it; the plainest form that joins what is seen."
+        "why": "Nothing read so far tells it; the plainest form that joins what is seen.",
+        "why_zh": "目前读过的资料都没有说明；取能与可见部分相接的最朴素的样式。"
        }
       },
       {
@@ -317,7 +319,8 @@
        "zh": "长袖",
        "rest": {
         "mark": "uncertain",
-        "why": "Nothing read so far tells it; the plainest form that joins what is seen."
+        "why": "Nothing read so far tells it; the plainest form that joins what is seen.",
+        "why_zh": "目前读过的资料都没有说明；取能与可见部分相接的最朴素的样式。"
        }
       },
       {
@@ -328,7 +331,8 @@
        "zh": "双手",
        "rest": {
         "mark": "uncertain",
-        "why": "A hidden hand is made like a seen one."
+        "why": "A hidden hand is made like a seen one.",
+        "why_zh": "看不见的手，照看得见的手来做。"
        }
       },
       {
@@ -400,7 +404,8 @@
        "zh": "篮筐",
        "rest": {
         "mark": "uncertain",
-        "why": "Nothing read so far tells it; the plainest form that joins what is seen."
+        "why": "Nothing read so far tells it; the plainest form that joins what is seen.",
+        "why_zh": "目前读过的资料都没有说明；取能与可见部分相接的最朴素的样式。"
        }
       },
       {
@@ -411,7 +416,8 @@
        "zh": "篮筐",
        "rest": {
         "mark": "uncertain",
-        "why": "Nothing read so far tells it; the plainest form that joins what is seen."
+        "why": "Nothing read so far tells it; the plainest form that joins what is seen.",
+        "why_zh": "目前读过的资料都没有说明；取能与可见部分相接的最朴素的样式。"
        }
       }
      ],
@@ -626,7 +632,8 @@
        "zh": "面部，有须",
        "rest": {
         "mark": "uncertain",
-        "why": "The far cheek is the near one turned over."
+        "why": "The far cheek is the near one turned over.",
+        "why_zh": "另一侧的脸颊，是把近的这一侧翻转过去做成的。"
        }
       },
       {
@@ -662,7 +669,8 @@
        "zh": "长袖",
        "rest": {
         "mark": "uncertain",
-        "why": "Nothing read so far tells it; the plainest form that joins what is seen."
+        "why": "Nothing read so far tells it; the plainest form that joins what is seen.",
+        "why_zh": "目前读过的资料都没有说明；取能与可见部分相接的最朴素的样式。"
        }
       },
       {
@@ -674,7 +682,8 @@
        "zh": "长袖",
        "rest": {
         "mark": "uncertain",
-        "why": "Nothing read so far tells it; the plainest form that joins what is seen."
+        "why": "Nothing read so far tells it; the plainest form that joins what is seen.",
+        "why_zh": "目前读过的资料都没有说明；取能与可见部分相接的最朴素的样式。"
        }
       },
       {
@@ -686,7 +695,8 @@
        "zh": "双手",
        "rest": {
         "mark": "uncertain",
-        "why": "A hidden hand is made like a seen one."
+        "why": "A hidden hand is made like a seen one.",
+        "why_zh": "看不见的手，照看得见的手来做。"
        }
       },
       {
@@ -937,7 +947,8 @@
        "zh": "面部",
        "rest": {
         "mark": "uncertain",
-        "why": "The far cheek is the near one turned over."
+        "why": "The far cheek is the near one turned over.",
+        "why_zh": "另一侧的脸颊，是把近的这一侧翻转过去做成的。"
        }
       },
       {
@@ -1008,7 +1019,8 @@
        "zh": "双手",
        "rest": {
         "mark": "uncertain",
-        "why": "A hidden hand is made like a seen one."
+        "why": "A hidden hand is made like a seen one.",
+        "why_zh": "看不见的手，照看得见的手来做。"
        }
       },
       {
@@ -1202,7 +1214,8 @@
        "zh": "面部",
        "rest": {
         "mark": "uncertain",
-        "why": "The painter shows this person from behind or hidden; the face is a plain one, made in his manner."
+        "why": "The painter shows this person from behind or hidden; the face is a plain one, made in his manner.",
+        "why_zh": "画家画的是此人的背面，或者此人被遮住了；这张脸是照画家的手法做的一张普通的脸。"
        }
       },
       {
@@ -1238,7 +1251,8 @@
        "zh": "长袖",
        "rest": {
         "mark": "uncertain",
-        "why": "Nothing read so far tells it; the plainest form that joins what is seen."
+        "why": "Nothing read so far tells it; the plainest form that joins what is seen.",
+        "why_zh": "目前读过的资料都没有说明；取能与可见部分相接的最朴素的样式。"
        }
       },
       {
@@ -1250,7 +1264,8 @@
        "zh": "长袖",
        "rest": {
         "mark": "uncertain",
-        "why": "Nothing read so far tells it; the plainest form that joins what is seen."
+        "why": "Nothing read so far tells it; the plainest form that joins what is seen.",
+        "why_zh": "目前读过的资料都没有说明；取能与可见部分相接的最朴素的样式。"
        }
       },
       {
@@ -1262,7 +1277,8 @@
        "zh": "双手",
        "rest": {
         "mark": "uncertain",
-        "why": "A hidden hand is made like a seen one."
+        "why": "A hidden hand is made like a seen one.",
+        "why_zh": "看不见的手，照看得见的手来做。"
        }
       },
       {
