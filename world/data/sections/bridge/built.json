@@ -380,6 +380,27 @@
    "where": "printed page 11",
    "rule": "boats-mast-legs"
   },
+  "rudder-ours": {
+   "mark": "reading",
+   "source": "chang-2010",
+   "where": "printed page 76, quoting Xi Longfei on rudders",
+   "rule": "boats-rudder"
+  },
+  "ends-roller": {
+   "mark": "reading",
+   "source": null,
+   "where": null
+  },
+  "ends-rudder": {
+   "mark": "reading",
+   "source": null,
+   "where": null
+  },
+  "ends-unknown": {
+   "mark": "uncertain",
+   "source": null,
+   "where": null
+  },
   "mast-down": {
    "mark": "seen",
    "source": "chang-2010",
@@ -406,12 +427,22 @@
   },
   "oar": {
    "mark": "seen",
+   "source": null,
+   "where": null
+  },
+  "oar-men": {
+   "mark": "reading",
    "source": "hansen-1996",
    "where": "section 12, PDF page 33 of the booklet on the journal’s site",
    "rule": "boats-long-oar"
   },
   "oar-side": {
    "mark": "seen",
+   "source": null,
+   "where": null
+  },
+  "side-pole-oar": {
+   "mark": "reading",
    "source": null,
    "where": null
   },
@@ -9780,8 +9811,8 @@
     {
      "id": "oar-1",
      "name": {
-      "en": "Long oar trailing at the side",
-      "zh": "拖在船侧的长桨"
+      "en": "Long pole or oar lying over the side",
+      "zh": "搭在船侧的长杆或长桨"
      },
      "shown": "oar-side",
      "not_shown": "back",
@@ -9789,15 +9820,15 @@
      "source": null,
      "where": "painting dots 18700 180 19690 810",
      "faces": {
-      "oar-side": 5,
-      "back": 5
+      "oar-side": 4,
+      "back": 4
      }
     },
     {
      "id": "oar-2",
      "name": {
-      "en": "Long oar trailing at the side",
-      "zh": "拖在船侧的长桨"
+      "en": "Long pole or oar lying over the side",
+      "zh": "搭在船侧的长杆或长桨"
      },
      "shown": "oar-side",
      "not_shown": "back",
@@ -9805,8 +9836,8 @@
      "source": null,
      "where": "painting dots 18700 180 19690 810",
      "faces": {
-      "oar-side": 5,
-      "back": 5
+      "oar-side": 4,
+      "back": 4
      }
     }
    ],
@@ -10028,7 +10059,7 @@
      "axis": [0, 1, 0],
      "range": [-30, 30],
      "rest": 0,
-     "how": "Turns on the deck edge; its blade is in the water."
+     "how": "Turns where it rests on the side of the boat."
     },
     {
      "part": "bridge-b-03/oar-2",
@@ -10037,7 +10068,7 @@
      "axis": [0, 1, 0],
      "range": [-30, 30],
      "rest": 0,
-     "how": "Turns on the deck edge; its blade is in the water."
+     "how": "Turns where it rests on the side of the boat."
     }
    ]
   },
@@ -11168,13 +11199,13 @@
       "en": "Rudder",
       "zh": "舵"
      },
-     "shown": "rudder-guess",
-     "not_shown": "rudder-guess",
+     "shown": "rudder-ours",
+     "not_shown": "rudder-ours",
      "mark": "reading",
      "source": "chang-2010",
      "where": "printed page 76, quoting Xi Longfei on rudders",
      "faces": {
-      "rudder-guess": 18
+      "rudder-ours": 18
      }
     },
     {
@@ -11283,8 +11314,8 @@
     {
      "id": "front-roof",
      "name": {
-      "en": "Rounded mat roof, front",
-      "zh": "前段圆拱席篷"
+      "en": "Rounded mat roof at the left end",
+      "zh": "左端的圆拱席篷"
      },
      "shown": "boat-roof",
      "not_shown": "boat-roof-back",
@@ -11429,13 +11460,13 @@
       "en": "Rudder",
       "zh": "舵"
      },
-     "shown": "rudder-guess",
-     "not_shown": "rudder-guess",
+     "shown": "rudder-ours",
+     "not_shown": "rudder-ours",
      "mark": "reading",
      "source": "chang-2010",
      "where": "printed page 76, quoting Xi Longfei on rudders",
      "faces": {
-      "rudder-guess": 18
+      "rudder-ours": 18
      }
     },
     {
@@ -11519,15 +11550,13 @@
    "census": "bridge-b-06",
    "kind": "boat",
    "name": {
-    "en": "Boat with a long oar at its bow",
-    "zh": "船头有长桨的船"
+    "en": "Boat with a very long oar or beam at one end",
+    "zh": "一端伸出长桨或长木的船"
    },
    "about": {
-    "en": "A boat at the bank, with a very long oar at its bow that took several men to work.",
-    "zh": "靠岸的一条船，船头有一支要好几个人合力摇的长桨。",
-    "mark": "seen",
-    "src": "hansen-1996",
-    "where": "section 12, PDF page 33 of the booklet on the journal’s site"
+    "en": "A boat at the bank, with a very long, broad oar or beam reaching out at one end.",
+    "zh": "靠岸的一条船，一端伸出一支又长又宽的桨或木料。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [16712, 652, 17240, 922],
@@ -11592,8 +11621,8 @@
     {
      "id": "bow-beams",
      "name": {
-      "en": "Beams across the bow",
-      "zh": "船头的横木"
+      "en": "Beams across this end",
+      "zh": "横在这一端的木料"
      },
      "shown": "seen",
      "not_shown": "hull-back",
@@ -11609,14 +11638,14 @@
     {
      "id": "oar",
      "name": {
-      "en": "Very long oar at the bow",
-      "zh": "船头的长桨"
+      "en": "Very long oar or beam at one end",
+      "zh": "在船的一端伸出的长桨或长木"
      },
      "shown": "oar",
      "not_shown": "back",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 12, PDF page 33 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 16712 652 17240 922",
      "faces": {
       "oar": 10,
       "back": 10
@@ -11625,16 +11654,16 @@
     {
      "id": "gear",
      "name": {
-      "en": "Roller, jars and a basket at the bow",
-      "zh": "船头的绞辊、罐与筐"
+      "en": "Jars, a basket and gear at this end",
+      "zh": "这一端的罐、筐与器具"
      },
-     "shown": "anchor",
+     "shown": "seen",
      "not_shown": "back",
      "mark": "seen",
-     "source": "chang-2010",
-     "where": "printed page 76",
+     "source": null,
+     "where": "painting dots 16712 652 17240 922",
      "faces": {
-      "anchor": 129,
+      "seen": 129,
       "back": 60,
       "hidden": 27
      }
@@ -11672,8 +11701,8 @@
     {
      "id": "fenders",
      "name": {
-      "en": "Short rope ends hanging at the bow",
-      "zh": "船头垂下的短绳头"
+      "en": "Short rope ends hanging at this end",
+      "zh": "这一端垂下的短绳头"
      },
      "shown": "seen",
      "not_shown": "back",
@@ -11688,8 +11717,8 @@
     {
      "id": "mooring",
      "name": {
-      "en": "Thick mooring line from the bow",
-      "zh": "船头的粗缆绳"
+      "en": "Thick mooring line from this end",
+      "zh": "从这一端引出的粗缆绳"
      },
      "shown": "mooring",
      "not_shown": "mooring-guess",
@@ -11734,13 +11763,13 @@
       "en": "Rudder",
       "zh": "舵"
      },
-     "shown": "rudder-guess",
-     "not_shown": "rudder-guess",
+     "shown": "rudder-ours",
+     "not_shown": "rudder-ours",
      "mark": "reading",
      "source": "chang-2010",
      "where": "printed page 76, quoting Xi Longfei on rudders",
      "faces": {
-      "rudder-guess": 18
+      "rudder-ours": 18
      }
     }
    ],
@@ -11752,7 +11781,7 @@
      "axis": [0, 1, 0],
      "range": [-25, 25],
      "rest": 0,
-     "how": "Turns on the bow; the men push and pull it from side to side, blade in the water."
+     "how": "Turns where it rests on the end of the boat."
     },
     {
      "part": "bridge-b-06/mooring",
@@ -11782,8 +11811,8 @@
     "zh": "桥脚旁停泊的小船"
    },
    "about": {
-    "en": "Perhaps the bow of a small boat, bound with rope, behind the foot of the bridge.",
-    "zh": "桥脚后缠着绳的一端，可能是一条小船的船头。",
+    "en": "Perhaps one end of a small boat, bound with rope, behind the foot of the bridge.",
+    "zh": "桥脚后缠着绳的长木，可能是一条小船的一端。",
     "mark": "reading"
    },
    "ground": [],
@@ -11848,8 +11877,8 @@
     {
      "id": "bow-ties",
      "name": {
-      "en": "Rope bound round the bow",
-      "zh": "船头缠的绳"
+      "en": "Rope bound round this end",
+      "zh": "缠在这一端的绳"
      },
      "shown": "bow-seen",
      "not_shown": "small-boat",
