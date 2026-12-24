@@ -1,7 +1,7 @@
 /* What each whole thing of the bridge stretch IS, in one sentence a teacher could read out. The card shows it first, then the part that was tapped.
    Read as `thing.about`: { en, zh, mark, src, where }, src and where only together. At most 90 letters in English and 40 characters in Chinese, or the short card
    cuts it. The places are written as the rule books write them (world/data/rules); world/checks/try_about.mjs holds every line to all this. */
-const H = (n, page) => ['hansen-1996', `section ${n}, PDF page ${page} of the booklet on the journal’s site`], CITY = ['yuhui-2012', 'the part on the city seen from the air'];
+const H = (n, page) => ['hansen-1996', `section ${n}, PDF page ${page} of the booklet on the journal’s site`], STOOL = ['yuhui-2012', 'the part on customs and craft'], CITY = ['yuhui-2012', 'the part on the city seen from the air'];
 const LIST = {
   bridge: ['documented', 'A great wooden bridge that crosses the river in one arch, with no post in the water.', '一座大木桥，单拱跨河，水中不立柱。', 'yang-2018', 'printed page 35: the first such bridge spanned the river without piers'],
   'b-01': ['reading', 'One end of a boat with a long mat roof of the kind that covered cargo.', '一条船的一端，上有长长的席篷，货船常用这样的篷。', 'chang-2010', 'printed pages 36 and 37'],
@@ -57,6 +57,55 @@ const LIST = {
   's-44': ['seen', 'A plain wall on the far bank, with grass growing along its top and its foot.', '对岸的一道素墙，墙头和墙脚都长着草。'],
   's-45': ['documented', 'A house on short posts at the water’s edge; its barred window did not open.', '水边用短柱架起的房屋，直棂窗不能开启。', 'yzfs-siku', 'chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46'],
   's-46': ['seen', 'A tiled house whose roof meets the roof of the wineshop.', '一座瓦房，屋顶与脚店的屋顶相接。'],
+
+  /* loose things, and what is added for people to sit on */
+  'v-04': ['seen', 'A loaded cart whose animals have been taken out, waiting near the wineshop.', '停在脚店附近的一辆货车，牲口已经卸下。'],
+  'o-01': ['seen', 'A tied bag that hangs from a pole.', '挂在杆上的一只扎口袋。'],
+  'o-02': ['seen', 'A table with benches, set out for guests under two big umbrellas.', '两把大伞下为客人摆好的桌凳。'],
+  'o-05': ['seen', 'A tilted board with rows of small rings, beside the open eating shop.', '敞开的食店旁斜立的木板，上有一排排小圈。'],
+  'o-09': ['seen', 'Bowls left on the tables of the open eating shop.', '敞开的食店里桌上的碗。'],
+  'o-12': ['seen', 'A shoulder pole with a basket at each end.', '两头各挂一只篮的担子。'],
+  'o-15': ['seen', 'A tall brown pack that rises above the crowd on the bridge.', '高出桥上人群的褐色背架。'],
+  'o-16': ['seen', 'Bowls on a table under the mat shed by the bridge.', '桥边席棚下桌上的碗。'],
+  'o-17': ['seen', 'A slatted load carried behind the rider on the bridge.', '桥上骑者身后驮着的条状货。'],
+  'o-18': ['seen', 'A large pale sack carried over the bridge.', '运过桥的一只浅色大袋。'],
+  'o-19': ['seen', 'Pale loads that hang above the crowd on the bridge.', '悬在桥上人群上方的浅色货物。'],
+  'o-20': ['seen', 'A tall bundle of twigs, stood on the bridge.', '立在桥上的一捆高高的细枝。'],
+  'o-21': ['seen', 'A plain round outline above a roof ridge; what it is cannot be told.', '屋脊上方的一个圆形轮廓，看不出是什么。'],
+  'o-22': ['seen', 'A stem hung with leaf-shaped goods.', '一根挂满叶形货物的杆子。'],
+  'o-23': ['seen', 'A small bench beside an umbrella on the bridge.', '桥上大伞旁的一只小凳。'],
+  'o-24': ['seen', 'A stand with trays stacked on it.', '叠放着托盘的架子。'],
+  'o-25': ['seen', 'Coiled and stacked goods, laid out for sale on the bridge.', '摆在桥上出售的成堆盘绕货物。'],
+  'o-26': ['seen', 'A turned stand under the umbrellas of the drinks stall.', '饮子摊伞下的一只旋制立架。'],
+  'o-27': ['seen', 'A stall table on the bridge, set with round trays of food.', '桥上的摊桌，摆着一盘盘食物。'],
+  'o-28': ['seen', 'A dark woven box that stands beside the food stall.', '食摊旁的一只深色编箱。'],
+  'o-29': ['seen', 'A shoulder pole with a covered tub.', '挂着带盖木桶的担子。'],
+  'o-30': ['seen', 'A large round tray of food on a folding stand.', '架在折叠架上的一只大圆食盘。'],
+  'o-31': ['seen', 'A shoulder pole with two woven baskets.', '挂着两只编篮的担子。'],
+  'o-32': ['seen', 'A shoulder pole with a hanging tray of goods.', '挂着货盘的担子。'],
+  'o-33': ['seen', 'A small bench beside a big umbrella.', '大伞旁的一只小凳。'],
+  'o-34': ['seen', 'A shoulder pole and its covered loads, set down on the ground.', '放在地上的担子和带盖的货。'],
+  'o-35': ['seen', 'A low stall table with bundled goods.', '摆着成捆货物的矮摊桌。'],
+  'o-36': ['seen', 'A shoulder pole with two large baskets.', '挂着两只大编篮的担子。'],
+  'o-37': ['seen', 'Small tools laid out in rows on a cloth.', '在布上摆成排的小工具。'],
+  'o-38': ['seen', 'Tables and stools for the guests of the mat-roofed shed.', '席顶棚子里供客人用的桌凳。'],
+  'o-39': ['seen', 'A curved rod hung with narrow strips.', '挂着窄条的一根弯杆。'],
+  'o-40': ['seen', 'Bottles on small stands and a tray.', '摆在小架和托盘上的瓶子。'],
+  'o-41': ['seen', 'A table with bowls under the thatched umbrella by the wineshop.', '脚店旁草伞下摆着碗的桌子。'],
+  'o-42': ['seen', 'A string of tassels that hangs by the door of the wineshop.', '挂在脚店门边的一串流苏。'],
+  'o-43': ['seen', 'A red-brown fence of slats before the door of the wineshop.', '脚店门前的赤褐色栅栏。'],
+  'p-017-seat': ['seen', 'The table and bench by the tall post on the far bank.', '对岸高柱旁的桌子和长凳。'],
+  'p-024-seat': ['reading', 'A plain stool, added for a guest of the open eating shop.', '为敞开食店里的一位客人补加的凳子。', ...STOOL],
+  'p-100-seat': ['reading', 'A plain low stool, added for someone sitting low behind the roof ridge.', '为屋脊后低坐的人补加的矮凳。', ...STOOL],
+  'p-129-seat': ['reading', 'A plain low stool, added for someone behind the big umbrella by the bridge foot.', '为桥脚大伞后的人补加的矮凳。', ...STOOL],
+  'p-144-seat': ['reading', 'A plain stool, added for someone behind the drinks stand.', '为饮子摊后的人补加的凳子。', ...STOOL],
+  'p-155-seat': ['reading', 'A plain high stool, added for someone at the back of the food stall.', '为食摊后面的人补加的高凳。', ...STOOL],
+  'p-159-seat': ['reading', 'A plain low stool, added for the person behind the round tray of food.', '为大圆食盘后的人补加的矮凳。', ...STOOL],
+  'p-169-seat': ['reading', 'A plain low stool, added for a person behind the mat awning.', '为席棚后的人补加的矮凳。', ...STOOL],
+  'p-170-seat': ['reading', 'A plain stool, added for a second person behind the mat awning.', '为席棚后的另一人补加的凳子。', ...STOOL],
+  'p-177-seat': ['reading', 'A work board and a plain low stool, for someone who works bent over the board.', '一块案板和一只矮凳，供俯身做活的人使用。', ...STOOL],
+  'p-183-seat': ['reading', 'A plain low stool, added for the person behind the counter.', '为柜台后的人补加的矮凳。', ...STOOL],
+  'p-213-seat': ['reading', 'A plain stool, added for someone at the end of the wineshop table.', '为脚店桌子一端的人补加的凳子。', ...STOOL],
 };
-/** The sentence for a thing of the count, by its id; null for a loose thing. */
+/** The sentence for a thing of the count, by its id. */
 export const about = id => { const q = LIST[id === 'bridge-bridge' ? 'bridge' : id.replace(/^bridge-/, '')]; return q ? { en: q[1], zh: q[2], mark: q[0], ...(q[3] ? { src: q[3], where: q[4] } : {}) } : null; };
