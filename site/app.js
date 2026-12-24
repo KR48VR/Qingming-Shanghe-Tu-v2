@@ -777,7 +777,10 @@
   if (window.matchMedia) { var dark = window.matchMedia('(prefers-color-scheme: dark)'); if (dark.addEventListener) dark.addEventListener('change', relight); }
 
   // ---------- begin: the untouched painting, at its right-hand end
+  var startAt = null;                                   // a stretch named in the address (#at-bridge): where along the sheet to open, with nothing chosen
   function fromAddress() {
+    var w = /^#at-([a-z]+)$/.exec(location.hash || '');
+    if (w) { var st = w[1] === scene.tag ? scene : A.stretches[w[1]]; if (!st || !st.along) return false; startAt = 1 - (st.along[0] + st.along[1]) / 2; return 'place'; }
     var m = /^#([a-z0-9]+(?:-[a-z0-9]+)*)(?:--([a-z0-9-]+))?$/.exec(location.hash || ''); if (!m) return false;
     var a = all.filter(function (x) { return x.tag === m[1]; })[0]; if (!a) return false;
     choose(a, false);
@@ -786,6 +789,9 @@
   }
   chrome(); render(); resize([1, 0.5]);
   stage.scrollLeft = stage.scrollWidth;
-  if (fromAddress()) { var b0 = boxOf((S.part || S.act).g); stage.scrollLeft = (b0[0] + b0[2]) / 2 * sheet.offsetWidth - stage.clientWidth / 2; showHere(); }
-  window.addEventListener('hashchange', function () { if (fromAddress()) travelTo((S.part || S.act).g); });
+  function toPlace() { stage.scrollLeft = startAt * sheet.offsetWidth - stage.clientWidth / 2; showHere(); }
+  var from = fromAddress();
+  if (from === 'place') toPlace();
+  else if (from) { var b0 = boxOf((S.part || S.act).g); stage.scrollLeft = (b0[0] + b0[2]) / 2 * sheet.offsetWidth - stage.clientWidth / 2; showHere(); }
+  window.addEventListener('hashchange', function () { var f = fromAddress(); if (f === 'place') toPlace(); else if (f) travelTo((S.part || S.act).g); });
 })();
