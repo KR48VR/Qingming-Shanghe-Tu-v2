@@ -17,16 +17,18 @@
      "where": "chapter 1, 河道 (rivers), leaf 3; picture 10 of 95",
      "where_zh": "卷一“河道”，第3叶；95幅图像中的第10幅",
      "words": "從東水門外七里曰虹橋 其橋無柱 皆以巨木虛架 飾以丹雘 宛如飛虹",
-     "reading": "Cóng Dōngshuǐmén wài qī lǐ yuē Hóngqiáo. Qí qiáo wú zhù, jiē yǐ jù mù xū jià, shì yǐ dān huò, wǎn rú fēi hóng.",
-     "translation": "The one seven li outside the East Water Gate is called the Rainbow Bridge. This bridge has no posts; it is all made of huge timbers framed over empty space, decorated with red paint, just like a rainbow in flight. (Translated by an AI assistant.)",
-     "how_read": "page picture, read once; a second check of the picture is still to be done"
+     "translation": "The one seven li outside the East Water Gate is called the Rainbow Bridge. This bridge has no posts; it is all made of huge timbers framed over empty space, decorated with red paint, just like a rainbow in flight.",
+     "read": "page picture, read once; a second check of the picture is still to be done",
+     "pinyin": "Cóng Dōngshuǐmén wài qī lǐ yuē Hóngqiáo. Qí qiáo wú zhù, jiē yǐ jù mù xū jià, shì yǐ dān huò, wǎn rú fēi hóng.",
+     "translated_by": "an AI assistant"
     },
     {
      "id": "yang-2018",
      "where": "printed page 35: the first such bridge spanned the river without piers",
      "where_zh": "印刷页码第35页：最早的这种桥跨河而过，不用桥墩"
     }
-   ]
+   ],
+   "for_the_builder": "Build one arch from bank to bank. Put no post, pier or prop in the water under it."
   },
   {
    "id": "bridge-two-sets",
@@ -38,16 +40,19 @@
      "id": "yang-2018",
      "where": "printed page 43, with figures 2-12 and 2-13",
      "where_zh": "印刷页码第43页及图2-12、2-13",
-     "words": "The first system is composed of a three-line polygonal arch rib system with three same length logs on a plane"
+     "words": "The first system is composed of a three-line polygonal arch rib system with three same length logs on a plane",
+     "read": "page picture"
     },
     {
      "id": "nova-2000",
      "where": "transcript, narrator",
      "where_zh": "文字稿，旁白",
-     "words": "Interwoven with the blue three-sided arch is the red four-sided arch."
+     "words": "Interwoven with the blue three-sided arch is the red four-sided arch.",
+     "read": "publisher's own page: the broadcaster's transcript, checked word for word on 23 December 2026"
     }
    ],
-   "whose": "Yang’s rebuilding of the structure from the painting; the film’s builders read it the same way."
+   "whose": "Yang’s rebuilding of the structure from the painting; the film’s builders read it the same way.",
+   "for_the_builder": "Build the arch from straight logs in two sets woven through each other: ribs of three equal logs, and ribs of four logs, two long and two short. Where the painting shows the underside, follow the painting log for log; use this rule only for what the painting hides."
   },
   {
    "id": "bridge-cross-logs",
@@ -59,15 +64,19 @@
      "id": "yang-2018",
      "where": "printed page 43",
      "where_zh": "印刷页码第43页",
-     "words": "The two systems are tiered and interwoven by five transverse timber beams to form the skeleton."
+     "words": "The two systems are tiered and interwoven by five transverse timber beams to form the skeleton.",
+     "read": "page picture"
     },
     {
      "id": "nova-2000",
      "where": "transcript, narrator",
      "where_zh": "文字稿，旁白",
-     "words": "The horizontal beams in the middle lock the arch in place."
+     "words": "The horizontal beams in the middle lock the arch in place.",
+     "read": "publisher's own page: the broadcaster's transcript, checked word for word on 23 December 2026"
     }
-   ]
+   ],
+   "for_the_builder": "Run five logs across the full width of the bridge, at the corners of the two sets, and let the long logs rest on them.",
+   "whose": "Yang’s rebuilding of the structure from the painting; the film’s builders read it the same way."
   },
   {
    "id": "bridge-bound",
@@ -79,7 +88,8 @@
      "id": "yang-2018",
      "where": "printed page 43, with figure 2-14",
      "where_zh": "印刷页码第43页及图2-14",
-     "words": "the arch frameworks and the transverse beam of the Bianhe Rainbow Bridge were bounded together by ropes"
+     "words": "the arch frameworks and the transverse beam of the Bianhe Rainbow Bridge were bounded together by ropes",
+     "read": "page picture"
     },
     {
      "id": "yang-2018",
@@ -90,10 +100,12 @@
      "id": "hansen-1996",
      "where": "section 13, read as a page picture",
      "where_zh": "第13节，按页面图像阅读",
-     "words": "shows its cantilevered wooden beams, held together by iron bands."
+     "words": "shows its cantilevered wooden beams, held together by iron bands.",
+     "read": "page picture"
     }
    ],
-   "to_check": "The bridge's side and underside were looked at in this picture at five times its size (23 December 2026). What can be seen: square plates with a pattern on the side of the bridge, at intervals, where the cross logs end. Whether the logs beneath are tied with rope or held by iron cannot be made out at this picture's sharpness. So: build the plates as seen; for the joining itself use rope bindings, marked `disagree`, and name both sources on the bridge's card. The 1999 builders used bamboo rope in some places and iron nails in others; that was their choice and is not evidence for the original."
+   "to_check": "The bridge's side and underside were looked at in this picture at five times its size (23 December 2026). What can be seen: square plates with a pattern on the side of the bridge, at intervals, where the cross logs end. Whether the logs beneath are tied with rope or held by iron cannot be made out at this picture's sharpness. So: build the plates as seen; for the joining itself use rope bindings, marked `disagree`, and name both sources on the bridge's card. The 1999 builders used bamboo rope in some places and iron nails in others; that was their choice and is not evidence for the original.",
+   "for_the_builder": "Tie the logs with rope where they cross, drawn as thin dark bindings. Mark the bindings as a dispute, and on the bridge's card name both sides: Yang for rope, Hansen for iron bands."
   },
   {
    "id": "bridge-size",
@@ -105,16 +117,19 @@
      "id": "yang-2018",
      "where": "printed page 43, and the sizes written on figure 2-12",
      "where_zh": "印刷页码第43页，以及图2-12上标注的尺寸",
-     "words": "It was about 18.5 m long and 9.5 m wide, and the diameter of the logs was about 40 cm"
+     "words": "It was about 18.5 m long and 9.5 m wide, and the diameter of the logs was about 40 cm",
+     "read": "page picture"
     },
     {
      "id": "nova-2000",
      "where": "transcript, “PROFESSOR TANG [voice over translation]”: worked out from the number of people standing at the railing",
      "where_zh": "文字稿，唐教授（配音翻译）：依栏杆边站立的人数推算",
-     "words": "a span of about 60 feet"
+     "words": "a span of about 60 feet",
+     "read": "publisher's own page: the broadcaster's transcript, checked word for word on 23 December 2026"
     }
    ],
-   "for_the_builder": "Place the bridge by the painting through the painter's view. Then report the span and width that result, beside these figures. If they differ by more than a fifth, say so; do not bend the painting to fit."
+   "for_the_builder": "Place the bridge by the painting through the painter's view. Then report the span and width that result, beside these figures. If they differ by more than a fifth, say so; do not bend the painting to fit.",
+   "whose": "Yang, working from the size of the people and things in the painting. Tang Huancheng, in the film, gives a like span from the people at the railing."
   },
   {
    "id": "bridge-deck",
@@ -126,16 +141,20 @@
      "id": "yang-2018",
      "where": "printed page 44",
      "where_zh": "印刷页码第44页",
-     "words": "The deck system of Bianhe Rainbow Bridge is an arch shape"
+     "words": "The deck system of Bianhe Rainbow Bridge is an arch shape",
+     "read": "page picture"
     },
     {
      "id": "nova-2000",
      "where": "transcript, narrator, on the ramps at each end of the 1999 bridge, not the whole deck",
      "where_zh": "文字稿，旁白，论1999年所建桥两端的引坡，并非整个桥面",
-     "words": "the decking will be nailed to the curved timbers that reduce the steep incline at either end of the arch"
+     "words": "the decking will be nailed to the curved timbers that reduce the steep incline at either end of the arch",
+     "read": "publisher's own page: the broadcaster's transcript, checked word for word on 23 December 2026"
     }
    ],
-   "to_check": "Yang says the top is stepped for walkers. Look at the painting: build what it shows."
+   "to_check": "Yang says the top is stepped for walkers. Look at the painting: build what it shows.",
+   "for_the_builder": "Lay planks along the curve of the arch and ease each end with curved timbers. Where the painting shows the walking surface, build what it shows; Yang says the top was stepped, so look at the painting before choosing.",
+   "whose": "Yang for the arched deck. The film’s builders for the timbers that ease the rise at each end, on their own bridge of 1999; using that here is ours."
   },
   {
    "id": "bridge-feet",
@@ -149,7 +168,9 @@
      "where_zh": "印刷页码第35页：最早的这种桥建于1032至1033年，以大石固岸"
     }
    ],
-   "to_check": "This is recorded of the first bridge of the kind, at Qingzhou, not of this one. Build what the painting shows at the two feet."
+   "to_check": "This is recorded of the first bridge of the kind, at Qingzhou, not of this one. Build what the painting shows at the two feet.",
+   "for_the_builder": "Face each bank with large squared stones where the arch meets it. Build what the painting shows at the two feet first, and use this rule only for what it hides.",
+   "whose": "Yang reports it of the first bridge of this kind, at Qingzhou. Using it for this bridge is ours."
   },
   {
    "id": "bridge-red",
@@ -162,9 +183,10 @@
      "where": "chapter 1, 河道 (rivers), leaf 3; picture 10 of 95",
      "where_zh": "卷一“河道”，第3叶；95幅图像中的第10幅",
      "words": "飾以丹雘",
-     "reading": "shì yǐ dān huò",
-     "translation": "decorated with red paint (translated by an AI assistant)",
-     "how_read": "page picture, read once; a second check of the picture is still to be done"
+     "translation": "decorated with red paint",
+     "read": "page picture, read once; a second check of the picture is still to be done",
+     "pinyin": "shì yǐ dān huò",
+     "translated_by": "an AI assistant"
     },
     {
      "id": "yuhui-2012b",
@@ -172,7 +194,8 @@
      "where_zh": "印刷页码第123页，据一位读者转述，尚未再次核对"
     }
    ],
-   "to_check": "Yu Hui's page 123 is still to be read a second time. The memoir is a Ming printing of a Song text."
+   "to_check": "Yu Hui's page 123 is still to be read a second time. The memoir is a Ming printing of a Song text.",
+   "for_the_builder": "Leave the timbers the colour of bare wood, as the painting shows them. On the bridge's card tell what the memoir says, what the painting shows, and that they differ."
   },
   {
    "id": "bridge-underside-seen",
@@ -184,9 +207,11 @@
      "id": "nova-2000",
      "where": "transcript, Bashar Altabba",
      "where_zh": "文字稿，巴沙尔·阿尔塔巴（Bashar Altabba）的话",
-     "words": "The good thing about the scroll is it gave us an underside of the bridge"
+     "words": "The good thing about the scroll is it gave us an underside of the bridge",
+     "read": "publisher's own page: the broadcaster's transcript, checked word for word on 23 December 2026"
     }
-   ]
+   ],
+   "for_the_builder": "Build the underside log for log from the painting: the ends of the logs and the cross logs, as they are drawn."
   },
   {
    "id": "bridge-side-plates-seen",
@@ -194,7 +219,8 @@
    "en": "On the side of the bridge that faces the boat, square plates with a pattern sit at intervals along the outermost log, where the cross logs end. Three can be seen on the half nearest the far bank, around painting dots [18313, 577], [18543, 393] and [18815, 295]. Build one at the end of each cross log.",
    "zh": "在桥朝向那条船的一侧，最外一根拱木上每隔一段有一块带纹饰的方形饰板，位置正在横木的端头。靠近对岸的半边可见三块，约在画面坐标 [18313, 577]、[18543, 393]、[18815, 295]。每根横木端头各建一块。",
    "sources": [],
-   "seen_at": "painting dots, read from views enlarged 1.5 and 5 times; the places are good to about 15 dots"
+   "seen_at": "painting dots, read from views enlarged 1.5 and 5 times; the places are good to about 15 dots",
+   "for_the_builder": "Set square patterned plates at intervals along the outermost log on the side that faces the boat, where the cross logs end, at the painted places."
   },
   {
    "id": "bridge-far-foot-seen",
@@ -206,16 +232,20 @@
      "id": "hansen-1996",
      "where": "section 13, read as a page picture",
      "where_zh": "第13节，按页面图像阅读",
-     "words": "Under it is a walkway at water level where a few trackers stand"
+     "words": "Under it is a walkway at water level where a few trackers stand",
+     "read": "page picture"
     }
-   ]
+   ],
+   "for_the_builder": "At the far bank build a wall of squared stone in level rows. Under the bridge, just above the water, build a narrow walkway with a fence of posts and rails."
   },
   {
    "id": "bridge-rails-seen",
    "mark": "seen",
    "en": "A fence of posts and rails with slanting braces runs along both edges of the walking surface, and the crowd leans on it. Build it as seen.",
    "zh": "桥面两侧各有一道立柱横杆、带斜撑的栏杆，人群倚在上面。照画中所见建造。",
-   "sources": []
+   "sources": [],
+   "for_the_builder": "Build a fence of posts and rails with slanting braces along both edges of the walking surface, as painted, for the crowd to lean on.",
+   "seen_at": "the two edges of the bridge's walking surface along its whole painted length; looked at in views enlarged 1.5 and 5 times"
   },
   {
    "id": "bridge-carries-a-crowd",
@@ -227,9 +257,11 @@
      "id": "nova-2000",
      "where": "transcript, narrator",
      "where_zh": "文字稿，旁白",
-     "words": "Four tons of water buffalo have no perceptible effect"
+     "words": "Four tons of water buffalo have no perceptible effect",
+     "read": "publisher's own page: the broadcaster's transcript, checked word for word on 23 December 2026"
     }
-   ]
+   ],
+   "for_the_builder": "Let the crowd stand and lean on the bridge as painted. Do not thin it for fear of the load."
   },
   {
    "id": "bridge-first-of-its-kind",
@@ -243,7 +275,8 @@
      "where_zh": "印刷页码第35页"
     }
    ],
-   "to_check": "Yang does not quote the Song records, and they have not been read here. The commander's name is given only in Yang's romanised form, and may be a misreading of a phrase in the Song text; no Chinese characters are given for it until the text is read. Confirm before any visitor sees this."
+   "to_check": "Yang does not quote the Song records, and they have not been read here. The commander's name is given only in Yang's romanised form, and may be a misreading of a phrase in the Song text; no Chinese characters are given for it until the text is read. Confirm before any visitor sees this.",
+   "for_the_builder": "Nothing to build. Tell it on the bridge's card as what one study reports, with its caution."
   },
   {
    "id": "bridge-arch-or-beam",
@@ -260,10 +293,12 @@
      "id": "nova-2000",
      "where": "transcript, Bashar Altabba; others on the team answer that some of the logs still bend like beams",
      "where_zh": "文字稿，巴沙尔·阿尔塔巴（Bashar Altabba）的话；同组其他人回应说，有些木头仍像梁一样受弯",
-     "words": "There is no question this is acting as an arch"
+     "words": "There is no question this is acting as an arch",
+     "read": "publisher's own page: the broadcaster's transcript, checked word for word on 23 December 2026"
     }
    ],
-   "note": "This does not change the shape that is built."
+   "note": "This does not change the shape that is built.",
+   "for_the_builder": "Nothing to build: it does not change the shape. Tell the dispute on the bridge's card."
   }
  ],
  "not_yet_read": [
