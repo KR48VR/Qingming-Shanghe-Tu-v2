@@ -21,6 +21,7 @@
     {
      "id": "hansen-1996",
      "where": "section 1, PDF page 11 of the booklet on the journal’s site",
+     "where_zh": "第1节，学刊网站小册子PDF第11页",
      "words": "The scroll opens in the early morning",
      "read": "page picture"
     }
@@ -36,6 +37,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 3, on the shops of Horse Guild Street (馬行街鋪席): image 31, right page",
+     "where_zh": "卷三“馬行街鋪席”：图像第31幅右页",
      "words": "夜市直至三更盡纔五更又復開張",
      "read": "page picture",
      "pinyin": "yèshì zhí zhì sān gēng jìn, cái wǔ gēng yòu fù kāizhāng",
@@ -45,6 +47,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "the same: image 31, right page",
+     "where_zh": "同上：图像第31幅右页",
      "words": "冬月雖大風雪陰雨亦有夜市",
      "read": "page picture",
      "pinyin": "dōngyuè suī dà fēngxuě yīnyǔ yì yǒu yèshì",
@@ -63,11 +66,13 @@
    "sources": [
     {
      "id": "yuhui-2012b",
-     "where": "printed pages 124, 125 and 129"
+     "where": "printed pages 124, 125 and 129",
+     "where_zh": "印刷页码第124、125、129页"
     },
     {
      "id": "liudiyu-2015",
-     "where": "the answer on whether the streets were opened up in the Song"
+     "where": "the answer on whether the streets were opened up in the Song",
+     "where_zh": "关于宋代街道是否开放的回答"
     }
    ],
    "for_the_builder": "No gates closing off the main street and no patrols turning people back. But private houses go dark by about midnight; light stays with inns, wineshops and stalls.",
@@ -82,6 +87,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 2, on wine towers (酒樓): image 22, right page",
+     "where_zh": "卷二“酒樓”：图像第22幅右页",
      "words": "向晚燈燭熒煌上下相照",
      "read": "page picture",
      "pinyin": "xiàng wǎn dēngzhú yínghuáng, shàngxià xiāng zhào",
@@ -100,6 +106,7 @@
     {
      "id": "yuhui-2012",
      "where": "the part on shop names",
+     "where_zh": "论店名的部分",
      "words": "晚上在箱内点上蜡烛，这应该是最早的灯箱广告了",
      "read": "publisher's own page",
      "pinyin": "wǎnshang zài xiāng nèi diǎnshàng làzhú, zhè yīnggāi shì zuì zǎo de dēngxiāng guǎnggào le",
@@ -119,6 +126,7 @@
     {
      "id": "hansen-1996",
      "where": "section 14, PDF page 37 of the booklet on the journal’s site",
+     "where_zh": "第14节，学刊网站小册子PDF第37页",
      "words": "at night lanterns hung from the poles to serve as beacons.",
      "read": "page picture"
     }
@@ -136,6 +144,7 @@
     {
      "id": "huang-2017",
      "where": "the part on the poleman, quoting a poem by Zheng Xie on the Bian River",
+     "where_zh": "论篙工的部分，引郑獬咏汴河的诗",
      "words": "大儿灯下寻难字，小女窗间学剪裳",
      "read": "typed copy, not yet checked against the printed page",
      "pinyin": "dà ér dēng xià xún nánzì, xiǎo nǚ chuāng jiān xué jiǎn cháng",
@@ -144,7 +153,8 @@
     },
     {
      "id": "zhou-liu-2023",
-     "where": "the caption of a picture: a Northern Song boat lamp (船灯) from the Zhou Bridge site"
+     "where": "the caption of a picture: a Northern Song boat lamp (船灯) from the Zhou Bridge site",
+     "where_zh": "一幅图片的说明：州桥遗址出土的北宋船灯"
     }
    ],
    "for_the_builder": "Big boats: moored, one small warm light in the cabin or kitchen of some of them. At most one small boat moving, slowly, with a lamp. No lit masts.",
@@ -159,6 +169,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 1, on the outer wall (東都外城): image 9, right page",
+     "where_zh": "卷一“東都外城”：图像第9幅右页",
      "words": "其門跨河有鐵裹窗門遇夜如閘垂下水面",
      "read": "page picture",
      "pinyin": "qí mén kuà hé, yǒu tiě guǒ chuāngmén, yù yè rú zhá chuíxià shuǐmiàn",
@@ -178,6 +189,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 3, on guarding against fire (防火): image 33, right page",
+     "where_zh": "卷三“防火”：图像第33幅右页",
      "words": "每坊巷三百步許有軍廵鋪屋一所鋪兵五人夜間廵警",
      "read": "page picture",
      "pinyin": "měi fāngxiàng sānbǎi bù xǔ yǒu jūnxún pùwū yì suǒ, pùbīng wǔ rén, yèjiān xúnjǐng",
@@ -197,6 +209,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 3, on the shops of Horse Guild Street: image 31, left page",
+     "where_zh": "卷三“馬行街鋪席”：图像第31幅左页",
      "words": "至三更方有提瓶賣茶者",
      "read": "page picture",
      "pinyin": "zhì sān gēng fāng yǒu tí píng mài chá zhě",
@@ -215,6 +228,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 2, on the streets east of Pan’s Tower (潘樓東街巷): image 21, right page",
+     "where_zh": "卷二“潘樓東街巷”：图像第21幅右页",
      "words": "每五更點燈博易買賣衣服圖畫花環領抹之類至曉即散謂之鬼市子",
      "read": "page picture",
      "pinyin": "měi wǔ gēng diǎndēng bóyì, mǎimài yīfu túhuà huāhuán lǐngmǒ zhī lèi, zhì xiǎo jí sàn, wèi zhī guǐshìzi",
@@ -224,6 +238,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 3, on the market at dawn: image 33, left page",
+     "where_zh": "卷三“天曉諸人入市”：图像第33幅左页",
      "words": "酒店多點燈燭沽賣",
      "read": "page picture",
      "pinyin": "jiǔdiàn duō diǎn dēngzhú gūmài",
@@ -242,6 +257,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 3, on peddlers and services (諸色雜賣): image 35, right page",
+     "where_zh": "卷三“諸色雜賣”：图像第35幅右页",
      "words": "夜間出入月黑宜照管也",
      "read": "page picture",
      "pinyin": "yèjiān chūrù, yuè hēi yí zhàoguǎn yě",

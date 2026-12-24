@@ -12,36 +12,38 @@
 </head>
 <body>
 <header class="banner" id="banner">
-  <p><span class="two"><span lang="en">A reconstruction in progress, not the painting.</span> <span lang="zh-Hans">这是还在搭建中的复原，不是原画。</span></span>
-  <a href="../"><span lang="en">Back to the painting</span> <span lang="zh-Hans">回到原画</span></a></p>
+  <p class="long"><span lang="en">A reconstruction in progress, not the painting.</span> <span lang="zh-Hans">这是还在搭建中的复原，不是原画。</span></p>
+  <p class="brief"><span lang="en">A reconstruction, not the painting.</span> <span lang="zh-Hans">复原，不是原画。</span></p>
+  <a id="back" href="../"><span lang="en">Back to the painting</span> <span lang="zh-Hans">回到原画</span></a>
   <button id="lang" type="button"></button>
 </header>
 <main>
   <h1 class="hide" id="h1"></h1>
   <canvas id="stage" tabindex="0" role="application"></canvas>
-  <canvas id="over" aria-hidden="true"></canvas>
+  <canvas id="over" aria-hidden="true" hidden></canvas>
   <p id="wait" class="wait" role="status"></p>
+  <p id="news" class="hide" role="status"></p>
   <div id="pad" class="pad" aria-hidden="true"><span></span></div>
-  <div id="lift" class="lift"><button id="up" type="button">↑</button><button id="down" type="button">↓</button></div>
+  <div id="lift" class="lift"><button id="up" type="button" disabled>↑</button><button id="down" type="button" disabled>↓</button></div>
   <p id="stillnote" class="stillnote" hidden></p>
-  <aside id="shares" class="sheet shares" hidden></aside>
-  <section id="card" class="sheet card" hidden aria-live="polite" tabindex="-1"></section>
-  <section id="helpbox" class="sheet card" hidden tabindex="-1"></section>
+  <section id="shares" class="sheet shares" role="region" hidden></section>
+  <section id="card" class="sheet card" role="region" hidden aria-live="polite" tabindex="-1"></section>
+  <section id="helpbox" class="sheet card help" role="region" hidden tabindex="-1"></section>
   <div class="bar" id="bar">
+    <span id="clock" class="clock"></span>
     <div class="row">
       <div id="ways" class="seg" role="group"></div>
-      <select id="stretch"></select>
-      <button id="help" type="button" class="round">?</button>
+      <div id="sides" class="seg" role="group" hidden></div>
+      <select id="stretch" disabled></select>
+      <button id="help" type="button" class="round" aria-expanded="false" aria-controls="helpbox" disabled>?</button>
     </div>
     <div class="row">
-      <button id="painter" type="button" aria-pressed="false"></button>
-      <label id="strengthbox" class="strength" hidden><span id="strengthname"></span><input id="strength" type="range" min="0" max="100" value="50"></label>
-      <button id="evidence" type="button" aria-pressed="false"></button>
-      <button id="time" type="button" aria-pressed="false"></button>
-      <select id="pace"></select>
-      <button id="moment" type="button"></button>
-      <span id="prevnext" hidden><button id="prev" type="button"></button> <button id="next" type="button"></button></span>
-      <span id="clock" class="clock"></span>
+      <button id="painter" type="button" disabled></button>
+      <button id="evidence" type="button" aria-pressed="false" disabled></button>
+      <button id="time" type="button" disabled></button>
+      <select id="pace" disabled></select>
+      <button id="moment" type="button" disabled></button>
+      <span id="prevnext" class="seg" hidden><button id="prev" type="button" disabled></button><button id="next" type="button" disabled></button></span>
     </div>
   </div>
 </main>

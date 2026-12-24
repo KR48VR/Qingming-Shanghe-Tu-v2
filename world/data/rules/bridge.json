@@ -15,6 +15,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 1, 河道 (rivers), leaf 3; picture 10 of 95",
+     "where_zh": "卷一“河道”，第3叶；95幅图像中的第10幅",
      "words": "從東水門外七里曰虹橋 其橋無柱 皆以巨木虛架 飾以丹雘 宛如飛虹",
      "reading": "Cóng Dōngshuǐmén wài qī lǐ yuē Hóngqiáo. Qí qiáo wú zhù, jiē yǐ jù mù xū jià, shì yǐ dān huò, wǎn rú fēi hóng.",
      "translation": "The one seven li outside the East Water Gate is called the Rainbow Bridge. This bridge has no posts; it is all made of huge timbers framed over empty space, decorated with red paint, just like a rainbow in flight. (Translated by the project's reader, a Claude session.)",
@@ -22,7 +23,8 @@
     },
     {
      "id": "yang-2018",
-     "where": "printed page 35: the first such bridge spanned the river without piers"
+     "where": "printed page 35: the first such bridge spanned the river without piers",
+     "where_zh": "印刷页码第35页：最早的这种桥跨河而过，不用桥墩"
     }
    ]
   },
@@ -35,11 +37,13 @@
     {
      "id": "yang-2018",
      "where": "printed page 43, with figures 2-12 and 2-13",
+     "where_zh": "印刷页码第43页及图2-12、2-13",
      "words": "The first system is composed of a three-line polygonal arch rib system with three same length logs on a plane"
     },
     {
      "id": "nova-2000",
      "where": "transcript, narrator",
+     "where_zh": "文字稿，旁白",
      "words": "Interwoven with the blue three-sided arch is the red four-sided arch."
     }
    ],
@@ -54,11 +58,13 @@
     {
      "id": "yang-2018",
      "where": "printed page 43",
+     "where_zh": "印刷页码第43页",
      "words": "The two systems are tiered and interwoven by five transverse timber beams to form the skeleton."
     },
     {
      "id": "nova-2000",
      "where": "transcript, narrator",
+     "where_zh": "文字稿，旁白",
      "words": "The horizontal beams in the middle lock the arch in place."
     }
    ]
@@ -72,15 +78,18 @@
     {
      "id": "yang-2018",
      "where": "printed page 43, with figure 2-14",
+     "where_zh": "印刷页码第43页及图2-14",
      "words": "the arch frameworks and the transverse beam of the Bianhe Rainbow Bridge were bounded together by ropes"
     },
     {
      "id": "yang-2018",
-     "where": "printed page 52: bound by ropes, where the later bridges of Fujian and Zhejiang use cut joints"
+     "where": "printed page 52: bound by ropes, where the later bridges of Fujian and Zhejiang use cut joints",
+     "where_zh": "印刷页码第52页：用绳索捆扎；后来闽浙的桥则用榫卯"
     },
     {
      "id": "hansen-1996",
      "where": "section 13, read as a page picture",
+     "where_zh": "第13节，按页面图像阅读",
      "words": "shows its cantilevered wooden beams, held together by iron bands."
     }
    ],
@@ -95,11 +104,13 @@
     {
      "id": "yang-2018",
      "where": "printed page 43, and the sizes written on figure 2-12",
+     "where_zh": "印刷页码第43页，以及图2-12上标注的尺寸",
      "words": "It was about 18.5 m long and 9.5 m wide, and the diameter of the logs was about 40 cm"
     },
     {
      "id": "nova-2000",
      "where": "transcript, “PROFESSOR TANG [voice over translation]”: worked out from the number of people standing at the railing",
+     "where_zh": "文字稿，唐教授（配音翻译）：依栏杆边站立的人数推算",
      "words": "a span of about 60 feet"
     }
    ],
@@ -114,11 +125,13 @@
     {
      "id": "yang-2018",
      "where": "printed page 44",
+     "where_zh": "印刷页码第44页",
      "words": "The deck system of Bianhe Rainbow Bridge is an arch shape"
     },
     {
      "id": "nova-2000",
      "where": "transcript, narrator, on the ramps at each end of the 1999 bridge, not the whole deck",
+     "where_zh": "文字稿，旁白，论1999年所建桥两端的引坡，并非整个桥面",
      "words": "the decking will be nailed to the curved timbers that reduce the steep incline at either end of the arch"
     }
    ],
@@ -132,7 +145,8 @@
    "sources": [
     {
      "id": "yang-2018",
-     "where": "printed page 35: the first such bridge, of 1032 to 1033, had its banks made firm with large stones"
+     "where": "printed page 35: the first such bridge, of 1032 to 1033, had its banks made firm with large stones",
+     "where_zh": "印刷页码第35页：最早的这种桥建于1032至1033年，以大石固岸"
     }
    ],
    "to_check": "This is recorded of the first bridge of the kind, at Qingzhou, not of this one. Build what the painting shows at the two feet."
@@ -146,6 +160,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 1, 河道 (rivers), leaf 3; picture 10 of 95",
+     "where_zh": "卷一“河道”，第3叶；95幅图像中的第10幅",
      "words": "飾以丹雘",
      "reading": "shì yǐ dān huò",
      "translation": "decorated with red paint (translated by the project's reader, a Claude session)",
@@ -153,7 +168,8 @@
     },
     {
      "id": "yuhui-2012b",
-     "where": "printed page 123, as reported by the project's reader; the director has not yet read this page"
+     "where": "printed page 123, as reported by the project's reader; the director has not yet read this page",
+     "where_zh": "印刷页码第123页，据一位读者转述，尚未再次核对"
     }
    ],
    "to_check": "The director is to read Yu Hui's page 123. The memoir is a Ming printing of a Song text."
@@ -167,6 +183,7 @@
     {
      "id": "nova-2000",
      "where": "transcript, Bashar Altabba",
+     "where_zh": "文字稿，巴沙尔·阿尔塔巴（Bashar Altabba）的话",
      "words": "The good thing about the scroll is it gave us an underside of the bridge"
     }
    ]
@@ -188,6 +205,7 @@
     {
      "id": "hansen-1996",
      "where": "section 13, read as a page picture",
+     "where_zh": "第13节，按页面图像阅读",
      "words": "Under it is a walkway at water level where a few trackers stand"
     }
    ]
@@ -208,6 +226,7 @@
     {
      "id": "nova-2000",
      "where": "transcript, narrator",
+     "where_zh": "文字稿，旁白",
      "words": "Four tons of water buffalo have no perceptible effect"
     }
    ]
@@ -220,7 +239,8 @@
    "sources": [
     {
      "id": "yang-2018",
-     "where": "printed page 35"
+     "where": "printed page 35",
+     "where_zh": "印刷页码第35页"
     }
    ],
    "to_check": "Yang does not quote the Song records, and they have not been read here. The commander's name is given only in Yang's romanised form, and may be a misreading of a phrase in the Song text; no Chinese characters are given for it until the text is read. Confirm before any visitor sees this."
@@ -233,11 +253,13 @@
    "sources": [
     {
      "id": "yang-2018",
-     "where": "printed pages 11 to 15, read as the file's own text"
+     "where": "printed pages 11 to 15, read as the file's own text",
+     "where_zh": "印刷页码第11至15页，按文件自带文字阅读"
     },
     {
      "id": "nova-2000",
      "where": "transcript, Bashar Altabba; others on the team answer that some of the logs still bend like beams",
+     "where_zh": "文字稿，巴沙尔·阿尔塔巴（Bashar Altabba）的话；同组其他人回应说，有些木头仍像梁一样受弯",
      "words": "There is no question this is acting as an arch"
     }
    ],

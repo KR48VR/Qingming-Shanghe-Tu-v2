@@ -21,12 +21,14 @@
     {
      "id": "green-1997",
      "where": "printed pages 9 and 11, list of three types",
+     "where_zh": "印刷页码第9、11页，三种船型一览",
      "words": "Vessels with a small counter overhanging a small low transom and with a noticeable chine indicating a flat bottomed vessel",
      "read": "page picture"
     },
     {
      "id": "chang-2010",
-     "where": "printed pages 36 and 75: cargo boats round and short, passenger boats narrow and long"
+     "where": "printed pages 36 and 75: cargo boats round and short, passenger boats narrow and long",
+     "where_zh": "印刷页码第36、75页：货船圆而短，客船窄而长"
     }
    ],
    "for_the_builder": "Make three hull shapes, not one. Give each painted boat the shape its stern shows. Where trees or another boat hide the stern, use the round cargo shape for a boat with a woven roof and few windows, and the long flat one for a boat with rows of windows.",
@@ -40,11 +42,13 @@
    "sources": [
     {
      "id": "chang-2010",
-     "where": "printed page 35, quoting the Song collection of government papers (宋會要, 食貨 50.4)"
+     "where": "printed page 35, quoting the Song collection of government papers (宋會要, 食貨 50.4)",
+     "where_zh": "印刷页码第35页，引《宋会要》食货50.4"
     },
     {
      "id": "chang-2010",
      "where": "printed page 36, on the cargo boats in the painting",
+     "where_zh": "印刷页码第36页，论画中的货船",
      "words": "船底寬平",
      "read": "page picture",
      "pinyin": "chuándǐ kuān píng",
@@ -53,7 +57,8 @@
     },
     {
      "id": "yuhui-2014",
-     "where": "the paragraph on the painter’s skill: barges sit at different depths by the weight they carry"
+     "where": "the paragraph on the painter’s skill: barges sit at different depths by the weight they carry",
+     "where_zh": "论画家技艺的一段：漕船载重不同，吃水深浅也不同"
     }
    ],
    "for_the_builder": "Close the unseen underside as a broad flat bottom with no keel standing below it. Keep the hull shallow: an empty boat floats high and a laden one low, as the painter shows.",
@@ -68,12 +73,14 @@
     {
      "id": "green-1997",
      "where": "printed page 11",
+     "where_zh": "印刷页码第11页",
      "words": "The vessels all show very clearly the nail pattern on the lower part of each strake",
      "read": "page picture"
     },
     {
      "id": "chang-2010",
-     "where": "printed page 76, on the rows of nails"
+     "where": "printed page 76, on the rows of nails",
+     "where_zh": "印刷页码第76页，论成排的钉"
     }
    ],
    "for_the_builder": "Smooth sides with drawn plank lines, and a row of small nail heads along the lower edge of every plank. Carry the same pattern round to the unseen side.",
@@ -88,6 +95,7 @@
     {
      "id": "zhou-liu-2023",
      "where": "the part on the Yongcheng stretch",
+     "where_zh": "论永城段的部分",
      "words": "四艘沉船均为木板结构，松木材质",
      "read": "typed copy, not yet checked against the printed page",
      "pinyin": "sì sōu chénchuán jūn wéi mùbǎn jiégòu, sōngmù cáizhì",
@@ -107,6 +115,7 @@
     {
      "id": "chang-2010",
      "where": "printed page 75, following Xi Longfei (席龍飛)",
+     "where_zh": "印刷页码第75页，采席龙飞之说",
      "words": "從而增加了甲板和艙室的面積",
      "read": "page picture",
      "pinyin": "cóng’ér zēngjiāle jiǎbǎn hé cāngshì de miànjī",
@@ -115,7 +124,8 @@
     },
     {
      "id": "green-1997",
-     "where": "printed page 9, type 3"
+     "where": "printed page 9, type 3",
+     "where_zh": "印刷页码第9页，第三种船型"
     }
    ],
    "for_the_builder": "Build the overhang as an open frame of beams with planks on top and sides, hollow below, with the rudder post passing up through it.",
@@ -130,6 +140,7 @@
     {
      "id": "chang-2010",
      "where": "printed page 76, quoting Xi Longfei on rudders",
+     "where_zh": "印刷页码第76页，引席龙飞论舵",
      "words": "將舵降下可提高舵效；將舵提起可得到保護",
      "read": "page picture",
      "pinyin": "jiāng duò jiàngxià kě tígāo duòxiào; jiāng duò tíqǐ kě dédào bǎohù",
@@ -139,12 +150,14 @@
     {
      "id": "green-1997",
      "where": "printed page 9",
+     "where_zh": "印刷页码第9页",
      "words": "the axial, semi-balanced rudders appear to be fixed on a hinge system on the transom with chains so that they can be raised and lowered",
      "read": "page picture"
     },
     {
      "id": "hansen-1996",
      "where": "section 9, PDF page 27 of the booklet on the journal’s site",
+     "where_zh": "第9节，学刊网站小册子PDF第27页",
      "words": "could be lowered or raised according to the depth of the water",
      "read": "page picture"
     }
@@ -162,16 +175,19 @@
     {
      "id": "green-1997",
      "where": "printed page 11",
+     "where_zh": "印刷页码第11页",
      "words": "The masts which are used to attach the tracking lines are bipod.",
      "read": "page picture"
     },
     {
      "id": "yuhui-2012b",
-     "where": "printed page 136: the “人-shaped mast”, also called the mast that can lie down; following Xi Longfei, the painted tow line hangs in the true curve of a hanging rope"
+     "where": "printed page 136: the “人-shaped mast”, also called the mast that can lie down; following Xi Longfei, the painted tow line hangs in the true curve of a hanging rope",
+     "where_zh": "印刷页码第136页：“人字桅”，又称可眠桅；采席龙飞之说，画中纤绳的下垂合乎悬索的真实曲线"
     },
     {
      "id": "chang-2010",
      "where": "printed page 75",
+     "where_zh": "印刷页码第75页",
      "words": "汴河裡的船未見有用帆的",
      "read": "page picture",
      "pinyin": "Biànhé lǐ de chuán wèi jiàn yǒu yòng fān de",
@@ -192,6 +208,7 @@
     {
      "id": "hansen-1996",
      "where": "section 10, PDF page 29 of the booklet on the journal’s site",
+     "where_zh": "第10节，学刊网站小册子PDF第29页",
      "words": "he shows the shrouds towards the back of the boat pulled tight while those to the front sag slightly.",
      "read": "page picture"
     }
@@ -207,6 +224,7 @@
     {
      "id": "chang-2010",
      "where": "printed page 75",
+     "where_zh": "印刷页码第75页",
      "words": "「轉軸」的使用不但桅杆起落方便，又適宜於拉縴過橋",
      "read": "page picture",
      "pinyin": "“zhuǎnzhóu” de shǐyòng bùdàn wéigān qǐluò fāngbiàn, yòu shìyí yú lāqiàn guò qiáo",
@@ -215,11 +233,13 @@
     },
     {
      "id": "chang-2010",
-     "where": "printed page 81: a story in Shen Kuo’s Mengxi bitan of a ship whose fixed mast was given such a pin by workmen at Kunshan, in the years 1056 to 1063"
+     "where": "printed page 81: a story in Shen Kuo’s Mengxi bitan of a ship whose fixed mast was given such a pin by workmen at Kunshan, in the years 1056 to 1063",
+     "where_zh": "印刷页码第81页：沈括《梦溪笔谈》记，1056至1063年间，昆山工匠为一条桅杆固定的船装上了这种转轴"
     },
     {
      "id": "hansen-1996",
      "where": "section 13, PDF page 35 of the booklet on the journal’s site",
+     "where_zh": "第13节，学刊网站小册子PDF第35页",
      "words": "Other boatmen quickly lower the mast, so the boat can make it under the bridge, while others struggle with poles to hold the boat steady.",
      "read": "page picture"
     }
@@ -237,6 +257,7 @@
     {
      "id": "yuhui-2012",
      "where": "the part on the boat at the bridge",
+     "where_zh": "论桥下那条船的部分",
      "words": "再往后就要靠摇橹前进了",
      "read": "publisher's own page",
      "pinyin": "zài wǎng hòu jiù yào kào yáo lǔ qiánjìn le",
@@ -246,6 +267,7 @@
     {
      "id": "hansen-1996",
      "where": "section 13, PDF page 35 of the booklet on the journal’s site",
+     "where_zh": "第13节，学刊网站小册子PDF第35页",
      "words": "Under it is a walkway at water level where a few trackers stand",
      "read": "page picture"
     }
@@ -263,12 +285,14 @@
     {
      "id": "hansen-1996",
      "where": "section 13, PDF page 35 of the booklet on the journal’s site",
+     "where_zh": "第13节，学刊网站小册子PDF第35页",
      "words": "a boat whose tow-line has snapped",
      "read": "page picture"
     },
     {
      "id": "yuhui-2012",
      "where": "the part on the boat at the bridge",
+     "where_zh": "论桥下那条船的部分",
      "words": "这几个纤夫走神了",
      "read": "publisher's own page",
      "pinyin": "zhè jǐ gè qiànfū zǒushén le",
@@ -278,6 +302,7 @@
     {
      "id": "dpm-record",
      "where": "the paragraph on the middle section",
+     "where_zh": "论中段的一段",
      "words": "桥下一艘漕船正放倒桅杆欲穿过桥孔",
      "read": "publisher's own page",
      "pinyin": "qiáo xià yì sōu cáochuán zhèng fàngdǎo wéigān yù chuānguò qiáokǒng",
@@ -296,6 +321,7 @@
     {
      "id": "huang-2017",
      "where": "first summary and the part on the number of haulers",
+     "where_zh": "开头提要，以及论纤夫人数的部分",
      "words": "载重的漕船基本上全程依靠拉纤",
      "read": "typed copy, not yet checked against the printed page",
      "pinyin": "zàizhòng de cáochuán jīběnshang quánchéng yīkào lāqiàn",
@@ -305,6 +331,7 @@
     {
      "id": "hansen-1996",
      "where": "section 12, PDF page 33 of the booklet on the journal’s site",
+     "where_zh": "第12节，学刊网站小册子PDF第33页",
      "words": "five trackers are pulling it upstream, against the current.",
      "read": "page picture"
     }
@@ -320,12 +347,14 @@
     {
      "id": "holtzman-2010",
      "where": "fourth paragraph",
+     "where_zh": "第四段",
      "words": "The tracking line could be as long as 800 yards, and was always made of bamboo.",
      "read": "publisher's own page"
     },
     {
      "id": "yzfs-siku",
      "where": "chapter 12, bamboo work, “bamboo rope” (竹笍索): part 06051720.cn, PDF page 96",
+     "where_zh": "卷十二“竹笍索”：分册06051720.cn，PDF第96页",
      "words": "每條長二百尺臨時量度所用長短截之",
      "read": "page picture",
      "pinyin": "měi tiáo cháng èrbǎi chǐ, línshí liángdù suǒ yòng chángduǎn jié zhī",
@@ -345,18 +374,21 @@
     {
      "id": "hansen-1996",
      "where": "section 12, PDF page 33 of the booklet on the journal’s site",
+     "where_zh": "第12节，学刊网站小册子PDF第33页",
      "words": "eight men heave with effort as they use a sculling oar to guide their boat",
      "read": "page picture"
     },
     {
      "id": "hansen-1996",
      "where": "section 16, PDF page 41 of the booklet on the journal’s site",
+     "where_zh": "第16节，学刊网站小册子PDF第41页",
      "words": "that going downstream bears men who work long sculling oars at both ends of the boat.",
      "read": "page picture"
     },
     {
      "id": "needham-1971",
-     "where": "pages 621 to 625, on sculling: used here for the way the oar moves"
+     "where": "pages 621 to 625, on sculling: used here for the way the oar moves",
+     "where_zh": "第621至625页，论摇橹：这里用来说明橹怎样动"
     }
    ],
    "for_the_builder": "The oar pivots on the end of the boat with its blade in the water. The men stand close together on the deck facing the shaft, and push and pull it from side to side all together. It is not lifted out between strokes. The boat drifts with the current while the two oars steer and drive it.",
@@ -371,12 +403,14 @@
     {
      "id": "hansen-1996",
      "where": "section 11, PDF page 31 of the booklet on the journal’s site",
+     "where_zh": "第11节，学刊网站小册子PDF第31页",
      "words": "a man holding a hooked boat pole stands on a wooden walkway along the edge of the vessel.",
      "read": "page picture"
     },
     {
      "id": "hansen-1996",
      "where": "section 13, PDF page 35 of the booklet on the journal’s site",
+     "where_zh": "第13节，学刊网站小册子PDF第35页",
      "words": "a boatman tries to grab the bridge above him with his hook.",
      "read": "page picture"
     }
@@ -392,6 +426,7 @@
     {
      "id": "chang-2010",
      "where": "printed page 76",
+     "where_zh": "印刷页码第76页",
      "words": "船上還有設有錨（鐵製停泊工具）和碇石",
      "read": "page picture",
      "pinyin": "chuán shàng hái yǒu shè yǒu máo (tiězhì tíngbó gōngjù) hé dìngshí",
@@ -401,12 +436,14 @@
     {
      "id": "hansen-1996",
      "where": "section 11, PDF page 31 of the booklet on the journal’s site",
+     "where_zh": "第11节，学刊网站小册子PDF第31页",
      "words": "two large winches through which the boats’ mooring lines run, keeping the two boats close to shore.",
      "read": "page picture"
     },
     {
      "id": "zhou-liu-2023",
      "where": "the part on the Yongcheng stretch",
+     "where_zh": "论永城段的部分",
      "words": "酂阳1号沉船附近伴出一石锚",
      "read": "typed copy, not yet checked against the printed page",
      "pinyin": "Cuóyáng yī hào chénchuán fùjìn bànchū yì shí máo",
@@ -426,7 +463,8 @@
    "sources": [
     {
      "id": "zhang-linsheng-2015",
-     "where": "the part on boats: ropes staked on the bank and boarding planks are clearly shown"
+     "where": "the part on boats: ropes staked on the bank and boarding planks are clearly shown",
+     "where_zh": "论船的部分：系在岸边桩上的缆绳和上下船的跳板都画得很清楚"
     }
    ],
    "for_the_builder": "A single springy plank, one person wide, with cross strips. It bends a little under each step and shifts as the boat lifts. People wait for the plank to clear."
@@ -439,17 +477,20 @@
    "sources": [
     {
      "id": "chang-2010",
-     "where": "printed pages 36 and 37"
+     "where": "printed pages 36 and 37",
+     "where_zh": "印刷页码第36、37页"
     },
     {
      "id": "hansen-1996",
      "where": "section 9, PDF page 27 of the booklet on the journal’s site",
+     "where_zh": "第9节，学刊网站小册子PDF第27页",
      "words": "a boatman rests on the boat’s woven roof.",
      "read": "page picture"
     },
     {
      "id": "hansen-1996",
      "where": "section 10, PDF page 29 of the booklet on the journal’s site",
+     "where_zh": "第10节，学刊网站小册子PDF第29页",
      "words": "an open window shows a woman with a small child on the left.",
      "read": "page picture"
     }
@@ -465,12 +506,14 @@
     {
      "id": "hansen-1996",
      "where": "section 9, PDF page 27 of the booklet on the journal’s site",
+     "where_zh": "第9节，学刊网站小册子PDF第27页",
      "words": "a man stands by the stove in the kitchen.",
      "read": "page picture"
     },
     {
      "id": "hansen-1996",
      "where": "section 8, PDF page 25 of the booklet on the journal’s site",
+     "where_zh": "第8节，学刊网站小册子PDF第25页",
      "words": "a man dozes under a roof from which hang several circular rain-hats and rain coats made from bundles of straw.",
      "read": "page picture"
     }
@@ -487,12 +530,14 @@
     {
      "id": "hansen-1996",
      "where": "section 11, PDF page 31 of the booklet on the journal’s site",
+     "where_zh": "第11节，学刊网站小册子PDF第31页",
      "words": "One can see tables and chairs through the windows of the boat close to shore",
      "read": "page picture"
     },
     {
      "id": "zhang-linsheng-2015",
-     "where": "quoting Zhang Shunmin on the very large river boats, richly fitted inside and entered by steps"
+     "where": "quoting Zhang Shunmin on the very large river boats, richly fitted inside and entered by steps",
+     "where_zh": "引张舜民记特大的江船：舱内陈设讲究，由梯级上下"
     }
    ],
    "for_the_builder": "Tables and chairs of the same kind as in the inns, set beside the windows; a clear passage down the middle; bedding rolled at the back. Behind lattice windows show only shapes. Anything beyond tables and chairs is an addition: mark it uncertain.",
@@ -508,12 +553,14 @@
     {
      "id": "green-1997",
      "where": "printed page 2, quoting Needham’s translation of the Tiangong kaiwu of 1637",
+     "where_zh": "印刷页码第2页，引李约瑟所译1637年《天工开物》",
      "words": "Bulkheads are set at intervals to divide the vessel",
      "read": "publisher's own page"
     },
     {
      "id": "chang-2010",
-     "where": "printed page 77: the sea ship dug up at Quanzhou, with its cross walls"
+     "where": "printed page 77: the sea ship dug up at Quanzhou, with its cross walls",
+     "where_zh": "印刷页码第77页：泉州出土的海船及其隔舱板"
     }
    ],
    "for_the_builder": "Under a lifted hatch show a hold as wide as the hull, with a plank wall before and behind and a floor of loose boards. Grain lies in sacks where sacks are painted. Mark the inside of every hold as an addition.",
@@ -529,6 +576,7 @@
     {
      "id": "chang-2010",
      "where": "printed page 76",
+     "where_zh": "印刷页码第76页",
      "words": "同時也作為裝載吃水限度的標誌",
      "read": "page picture",
      "pinyin": "tóngshí yě zuòwéi zhuāngzài chīshuǐ xiàndù de biāozhì",
@@ -548,12 +596,14 @@
     {
      "id": "green-1997",
      "where": "printed page 9",
+     "where_zh": "印刷页码第9页",
      "words": "The largest vessel is about 15 metres long.",
      "read": "page picture"
     },
     {
      "id": "zhang-linsheng-2015",
      "where": "the part on boats",
+     "where_zh": "论船的部分",
      "words": "可以载重一万石（约500吨以上）",
      "read": "typed copy, not yet checked against the printed page",
      "pinyin": "kěyǐ zàizhòng yí wàn dàn (yuē wǔbǎi dūn yǐshàng)",
@@ -563,6 +613,7 @@
     {
      "id": "huang-2017",
      "where": "the part on the number of haulers",
+     "where_zh": "论纤夫人数的部分",
      "words": "汴河每五百料船二十五只为一纲，四百料船三十只为一纲",
      "read": "typed copy, not yet checked against the printed page",
      "pinyin": "Biànhé měi wǔbǎi liào chuán èrshíwǔ zhī wéi yì gāng, sìbǎi liào chuán sānshí zhī wéi yì gāng",
@@ -582,6 +633,7 @@
     {
      "id": "huang-2017",
      "where": "the part on the number of haulers",
+     "where_zh": "论纤夫人数的部分",
      "words": "每船八至九人",
      "read": "typed copy, not yet checked against the printed page",
      "pinyin": "měi chuán bā zhì jiǔ rén",
@@ -590,7 +642,8 @@
     },
     {
      "id": "huang-2017",
-     "where": "the parts on the steersman and on hired men"
+     "where": "the parts on the steersman and on hired men",
+     "where_zh": "论梢工和雇工的部分"
     }
    ],
    "for_the_builder": "A working crew of about ten on a common grain boat: one steersman giving orders, eight or nine who haul, pole or scull. Let the same figures change jobs. For a painted boat use the painted number first. A convoy had an official over it; he does no boat work."
@@ -604,6 +657,7 @@
     {
      "id": "yuhui-2012b",
      "where": "printed page 130",
+     "where_zh": "印刷页码第130页",
      "words": "透过前舱敞开的舱门，可以窥见里面安坐着男女乘客",
      "read": "publisher's own page",
      "pinyin": "tòuguò qiáncāng chǎngkāi de cāngmén, kěyǐ kuījiàn lǐmiàn ānzuò zhe nánnǚ chéngkè",
@@ -612,7 +666,8 @@
     },
     {
      "id": "yuhui-2012b",
-     "where": "printed page 131: the crew at their meal, the rudder, the pole against the bridge"
+     "where": "printed page 131: the crew at their meal, the rudder, the pole against the bridge",
+     "where_zh": "印刷页码第131页：船工用饭、船舵，以及抵住桥身的篙"
     }
    ],
    "for_the_builder": "Seat passengers inside the front cabin, looking out but staying in. Leave the bowls and dishes on the roof where they are painted. After t = 0 the boat's swing across the stream slows it; it does not hit the bridge.",
@@ -628,6 +683,7 @@
     {
      "id": "yuhui-2012b",
      "where": "printed page 133",
+     "where_zh": "印刷页码第133页",
      "words": "上面摆放着两把供壶和一碗两碟",
      "read": "publisher's own page",
      "pinyin": "shàngmiàn bǎifàng zhe liǎng bǎ gòng hú hé yì wǎn liǎng dié",
@@ -646,11 +702,13 @@
    "sources": [
     {
      "id": "huang-2017",
-     "where": "the parts on the poleman (a poem by Zheng Xie, 鄭獬) and on private goods"
+     "where": "the parts on the poleman (a poem by Zheng Xie, 鄭獬) and on private goods",
+     "where_zh": "论篙工（引郑獬诗）和私载货物的部分"
     },
     {
      "id": "hansen-1996",
      "where": "section 11, PDF page 31 of the booklet on the journal’s site",
+     "where_zh": "第11节，学刊网站小册子PDF第31页",
      "words": "The drying clothes hang on the roof of the sampan where she lives.",
      "read": "page picture"
     }
@@ -666,11 +724,13 @@
    "sources": [
     {
      "id": "huang-2017",
-     "where": "the parts on the grain quota and on other convoys"
+     "where": "the parts on the grain quota and on other convoys",
+     "where_zh": "论漕粮定额和其他纲运的部分"
     },
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 1, on rivers (河道): image 10, left page",
+     "where_zh": "卷一“河道”：图像第10幅左页",
      "words": "運東南之糧凡東南方物自此入京城公私仰給焉",
      "read": "page picture",
      "pinyin": "yùn dōngnán zhī liáng; fán dōngnán fāngwù, zì cǐ rù jīngchéng, gōng sī yǎngjǐ yān",
@@ -689,6 +749,7 @@
     {
      "id": "huang-2017",
      "where": "the part on leave for the boatmen",
+     "where_zh": "论船工放假的部分",
      "words": "河冬涸，舟卒亦还营，至春复集",
      "read": "typed copy, not yet checked against the printed page",
      "pinyin": "hé dōng hé, zhōu zú yì huán yíng, zhì chūn fù jí",
@@ -697,7 +758,8 @@
     },
     {
      "id": "zhang-linsheng-2015",
-     "where": "the part on boats: closed each winter, open again at Qingming"
+     "where": "the part on boats: closed each winter, open again at Qingming",
+     "where_zh": "论船的部分：每年冬天闭河，清明重开"
     }
    ],
    "for_the_builder": "The painted day is near the start of the season: many arrivals, unloading, repairs. No ice, no bare river bed.",
@@ -712,6 +774,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 1, on rivers: images 10 and 11",
+     "where_zh": "卷一“河道”：图像第10、11幅",
      "words": "其橋與相國寺橋皆低平不通舟船唯西河平船可過",
      "read": "page picture",
      "pinyin": "qí qiáo yǔ Xiàngguósì qiáo jiē dī píng, bù tōng zhōuchuán, wéi xīhé píngchuán kě guò",
@@ -730,6 +793,7 @@
     {
      "id": "dongjing-meng-hua-lu",
      "where": "chapter 1, on rivers: image 11, right page",
+     "where_zh": "卷一“河道”：图像第11幅右页",
      "words": "岸上有鐵索三條遇夜絞上水面蓋防遺失舟船矣",
      "read": "page picture",
      "pinyin": "àn shàng yǒu tiěsuǒ sān tiáo, yù yè jiǎo shàng shuǐmiàn, gài fáng yíshī zhōuchuán yǐ",

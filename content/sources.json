@@ -10,6 +10,10 @@
   "short": {
    "en": "The Palace Museum’s record",
    "zh": "故宫博物院藏品条目"
+  },
+  "name": {
+   "en": "The Palace Museum’s record of the scroll",
+   "zh": "故宫博物院藏品条目"
   }
  },
  {
@@ -23,6 +27,10 @@
   "short": {
    "en": "The Palace Museum, 2015 exhibition entry",
    "zh": "故宫博物院《石渠宝笈》特展条目"
+  },
+  "name": {
+   "en": "The Palace Museum 2015, exhibition entry",
+   "zh": "故宫博物院2015年特展条目"
   }
  },
  {
@@ -36,6 +44,10 @@
   "short": {
    "en": "Hansen 1996",
    "zh": "韩森 1996"
+  },
+  "name": {
+   "en": "Valerie Hansen 1996",
+   "zh": "韩森1996年"
   }
  },
  {
@@ -49,6 +61,10 @@
   "short": {
    "en": "Yu Hui 2012",
    "zh": "余辉 2012"
+  },
+  "name": {
+   "en": "Yu Hui 2012, lecture",
+   "zh": "余辉2012年讲座"
   }
  },
  {
@@ -62,6 +78,10 @@
   "short": {
    "en": "Yu Hui 2014",
    "zh": "余辉 2014"
+  },
+  "name": {
+   "en": "Yu Hui 2014, newspaper article",
+   "zh": "余辉2014年报刊文章"
   }
  },
  {
@@ -74,6 +94,10 @@
   "checked": "2026-12-17",
   "short": {
    "en": "Taylor, The Mariner's Catalog",
+   "zh": "泰勒《水手目录》"
+  },
+  "name": {
+   "en": "R. C. Taylor, The Mariner’s Catalog",
    "zh": "泰勒《水手目录》"
   }
  },
@@ -88,6 +112,10 @@
   "short": {
    "en": "Holtzman 2010",
    "zh": "霍尔茨曼 2010"
+  },
+  "name": {
+   "en": "Bob Holtzman 2010",
+   "zh": "霍尔茨曼2010年"
   }
  },
  {
@@ -101,6 +129,10 @@
   "short": {
    "en": "Needham 1971",
    "zh": "李约瑟 1971"
+  },
+  "name": {
+   "en": "Joseph Needham 1971",
+   "zh": "李约瑟1971年"
   }
  },
  {
@@ -114,6 +146,10 @@
   "short": {
    "en": "Needham 1965",
    "zh": "李约瑟 1965"
+  },
+  "name": {
+   "en": "Joseph Needham 1965",
+   "zh": "李约瑟1965年"
   }
  },
  {
@@ -127,6 +163,10 @@
   "short": {
    "en": "Yang’s thesis on timber arch bridges",
    "zh": "杨艳木拱桥博士论文"
+  },
+  "name": {
+   "en": "Yan Yang 2018, thesis on timber arch bridges",
+   "zh": "杨艳2018年博士论文（论木拱桥）"
   }
  },
  {
@@ -140,6 +180,10 @@
   "short": {
    "en": "NOVA’s film on rebuilding the bridge",
    "zh": "NOVA重建虹桥纪录片"
+  },
+  "name": {
+   "en": "NOVA 2000, film on rebuilding the bridge",
+   "zh": "NOVA节目2000年影片（重建虹桥）"
   }
  },
  {
@@ -153,6 +197,10 @@
   "short": {
    "en": "The memoir of the capital, 东京梦华录",
    "zh": "《东京梦华录》"
+  },
+  "name": {
+   "en": "Meng Yuanlao, memoir of the Northern Song capital (東京夢華錄)",
+   "zh": "孟元老《东京梦华录》"
   }
  },
  {
@@ -166,6 +214,10 @@
   "short": {
    "en": "The building manual of 1103, Qing court copy",
    "zh": "《营造法式》四库全书本"
+  },
+  "name": {
+   "en": "Li Jie 1103, the building manual (營造法式)",
+   "zh": "李诫《营造法式》1103年"
   }
  },
  {
@@ -179,6 +231,10 @@
   "short": {
    "en": "Green 1997",
    "zh": "格林 1997"
+  },
+  "name": {
+   "en": "Jeremy Green 1997",
+   "zh": "格林1997年"
   }
  },
  {
@@ -192,6 +248,10 @@
   "short": {
    "en": "Chang’s thesis on Song shipbuilding",
    "zh": "张焕裕宋代造船硕士论文"
+  },
+  "name": {
+   "en": "Chang Huan-yu 2010, thesis on Song shipbuilding",
+   "zh": "张焕裕2010年硕士论文（论宋代造船）"
   }
  },
  {
@@ -205,6 +265,10 @@
   "short": {
    "en": "Huang Chunyan 2017",
    "zh": "黄纯艳 2017"
+  },
+  "name": {
+   "en": "Huang Chunyan 2017",
+   "zh": "黄纯艳2017年"
   }
  },
  {
@@ -218,6 +282,10 @@
   "short": {
    "en": "Zhang Linsheng 2015",
    "zh": "张临生 2015"
+  },
+  "name": {
+   "en": "Zhang Linsheng 2015",
+   "zh": "张临生2015年"
   }
  },
  {
@@ -231,6 +299,10 @@
   "short": {
    "en": "Zhou and Liu 2023, canal finds",
    "zh": "周润山、刘海旺 2023"
+  },
+  "name": {
+   "en": "Zhou Runshan and Liu Haiwang 2023",
+   "zh": "周润山、刘海旺2023年"
   }
  },
  {
@@ -244,6 +316,10 @@
   "short": {
    "en": "Liu Diyu, interview 2015",
    "zh": "刘涤宇访谈 2015"
+  },
+  "name": {
+   "en": "Liu Diyu 2015, interview",
+   "zh": "刘涤宇2015年访谈"
   }
  },
  {
@@ -257,6 +333,10 @@
   "short": {
    "en": "Yu Hui, journal article 2012",
    "zh": "余辉 2012（院刊）"
+  },
+  "name": {
+   "en": "Yu Hui 2012, journal article",
+   "zh": "余辉2012年期刊论文"
   }
  },
  {
@@ -270,6 +350,10 @@
   "short": {
    "en": "Liang’s thesis on cart paintings",
    "zh": "梁哲玮盘车图硕士论文"
+  },
+  "name": {
+   "en": "Liang Jerway 2015, thesis on cart paintings",
+   "zh": "梁哲玮2015年硕士论文（论盘车图）"
   }
  },
  {
@@ -282,6 +366,10 @@
   "checked": "2026-12-23",
   "short": {
    "en": "Cheng Minsheng on the camels",
+   "zh": "程民生论驼队"
+  },
+  "name": {
+   "en": "Cheng Minsheng, on the camels",
    "zh": "程民生论驼队"
   }
  },
@@ -296,6 +384,10 @@
   "short": {
    "en": "Cheng Minsheng on the colours of Kaifeng",
    "zh": "程民生论开封色彩"
+  },
+  "name": {
+   "en": "Cheng Minsheng, on the colours of Kaifeng",
+   "zh": "程民生论开封的色彩"
   }
  },
  {
@@ -308,6 +400,10 @@
   "checked": "2026-12-23",
   "short": {
    "en": "Cheng Minsheng on the colour qing",
+   "zh": "程民生论青色"
+  },
+  "name": {
+   "en": "Cheng Minsheng, on the colour qing",
    "zh": "程民生论青色"
   }
  },
@@ -322,6 +418,10 @@
   "short": {
    "en": "Huang and Liu on men’s dress",
    "zh": "黄智高、刘淑丽 2023"
+  },
+  "name": {
+   "en": "Huang Zhigao and Liu Shuli 2023",
+   "zh": "黄智高、刘淑丽2023年"
   }
  },
  {
@@ -335,6 +435,10 @@
   "short": {
    "en": "Huang Zhigao 2024",
    "zh": "黄智高 2024"
+  },
+  "name": {
+   "en": "Huang Zhigao 2024",
+   "zh": "黄智高2024年"
   }
  }
 ]

@@ -2,15 +2,16 @@
 
    ANY VIEW BY LINK.  ?view=fly,196.5,34,18,20,-62,71      way, X, height, Z, heading, tilt, seconds
      way      walk, fly or soar
-     X, Z     the place in world metres (X along the scroll, Z toward the painter); height in metres above the ground
-              (a walker's own height is used when walking, whatever is written)
+     X, Z     the place in world metres (X along the scroll, Z toward the painter); height of the eye in metres
+              (a walker stands on whatever is there at that height, the bridge or the walkway under it; if nothing is, on the ground)
      heading  degrees: 0 looks into the picture, -90 along it to the left, 180 back toward the painter
      tilt     degrees: 0 level, -90 straight down
-     seconds  after the painted moment. The world is run there step by step and then held still.
+     seconds  after the painted moment, up to 600. The world is run there step by step and then held still.
+   A link that is damaged opens the ordinary first view.
    `atlas.link()` in the page's console gives the link to what is on the screen. */
 import * as THREE from 'three';
 import { World, P, Q, lens, inside } from './world.js';
-import { Mover } from './move.js';
+import { Mover, EYE } from './move.js';
 import { kinds } from './kinds/index.js';
 import * as painted from './looks/painted.js';
 import { addFigures } from './kinds/figure.js';
@@ -18,13 +19,19 @@ import { Smooth } from './smooth.js';
 import { addLife } from './life/life.js';
 import { addDoubtful } from './kinds/doubtful.js';
 import { words, t, setLang, lang } from './words.js';
+import { useBook, tidy, lead, cite, title, translated } from './card.js';
 
 const $ = id => document.getElementById(id), stage = $('stage'), over = $('over'), TILES = '../tiles/painting/';
 const asked = new URLSearchParams(location.search), less = matchMedia('(prefers-reduced-motion: reduce)');
-let still = less.matches, world, mover, renderer, camera, dirty = 3, evidence = false, paint = null, glide = null, here = 'opening', spot = 0, ready = false, ratio = Math.min(devicePixelRatio || 1, 2), pace = 1;
+let still = less.matches, world, mover, renderer, camera, dirty = 3, evidence = false, paint = null, side = 'painting', open = false, failed = false, asking = null, glide = null, here = 'opening', spot = 0, ready = false, ratio = Math.min(devicePixelRatio || 1, 2), pace = 1;
 const want = { ahead: 0, side: 0, turn: 0, climb: 0, tilt: 0, fast: false }, keys = new Set(), pad = { x: 0, y: 0 }, lift = { v: 0 };
 const MISTS = { walk: [45, 190], fly: [70, 280], soar: [190, 560] };
 const redraw = () => { dirty = Math.max(dirty, 2); };
+const onlyPainting = () => !!paint && side === 'painting';      // the painting alone on the screen, nothing of the world
+const byTouch = () => matchMedia('(pointer: coarse)').matches || document.body.classList.contains('touch');
+const news = s => { $('news').textContent = ''; setTimeout(() => { $('news').textContent = s; }, 60); };      // for those who listen to the page
+/** Until the world is drawn its controls are asleep: `open` turns true with the first whole picture. */
+const wake = () => { for (const b of document.querySelectorAll('#bar button, #bar select, #lift button')) b.disabled = !open; };
 
 /* ---------- language ---------- */
 try { setLang(localStorage.getItem('river-atlas-lang') || 'en'); } catch { /* storage may be closed off */ }
@@ -34,20 +41,26 @@ function sayAll() {
   stage.setAttribute('aria-label', t('stage'));
   $('ways').setAttribute('aria-label', t('ways')); $('ways').replaceChildren(...['walk', 'fly', 'soar'].map(m => { const b = document.createElement('button'); b.type = 'button'; b.dataset.way = m; b.textContent = t(m); b.onclick = () => setWay(m); return b; }));
   $('stretch').setAttribute('aria-label', t('stretch')); $('stretch').replaceChildren(...P.ORDER.map(s => new Option(t(s), s))); $('stretch').value = here;
-  $('help').setAttribute('aria-label', t('help')); $('evidence').textContent = t('evidence'); $('moment').textContent = t('moment'); $('strengthname').textContent = t('strength');
+  $('sides').setAttribute('aria-label', t('sides')); $('sides').replaceChildren(...[['painting', 'sidePainting'], ['world', 'sideWorld']].map(([k, w]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.side = k; b.textContent = t(w); b.onclick = () => setSide(k); return b; }));
+  $('help').setAttribute('aria-label', t('help')); $('evidence').textContent = t('evidence'); $('shares').setAttribute('aria-label', t('evidence')); $('moment').textContent = t('moment');
   $('up').setAttribute('aria-label', t('up')); $('down').setAttribute('aria-label', t('down')); $('prev').textContent = t('prev'); $('next').textContent = t('next'); $('stillnote').textContent = t('still');
   $('pace').setAttribute('aria-label', t('pace')); $('pace').replaceChildren(...[1, 3, 10].map(n => new Option(t('pace' + n), n))); $('pace').value = pace;
-  if (!ready) $('wait').textContent = t('loading');
-  $('card').hidden = true; if (!$('helpbox').hidden) showHelp(); state(); if (evidence) showShares();
+  if (failed) sayFailed(); else if (!open) $('wait').textContent = t('loading');
+  wake(); if (failed) return; if (!$('card').hidden && asking) showCard(); if (!$('helpbox').hidden) showHelp(); state(); if (evidence && open) showShares(); if (renderer) resize();
 }
+function sayFailed() { const a = document.createElement('a'); a.href = '../'; a.textContent = t('back'); $('wait').replaceChildren(t('failed') + ' ', a); }
 $('lang').onclick = () => { setLang(lang === 'zh' ? 'en' : 'zh'); try { localStorage.setItem('river-atlas-lang', lang); } catch { /* fine */ } sayAll(); };
 
 /** Buttons and labels follow what is so. */
 function state() {
   for (const b of $('ways').children) b.setAttribute('aria-pressed', String(!paint && mover && b.dataset.way === mover.mode));
-  $('painter').textContent = t(paint ? 'painterOff' : 'painter'); $('painter').setAttribute('aria-pressed', String(!!paint)); $('strengthbox').hidden = !paint;
-  $('evidence').setAttribute('aria-pressed', String(evidence)); $('time').hidden = $('pace').hidden = still; const on = world && world.clock.running; $('time').textContent = t(on ? 'pause' : 'time'); $('time').setAttribute('aria-pressed', String(!!on));
-  $('prevnext').hidden = !still || !!paint; $('stillnote').hidden = !still || !ready || !!paint || evidence || !$('card').hidden || !$('helpbox').hidden; document.body.classList.toggle('still', still); document.body.classList.toggle('paint', !!paint); tellTime();
+  for (const b of $('sides').children) b.setAttribute('aria-pressed', String(b.dataset.side === side));
+  const on = !!world && world.clock.running, shown = evidence && !onlyPainting();
+  $('ways').hidden = !!paint; $('sides').hidden = !paint; $('painter').textContent = t(paint ? 'painterOff' : 'painter'); $('over').hidden = !onlyPainting();
+  $('evidence').hidden = onlyPainting(); $('evidence').setAttribute('aria-pressed', String(evidence)); $('shares').hidden = !shown;
+  $('time').hidden = still || !!paint; $('time').textContent = t(on ? 'pause' : 'time'); $('pace').hidden = still || !!paint || !on; $('moment').hidden = still || !!paint || !world || (!on && !world.clock.steps);
+  $('help').setAttribute('aria-expanded', String(!$('helpbox').hidden)); document.body.classList.toggle('carded', !$('card').hidden); document.body.classList.toggle('cardright', !$('card').hidden && $('card').classList.contains('right')); document.body.classList.toggle('helped', !$('helpbox').hidden);
+  $('prevnext').hidden = !still || !!paint; $('stillnote').hidden = !still || !open || !!paint || evidence || !$('card').hidden || !$('helpbox').hidden; document.body.classList.toggle('still', still); document.body.classList.toggle('paint', !!paint); tellTime();
 }
 let told = '';
 function tellTime() { const n = world ? Math.round(world.clock.t) : 0, s = !n ? t('atMoment') : n < 120 ? t('after').replace('{n}', n) : t('afterLong').replace('{m}', Math.floor(n / 60)).replace('{n}', n % 60); if (s !== told) { told = s; $('clock').textContent = s; } }
@@ -60,18 +73,28 @@ async function start() {
   renderer.info.autoReset = false; renderer.setClearColor(mist, 1);
   world = new World({ painter, ground, place, look: painted, tiles: TILES, onLoad: redraw, renderer });
   const people = await fetch('data/figures-bridge.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }); addFigures(world, people, people.count);
-  addLife(world, ...await Promise.all(['behaviour-bridge', 'walk-bridge'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })))); addDoubtful(world, people.doubtful); world.clearGround([...people.count.entries, ...people.doubtful].map(e => e.box).filter(Boolean)); world.setEdge(); world.built('bridge', ['people', 'person', 'animal']);
+  const [cards, walk] = await Promise.all(['behaviour-bridge', 'walk-bridge'].map(n => fetch(`data/${n}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }))); addLife(world, cards, walk); addDoubtful(world, people.doubtful); world.clearGround([...people.count.entries, ...people.doubtful].map(e => e.box).filter(Boolean)); world.setEdge(); world.built('bridge', ['people', 'person', 'animal']); useBook(await fetch('data/sources.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }), cards.because);
   mover = new Mover(world); camera = new THREE.PerspectiveCamera(60, 1, .12, 400);
   if (P.ORDER.includes(asked.get('at'))) here = asked.get('at');
-  goTo(here, 'walk'); world.clock.running = !still; resize(); state(); $('stretch').value = here;
+  goTo(here, 'walk'); world.clock.running = false; resize();      // the page opens on the painted moment, held; time runs when it is asked for
+  state(); $('stretch').value = here;
   const v = asked.get('view'); if (v) await openView(v); else ready = true;
   requestAnimationFrame(frame);
 }
+/** What a link asks for, or null if any of it is missing or is no number. */
+const LONGEST = 600;                                      // seconds: a link further on than this would take minutes to run to, and opens at the painted moment
+function readView(v) {
+  const [way, ...n] = v.split(','); if (!['walk', 'fly', 'soar'].includes(way) || n.length < 5 || n.slice(0, 6).some(q => !q.trim() || !Number.isFinite(Number(q)))) return null;
+  const [X, Y, Z, head, tilt, s = 0] = n.map(Number), r = P.reach(); if (X < r.left - 40 || X > r.right + 40 || Math.abs(Z) > 300 || Y < -20 || Y > 400 || Math.abs(tilt) > 90) return null;
+  return { way, X, Y, Z, yaw: head * Math.PI / 180, pitch: tilt * Math.PI / 180, seconds: s >= 0 && s <= LONGEST ? s : 0 };
+}
 /** Open exactly one view, time held: see the top of this file. */
-async function openView(v) {
-  const [way, ...n] = v.split(','), [X, Y, Z, head, tilt, t] = n.map(Number); if (!['walk', 'fly', 'soar'].includes(way) || n.slice(0, 5).some(q => !Number.isFinite(Number(q)))) { ready = true; return; }
-  const c = world.clock; c.running = false; c.paintedMoment(); const steps = Math.round((t || 0) * 30); for (let i = 0; i < steps;) { const end = performance.now() + 60; while (i < steps && performance.now() < end) { c.step(); i++; } await new Promise(q => setTimeout(q, 0)); }
-  mover.put(way, { X, Y, Z, yaw: head * Math.PI / 180, pitch: tilt * Math.PI / 180, exactly: true }); ready = true; state(); redraw();
+async function openView(link) {
+  const v = readView(link); if (!v) { ready = true; return; }
+  const c = world.clock; c.running = false; c.paintedMoment(); const steps = Math.round(v.seconds * 30); for (let i = 0; i < steps;) { const end = performance.now() + 60; while (i < steps && performance.now() < end) { c.step(); i++; } await new Promise(q => setTimeout(q, 0)); }
+  mover.put(v.way, { ...v, exactly: true });
+  if (v.way === 'walk') { const s = world.standAt(v.X, v.Z, v.Y - EYE); if (Math.abs(s.Y - (v.Y - EYE)) < .5 && world.canStand(v.X, v.Z, s.Y)) { mover.X = v.X; mover.Z = v.Z; mover.floor = s.Y; mover.Y = s.Y + EYE; } }      // on the deck, not on the walkway beneath it
+  ready = true; state(); redraw();
 }
 function linkTo() { const m = mover, f = (q, k = 2) => +q.toFixed(k); return `${location.origin}${location.pathname}?view=${[m.mode, f(m.X), f(m.Y), f(m.Z), f(m.yaw * 180 / Math.PI, 1), f(m.pitch * 180 / Math.PI, 1), Math.round(world.clock.t)]}`; }
 
@@ -84,26 +107,32 @@ function placeOf(s, mode, n = 0) {
   const m = Q.spot(from[0] - 900, 1757); return { X: m.X, Z: m.Z + 20, yaw: -.12, Y: 58, pitch: -.98 };
 }
 function goTo(s, mode = mover.mode, n = 0) {
-  here = s; spot = n; const put = () => { if (paint) { const a = world.data.starts[s][0]; paint.cx = a[0] - 300; keepPaint(); } mover.put(mode, placeOf(s, mode, n)); redraw(); state(); };
-  if (ready && !still) veil(put); else put();
+  here = s; spot = n; const put = () => { if (paint) { paint.cx = world.data.starts[s][0][0] - 300; keepPaint(); } else mover.put(mode, placeOf(s, mode, n)); redraw(); state(); };
+  if (open && !still) veil(put); else put();
 }
-function veil(then) { stage.style.transition = 'opacity .22s'; stage.style.opacity = over.style.opacity = 0; setTimeout(() => { then(); dirty = 4; setTimeout(() => { stage.style.opacity = 1; if (paint) over.style.opacity = $('strength').value / 100; }, 120); }, 230); }
+function veil(then) { for (const c of [stage, over]) { c.style.transition = 'opacity .22s'; c.style.opacity = 0; } setTimeout(() => { try { then(); } finally { dirty = 4; setTimeout(() => { stage.style.opacity = over.style.opacity = 1; }, 120); } }, 230); }      // whatever happens in between, the picture comes back
 
 function setWay(m) {
-  if (paint) leavePaint();
+  if (!open) return; if (paint) leavePaint();
   if (m === mover.mode) { state(); return; }
   const from = mover.state(), s = { X: mover.X, Z: mover.Z, yaw: mover.yaw };
   if (m === 'soar') { s.yaw = clampAngle(mover.yaw) * .3; s.Z += 34; }
-  mover.put(m, s); if (!still) glide = { from, to: mover.state(), at: 0 }; redraw(); state();
+  mover.put(m, s); if (!still) glide = { from, to: mover.state(), at: 0 }; redraw(); if (!$('helpbox').hidden) showHelp(); state();
 }
 const clampAngle = a => Math.atan2(Math.sin(a), Math.cos(a));
 
 /* ---------- the painter's view ---------- */
+/* The painting itself, alone; or, by one switch, the world drawn as he would lay it out. Never one over the other. Time is
+   held at the painted moment. The visitor's own place in the world is not touched, so that leaving is coming back to it. */
 function enterPaint() {
-  const go = () => { const x = Q.dotsOf(mover.X, mover.Z)[0], ahead = mover.mode === 'walk' ? Math.sin(mover.yaw) * 700 : 0; paint = { cx: x + ahead, cy: 878, h: 1757 }; keepPaint(); over.style.opacity = $('strength').value / 100; state(); redraw(); };
-  $('card').hidden = true; if (still) go(); else veil(go);
+  if (glide) { Object.assign(mover, { X: glide.to.X, Y: glide.to.Y, Z: glide.to.Z, yaw: glide.to.yaw, pitch: glide.to.pitch, floor: glide.to.floor }); glide = null; }
+  halt(); $('card').hidden = true;
+  const go = () => { if (world.clock.steps || world.clock.running) { world.clock.running = false; world.clock.paintedMoment(); } const x = Q.dotsOf(mover.X, mover.Z)[0], ahead = mover.mode === 'walk' ? Math.sin(mover.yaw) * 700 : 0; paint = { cx: x + ahead, cy: 878, h: 1757 }; side = 'painting'; keepPaint(); if (!$('helpbox').hidden) showHelp(); state(); redraw(); };
+  if (still) go(); else veil(go);
 }
-function leavePaint() { const p = P.toLevel(paint.cx, Math.min(1500, Math.max(300, paint.cy))); paint = null; over.style.opacity = 0; over.style.transition = 'none'; if (Math.abs(p.X - mover.X) > 14) { mover.X = p.X; mover.Z = p.Z; if (mover.mode === 'walk') mover.put('walk', { X: p.X, Z: p.Z, yaw: mover.yaw }); } redraw(); state(); }
+function halt() { mover.v = { ahead: 0, side: 0, climb: 0 }; mover.w = { turn: 0, tilt: 0 }; mover.look = { yaw: 0, pitch: 0 }; }
+function leavePaint() { paint = null; $('card').hidden = true; halt(); if (!$('helpbox').hidden) showHelp(); redraw(); state(); }
+function setSide(s) { if (!open || !paint || s === side) return; side = s; $('card').hidden = true; state(); sharesDue = 0; redraw(); if (evidence && s === 'world') showShares(); }
 const shape = () => stage.clientWidth / Math.max(1, stage.clientHeight);
 /** The box of the painting on the screen. The bottom buttons are left clear when the whole height is shown. */
 function paintBox() { const h = paint.h, w = h * shape(); return { x0: paint.cx - w / 2, x1: paint.cx + w / 2, y0: paint.cy - h / 2, y1: paint.cy + h / 2 }; }
@@ -119,12 +148,12 @@ function drawPainting(g, b, w, h) {
   }
   return all;
 }
-$('painter').onclick = () => { paint ? leavePaint() : enterPaint(); };
-$('strength').oninput = () => { over.style.transition = 'none'; over.style.opacity = $('strength').value / 100; };
+$('painter').onclick = () => { if (open) paint ? leavePaint() : enterPaint(); };
 
 /* ---------- each picture ---------- */
 function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); over.width = w * ratio; over.height = h * ratio; if (paint) keepPaint(); redraw(); }
-addEventListener('resize', () => renderer && resize());
+new ResizeObserver(() => { if (renderer && !failed) resize(); }).observe(stage);
+new ResizeObserver(() => { const h = $('bar').offsetHeight; if (h) document.documentElement.style.setProperty('--bar', h + 'px'); }).observe($('bar'));
 
 /* THE LENS. 60 degrees from corner to corner, on any screen: a little wider than the 53 of a normal lens (so that a phone
    held upright is not a keyhole), and far from the wide lens this page had before, which pulled things apart at the edges
@@ -149,12 +178,12 @@ function look() {                                         // what this picture c
   return { eye, cells, dotsOf: boxDots, sees: box => box.distanceToPoint(eye) < far && frustum.intersectsBox(box), dotsPerPixel: box => Math.max(.4, box.distanceToPoint(eye)) * per * 88 };
 }
 function draw() {
-  painted.shared.uShow.value = evidence ? 1 : 0; const v = look(); world.prepare(v); renderer.info.reset(); smooth.render(renderer, world.scene, camera, mist); last = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
-  if (paint) { const g = over.getContext('2d'); g.clearRect(0, 0, over.width, over.height); drawPainting(g, paintBox(), over.width, over.height); }
+  painted.shared.uShow.value = evidence ? 1 : 0; const v = look(); world.prepare(v); renderer.info.reset(); if (onlyPainting()) { renderer.setClearColor(mist, 1); renderer.clear(); } else smooth.render(renderer, world.scene, camera, mist); last = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
+  if (onlyPainting()) { const g = over.getContext('2d'); g.clearRect(0, 0, over.width, over.height); drawPainting(g, paintBox(), over.width, over.height); }
 }
-const smooth = new Smooth(), mist = new THREE.Color(painted.MIST); let before = 0, last = {}, slow = 0, sharesDue = 0, drew = false;
+const smooth = new Smooth(), mist = new THREE.Color(painted.MIST); let before = 0, last = {}, slow = 0, sharesDue = 0, drew = false, begun = 0;
 function frame(now) {
-  requestAnimationFrame(frame); const gap = (now - before) / 1000, dt = Math.min(.1, gap || 0), ran = drew; before = now; drew = false; if (!ready || document.hidden) return;
+  requestAnimationFrame(frame); const gap = (now - before) / 1000, dt = Math.min(.1, gap || 0), ran = drew; before = now; drew = false; if (!ready || document.hidden) return; begun ||= now;
   if (!still) {
     for (let i = 0, end = performance.now() + 24; i < pace && performance.now() < end; i++) world.clock.tick(dt); hands();      // a slow machine falls behind; it never takes a different path
     if (glide && (want.ahead || want.side || want.turn || want.climb || want.tilt || touches.size)) glide = null;      // the visitor's own hands come first
@@ -166,8 +195,9 @@ function frame(now) {
   const s = paint ? here : P.stretchAt(Q.dotsOf(mover.X, mover.Z)[0]); if (s !== $('stretch').value && document.activeElement !== $('stretch')) { here = s; $('stretch').value = s; }
   if (dirty > 0 || world.waiting) {
     const moved = dirty > 0; dirty = Math.max(0, dirty - 1); if (ran && !world.waiting && !evidence && smooth.note(gap)) redraw(); draw(); drew = !world.waiting;
-    if (!$('wait').hidden && world.waiting === 0) { $('wait').style.opacity = 0; setTimeout(() => { $('wait').hidden = true; }, 850); }
-    if (evidence && moved && now > sharesDue) { sharesDue = now + 700; showShares(); }
+    if (!open && (world.waiting === 0 || now - begun > 40000)) { begun = 0; open = true; pad.x = pad.y = lift.v = 0; keys.clear(); wake(); state(); }      // 40 s: a piece that never comes must not keep the door shut
+    if (!$('wait').hidden && open) { $('wait').style.opacity = 0; setTimeout(() => { $('wait').hidden = true; }, 850); }
+    if (evidence && !onlyPainting() && moved && now > sharesDue) { sharesDue = now + 700; showShares(); }
     if (dt > .045 && dt < .1 && ratio > 1.2 && !still && (smooth.done || !smooth.on)) { if (++slow > 45) { ratio = 1.2; resize(); } } else slow = Math.max(0, slow - 1);     // a slower phone draws fewer dots
   }
 }
@@ -183,10 +213,10 @@ function hands() {
   for (const k of ['ahead', 'side', 'turn', 'climb', 'tilt']) want[k] = Math.max(-1, Math.min(1, want[k])); want.fast = keys.has('ShiftLeft') || keys.has('ShiftRight');
 }
 addEventListener('keydown', e => {
-  if (!ready || e.ctrlKey || e.metaKey || e.altKey) return; const on = e.target.tagName; if (e.key === 'Escape') { closeAll(); stage.focus(); return; }
+  if (!open || e.ctrlKey || e.metaKey || e.altKey) return; const on = e.target.tagName; if (e.key === 'Escape') { closeAll(); stage.focus(); return; }
   if (on === 'SELECT' || on === 'INPUT') return;
   if (on !== 'BUTTON' && on !== 'A' && (e.code === 'Enter' || e.code === 'Space')) { e.preventDefault(); ask(stage.clientWidth / 2, stage.clientHeight / 2); return; }
-  const act = { Digit1: () => setWay('walk'), Digit2: () => setWay('fly'), Digit3: () => setWay('soar'), KeyP: () => $('painter').click(), KeyV: () => $('evidence').click(), Digit0: () => $('moment').click() }[e.code];
+  const act = { Digit1: () => setWay('walk'), Digit2: () => setWay('fly'), Digit3: () => setWay('soar'), KeyP: () => $('painter').click(), KeyV: () => { if (!onlyPainting()) $('evidence').click(); }, Digit0: () => $('moment').click() }[e.code];
   if (act && !e.repeat) { act(); return; }
   if (still) { if (['ArrowRight', 'ArrowDown', 'PageDown', 'KeyD', 'KeyS'].includes(e.code)) { e.preventDefault(); paint ? nudge(1) : turnPage(1); } if (['ArrowLeft', 'ArrowUp', 'PageUp', 'KeyA', 'KeyW'].includes(e.code)) { e.preventDefault(); paint ? nudge(-1) : turnPage(-1); } return; }
   if (MAP[e.code]) { if (e.code.startsWith('Arrow') || e.code.startsWith('Page')) e.preventDefault(); keys.add(e.code); } else if (e.code.startsWith('Shift')) keys.add(e.code);
@@ -199,46 +229,76 @@ stage.addEventListener('pointerdown', e => { stage.setPointerCapture(e.pointerId
 const gap = () => { const [a, b] = [...touches.values()]; return Math.hypot(a[0] - b[0], a[1] - b[1]); };
 stage.addEventListener('pointermove', e => {
   const p = touches.get(e.pointerId); if (!p) return; const dx = e.offsetX - p[0], dy = e.offsetY - p[1]; touches.set(e.pointerId, [e.offsetX, e.offsetY]);
-  if (touches.size === 2) { const g = gap(); if (paint) { paint.h *= spread / g; keepPaint(); redraw(); } else if (!still && mover.mode !== 'walk') mover.v.climb += (spread - g) * .05; spread = g; return; }
-  if (pressed) pressed.far += Math.hypot(dx, dy); if (pressed && pressed.far < 6) return;
+  if (touches.size === 2) { if (!open) return; const g = gap(); if (paint) { paint.h *= spread / g; keepPaint(); redraw(); } else if (!still && mover.mode !== 'walk') mover.v.climb += (spread - g) * .05; spread = g; return; }
+  if (pressed) pressed.far += Math.hypot(dx, dy); if (pressed && pressed.far < 6) return; if (!open) return;
   if (paint) { const k = paint.h / stage.clientHeight; paint.cx -= dx * k; paint.cy -= dy * k; keepPaint(); redraw(); }
   else if (!still) mover.drag(-dx * .0042, dy * .0036);
 });
-const upAt = e => { const was = pressed; touches.delete(e.pointerId); pressed = null; if (e.type === 'pointerup' && was && was.far < 6 && e.timeStamp - was.at < 700) ask(e.offsetX, e.offsetY); };
+const upAt = e => { const was = pressed; touches.delete(e.pointerId); pressed = null; if (e.type === 'pointerup' && was && was.far < 6 && e.timeStamp - was.at < 700 && open) ask(e.offsetX, e.offsetY); };
 stage.addEventListener('pointerup', upAt); stage.addEventListener('pointercancel', upAt);
-stage.addEventListener('wheel', e => { e.preventDefault(); const d = Math.max(-1, Math.min(1, e.deltaY / 100)); if (paint) { paint.h *= 1 + d * .12; keepPaint(); redraw(); } else if (!still) { if (mover.mode === 'walk') mover.drag(0, -d * .06); else mover.v.climb += d * 5; } }, { passive: false });
+stage.addEventListener('wheel', e => { e.preventDefault(); if (!open) return; const d = Math.max(-1, Math.min(1, e.deltaY / 100)); if (paint) { paint.h *= 1 + d * .12; keepPaint(); redraw(); } else if (!still) { if (mover.mode === 'walk') mover.drag(0, -d * .06); else mover.v.climb += d * 5; } }, { passive: false });
 
 const padEl = $('pad'), knob = padEl.firstElementChild;
-const padMove = e => { const r = padEl.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / (r.width / 2), y = (e.clientY - r.top - r.height / 2) / (r.height / 2), n = Math.max(1, Math.hypot(x, y)); pad.x = Math.abs(x / n) < .12 ? 0 : x / n; pad.y = Math.abs(y / n) < .12 ? 0 : y / n; knob.style.transform = `translate(${x / n * 36}px, ${y / n * 36}px)`; };
+const padMove = e => { if (!open) return; const r = padEl.getBoundingClientRect(), x = (e.clientX - r.left - r.width / 2) / (r.width / 2), y = (e.clientY - r.top - r.height / 2) / (r.height / 2), n = Math.max(1, Math.hypot(x, y)); pad.x = Math.abs(x / n) < .12 ? 0 : x / n; pad.y = Math.abs(y / n) < .12 ? 0 : y / n; knob.style.transform = `translate(${x / n * 36}px, ${y / n * 36}px)`; };
 padEl.addEventListener('pointerdown', e => { padEl.setPointerCapture(e.pointerId); padMove(e); }); padEl.addEventListener('pointermove', e => { if (e.buttons || e.pointerType === 'touch') padMove(e); });
 for (const n of ['pointerup', 'pointercancel']) padEl.addEventListener(n, () => { pad.x = pad.y = 0; knob.style.transform = ''; });
-for (const [b, v] of [['up', 1], ['down', -1]]) { $(b).addEventListener('pointerdown', () => { lift.v = v; }); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) $(b).addEventListener(n, () => { lift.v = 0; }); }
+/* The arrows go on for as long as they are held. A short tap, a key or a screen reader's press gives one step of a third of a second or so. */
+let letGo = 0; const STEP = 450;
+for (const [b, v] of [['up', 1], ['down', -1]]) {
+  let since = 0; const step = ms => { lift.v = v; clearTimeout(letGo); letGo = setTimeout(() => { lift.v = 0; }, ms); };
+  $(b).addEventListener('pointerdown', () => { if (!open) return; clearTimeout(letGo); since = performance.now(); lift.v = v; });
+  for (const n of ['pointerup', 'pointercancel', 'pointerleave']) $(b).addEventListener(n, () => { if (!since) return; const held = performance.now() - since; since = 0; if (held < STEP) step(STEP - held); else lift.v = 0; });
+  $(b).addEventListener('click', e => { if (open && e.detail === 0) step(STEP); });
+}
 
 /* ---------- a still world, stepped through ---------- */
-function turnPage(d) { let s = P.ORDER.indexOf(here), n = spot + d; if (n > 2) { n = 0; s = (s + 1) % 6; } if (n < 0) { n = 2; s = (s + 5) % 6; } $('card').hidden = true; goTo(P.ORDER[s], mover.mode, n); $('stretch').value = here; }
+function turnPage(d) { if (!open) return; let s = P.ORDER.indexOf(here), n = spot + d; if (n > 2) { n = 0; s = (s + 1) % 6; } if (n < 0) { n = 2; s = (s + 5) % 6; } $('card').hidden = true; goTo(P.ORDER[s], mover.mode, n); $('stretch').value = here; }
 $('next').onclick = () => turnPage(1); $('prev').onclick = () => turnPage(-1);
-less.addEventListener('change', () => { still = less.matches; if (still) { world.clock.running = false; world.clock.paintedMoment(); glide = null; keys.clear(); } state(); redraw(); });
+less.addEventListener('change', () => { still = less.matches; if (still && world) { world.clock.running = false; world.clock.paintedMoment(); glide = null; keys.clear(); } state(); redraw(); });
 
 /* ---------- controls ---------- */
-$('stretch').onchange = () => { goTo($('stretch').value); };
-$('time').onclick = () => { world.clock.running = !world.clock.running; state(); };
+$('stretch').onchange = () => { if (open) goTo($('stretch').value); };
+$('time').onclick = () => { if (!open || paint || still) return; world.clock.running = !world.clock.running; state(); };
 $('pace').onchange = () => { pace = +$('pace').value; };
-$('moment').onclick = () => { world.clock.running = false; world.clock.paintedMoment(); redraw(); state(); };
-$('evidence').onclick = () => { evidence = !evidence; $('shares').hidden = !evidence; dirty = 3; sharesDue = 0; if (evidence) showShares(); state(); };
+$('moment').onclick = () => { if (!open) return; world.clock.running = false; world.clock.paintedMoment(); redraw(); state(); };
+$('evidence').onclick = () => { if (!open || onlyPainting()) return; evidence = !evidence; dirty = 3; sharesDue = 0; if (evidence) { showShares(); news(`${t('evidence')}. ${t('evidenceNote')}: ${[...$('shares').querySelectorAll('li')].map(q => q.textContent.trim()).join('; ')}`); } state(); };
 function small(most = 480) { const w = stage.clientWidth, h = stage.clientHeight, k = Math.min(1, most / Math.max(w, h)); return [Math.round(w * k), Math.round(h * k)]; }
 function showShares() {
   world.prepare(look()); const s = world.shares(renderer, camera, ...small()); redraw(); if (!s) return;
-  const ul = document.createElement('ul'); for (const m of painted.MARKS.slice(1)) { const li = document.createElement('li'), i = document.createElement('i'), n = document.createElement('span'), b = document.createElement('b'); i.style.background = painted.MARK_COLOURS[m]; n.textContent = t(m); b.textContent = s[m] + '%'; b.dataset.mark = m; li.append(i, n, b); ul.append(li); }
+  const ul = document.createElement('ul'); for (const m of painted.MARKS.slice(1)) { const li = document.createElement('li'), i = document.createElement('i'), n = document.createElement('span'), b = document.createElement('b'); i.className = 'sw ' + m; i.style.backgroundColor = painted.MARK_COLOURS[m]; n.textContent = t(m); b.textContent = ' ' + s[m] + '% '; b.dataset.mark = m; li.append(i, n, b); ul.append(li); }
   const p = document.createElement('p'); p.textContent = t('evidenceNote'); $('shares').replaceChildren(p, ul);
 }
 function closeAll() { $('card').hidden = $('helpbox').hidden = true; state(); }
-function panel(box, title) { box.replaceChildren(); const h = document.createElement('h2'); h.textContent = title; const c = document.createElement('button'); c.className = 'close'; c.type = 'button'; c.textContent = '×'; c.setAttribute('aria-label', t('close')); c.onclick = () => { box.hidden = true; state(); stage.focus(); }; box.append(h, c); }
-function showHelp() { panel($('helpbox'), t('help')); const p = document.createElement('p'); p.textContent = t('helpText'); $('helpbox').append(p); $('helpbox').hidden = false; $('card').hidden = true; state(); }
-$('help').onclick = () => { if ($('helpbox').hidden) { showHelp(); $('helpbox').focus(); } else closeAll(); };
+function panel(box, title) { box.replaceChildren(); const h = document.createElement('h2'); h.textContent = title; h.id = box.id + '-title'; box.setAttribute('aria-labelledby', h.id); const c = document.createElement('button'); c.className = 'close'; c.type = 'button'; c.textContent = '×'; c.setAttribute('aria-label', t('close')); c.onclick = () => { box.hidden = true; state(); stage.focus(); }; box.append(h, c); }
+/** The help for this screen, this way of moving and this moment: a few lines, and only what works now. */
+function helpLines() {
+  const m = mover.mode;
+  if (byTouch()) {
+    if (paint) return [still ? 'hPanStill' : 'hPan', 'hSides', 'hTap', 'hEvidence', still ? 'hStill' : 'hHeld', 'hLeave'];
+    return still ? ['hStep', 'hTap', 'hEvidence', 'hPainter', 'hStill'] : ['hPad', m === 'walk' ? 'hHead' : 'hRise', 'hTap', 'hEvidence', 'hTime', 'hPainter'];
+  }
+  if (paint) return [still ? 'kPanStill' : 'kPan', 'hSides', 'kAskStill', 'hEvidence', still ? 'hStill' : 'hHeld', 'kLeave'];
+  if (still) return ['kStep', 'kAskStill', 'kOtherStill', 'hEvidence', 'hPainter', 'hStill'];
+  return [...{ walk: ['kWalk', 'kWalkUp'], fly: ['kFly', 'kUp'], soar: ['kSoar', 'kUp'] }[m], 'kAsk', 'kOther', 'hEvidence', 'hTime'];
+}
+function showHelp() {
+  const box = $('helpbox'); panel(box, t('help')); const ul = document.createElement('ul'); for (const k of helpLines()) { const li = document.createElement('li'); li.textContent = t(k); ul.append(li); }
+  const who = document.createElement('p'); who.className = 'who'; who.textContent = t('whoShort'); box.append(ul, who); box.hidden = false; $('card').hidden = true; state();
+}
+$('help').onclick = () => { if (!open) return; if ($('helpbox').hidden) { showHelp(); $('helpbox').focus(); } else closeAll(); };
 
 /* ---------- asking what a thing is ---------- */
 const area = o => { let s = 0; for (let i = 0; i < o.length; i++) { const p = o[i], q = o[(i + 1) % o.length]; s += p[0] * q[1] - q[0] * p[1]; } return Math.abs(s); };
+/** On the painting itself nothing has moved: the smallest thing whose own place in the painting holds the dot. */
+function whatPainted(sx, sy) {
+  const b = paintBox(), dot = [b.x0 + (b.x1 - b.x0) * sx / stage.clientWidth, b.y0 + (b.y1 - b.y0) * sy / stage.clientHeight]; if (dot[0] < 0 || dot[0] > P.PAINTING.w || dot[1] < 0 || dot[1] > P.PAINTING.h) return { mark: 'uncertain', dot, off: true };
+  const near = 9 * (b.x1 - b.x0) / stage.clientWidth, holds = o => inside(o, ...dot), wide = o => { const xs = o.map(p => p[0]), ys = o.map(p => p[1]); return [[Math.min(...xs) - near, Math.min(...ys) - near], [Math.max(...xs) + near, Math.min(...ys) - near], [Math.max(...xs) + near, Math.max(...ys) + near], [Math.min(...xs) - near, Math.max(...ys) + near]]; };
+  const list = world.entries.filter(e => kinds[e.kind] && e.kind !== 'cover' && !world.made.replaced.has(e.id)).map(e => ({ e, o: e.shape || e.footprint })).filter(q => q.o?.length > 2).sort((p, q) => area(p.o) - area(q.o));
+  const hit = list.find(q => holds(q.o)) || list.find(q => ['figure', 'doubtful'].includes(q.e.kind) && holds(wide(q.o)));      // a finger just beside someone small means them
+  if (hit) return { e: hit.e, mark: 'seen', dot, painting: true }; const g = P.toGround(...dot); return { e: world.groundEntry(dot[0], dot[1], g.on === 'water'), mark: 'seen', dot, ground: true, painting: true };
+}
 function what(sx, sy) {                                   // read the counting picture under the finger
+  if (onlyPainting()) return whatPainted(sx, sy);
   const v = look(); world.prepare(v); const [w, h] = small(1600), px = world.count(renderer, camera, w, h); redraw();
   const x = Math.min(w - 1, Math.floor(sx / stage.clientWidth * w)), y = Math.min(h - 1, Math.floor((1 - sy / stage.clientHeight) * h)); let i = 4 * (y * w + x);
   if (!px[i + 1] && !px[i + 2]) { let best = 17; for (let b = -4; b <= 4; b++) for (let a = -4; a <= 4; a++) { const X = x + a, Y = y + b, d = a * a + b * b, k = 4 * (Y * w + X); if (d < best && X >= 0 && Y >= 0 && X < w && Y < h && (px[k + 1] || px[k + 2])) { best = d; i = k; } } }      // a finger just beside a thin thing means the thing
@@ -251,27 +311,41 @@ function what(sx, sy) {                                   // read the counting p
   const g = P.toGround(...dot), cover = world.entries.filter(e => e.kind === 'cover' && inside(e.shape, ...dot)).sort((a, b) => area(a.shape) - area(b.shape))[0];
   return { e: world.groundEntry(dot[0], dot[1], g.on === 'water'), mark, dot, ground: true, cover };
 }
-function ask(sx, sy) {
-  const a = what(sx, sy), box = $('card'); $('helpbox').hidden = true;
-  const line = (m, en, zh) => { const p = document.createElement('p'), s = document.createElement('span'); s.className = 'mark'; s.style.background = shade(m); s.textContent = t(m); p.append(s, lang === 'zh' ? zh : en); box.append(p); };
-  if (a.off || a.mark === 'none' || !a.e) { panel(box, t('bare')); line('uncertain', ...words.bareSay); }
-  else {
-    const e = a.e, k = kinds[e.kind], name = e.name || k.name; panel(box, lang === 'zh' ? name.zh : name.en); box.dataset.entry = e.id;
-    if (a.ground) line(a.mark, ...(a.mark === 'reading' ? words.hidden : words.brush)); if (a.ground && !paint && mover.mode === 'walk') line('reading', ...words.grain);
-    if (a.cover && a.mark === 'reading') { const n = words[a.cover.of] || words.other; line('seen', words.stood[0].replace('{thing}', n[0]), words.stood[1].replace('{thing}', n[1])); }
-    for (const s of world.life.says(e, k.says(e, a.mark))) line(s.mark, s.en, s.zh || s.en);
-    const foot = a.ground ? a.dot : e.at || (e.footprint && e.footprint[0]), how = foot && P.localSize(...foot); if (how && Math.abs(how - 1) > .15) { const n = Math.round(how < 1 ? how * 10 : (how - 1) * 10), w = how < 1 ? words.smaller : words.larger; line('reading', w[0].replace('{n}', n), w[1].replace('{n}', n)); }
-    const far = a.ground ? 0 : world.places.moved(e); if (far > .5) { const n = far.toFixed(1); line('reading', words.shifted[0].replace('{n}', n), words.shifted[1].replace('{n}', n)); }
-    const c = document.createElement('canvas'), pts = a.ground || !(e.shape || e.footprint) ? null : e.shape || e.footprint, xs = pts && pts.map(p => p[0]), ys = pts && pts.map(p => p[1]);
-    let b = pts ? { x0: Math.min(...xs) - 40, x1: Math.max(...xs) + 40, y0: Math.min(...ys) - 40, y1: Math.max(...ys) + 40 } : { x0: a.dot[0] - 260, x1: a.dot[0] + 260, y0: a.dot[1] - 170, y1: a.dot[1] + 170 };
-    b.x0 = Math.max(0, b.x0); b.x1 = Math.min(P.PAINTING.w, b.x1); b.y0 = Math.max(0, b.y0); b.y1 = Math.min(P.PAINTING.h, b.y1); if (b.y1 - b.y0 < 40) b.y0 = b.y1 - 200;
-    c.width = 680; c.height = Math.round(Math.min(620, 680 * (b.y1 - b.y0) / (b.x1 - b.x0))); b.x1 = b.x0 + (b.y1 - b.y0) * 680 / c.height; c.setAttribute('role', 'img'); c.setAttribute('aria-label', t('detail'));
-    const g = c.getContext('2d'); let tries = 0; const paintIt = () => { if (!drawPainting(g, b, c.width, c.height) && c.isConnected && tries++ < 60) setTimeout(paintIt, 120); }; const cap = document.createElement('p'); cap.className = 'cap'; cap.textContent = t('detail'); box.append(c, cap); paintIt();
-  }
-  box.hidden = false; box.scrollTop = 0; state(); if (document.activeElement === stage) box.focus({ preventScroll: true });
+function ask(sx, sy) { asking = { a: what(sx, sy), x: sx, y: sy, all: false }; $('helpbox').hidden = true; showCard(); if (document.activeElement === stage) $('card').focus({ preventScroll: true }); }
+/** Everything there is to say of what was tapped, in order, in the words of card.js. */
+function everything(a) {
+  const e = a.e, list = [], line = (mark, [en, zh]) => list.push({ mark, en, zh }); if (a.off || a.mark === 'none' || !e) { line('uncertain', words.bareSay); return tidy(null, list); }
+  if (a.ground && !a.painting) line(a.mark, a.mark === 'reading' ? words.hidden : words.brush); if (a.ground && !paint && mover.mode === 'walk') line('reading', words.grain);
+  if (a.cover && a.mark === 'reading') { const n = words[a.cover.of] || words.other; line('seen', words.stood.map((w, i) => w.replace('{thing}', n[i]))); }
+  for (const s of world.life.says(e, kinds[e.kind].says(e, a.mark))) list.push(s);
+  const foot = a.ground ? a.dot : e.at || (e.footprint && e.footprint[0]), how = foot && P.localSize(...foot); if (how && Math.abs(how - 1) > .15) { const n = Math.round(how < 1 ? how * 10 : (how - 1) * 10); line('reading', (how < 1 ? words.smaller : words.larger).map(w => w.replace('{n}', n))); }
+  const far = a.ground ? 0 : world.places.moved(e); if (far > .5) line('reading', words.shifted.map(w => w.replace('{n}', far.toFixed(1))));
+  return tidy(e, list);
 }
-const shade = m => ({ uncertain: '#6b655c', reading: '#8a5d08' })[m] || painted.MARK_COLOURS[m];
+const make = (tag, cls, text) => { const q = document.createElement(tag); if (cls) q.className = cls; if (text) q.textContent = text; return q; };
+function badge(m) { const s = make('span', 'mark'), i = make('i', 'sw ' + m); i.style.backgroundColor = painted.MARK_COLOURS[m]; s.append(i, t(m)); return s; }
+/** The painting's own detail of a thing, drawn from the atlas's tiles. Never a thin slip: a little of what lies round it is kept. */
+function detail(a) {
+  const e = a.e, pts = a.ground || !(e.shape || e.footprint) ? null : e.shape || e.footprint, xs = pts && pts.map(p => p[0]), ys = pts && pts.map(p => p[1]), W = P.PAINTING.w, H = P.PAINTING.h;
+  const b = pts ? { x0: Math.min(...xs) - 30, x1: Math.max(...xs) + 30, y0: Math.min(...ys) - 30, y1: Math.max(...ys) + 30 } : { x0: a.dot[0] - 230, x1: a.dot[0] + 230, y0: a.dot[1] - 170, y1: a.dot[1] + 170 };
+  let w = Math.max(b.x1 - b.x0, 60), h = Math.min(H, Math.max(b.y1 - b.y0, 60)); if (w < h) w = h; if (w > h * 1.8) { h = Math.min(H, w / 1.8); } const cx = Math.min(W - w / 2, Math.max(w / 2, (b.x0 + b.x1) / 2)), cy = Math.min(H - h / 2, Math.max(h / 2, (b.y0 + b.y1) / 2));
+  const c = make('canvas'), box = { x0: cx - w / 2, x1: cx + w / 2, y0: cy - h / 2, y1: cy + h / 2 }; c.width = 680; c.height = Math.round(680 * h / w); c.setAttribute('role', 'img'); c.setAttribute('aria-label', t('detail'));
+  const g = c.getContext('2d'); let tries = 0; const paintIt = () => { if (!drawPainting(g, box, c.width, c.height) && tries++ < 60) setTimeout(paintIt, 120); }; paintIt(); return c;
+}
+/** The card: short first (its name, its mark, a sentence or two, and the painting's own detail), the rest under "More". */
+function showCard() {
+  const { a, x, y, all } = asking, box = $('card'), e = a.e, bare = a.off || a.mark === 'none' || !e, lines = everything(a), top = lead(e, lines), i = lang === 'zh' ? 'zh' : 'en';
+  panel(box, bare ? t('bare') : title(e.name || kinds[e.kind].name)[i]); if (bare) delete box.dataset.entry; else box.dataset.entry = e.id; box.classList.toggle('all', all);
+  const short = make('div', 'short'), say = make('div', 'say'); say.append(badge(top.mark), make('div', 'lead', top[i]));
+  if (!bare) { const f = make('figure'); f.append(detail(a), make('figcaption', '', t('fromPainting'))); short.append(f); } short.append(say); box.append(short);
+  const rest = make('div', 'rest'); rest.hidden = !all; rest.id = 'card-rest';
+  for (const l of lines) { const p = make('p'); p.append(badge(l.mark), l[i] || l.en); const c = cite(l.src, i); if (c) p.append(make('span', 'src', t('source') + c)); rest.append(p); } rest.append(make('p', 'who', t('who')));
+  const foot = make('div', 'foot'), more = make('button', '', t(all ? 'lessOf' : 'more')); more.type = 'button'; more.setAttribute('aria-expanded', String(all)); more.setAttribute('aria-controls', rest.id); more.onclick = () => { asking.all = !asking.all; showCard(); box.querySelector('.foot button').focus({ preventScroll: true }); };
+  if (translated(top, i)) foot.append(make('div', 'who', t('whoShort'))); foot.append(more); box.append(rest, foot);
+  box.classList.toggle('low', y < stage.clientHeight / 2); box.classList.toggle('right', x < 430);      // away from what was tapped
+  box.hidden = false; box.scrollTop = 0; state();
+}
 
-start().catch(e => { console.error(e); $('wait').innerHTML = ''; const a = document.createElement('a'); a.href = '../'; a.textContent = t('back'); $('wait').append(t('failed') + ' ', a); });
+start().catch(e => { console.warn(e); failed = true; ready = open = false; document.body.classList.add('dead'); $('wait').hidden = false; sayFailed(); });
 /** For the try-outs, and for a builder looking about in the browser's console. */
-window.atlas = { Q, get world() { return world; }, get mover() { return mover; }, get clock() { return world.clock; }, P, lens, painted, get camera() { return camera; }, get renderer() { return renderer; }, get last() { return last; }, get paint() { return paint; }, get ready() { return ready && world.waiting === 0; }, get still() { return still; }, smooth, get gliding() { return !!glide; }, setPaint(o) { Object.assign(paint, o); keepPaint(); redraw(); }, draw, what, words, goTo, redraw, link: linkTo };
+window.atlas = { Q, get world() { return world; }, get mover() { return mover; }, get clock() { return world?.clock; }, P, lens, painted, get camera() { return camera; }, get renderer() { return renderer; }, get last() { return last; }, get paint() { return paint; }, get ready() { return open && world.waiting === 0; }, get side() { return side; }, setSide, get still() { return still; }, smooth, get gliding() { return !!glide; }, setPaint(o) { Object.assign(paint, o); keepPaint(); redraw(); }, draw, what, everything, lead, words, card(a, x = 200, y = 0, all = false) { asking = { a, x, y, all }; showCard(); }, goTo, redraw, link: linkTo };
