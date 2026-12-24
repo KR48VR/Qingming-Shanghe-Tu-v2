@@ -22,7 +22,7 @@
 }
 ],
 "en":"People crowd the rail and shout at the boat while others go on with their work. That they drift off when it is over is our reading.",
-"zh":"桥上的人挤在栏杆边呼喊，附近的人照常做事。事后渐渐散去，是我们的推想。"
+"zh":"桥上的人挤在栏杆边呼喊，附近的人照常做事。事后渐渐散去，是我们的解读。"
 },
 "help":{
 "mark":"reading",
@@ -34,7 +34,7 @@
 }
 ],
 "en":"People of the capital were quick to step in when something happened. We carry that over to a boat in trouble.",
-"zh":"都人遇事好上前相助。用在遇险的船上，是我们的推想。"
+"zh":"都人遇事好上前相助。用在遇险的船上，是我们的解读。"
 },
 "trouble":{
 "mark":"disagree",
@@ -162,8 +162,8 @@
 "where":"the part on the Yongcheng stretch"
 }
 ],
-"en":"Moored boats lie close to the bank on ropes made fast ashore. What each man aboard does is our guess.",
-"zh":"停泊的船用绳系在岸边。船上各人做什么，是我们的猜想。"
+"en":"Moored boats lie close to the bank on ropes made fast ashore. What each man aboard does is our reading.",
+"zh":"停泊的船用绳系在岸边。船上各人做什么，是我们的解读。"
 },
 "family":{
 "mark":"reading",
@@ -198,8 +198,8 @@
 "where":"the paragraph on the middle section"
 }
 ],
-"en":"Hansen and Yu Hui both see ropes thrown from the bridge. What becomes of them is not told.",
-"zh":"韩森和余辉都说桥上有人抛下绳索。后来怎样，没有记载。"
+"en":"Hansen and Yu Hui both see ropes thrown from the bridge. What becomes of them is not told. That men aboard catch them, and that they fall into the boat when it goes under, is our reading.",
+"zh":"韩森和余辉都说桥上有人抛下绳索。后来怎样，没有记载。船上的人接住绳，过桥洞时绳落进船里，是我们的解读。"
 },
 "walkway":{
 "mark":"reading",
@@ -210,8 +210,8 @@
 "where":"section 13, read as a page picture"
 }
 ],
-"en":"A walkway with people on it is seen under the bridge. Hansen calls them trackers; what they do next is our guess.",
-"zh":"画中桥下有栈道，道上有人。韩森称他们为纤夫；接着做什么是我们的猜想。"
+"en":"A walkway with people on it is seen under the bridge. Hansen calls them trackers; what they do next is our reading.",
+"zh":"画中桥下有栈道，道上有人。韩森称他们为纤夫；接着做什么是我们的解读。"
 },
 "way":{
 "mark":"disagree",
@@ -286,8 +286,8 @@
 "where":"chapter 16, on general labour (總雜功): part 06051721.cn, PDF page 35"
 }
 ],
-"en":"The building manual counts a day’s work by loads carried out and back. So a carrier goes, sets down, and comes back. Where this one is going is our guess.",
-"zh":"《营造法式》按往返担运计一日之功，所以挑夫送到便回。此人去哪里，是我们的猜想。"
+"en":"The building manual counts a day’s work by loads carried out and back. So a carrier goes, sets down, and comes back. Where this one is going is our reading.",
+"zh":"《营造法式》按往返担运计一日之功，所以挑夫送到便回。此人去哪里，是我们的解读。"
 },
 "sack":{
 "mark":"reading",
@@ -322,8 +322,8 @@
 "where":"chapter 3, on the market at dawn: image 34, right page"
 }
 ],
-"en":"Flour came in to the city on donkeys. Where these are bound is our guess.",
-"zh":"麦面由驴马驮运入城。这几头去哪里，是我们的猜想。"
+"en":"Flour came in to the city on donkeys. Where these are bound is our reading.",
+"zh":"麦面由驴马驮运入城。这几头去哪里，是我们的解读。"
 },
 "ridden":{
 "mark":"reading",
@@ -495,8 +495,8 @@
 "where":"the same: image 38, right page"
 }
 ],
-"en":"Labourers stood about at bridge markets waiting to be hired. That this one is waiting is our guess.",
-"zh":"桥市街口有人夫站着等雇。此人是否在等活，是我们的猜想。"
+"en":"Labourers stood about at bridge markets waiting to be hired. That this one is waiting is our reading.",
+"zh":"桥市街口有人夫站着等雇。此人是否在等活，是我们的解读。"
 },
 "tied":{
 "mark":"reading",
@@ -528,11 +528,6 @@
 "mark":"uncertain",
 "en":"Nothing tells where the boat went. We let it go on upstream by its poles and make fast at the near bank, where there is room.",
 "zh":"没有资料说船去了哪里。我们让它撑篙往上游走，在近岸有空处系好。"
-},
-"haul":{
-"mark":"reading",
-"en":"A reading of ours: the painting shows the rope in the air; that the man who threw it hauled it back is our guess.",
-"zh":"我们的解读：画中绳在空中；抛绳的人把它收回来，是我们的推想。"
 },
 "cross":{
 "mark":"reading",
@@ -573,8 +568,8 @@
 },
 "neighbour":{
 "mark":"uncertain",
-"en":"A word to the person beside them: the smallest life, and a guess.",
-"zh":"和身旁的人说句话。只是一点小动作，是我们的猜想。"
+"en":"A word to the person beside them: the smallest life. The painting does not say it.",
+"zh":"和身旁的人说句话。只是一点小动作，画中没有说明。"
 },
 "pressed":{
 "mark":"uncertain",
@@ -661,6 +656,17 @@
 ],
 "en":"the far end of the bridge",
 "zh":"桥的对岸一头",
+"within":true
+},
+"far-front":{
+"X":181,
+"Z":-11.1,
+"about":[
+2.6,
+0.5
+],
+"en":"the front of the shops on the far bank",
+"zh":"对岸店铺门前",
 "within":true
 },
 "landing":{
@@ -767,76 +773,69 @@
 },
 "seats":[
 {
-"at":"s-06",
-"X":223.45,
-"Z":25.72,
-"face":180,
-"high":0.4,
-"en":"the open eating shop",
-"zh":"敞开的食店"
-},
-{
-"at":"s-06",
-"X":223.45,
-"Z":24.72,
-"face":0,
-"high":0.4,
-"en":"the open eating shop",
-"zh":"敞开的食店"
-},
-{
-"at":"s-06",
-"X":225.32,
-"Z":26.09,
-"face":180,
-"high":0.4,
-"en":"the open eating shop",
-"zh":"敞开的食店"
-},
-{
-"at":"s-06",
-"X":225.32,
-"Z":25.09,
-"face":0,
-"high":0.4,
-"en":"the open eating shop",
-"zh":"敞开的食店"
-},
-{
 "at":"s-15",
-"X":211.88,
-"Z":16.87,
-"face":180,
-"high":0.4,
+"X":212.4,
+"Z":15.13,
+"face":0,
+"high":0.42,
+"table":[
+0.74,
+0.34
+],
 "en":"the mat shed by the bridge",
 "zh":"桥边的席棚"
 },
 {
 "at":"s-15",
-"X":211.88,
-"Z":15.87,
+"X":212.84,
+"Z":15.13,
 "face":0,
-"high":0.4,
+"high":0.42,
+"table":[
+0.74,
+0.34
+],
 "en":"the mat shed by the bridge",
 "zh":"桥边的席棚"
 },
 {
 "at":"s-36",
-"X":194.65,
-"Z":16.38,
-"face":180,
-"high":0.4,
+"X":195.82,
+"Z":14.53,
+"face":0,
+"high":0.42,
+"table":[
+0.75,
+0.34
+],
 "en":"the shed by the river",
 "zh":"河边的棚子"
 },
 {
-"at":"s-36",
-"X":194.65,
-"Z":15.37,
-"face":0,
-"high":0.4,
-"en":"the shed by the river",
-"zh":"河边的棚子"
+"at":"s-14",
+"X":212.61,
+"Z":32.18,
+"face":-22,
+"high":0.42,
+"table":[
+0.74,
+0.36
+],
+"en":"the tiled house by the mat sheds",
+"zh":"席棚旁的瓦屋"
+},
+{
+"at":"s-14",
+"X":213.31,
+"Z":30.47,
+"face":-22,
+"high":0.42,
+"table":[
+0.74,
+0.36
+],
+"en":"the tiled house by the mat sheds",
+"zh":"席棚旁的瓦屋"
 }
 ],
 "cards":[
@@ -847,7 +846,8 @@
 "en":"a donkey",
 "zh":"驴",
 "mark":"seen",
-"why":"Seen in the painting."
+"why":"Seen in the painting.",
+"why_zh":"画中可见。"
 },
 "now":{
 "en":"Painted here: harnessed ahead of the big wheelbarrow, a line back toward it.",
@@ -893,7 +893,8 @@
 "en":"a donkey",
 "zh":"驴",
 "mark":"seen",
-"why":"Seen in the painting."
+"why":"Seen in the painting.",
+"why_zh":"画中可见。"
 },
 "now":{
 "en":"Painted here: loaded with pale sacks across a brown back.",
@@ -922,7 +923,8 @@
 "en":"a donkey",
 "zh":"驴",
 "mark":"seen",
-"why":"Seen in the painting."
+"why":"Seen in the painting.",
+"why_zh":"画中可见。"
 },
 "now":{
 "en":"Painted here: no load seen; head low beside a tree trunk.",
@@ -951,7 +953,8 @@
 "en":"a horse",
 "zh":"马",
 "mark":"seen",
-"why":"Seen in the painting."
+"why":"Seen in the painting.",
+"why_zh":"画中可见。"
 },
 "now":{
 "en":"Painted here: ridden.",
@@ -1007,7 +1010,8 @@
 "en":"a horse",
 "zh":"马",
 "mark":"seen",
-"why":"Seen in the painting."
+"why":"Seen in the painting.",
+"why_zh":"画中可见。"
 },
 "now":{
 "en":"Painted here: ridden.",
@@ -1054,7 +1058,8 @@
 "en":"a donkey",
 "zh":"驴",
 "mark":"seen",
-"why":"Seen in the painting."
+"why":"Seen in the painting.",
+"why_zh":"画中可见。"
 },
 "now":{
 "en":"Painted here: loaded with light rounded sacks on both sides.",
@@ -1087,7 +1092,8 @@
 "en":"a donkey",
 "zh":"驴",
 "mark":"seen",
-"why":"Seen in the painting."
+"why":"Seen in the painting.",
+"why_zh":"画中可见。"
 },
 "now":{
 "en":"Painted here: loaded with light rounded sacks.",
@@ -1133,7 +1139,8 @@
 "en":"a donkey",
 "zh":"驴",
 "mark":"seen",
-"why":"Seen in the painting."
+"why":"Seen in the painting.",
+"why_zh":"画中可见。"
 },
 "now":{
 "en":"Painted here: loaded with a long pale sack laid across.",
@@ -1166,7 +1173,8 @@
 "en":"a donkey",
 "zh":"驴",
 "mark":"seen",
-"why":"Seen in the painting."
+"why":"Seen in the painting.",
+"why_zh":"画中可见。"
 },
 "now":{
 "en":"Painted here: ridden.",
@@ -1212,7 +1220,8 @@
 "en":"a donkey",
 "zh":"驴",
 "mark":"seen",
-"why":"Seen in the painting."
+"why":"Seen in the painting.",
+"why_zh":"画中可见。"
 },
 "now":{
 "en":"Painted here: loaded with a long pale sack laid across.",
@@ -1268,7 +1277,8 @@
 "en":"a horse",
 "zh":"马",
 "mark":"seen",
-"why":"Seen in the painting."
+"why":"Seen in the painting.",
+"why_zh":"画中可见。"
 },
 "now":{
 "en":"Painted here: ridden, saddle cloth and breeching straps seen.",
@@ -1314,7 +1324,8 @@
 "en":"a donkey",
 "zh":"驴",
 "mark":"seen",
-"why":"Seen in the painting."
+"why":"Seen in the painting.",
+"why_zh":"画中可见。"
 },
 "now":{
 "en":"Painted here: harnessed by two long lines to the wheelbarrow.",
@@ -1371,7 +1382,8 @@
 "en":"a horse",
 "zh":"马",
 "mark":"seen",
-"why":"Seen in the painting."
+"why":"Seen in the painting.",
+"why_zh":"画中可见。"
 },
 "now":{
 "en":"Painted here: saddled, no rider, tied close to the fence.",
@@ -1400,7 +1412,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"on a boat's deck with others in short clothes"
+"why":"on a boat's deck with others in short clothes",
+"why_zh":"在船的甲板上，同旁边的人一样穿短衣"
 },
 "now":{
 "en":"Squats at the rail of the far boat with their back mostly turned, arms drawn in.",
@@ -1420,7 +1433,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"crouch",
+"how":{
+"low":0
+}
+}
 },
 {
 "id":"bridge-p-002",
@@ -1429,7 +1448,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Only the lower garment, two legs and feet show below the edge of a tiled roof.",
@@ -1465,7 +1485,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":2
+}
+}
 },
 {
 "id":"bridge-p-003",
@@ -1474,7 +1500,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"on a boat's deck with others in short clothes"
+"why":"on a boat's deck with others in short clothes",
+"why_zh":"在船的甲板上，同旁边的人一样穿短衣"
 },
 "now":{
 "en":"Crouches low at the edge of the far boat, face showing, arms down toward the hull.",
@@ -1494,7 +1521,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"crouch",
+"how":{
+"low":0
+}
+}
 },
 {
 "id":"bridge-p-004",
@@ -1503,7 +1536,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"at the end of a boat, reaching toward the next"
+"why":"at the end of a boat, reaching toward the next",
+"why_zh":"在船头，向旁边的船伸手"
 },
 "now":{
 "en":"Leans out over the end of the far boat toward the boat in trouble, arms forward.",
@@ -1533,7 +1567,14 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"crouch",
+"how":{
+"low":0.02,
+"at":"duck"
+}
+}
 },
 {
 "id":"bridge-p-005",
@@ -1542,7 +1583,8 @@
 "en":"porter",
 "zh":"脚夫",
 "mark":"reading",
-"why":"a loaded bag hangs from a pole that ends at this body"
+"why":"a loaded bag hangs from a pole that ends at this body",
+"why_zh":"一根杆子挂着装满的口袋，杆子的另一端就在此人身上"
 },
 "now":{
 "en":"Shows behind the thick tree trunk: only an arm in brown, part of the body and one lower leg.",
@@ -1584,7 +1626,11 @@
 }
 ],
 "again":0,
-"pace":0.9
+"pace":0.9,
+"rest":{
+"move":"stand-pole",
+"how":{}
+}
 },
 {
 "id":"bridge-p-006",
@@ -1593,7 +1639,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"works on the boat's roof"
+"why":"works on the boat's roof",
+"why_zh":"在船顶上干活"
 },
 "now":{
 "en":"Bends far over on the boat's roof, rounded back up, arms down among the gear.",
@@ -1642,7 +1689,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-007",
@@ -1651,7 +1704,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"works on the boat's roof"
+"why":"works on the boat's roof",
+"why_zh":"在船顶上干活"
 },
 "now":{
 "en":"Bends low on the boat's roof with a pale band round the head, one arm reaching down to the right.",
@@ -1700,7 +1754,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-008",
@@ -1709,7 +1769,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"on the working side-deck"
+"why":"on the working side-deck",
+"why_zh":"在船工走动的船舷走道上"
 },
 "now":{
 "en":"On the walkway along the boat's side, bends left and reaches both arms along the hull.",
@@ -1758,7 +1819,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-009",
@@ -1767,7 +1834,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"works on the boat's roof"
+"why":"works on the boat's roof",
+"why_zh":"在船顶上干活"
 },
 "now":{
 "en":"Bends forward behind another person on the roof; only the top of the head and the rounded back show.",
@@ -1816,7 +1884,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-010",
@@ -1825,7 +1899,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Sits behind the table under the large umbrella, bent low over it with one arm stretched along it.",
@@ -1845,7 +1920,23 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"seated",
+"how":{
+"seat":0.276,
+"table":{
+"h":0.462,
+"z":0.33
+},
+"at":"eat"
+},
+"at":[
+0.257,
+-0.061
+],
+"face":-80
+}
 },
 {
 "id":"bridge-p-011",
@@ -1854,7 +1945,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"works on the boat's roof"
+"why":"works on the boat's roof",
+"why_zh":"在船顶上干活"
 },
 "now":{
 "en":"Bends over a low frame on the boat's roof, face toward the viewer, one arm out to the left.",
@@ -1903,7 +1995,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":2
+}
+}
 },
 {
 "id":"bridge-p-013",
@@ -1912,7 +2010,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"works among the mast ropes"
+"why":"works among the mast ropes",
+"why_zh":"在桅杆的绳索间干活"
 },
 "now":{
 "en":"On the boat's roof, body turned right, one hand held out beside the ropes.",
@@ -1961,7 +2060,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":3
+}
+}
 },
 {
 "id":"bridge-p-014",
@@ -1970,7 +2075,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"on a boat"
+"why":"on a boat",
+"why_zh":"在船上"
 },
 "now":{
 "en":"Head and shoulders show above the roof line of the near boat.",
@@ -1990,7 +2096,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":4
+}
+}
 },
 {
 "id":"bridge-p-015",
@@ -1999,7 +2111,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Sits at the table with their back to the viewer, elbows out over the table.",
@@ -2019,7 +2132,23 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"seated",
+"how":{
+"seat":0.249,
+"table":{
+"h":0.417,
+"z":0.313
+},
+"at":"talk"
+},
+"at":[
+-0.017,
+0.294
+],
+"face":60
+}
 },
 {
 "id":"bridge-p-016",
@@ -2028,7 +2157,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"works among the mast ropes"
+"why":"works among the mast ropes",
+"why_zh":"在桅杆的绳索间干活"
 },
 "now":{
 "en":"Bends over among the ropes beside the lowered mast with their back to the viewer.",
@@ -2077,7 +2207,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-017",
@@ -2086,7 +2222,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Sits at a table beside a tall post on the bank, only the head and a light collar clear.",
@@ -2106,7 +2243,20 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"seated",
+"how":{
+"seat":0,
+"hang":true,
+"at":"talk"
+},
+"at":[
+0,
+-0.472
+],
+"face":0
+}
 },
 {
 "id":"bridge-p-018",
@@ -2115,7 +2265,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"on a boat"
+"why":"on a boat",
+"why_zh":"在船上"
 },
 "now":{
 "en":"Raises one arm high with an open hand; the lower body is hidden by the boat.",
@@ -2145,7 +2296,13 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-019",
@@ -2154,7 +2311,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"beside the mast with an arm out toward the bridge"
+"why":"beside the mast with an arm out toward the bridge",
+"why_zh":"在桅杆旁，一臂伸向桥"
 },
 "now":{
 "en":"Leans far out beside the end of the bridge, one arm stretched left along its edge, partly behind the mast.",
@@ -2203,7 +2361,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":2
+}
+}
 },
 {
 "id":"bridge-p-020",
@@ -2212,7 +2376,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stoops under the edge of the side roof on the boat's deck, one arm forward and knees bent.",
@@ -2261,7 +2426,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":2
+}
+}
 },
 {
 "id":"bridge-p-021",
@@ -2270,7 +2441,8 @@
 "en":"shop servant",
 "zh":"店伙计",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands inside the open shop facing left, holding a round bowl or tray out in front.",
@@ -2312,7 +2484,40 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":5,
+"hands":{
+"R":[
+-0.017,
+0.666,
+0.236
+],
+"L":[
+0.211,
+0.821,
+0.119
+]
+}
+}
+},
+"easy":{
+"v":5,
+"hands":{
+"R":[
+-0.017,
+0.666,
+0.236
+],
+"L":[
+0.211,
+0.821,
+0.119
+]
+}
+}
 },
 {
 "id":"bridge-p-022",
@@ -2321,7 +2526,8 @@
 "en":"child",
 "zh":"孩童",
 "mark":"reading",
-"why":"the face is smaller than those beside it"
+"why":"the face is smaller than those beside it",
+"why_zh":"脸比旁边的人小"
 },
 "now":{
 "en":"A small face just behind the figure in red, under the side roof.",
@@ -2370,7 +2576,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"on-ground",
+"how":{
+"at":"rest"
+}
+}
 },
 {
 "id":"bridge-p-023",
@@ -2379,7 +2591,8 @@
 "en":"woman",
 "zh":"妇女",
 "mark":"reading",
-"why":"high dressed hair and red garment, unlike the crew"
+"why":"high dressed hair and red garment, unlike the crew",
+"why_zh":"梳高髻、穿红衣，与船工不同"
 },
 "now":{
 "en":"Low on the deck under the side roof, face toward the viewer.",
@@ -2428,7 +2641,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"on-ground",
+"how":{
+"at":"rest"
+}
+}
 },
 {
 "id":"bridge-p-024",
@@ -2437,7 +2656,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Head and shoulders show just above the roof below, beside a tilted board.",
@@ -2457,7 +2677,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"on-ground",
+"how":{
+"at":"talk"
+}
+}
 },
 {
 "id":"bridge-p-025",
@@ -2466,7 +2692,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the rail facing the boat"
+"why":"leans on the rail facing the boat",
+"why_zh":"倚着栏杆，面向那条船"
 },
 "now":{
 "en":"Leans on the bridge rail and looks down toward the boat.",
@@ -2496,7 +2723,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.646,
+"reach":0.248,
+"tilt":-0.42
+},
+"at":[
+-0.213,
+-0.202
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-026",
@@ -2505,7 +2745,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"on a boat's roof"
+"why":"on a boat's roof",
+"why_zh":"在船顶上"
 },
 "now":{
 "en":"Stands on the rounded roof of the near boat, one hand raised beside the face and the other held out to the left.",
@@ -2558,7 +2799,13 @@
 }
 ],
 "again":3,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-027",
@@ -2567,7 +2814,8 @@
 "en":"barrow man",
 "zh":"推车人",
 "mark":"reading",
-"why":"legs braced beside the barrow"
+"why":"legs braced beside the barrow",
+"why_zh":"在独轮车旁，两腿撑稳"
 },
 "now":{
 "en":"Bends over the barrow's shafts behind the first person; feet show below the barrow.",
@@ -2590,7 +2838,25 @@
 ],
 "again":0,
 "pace":0.65,
-"heavy":"barrow"
+"heavy":"barrow",
+"rest":{
+"move":"easy",
+"how":{
+"v":5,
+"hands":{
+"R":[
+-0.17,
+0.47,
+0.2
+],
+"L":[
+0.17,
+0.47,
+0.2
+]
+}
+}
+}
 },
 {
 "id":"bridge-p-028",
@@ -2599,7 +2865,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"hands on the mast"
+"why":"hands on the mast",
+"why_zh":"双手扶着桅杆"
 },
 "now":{
 "en":"Stands on the roof with their back to the viewer, legs apart, both arms up to the lowered mast.",
@@ -2648,7 +2915,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":2
+}
+}
 },
 {
 "id":"bridge-p-029",
@@ -2657,7 +2930,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the rail facing the boat"
+"why":"leans on the rail facing the boat",
+"why_zh":"倚着栏杆，面向那条船"
 },
 "now":{
 "en":"Leans on the bridge rail and looks down.",
@@ -2687,7 +2961,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.246,
+"tilt":-0.42
+},
+"at":[
+-0.248,
+-0.235
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-030",
@@ -2696,7 +2983,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"placed on the working deck"
+"why":"placed on the working deck",
+"why_zh":"站在船工干活的甲板上"
 },
 "now":{
 "en":"Stands on the side of the boat with their back to the viewer, bent forward at the roof edge.",
@@ -2745,7 +3033,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-031",
@@ -2754,7 +3048,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"dressed and placed like the crew"
+"why":"dressed and placed like the crew",
+"why_zh":"衣着和所站的位置都同船工一样"
 },
 "now":{
 "en":"Stands on the roof, one arm stretched left past the next person.",
@@ -2770,10 +3065,10 @@
 "do":"crew",
 "parts":[
 {
-"move":"point",
-"en":"Points and gives orders while the mast comes down.",
-"zh":"桅杆正在放倒，指点着喊话。",
-"because":"mast"
+"move":"hold",
+"en":"Has caught the rope from the bridge, and holds the boat by it until the mast is down.",
+"zh":"接住了桥上来的绳，桅杆放倒之前用它稳住船。",
+"because":"rope"
 },
 {
 "move":"squat",
@@ -2803,7 +3098,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":3
+}
+}
 },
 {
 "id":"bridge-p-032",
@@ -2812,7 +3113,8 @@
 "en":"porter",
 "zh":"脚夫",
 "mark":"reading",
-"why":"loads at both sides"
+"why":"loads at both sides",
+"why_zh":"身体两侧都有货物"
 },
 "now":{
 "en":"Only legs and brown loads on both sides show below the top edge of the silk.",
@@ -2859,7 +3161,11 @@
 }
 ],
 "again":0,
-"pace":0.8
+"pace":0.8,
+"rest":{
+"move":"stand-pole",
+"how":{}
+}
 },
 {
 "id":"bridge-p-033",
@@ -2868,7 +3174,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Sits on a bench at a table in the open shop, one leg down; the roof edge hides the head.",
@@ -2888,7 +3195,23 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"seated",
+"how":{
+"seat":0.217,
+"table":{
+"h":0.311,
+"z":0.33
+},
+"at":"eat"
+},
+"at":[
+0.343,
+0.092
+],
+"face":-88
+}
 },
 {
 "id":"bridge-p-034",
@@ -2897,7 +3220,8 @@
 "en":"barrow man",
 "zh":"推车人",
 "mark":"reading",
-"why":"walks at the front of the barrow"
+"why":"walks at the front of the barrow",
+"why_zh":"走在独轮车前头"
 },
 "now":{
 "en":"Walks in front of the big wheelbarrow, between it and a small dark animal.",
@@ -2920,7 +3244,13 @@
 ],
 "again":0,
 "pace":0.65,
-"heavy":"barrow"
+"heavy":"barrow",
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-035",
@@ -2929,7 +3259,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the rail facing the boat"
+"why":"leans on the rail facing the boat",
+"why_zh":"倚着栏杆，面向那条船"
 },
 "now":{
 "en":"Bends low over the bridge rail, head down and back rounded.",
@@ -3003,7 +3334,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.592,
+"reach":0.247,
+"tilt":-0.42
+},
+"at":[
+-0.237,
+-0.225
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-036",
@@ -3012,7 +3356,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"works a pole"
+"why":"works a pole",
+"why_zh":"在撑篙"
 },
 "now":{
 "en":"Bends low at the boat's side over a long pole that goes down into the water.",
@@ -3061,7 +3406,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-037",
@@ -3070,7 +3421,8 @@
 "en":"woman",
 "zh":"妇女",
 "mark":"reading",
-"why":"dressed topknot, long pleated skirt and a small child at the skirt; the crew wear short clothes"
+"why":"dressed topknot, long pleated skirt and a small child at the skirt; the crew wear short clothes",
+"why_zh":"梳着发髻，穿打褶的长裙，裙边有个小孩；船工都穿短衣"
 },
 "now":{
 "en":"Stands on the roof, both arms spread wide, looking down to the left.",
@@ -3119,7 +3471,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":2
+}
+}
 },
 {
 "id":"bridge-p-038",
@@ -3128,7 +3486,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"holds a pole against the bridge"
+"why":"holds a pole against the bridge",
+"why_zh":"举着长篙抵住桥"
 },
 "now":{
 "en":"Stands with their back to the viewer and holds a long pole up toward the underside of the bridge.",
@@ -3177,7 +3536,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-039",
@@ -3186,7 +3551,8 @@
 "en":"child",
 "zh":"孩童",
 "mark":"reading",
-"why":"small size beside the figure in the long skirt"
+"why":"small size beside the figure in the long skirt",
+"why_zh":"站在穿长裙的人身边，个子很小"
 },
 "now":{
 "en":"A small child stands against the long pleated skirt, one arm out to the left.",
@@ -3235,7 +3601,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":3
+}
+}
 },
 {
 "id":"bridge-p-040",
@@ -3244,7 +3616,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"works a pole"
+"why":"works a pole",
+"why_zh":"在撑篙"
 },
 "now":{
 "en":"Stoops at the boat's side with knees bent, both hands on a pole that slants into the water.",
@@ -3293,7 +3666,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":3
+}
+}
 },
 {
 "id":"bridge-p-041",
@@ -3302,7 +3681,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Walks near the top edge of the silk, which cuts off the head; a brown shape with upright lines is beside the body at the right.",
@@ -3349,7 +3729,30 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":5,
+"hands":{
+"L":[
+0.06,
+0.707,
+0.02
+]
+}
+}
+},
+"easy":{
+"v":5,
+"hands":{
+"L":[
+0.06,
+0.707,
+0.02
+]
+}
+}
 },
 {
 "id":"bridge-p-042",
@@ -3358,7 +3761,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Sits on a bench at a table in the open shop; the roof edge hides the head.",
@@ -3378,7 +3782,23 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"seated",
+"how":{
+"seat":0.176,
+"table":{
+"h":0.359,
+"z":0.33
+},
+"at":"talk"
+},
+"at":[
+-0.34,
+0.014
+],
+"face":81
+}
 },
 {
 "id":"bridge-p-043",
@@ -3387,7 +3807,8 @@
 "en":"porter",
 "zh":"脚夫",
 "mark":"reading",
-"why":"carries a loaded pole"
+"why":"carries a loaded pole",
+"why_zh":"挑着担子"
 },
 "now":{
 "en":"Walks left with a basket hanging at each end of a shoulder pole; an awning hides the head.",
@@ -3399,6 +3820,17 @@
 ]
 },
 "then":[
+{
+"do":"pause",
+"part":2,
+"for":[
+60,
+110
+],
+"en":"Brings the load on to the far part of the bridge from the bank, and rests there.",
+"zh":"挑着货从对岸走上桥的远端，歇一歇。",
+"because":"thin"
+},
 {
 "do":"leave",
 "by":"far-street",
@@ -3423,7 +3855,11 @@
 }
 ],
 "again":0,
-"pace":0.8
+"pace":0.8,
+"rest":{
+"move":"stand-pole",
+"how":{}
+}
 },
 {
 "id":"bridge-p-045",
@@ -3432,7 +3868,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the rail facing the boat"
+"why":"leans on the rail facing the boat",
+"why_zh":"倚着栏杆，面向那条船"
 },
 "now":{
 "en":"Leans on the bridge rail, face down toward the water.",
@@ -3506,7 +3943,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.246,
+"tilt":-0.398
+},
+"at":[
+-0.248,
+-0.235
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-046",
@@ -3515,7 +3965,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"on the roof among the crew"
+"why":"on the roof among the crew",
+"why_zh":"在船顶，和船工在一起"
 },
 "now":{
 "en":"Stoops at the front of the roof, one arm flung out to the left, the other out behind.",
@@ -3531,10 +3982,10 @@
 "do":"crew",
 "parts":[
 {
-"move":"point",
-"en":"Points and gives orders while the mast comes down.",
-"zh":"桅杆正在放倒，指点着喊话。",
-"because":"mast"
+"move":"hold",
+"en":"Has caught the rope from the bridge, and holds the boat by it until the mast is down.",
+"zh":"接住了桥上来的绳，桅杆放倒之前用它稳住船。",
+"because":"rope"
 },
 {
 "move":"squat",
@@ -3564,7 +4015,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":2
+}
+}
 },
 {
 "id":"bridge-p-047",
@@ -3573,7 +4030,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"turned toward the river"
+"why":"turned toward the river",
+"why_zh":"面朝着河"
 },
 "now":{
 "en":"Head and shoulders show above a mat roof, back to the viewer, on the side toward the river.",
@@ -3625,7 +4083,13 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-048",
@@ -3634,7 +4098,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the rail facing the boat"
+"why":"leans on the rail facing the boat",
+"why_zh":"倚着栏杆，面向那条船"
 },
 "now":{
 "en":"Leans on the bridge rail with folded arms and looks down.",
@@ -3708,7 +4173,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.281,
+"tilt":-0.356
+},
+"at":[
+-0.291,
+-0.276
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-049",
@@ -3717,7 +4195,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Head and back show between a mat roof and an umbrella, back to the viewer.",
@@ -3737,7 +4216,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":4
+}
+}
 },
 {
 "id":"bridge-p-050",
@@ -3746,7 +4231,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"at the bow with the crew"
+"why":"at the bow with the crew",
+"why_zh":"在船头，和船工在一起"
 },
 "now":{
 "en":"Leans far out to the left at the front of the boat, one arm stretched ahead and one hand raised behind.",
@@ -3795,7 +4281,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":4
+}
+}
 },
 {
 "id":"bridge-p-052",
@@ -3804,7 +4296,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"at the bow with a pole"
+"why":"at the bow with a pole",
+"why_zh":"在船头，手里有篙"
 },
 "now":{
 "en":"Strides at the bow, one arm flung out to the left with open fingers, the other hand on a pole behind.",
@@ -3853,7 +4346,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-054",
@@ -3862,7 +4361,8 @@
 "en":"stallholder",
 "zh":"摊主",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Bends low over a table at the edge of the silk.",
@@ -3882,7 +4382,19 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"tend",
+"how":{
+"low":0.285,
+"reach":0.25
+},
+"at":[
+0,
+0
+],
+"face":-135
+}
 },
 {
 "id":"bridge-p-055",
@@ -3891,7 +4403,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"turned toward the river"
+"why":"turned toward the river",
+"why_zh":"面朝着河"
 },
 "now":{
 "en":"Stands beside the umbrella with back to the viewer, one arm raised toward the river.",
@@ -3939,7 +4452,13 @@
 }
 ],
 "again":3,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":2
+}
+}
 },
 {
 "id":"bridge-p-056",
@@ -3948,7 +4467,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the rail facing the boat"
+"why":"leans on the rail facing the boat",
+"why_zh":"倚着栏杆，面向那条船"
 },
 "now":{
 "en":"Leans on the bridge rail with both arms over it, looking down.",
@@ -4022,7 +4542,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.246,
+"tilt":-0.317
+},
+"at":[
+-0.212,
+-0.036
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-057",
@@ -4031,7 +4564,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Sits on the ground with one leg stretched out to the right.",
@@ -4051,7 +4585,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"on-ground",
+"how":{
+"at":"talk"
+}
+}
 },
 {
 "id":"bridge-p-058",
@@ -4060,7 +4600,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"looks down at the boat"
+"why":"looks down at the boat",
+"why_zh":"低头看着那条船"
 },
 "now":{
 "en":"Stands on the outer side of the bridge rail, both arms spread back to hold it, looking down.",
@@ -4090,7 +4631,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.246,
+"tilt":-0.27
+},
+"at":[
+-0.33,
+-0.148
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-059",
@@ -4099,7 +4653,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"at the bow with the crew"
+"why":"at the bow with the crew",
+"why_zh":"在船头，和船工在一起"
 },
 "now":{
 "en":"Leans out over the bow, one arm stretched left.",
@@ -4115,10 +4670,10 @@
 "do":"crew",
 "parts":[
 {
-"move":"call",
-"en":"Shouts and waves while the mast comes down.",
-"zh":"桅杆正在放倒，挥手呼喊。",
-"because":"mast"
+"move":"hold",
+"en":"Has caught the rope from the bridge, and holds the boat by it until the mast is down.",
+"zh":"接住了桥上来的绳，桅杆放倒之前用它稳住船。",
+"because":"rope"
 },
 {
 "move":"point",
@@ -4148,7 +4703,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-060",
@@ -4157,7 +4718,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"looks down at the boat"
+"why":"looks down at the boat",
+"why_zh":"低头看着那条船"
 },
 "now":{
 "en":"On the outer side of the rail, leans back on it with one arm stretched along the top, looking down.",
@@ -4187,7 +4749,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.246,
+"tilt":-0.208
+},
+"at":[
+-0.248,
+-0.235
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-061",
@@ -4196,7 +4771,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"looks down at the boat"
+"why":"looks down at the boat",
+"why_zh":"低头看着那条船"
 },
 "now":{
 "en":"Stands behind the rail with one arm bent up, looking down.",
@@ -4270,7 +4846,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.246,
+"tilt":-0.145
+},
+"at":[
+-0.124,
+-0.118
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-063",
@@ -4279,7 +4868,8 @@
 "en":"worker",
 "zh":"干活的人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Leans over the railing of the walkway under the bridge, one arm hanging down over it.",
@@ -4323,7 +4913,19 @@
 }
 ],
 "again":3,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.49,
+"reach":0.25
+},
+"at":[
+0.102,
+-0.059
+],
+"face":-60
+}
 },
 {
 "id":"bridge-p-065",
@@ -4332,7 +4934,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"holds a rope let down from the bridge"
+"why":"holds a rope let down from the bridge",
+"why_zh":"拿着从桥上垂下的绳"
 },
 "now":{
 "en":"On the outer side of the rail, stretches one arm forward; a rope hangs down from that hand.",
@@ -4346,12 +4949,19 @@
 "then":[
 {
 "do":"watch",
+"until":"freed",
+"en":"Has a hand on the thin rope that runs down from the bridge to the boat.",
+"zh":"一手搭着从桥上连到船上的细绳。",
+"because":"rope"
+},
+{
+"do":"watch",
 "drift":[
 1,
 2
 ],
-"en":"Holds the rope that hangs from the bridge toward the boat.",
-"zh":"拿着从桥上垂向船的绳索。",
+"en":"Has let the thin rope fall into the boat, and watches the boat go under.",
+"zh":"松开细绳，让它落进船里；看着船过桥洞。",
 "because":"rope"
 },
 {
@@ -4361,8 +4971,21 @@
 "because":"outside"
 }
 ],
-"again":1,
-"pace":1.0
+"again":2,
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.246,
+"tilt":-0.036
+},
+"at":[
+-0.289,
+-0.191
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-066",
@@ -4371,7 +4994,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the rail facing the boat"
+"why":"leans on the rail facing the boat",
+"why_zh":"倚着栏杆，面向那条船"
 },
 "now":{
 "en":"Leans over the rail behind the person in the wide hat, looking down.",
@@ -4445,7 +5069,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.246,
+"tilt":-0.072
+},
+"at":[
+-0.062,
+-0.059
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-067",
@@ -4454,7 +5091,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"holds a rope let down from the bridge"
+"why":"holds a rope let down from the bridge",
+"why_zh":"拿着从桥上垂下的绳"
 },
 "now":{
 "en":"On the outer side of the rail, head hidden by a wide round hat; a coil of rope hangs from the hands.",
@@ -4468,35 +5106,58 @@
 "then":[
 {
 "do":"watch",
-"drift":[
-2,
-4
-],
-"en":"Holds the rope thrown from the bridge toward the boat.",
-"zh":"拿着从桥上抛向船的绳索。",
+"until":"freed",
+"en":"Holds the rope thrown from the bridge to the boat, while the mast comes down.",
+"zh":"桅杆放倒之前，拿着从桥上抛给船的绳索。",
 "because":"rope"
 },
 {
-"do":"haul",
-"en":"Hauls the rope back up, hand over hand, and coils it.",
-"zh":"一把一把地把绳收上来，盘好。",
-"because":"haul"
-},
-{
-"do":"home",
-"en":"Holds the coiled rope at the rail again.",
-"zh":"又站在栏杆边，拿着盘好的绳。",
-"because":"haul"
+"do":"watch",
+"drift":[
+2,
+20
+],
+"en":"Has let go of the rope, which fell into the boat, and watches the boat go under.",
+"zh":"松了手，绳落进船里；看着船过桥洞。",
+"because":"rope"
 },
 {
 "do":"keep",
-"en":"Keeps hold of the rail with the rope coiled in his hands.",
-"zh":"扶着栏杆，手里是盘好的绳。",
+"en":"Keeps hold of the rail, another coil of rope in his hands.",
+"zh":"扶着栏杆，手里还有一盘绳。",
 "because":"outside"
 }
 ],
-"again":3,
-"pace":1.0
+"again":2,
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.578,
+"reach":0.316,
+"tilt":-0.003
+},
+"at":[
+-0.372,
+-0.27
+],
+"face":46.5
+},
+"easy":{
+"v":5,
+"hands":{
+"R":[
+-0.16,
+0.638,
+0.212
+],
+"L":[
+0.064,
+0.586,
+0.094
+]
+}
+}
 },
 {
 "id":"bridge-p-068",
@@ -4505,7 +5166,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands beside the mat shed with back to the viewer, one arm forward.",
@@ -4557,7 +5219,13 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-069",
@@ -4566,7 +5234,8 @@
 "en":"worker",
 "zh":"干活的人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Leans on the railing of the walkway under the bridge with folded arms, looking out over the water.",
@@ -4614,7 +5283,19 @@
 }
 ],
 "again":3,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.423,
+"reach":0.25
+},
+"at":[
+-0.214,
+0.214
+],
+"face":-45
+}
 },
 {
 "id":"bridge-p-070",
@@ -4623,7 +5304,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the rail facing the boat"
+"why":"leans on the rail facing the boat",
+"why_zh":"倚着栏杆，面向那条船"
 },
 "now":{
 "en":"Leans on the bridge rail with arms bent, looking down.",
@@ -4704,7 +5386,20 @@
 }
 ],
 "again":2,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.34,
+"tilt":0.032
+},
+"at":[
+-0.343,
+-0.16
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-071",
@@ -4713,7 +5408,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Head and rounded back show above the tiled roof, back to the viewer.",
@@ -4733,7 +5429,19 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"seated",
+"how":{
+"seat":0.2,
+"at":"talk"
+},
+"at":[
+-0.096,
+0.324
+],
+"face":156
+}
 },
 {
 "id":"bridge-p-072",
@@ -4742,7 +5450,8 @@
 "en":"porter",
 "zh":"脚夫",
 "mark":"reading",
-"why":"a large load at the shoulders"
+"why":"a large load at the shoulders",
+"why_zh":"肩后有一件大货"
 },
 "now":{
 "en":"In the crowd behind the rail, body turned left, with a tall brown load behind the shoulders.",
@@ -4799,7 +5508,13 @@
 }
 ],
 "again":1,
-"pace":0.8
+"pace":0.8,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-073",
@@ -4808,7 +5523,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the rail facing the boat"
+"why":"leans on the rail facing the boat",
+"why_zh":"倚着栏杆，面向那条船"
 },
 "now":{
 "en":"Leans both forearms on the bridge rail and looks down.",
@@ -4882,7 +5598,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.613,
+"reach":0.18,
+"tilt":0.075
+},
+"at":[
+0,
+0
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-074",
@@ -4891,7 +5620,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"pressed against the rail with the crowd"
+"why":"pressed against the rail with the crowd",
+"why_zh":"和众人一起挤在栏杆边"
 },
 "now":{
 "en":"On the outer side of the bridge rail with back to the viewer, bent over it, one leg stepping along the deck edge.",
@@ -4921,7 +5651,19 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"back-rest",
+"how":{
+"rail":0.575,
+"back":0.04
+},
+"at":[
+0,
+0
+],
+"face":-133.5
+}
 },
 {
 "id":"bridge-p-075",
@@ -4930,7 +5672,8 @@
 "en":"shop servant",
 "zh":"店伙计",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands under the mat shed; the roof hides the head, only the body in light clothing shows.",
@@ -4950,7 +5693,19 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"tend",
+"how":{
+"low":0.38,
+"reach":0.25
+},
+"at":[
+-0.2,
+0.2
+],
+"face":165
+}
 },
 {
 "id":"bridge-p-076",
@@ -4959,7 +5714,8 @@
 "en":"traveller of some standing",
 "zh":"有身份的行人",
 "mark":"reading",
-"why":"tall hat, wide sleeves, seated above the crowd"
+"why":"tall hat, wide sleeves, seated above the crowd",
+"why_zh":"戴高帽，穿宽袖，坐得比众人高"
 },
 "now":{
 "en":"Sits high above the crowd with both hands folded in wide sleeves.",
@@ -4990,7 +5746,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"In the crowd behind the rail, head tilted down to the right.",
@@ -5075,7 +5832,13 @@
 }
 ],
 "again":2,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-078",
@@ -5084,7 +5847,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Face shows under a dark cap in front of the animal, among the crowd.",
@@ -5169,7 +5933,13 @@
 }
 ],
 "again":2,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-079",
@@ -5178,7 +5948,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Sits at a table under the mat shed, chin resting on one hand.",
@@ -5198,7 +5969,23 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"seated",
+"how":{
+"seat":0.233,
+"table":{
+"h":0.297,
+"z":0.33
+},
+"at":"eat"
+},
+"at":[
+0.223,
+-0.197
+],
+"face":8
+}
 },
 {
 "id":"bridge-p-080",
@@ -5207,7 +5994,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the rail"
+"why":"leans on the rail",
+"why_zh":"倚着栏杆"
 },
 "now":{
 "en":"Leans on the bridge rail with folded arms.",
@@ -5281,7 +6069,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.246,
+"tilt":0.174
+},
+"at":[
+-0.084,
+-0.08
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-081",
@@ -5290,7 +6091,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the rail"
+"why":"leans on the rail",
+"why_zh":"倚着栏杆"
 },
 "now":{
 "en":"Sits or leans low against the inside of the rail, wrapped in a brown garment.",
@@ -5364,7 +6166,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.246,
+"tilt":0.247
+},
+"at":[
+-0.145,
+-0.138
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-082",
@@ -5373,7 +6188,8 @@
 "en":"porter",
 "zh":"脚夫",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Behind the ridden animal, back partly to the viewer, with a striped load at the back.",
@@ -5430,7 +6246,40 @@
 }
 ],
 "again":1,
-"pace":0.8
+"pace":0.8,
+"rest":{
+"move":"easy",
+"how":{
+"v":5,
+"hands":{
+"R":[
+-0.207,
+0.634,
+0.241
+],
+"L":[
+-0.001,
+0.627,
+0.263
+]
+}
+}
+},
+"easy":{
+"v":5,
+"hands":{
+"R":[
+-0.207,
+0.634,
+0.241
+],
+"L":[
+-0.001,
+0.627,
+0.263
+]
+}
+}
 },
 {
 "id":"bridge-p-083",
@@ -5439,7 +6288,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Leans over the table under the mat shed toward the seated person.",
@@ -5459,7 +6309,40 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":5,
+"hands":{
+"R":[
+-0.036,
+0.739,
+0.294
+],
+"L":[
+0.099,
+0.642,
+0.102
+]
+}
+}
+},
+"easy":{
+"v":5,
+"hands":{
+"R":[
+-0.036,
+0.739,
+0.294
+],
+"L":[
+0.099,
+0.642,
+0.102
+]
+}
+}
 },
 {
 "id":"bridge-p-084",
@@ -5468,7 +6351,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"pressed to the rail"
+"why":"pressed to the rail",
+"why_zh":"紧靠着栏杆"
 },
 "now":{
 "en":"Crouches against the bridge rail, head hidden under a wide round hat.",
@@ -5549,7 +6433,20 @@
 }
 ],
 "again":2,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.246,
+"tilt":0.294
+},
+"at":[
+-0.15,
+-0.142
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-085",
@@ -5558,7 +6455,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stoops with back to the viewer just behind the wide hat at the rail.",
@@ -5639,7 +6537,13 @@
 }
 ],
 "again":2,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":4
+}
+}
 },
 {
 "id":"bridge-p-086",
@@ -5648,7 +6552,8 @@
 "en":"a mounted traveller",
 "zh":"骑马的行人",
 "mark":"reading",
-"why":"rides at the place the note describes"
+"why":"rides at the place the note describes",
+"why_zh":"骑在牲口上，位置与图注所说的相合"
 },
 "now":{
 "en":"Sits upright on a brown animal, face toward the viewer; the sedan chair is farther left.",
@@ -5679,7 +6584,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands at the rail and stretches one brown sleeve straight out to the left, face toward the viewer.",
@@ -5753,7 +6659,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.246,
+"tilt":0.366
+},
+"at":[
+0.032,
+0.031
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-088",
@@ -5762,7 +6681,8 @@
 "en":"groom",
 "zh":"牵马人",
 "mark":"reading",
-"why":"hand on the ridden animal's neck"
+"why":"hand on the ridden animal's neck",
+"why_zh":"一手搭在有人骑的牲口脖子上"
 },
 "now":{
 "en":"Walks beside the ridden animal, one arm laid across its neck.",
@@ -5786,7 +6706,13 @@
 ],
 "again":0,
 "pace":1.0,
-"heavy":"rider"
+"heavy":"rider",
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-089",
@@ -5795,7 +6721,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands under the end of the mat shed with back to the viewer.",
@@ -5847,7 +6774,13 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-090",
@@ -5856,7 +6789,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the rail"
+"why":"leans on the rail",
+"why_zh":"倚着栏杆"
 },
 "now":{
 "en":"Leans on the bridge rail with folded arms, head bent down.",
@@ -5930,7 +6864,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.281,
+"tilt":0.415
+},
+"at":[
+-0.217,
+-0.206
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-091",
@@ -5939,7 +6886,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Bends forward with back to the viewer beside the ridden animal; the head hardly shows.",
@@ -6024,7 +6972,13 @@
 }
 ],
 "again":2,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":2
+}
+}
 },
 {
 "id":"bridge-p-092",
@@ -6033,7 +6987,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the rail"
+"why":"leans on the rail",
+"why_zh":"倚着栏杆"
 },
 "now":{
 "en":"Leans both arms on the bridge rail and looks down.",
@@ -6107,7 +7062,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.246,
+"tilt":0.42
+},
+"at":[
+-0.086,
+0.001
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-093",
@@ -6116,7 +7084,8 @@
 "en":"attendant",
 "zh":"随从",
 "mark":"reading",
-"why":"arms out between the rider and the chair"
+"why":"arms out between the rider and the chair",
+"why_zh":"在骑者和轿子之间张开双臂"
 },
 "now":{
 "en":"Strides forward with both arms flung wide, clothes flying at the waist.",
@@ -6140,7 +7109,13 @@
 ],
 "again":0,
 "pace":1.0,
-"heavy":"rider"
+"heavy":"rider",
+"rest":{
+"move":"easy",
+"how":{
+"v":3
+}
+}
 },
 {
 "id":"bridge-p-094",
@@ -6149,7 +7124,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands right at the ridden animal's head, face toward it.",
@@ -6234,7 +7210,13 @@
 }
 ],
 "again":2,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":4
+}
+}
 },
 {
 "id":"bridge-p-095",
@@ -6243,7 +7225,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the rail"
+"why":"leans on the rail",
+"why_zh":"倚着栏杆"
 },
 "now":{
 "en":"Leans on the bridge rail and looks down.",
@@ -6317,7 +7300,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.281,
+"tilt":0.42
+},
+"at":[
+-0.279,
+-0.182
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-096",
@@ -6326,7 +7322,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands with back to the viewer beside the tall post.",
@@ -6356,7 +7353,13 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-097",
@@ -6365,7 +7368,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands with back to the viewer at the back of the crowd.",
@@ -6450,7 +7454,13 @@
 }
 ],
 "again":2,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-098",
@@ -6459,7 +7469,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the rail"
+"why":"leans on the rail",
+"why_zh":"倚着栏杆"
 },
 "now":{
 "en":"Leans on the bridge rail with folded arms, head turned to the water.",
@@ -6533,7 +7544,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.577,
+"reach":0.247,
+"tilt":0.42
+},
+"at":[
+-0.097,
+-0.01
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-099",
@@ -6542,7 +7566,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"faces the river"
+"why":"faces the river",
+"why_zh":"面朝着河"
 },
 "now":{
 "en":"Stands with back to the viewer beside the mat shed.",
@@ -6605,7 +7630,13 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":2
+}
+}
 },
 {
 "id":"bridge-p-100",
@@ -6614,7 +7645,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Low down behind the ridge of the tiled roof, back to the viewer.",
@@ -6634,7 +7666,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"on-ground",
+"how":{
+"at":"talk"
+}
+}
 },
 {
 "id":"bridge-p-101",
@@ -6643,7 +7681,8 @@
 "en":"porter",
 "zh":"脚夫",
 "mark":"reading",
-"why":"carries a loaded pole"
+"why":"carries a loaded pole",
+"why_zh":"挑着担子"
 },
 "now":{
 "en":"Walks bent under a pole with a large pale sack hanging from its left end.",
@@ -6700,7 +7739,11 @@
 }
 ],
 "again":1,
-"pace":0.8
+"pace":0.8,
+"rest":{
+"move":"stand-pole",
+"how":{}
+}
 },
 {
 "id":"bridge-p-102",
@@ -6709,7 +7752,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the rail"
+"why":"leans on the rail",
+"why_zh":"倚着栏杆"
 },
 "now":{
 "en":"Leans on the bridge rail, chin low, looking down.",
@@ -6783,7 +7827,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.34,
+"tilt":0.42
+},
+"at":[
+-0.246,
+-0.316
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-103",
@@ -6792,7 +7849,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"faces the river"
+"why":"faces the river",
+"why_zh":"面朝着河"
 },
 "now":{
 "en":"Stands with back to the viewer, facing the river.",
@@ -6822,7 +7880,13 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":3
+}
+}
 },
 {
 "id":"bridge-p-104",
@@ -6831,7 +7895,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands facing the rail with one arm stretched out to the right.",
@@ -6918,7 +7983,13 @@
 }
 ],
 "again":3,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":4
+}
+}
 },
 {
 "id":"bridge-p-105",
@@ -6927,7 +7998,8 @@
 "en":"porter",
 "zh":"脚夫",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"At the back of the crowd, body turned left, a dark bundle at the back.",
@@ -6984,7 +8056,13 @@
 }
 ],
 "again":1,
-"pace":0.8
+"pace":0.8,
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-106",
@@ -6993,7 +8071,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the rail"
+"why":"leans on the rail",
+"why_zh":"倚着栏杆"
 },
 "now":{
 "en":"Leans on the bridge rail with one arm hanging over it.",
@@ -7067,7 +8146,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.246,
+"tilt":0.42
+},
+"at":[
+0.047,
+0.045
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-107",
@@ -7076,7 +8168,8 @@
 "en":"attendant",
 "zh":"随从",
 "mark":"reading",
-"why":"arm out toward the rider's side"
+"why":"arm out toward the rider's side",
+"why_zh":"一臂伸向骑者那边"
 },
 "now":{
 "en":"Stands with one long sleeve stretched straight out to the right, back mostly to the viewer.",
@@ -7100,7 +8193,13 @@
 ],
 "again":0,
 "pace":1.0,
-"heavy":"chair"
+"heavy":"chair",
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-108",
@@ -7109,7 +8208,8 @@
 "en":"porter",
 "zh":"脚夫",
 "mark":"reading",
-"why":"loads hang from a pole"
+"why":"loads hang from a pole",
+"why_zh":"货物挂在杆子上"
 },
 "now":{
 "en":"Walks left with loads hanging in front, arms raised to them.",
@@ -7155,7 +8255,11 @@
 }
 ],
 "again":1,
-"pace":0.8
+"pace":0.8,
+"rest":{
+"move":"stand-pole",
+"how":{}
+}
 },
 {
 "id":"bridge-p-109",
@@ -7164,7 +8268,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"faces the river"
+"why":"faces the river",
+"why_zh":"面朝着河"
 },
 "now":{
 "en":"Stands with back to the viewer, one arm bent forward.",
@@ -7238,7 +8343,30 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":5,
+"hands":{
+"L":[
+0.168,
+0.503,
+0.02
+]
+}
+}
+},
+"easy":{
+"v":5,
+"hands":{
+"L":[
+0.168,
+0.503,
+0.02
+]
+}
+}
 },
 {
 "id":"bridge-p-110",
@@ -7247,7 +8375,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"beside the rail"
+"why":"beside the rail",
+"why_zh":"在栏杆旁"
 },
 "now":{
 "en":"Sits or leans at the rail beside the mat awning, face toward the water.",
@@ -7321,7 +8450,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.69,
+"reach":0.249,
+"tilt":0.42
+},
+"at":[
+0.115,
+0.109
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-111",
@@ -7330,7 +8472,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands under a wide pointed hat with one sleeve reaching out to the left.",
@@ -7417,7 +8560,13 @@
 }
 ],
 "again":3,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-112",
@@ -7426,7 +8575,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"faces the river"
+"why":"faces the river",
+"why_zh":"面朝着河"
 },
 "now":{
 "en":"Stands at the foot of the bridge with back to the viewer, facing the river.",
@@ -7489,7 +8639,13 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":3
+}
+}
 },
 {
 "id":"bridge-p-113",
@@ -7498,7 +8654,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands among the crowd with arms folded, face toward the viewer.",
@@ -7585,7 +8742,13 @@
 }
 ],
 "again":3,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":4
+}
+}
 },
 {
 "id":"bridge-p-114",
@@ -7594,7 +8757,8 @@
 "en":"donkey driver",
 "zh":"赶驴人",
 "mark":"reading",
-"why":"walks close behind the loaded donkey"
+"why":"walks close behind the loaded donkey",
+"why_zh":"紧跟在驮货的驴后面走"
 },
 "now":{
 "en":"Walks left behind the loaded donkey, arms crossed in front.",
@@ -7617,7 +8781,13 @@
 }
 ],
 "again":0,
-"pace":0.8
+"pace":0.8,
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-115",
@@ -7626,7 +8796,8 @@
 "en":"attendant",
 "zh":"随从",
 "mark":"reading",
-"why":"walks just ahead of the chair"
+"why":"walks just ahead of the chair",
+"why_zh":"就走在轿子前面"
 },
 "now":{
 "en":"Walks in front of the sedan chair with back to the viewer, one sleeve flung out to the left.",
@@ -7650,7 +8821,13 @@
 ],
 "again":0,
 "pace":1.0,
-"heavy":"chair"
+"heavy":"chair",
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-116",
@@ -7659,7 +8836,8 @@
 "en":"porter",
 "zh":"脚夫",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Behind the person in the long brown robe, body turned left, back bent forward.",
@@ -7716,7 +8894,13 @@
 }
 ],
 "again":1,
-"pace":0.8
+"pace":0.8,
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-117",
@@ -7725,7 +8909,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"faces the river"
+"why":"faces the river",
+"why_zh":"面朝着河"
 },
 "now":{
 "en":"Stands with back to the viewer in a long light robe.",
@@ -7799,7 +8984,13 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-118",
@@ -7808,7 +8999,8 @@
 "en":"chair-bearer",
 "zh":"轿夫",
 "mark":"reading",
-"why":"shoulders the chair's pole"
+"why":"shoulders the chair's pole",
+"why_zh":"肩上扛着轿杆"
 },
 "now":{
 "en":"Walks with the sedan chair's pole on the shoulder at its right end, back to the viewer.",
@@ -7846,7 +9038,11 @@
 "again":0,
 "pace":0.8,
 "heavy":"chair",
-"order":1
+"order":1,
+"rest":{
+"move":"stand",
+"how":{}
+}
 },
 {
 "id":"bridge-p-119",
@@ -7855,7 +9051,8 @@
 "en":"stallholder",
 "zh":"摊主",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands behind the mat awning with one arm stretched out to the right.",
@@ -7875,7 +9072,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-120",
@@ -7884,7 +9087,8 @@
 "en":"porter",
 "zh":"脚夫",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Back mostly to the viewer, a pole on the shoulder.",
@@ -7941,7 +9145,13 @@
 }
 ],
 "again":1,
-"pace":0.8
+"pace":0.8,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-121",
@@ -7950,7 +9160,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the rail"
+"why":"leans on the rail",
+"why_zh":"倚着栏杆"
 },
 "now":{
 "en":"Leans on the bridge rail under the mat awning, one arm along it.",
@@ -7980,7 +9191,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.675,
+"reach":0.289,
+"tilt":0.42
+},
+"at":[
+0.119,
+0.03
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-122",
@@ -7989,7 +9213,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"faces the river"
+"why":"faces the river",
+"why_zh":"面朝着河"
 },
 "now":{
 "en":"Stands with back to the viewer in a long brown robe.",
@@ -8013,13 +9238,13 @@
 },
 {
 "do":"eat",
-"at":"s-36",
+"at":"s-14",
 "for":[
 70,
 130
 ],
-"en":"Sits down to eat at the shed by the river, then pays and goes.",
-"zh":"在河边的棚子坐下吃东西，付钱后离开。",
+"en":"Sits down to eat at the tiled house by the mat sheds, then pays and goes.",
+"zh":"在席棚旁的瓦屋坐下吃东西，付钱后离开。",
 "because":"eat"
 },
 {
@@ -8052,7 +9277,13 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":4
+}
+}
 },
 {
 "id":"bridge-p-123",
@@ -8061,7 +9292,8 @@
 "en":"peddler",
 "zh":"小贩",
 "mark":"reading",
-"why":"the goods rise straight from the hands or shoulder"
+"why":"the goods rise straight from the hands or shoulder",
+"why_zh":"货架从此人手上或肩上直直立起"
 },
 "now":{
 "en":"Back of a dark head with an ear, and shoulders, show above the tiled roof right under the tall hung goods.",
@@ -8081,7 +9313,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-124",
@@ -8090,7 +9328,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the rail"
+"why":"leans on the rail",
+"why_zh":"倚着栏杆"
 },
 "now":{
 "en":"Leans on the bridge rail beside the big umbrella, both arms on it.",
@@ -8120,7 +9359,19 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"back-rest",
+"how":{
+"rail":0.671,
+"back":0.134
+},
+"at":[
+0.103,
+0.098
+],
+"face":-133.5
+}
 },
 {
 "id":"bridge-p-126",
@@ -8129,7 +9380,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"in the row at the far rail"
+"why":"in the row at the far rail",
+"why_zh":"在桥对侧栏杆边那一排人中"
 },
 "now":{
 "en":"Stands with back to the viewer, bent forward, in the row at the far side of the bridge.",
@@ -8214,7 +9466,20 @@
 }
 ],
 "again":2,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.672,
+"reach":0.248,
+"tilt":-0.322
+},
+"at":[
+-0.225,
+-0.214
+],
+"face":-133.5
+}
 },
 {
 "id":"bridge-p-127",
@@ -8223,7 +9488,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands with back to the viewer facing the awning and the rail.",
@@ -8281,7 +9547,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":2
+}
+}
 },
 {
 "id":"bridge-p-128",
@@ -8290,7 +9562,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"A dark-haired head shows under the umbrella where the silk is worn.",
@@ -8310,7 +9583,19 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"tend",
+"how":{
+"low":0.452,
+"reach":0.25
+},
+"at":[
+-0.2,
+-0.5
+],
+"face":180
+}
 },
 {
 "id":"bridge-p-129",
@@ -8319,7 +9604,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Only the back of a head and shoulders show just above the edge of the umbrella.",
@@ -8339,7 +9625,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"on-ground",
+"how":{
+"at":"talk"
+}
+}
 },
 {
 "id":"bridge-p-130",
@@ -8348,7 +9640,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands in the row with back mostly to the viewer, a cloth tied around the hips.",
@@ -8378,7 +9671,13 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":3
+}
+}
 },
 {
 "id":"bridge-p-131",
@@ -8387,7 +9686,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"in the row at the far rail"
+"why":"in the row at the far rail",
+"why_zh":"在桥对侧栏杆边那一排人中"
 },
 "now":{
 "en":"Bends forward in the row at the far side of the bridge.",
@@ -8472,7 +9772,20 @@
 }
 ],
 "again":2,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.67,
+"reach":0.289,
+"tilt":-0.366
+},
+"at":[
+-0.181,
+-0.171
+],
+"face":-133.5
+}
 },
 {
 "id":"bridge-p-132",
@@ -8481,7 +9794,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands at the edge of the mat awning with back to the viewer.",
@@ -8522,7 +9836,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-133",
@@ -8531,7 +9851,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Head and shoulders show low behind the umbrella, face turned to the right.",
@@ -8551,7 +9872,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-134",
@@ -8560,7 +9887,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the far rail"
+"why":"leans on the far rail",
+"why_zh":"倚着桥对侧的栏杆"
 },
 "now":{
 "en":"Leans at the far side of the bridge, one arm along the rail, face half toward the viewer.",
@@ -8645,7 +9973,20 @@
 }
 ],
 "again":2,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.636,
+"reach":0.34,
+"tilt":-0.405
+},
+"at":[
+-0.039,
+-0.12
+],
+"face":-133.5
+}
 },
 {
 "id":"bridge-p-135",
@@ -8654,7 +9995,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Dark brown clothing shows under the umbrella, which hides the head.",
@@ -8674,7 +10016,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-136",
@@ -8683,7 +10031,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands with mouth open wide, one long dark sleeve flung out to the left.",
@@ -8731,7 +10080,13 @@
 }
 ],
 "again":3,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":2
+}
+}
 },
 {
 "id":"bridge-p-137",
@@ -8740,7 +10095,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the far rail"
+"why":"leans on the far rail",
+"why_zh":"倚着桥对侧的栏杆"
 },
 "now":{
 "en":"Leans on the far rail of the bridge with back to the viewer.",
@@ -8825,7 +10181,20 @@
 }
 ],
 "again":2,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.571,
+"reach":0.246,
+"tilt":-0.419
+},
+"at":[
+-0.094,
+-0.089
+],
+"face":-133.5
+}
 },
 {
 "id":"bridge-p-138",
@@ -8834,7 +10203,8 @@
 "en":"chair-bearer",
 "zh":"轿夫",
 "mark":"reading",
-"why":"shoulders the chair's pole"
+"why":"shoulders the chair's pole",
+"why_zh":"肩上扛着轿杆"
 },
 "now":{
 "en":"Walks at the left end of the sedan chair with its pole on the shoulder.",
@@ -8857,7 +10227,11 @@
 ],
 "again":0,
 "pace":0.8,
-"heavy":"chair"
+"heavy":"chair",
+"rest":{
+"move":"stand",
+"how":{}
+}
 },
 {
 "id":"bridge-p-139",
@@ -8866,7 +10240,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands with back to the viewer beside the big umbrella, one dark shoe showing at its rim.",
@@ -8884,8 +10259,8 @@
 "zh":"看看卖些什么。",
 "because":"stall",
 "for":[
-8,
-11
+2,
+5
 ]
 },
 {
@@ -8929,7 +10304,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":4
+}
+}
 },
 {
 "id":"bridge-p-140",
@@ -8938,7 +10319,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Beside the umbrella, body turned toward it, back to the viewer.",
@@ -8958,7 +10340,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":4
+}
+}
 },
 {
 "id":"bridge-p-141",
@@ -8967,7 +10355,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Leans back against the far rail of the bridge, facing the roadway.",
@@ -8987,7 +10376,19 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"back-rest",
+"how":{
+"rail":0.571,
+"back":0.114
+},
+"at":[
+0.101,
+0.096
+],
+"face":46.5
+}
 },
 {
 "id":"bridge-p-142",
@@ -8996,7 +10397,8 @@
 "en":"stallholder",
 "zh":"摊主",
 "mark":"reading",
-"why":"placed right behind the stacked trays"
+"why":"placed right behind the stacked trays",
+"why_zh":"就站在叠起的托盘后面"
 },
 "now":{
 "en":"Stands or sits beside the big umbrella over a stack of trays, face to the left.",
@@ -9016,7 +10418,19 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"tend",
+"how":{
+"low":0.236,
+"reach":0.25
+},
+"at":[
+0.1,
+-0.3
+],
+"face":-90
+}
 },
 {
 "id":"bridge-p-143",
@@ -9025,7 +10439,8 @@
 "en":"rider",
 "zh":"骑驴的人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Sits on a donkey on the slope of the bridge, back to the viewer.",
@@ -9047,7 +10462,17 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"easy":{
+"v":5,
+"hands":{
+"L":[
+0.241,
+0.663,
+0.02
+]
+}
+}
 },
 {
 "id":"bridge-p-144",
@@ -9056,7 +10481,8 @@
 "en":"stallholder",
 "zh":"摊主",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"A face turned left shows under the umbrellas above the tiled roof.",
@@ -9080,7 +10506,19 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"tend",
+"how":{
+"low":0.432,
+"reach":0.25
+},
+"at":[
+0.1,
+0
+],
+"face":-135
+}
 },
 {
 "id":"bridge-p-145",
@@ -9089,7 +10527,8 @@
 "en":"stallholder",
 "zh":"摊主",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands beside the bench at the umbrella, body turned right, holding a thin stick.",
@@ -9109,7 +10548,30 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":5,
+"hands":{
+"L":[
+0.186,
+0.566,
+0.257
+]
+}
+}
+},
+"easy":{
+"v":5,
+"hands":{
+"L":[
+0.186,
+0.566,
+0.257
+]
+}
+}
 },
 {
 "id":"bridge-p-146",
@@ -9118,7 +10580,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"leans on the far rail"
+"why":"leans on the far rail",
+"why_zh":"倚着桥对侧的栏杆"
 },
 "now":{
 "en":"Leans on the far rail beyond the umbrella with back to the viewer.",
@@ -9203,7 +10666,20 @@
 }
 ],
 "again":2,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.61,
+"reach":0.247,
+"tilt":-0.42
+},
+"at":[
+-0.069,
+-0.066
+],
+"face":-133.5
+}
 },
 {
 "id":"bridge-p-148",
@@ -9212,7 +10688,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"A dark head with the body rubbed almost away.",
@@ -9232,7 +10709,19 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"tend",
+"how":{
+"low":0.409,
+"reach":0.25
+},
+"at":[
+-0.2,
+-0.1
+],
+"face":75
+}
 },
 {
 "id":"bridge-p-149",
@@ -9241,7 +10730,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Walks on the slope of the bridge, a bulky cloth wrapped around the hips, head turned right.",
@@ -9259,8 +10749,8 @@
 "zh":"四下看看，找个宽敞些的地方。",
 "because":"neighbour",
 "for":[
-8,
-11
+1,
+4
 ]
 },
 {
@@ -9326,7 +10816,13 @@
 }
 ],
 "again":2,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-150",
@@ -9335,7 +10831,8 @@
 "en":"donkey driver",
 "zh":"赶驴人",
 "mark":"reading",
-"why":"walks beside the loaded donkeys"
+"why":"walks beside the loaded donkeys",
+"why_zh":"走在驮货的驴旁边"
 },
 "now":{
 "en":"Strides behind the loaded donkeys with back to the viewer, a short stick in one hand.",
@@ -9358,7 +10855,30 @@
 }
 ],
 "again":0,
-"pace":0.8
+"pace":0.8,
+"rest":{
+"move":"easy",
+"how":{
+"v":5,
+"hands":{
+"L":[
+0.176,
+0.608,
+0.06
+]
+}
+}
+},
+"easy":{
+"v":5,
+"hands":{
+"L":[
+0.176,
+0.608,
+0.06
+]
+}
+}
 },
 {
 "id":"bridge-p-151",
@@ -9367,7 +10887,8 @@
 "en":"stallholder",
 "zh":"摊主",
 "mark":"reading",
-"why":"stands behind the table of food"
+"why":"stands behind the table of food",
+"why_zh":"站在摆着食物的桌子后面"
 },
 "now":{
 "en":"Reaches down over the stall table; the mat awning hides the head and only a blue-grey sleeve and shoulder show.",
@@ -9387,7 +10908,19 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"tend",
+"how":{
+"low":0.306,
+"reach":0.25
+},
+"at":[
+-0.1,
+-0.1
+],
+"face":-15
+}
 },
 {
 "id":"bridge-p-152",
@@ -9396,7 +10929,8 @@
 "en":"porter",
 "zh":"脚夫",
 "mark":"reading",
-"why":"carries a loaded pole"
+"why":"carries a loaded pole",
+"why_zh":"挑着担子"
 },
 "now":{
 "en":"Walks on the slope of the bridge with a pole across the shoulders and a covered tub at its right end.",
@@ -9442,7 +10976,11 @@
 }
 ],
 "again":1,
-"pace":0.8
+"pace":0.8,
+"rest":{
+"move":"stand-pole",
+"how":{}
+}
 },
 {
 "id":"bridge-p-153",
@@ -9451,7 +10989,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands with one arm held straight out to the right, face turned left.",
@@ -9503,7 +11042,13 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-154",
@@ -9512,7 +11057,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands at the food stall with back to the viewer.",
@@ -9564,7 +11110,19 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"tend",
+"how":{
+"low":0.486,
+"reach":0.25
+},
+"at":[
+0,
+0.2
+],
+"face":180
+}
 },
 {
 "id":"bridge-p-155",
@@ -9573,7 +11131,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Sits or leans at the back of the food stall, face turned right, brown back to the viewer.",
@@ -9593,7 +11152,19 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"tend",
+"how":{
+"low":0.265,
+"reach":0.25
+},
+"at":[
+0,
+0
+],
+"face":-15
+}
 },
 {
 "id":"bridge-p-156",
@@ -9602,7 +11173,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands with back to the viewer in a long, full brown garment.",
@@ -9677,7 +11249,13 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":3
+}
+}
 },
 {
 "id":"bridge-p-157",
@@ -9686,7 +11264,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"reaches out toward the river"
+"why":"reaches out toward the river",
+"why_zh":"向河面伸出手"
 },
 "now":{
 "en":"Leans over the edge of the bridge approach, one arm stretched out toward the river.",
@@ -9716,7 +11295,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.614,
+"reach":0.247,
+"tilt":-0.42
+},
+"at":[
+-0.136,
+-0.129
+],
+"face":-133.5
+}
 },
 {
 "id":"bridge-p-158",
@@ -9725,7 +11317,8 @@
 "en":"porter",
 "zh":"脚夫",
 "mark":"reading",
-"why":"carries a loaded pole"
+"why":"carries a loaded pole",
+"why_zh":"挑着担子"
 },
 "now":{
 "en":"Back to the viewer, a pole on the shoulder, a tray of goods hanging at its left end.",
@@ -9745,7 +11338,11 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"stand-pole",
+"how":{}
+}
 },
 {
 "id":"bridge-p-159",
@@ -9754,7 +11351,8 @@
 "en":"stallholder",
 "zh":"摊主",
 "mark":"reading",
-"why":"sits right behind the tray"
+"why":"sits right behind the tray",
+"why_zh":"就坐在托盘后面"
 },
 "now":{
 "en":"Sits behind a big round tray with arms folded on the knees.",
@@ -9774,7 +11372,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"on-ground",
+"how":{
+"at":"talk"
+}
+}
 },
 {
 "id":"bridge-p-160",
@@ -9783,7 +11387,8 @@
 "en":"porter",
 "zh":"脚夫",
 "mark":"reading",
-"why":"carries a loaded pole"
+"why":"carries a loaded pole",
+"why_zh":"挑着担子"
 },
 "now":{
 "en":"Walks with a pole across the bare shoulders and a basket hanging at each end.",
@@ -9829,7 +11434,11 @@
 }
 ],
 "again":1,
-"pace":0.8
+"pace":0.8,
+"rest":{
+"move":"stand-pole",
+"how":{}
+}
 },
 {
 "id":"bridge-p-161",
@@ -9838,7 +11447,8 @@
 "en":"porter",
 "zh":"脚夫",
 "mark":"reading",
-"why":"stands with an arm over a loaded pole"
+"why":"stands with an arm over a loaded pole",
+"why_zh":"站着，一臂搭在货担上"
 },
 "now":{
 "en":"Stands behind another person, one arm laid out along the wall to the right and the other over a load at the left.",
@@ -9858,7 +11468,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-162",
@@ -9867,7 +11483,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands with back to the viewer, a thick brown cloth tied around the hips.",
@@ -9919,7 +11536,19 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"tend",
+"how":{
+"low":0.629,
+"reach":0.25
+},
+"at":[
+0.1,
+-0.3
+],
+"face":165
+}
 },
 {
 "id":"bridge-p-163",
@@ -9928,7 +11557,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Back of a head and a light garment show just in front of the bearded person.",
@@ -9948,7 +11578,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":2
+}
+}
 },
 {
 "id":"bridge-p-164",
@@ -9957,7 +11593,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands with both long sleeves held out to the sides, face toward the viewer.",
@@ -9977,7 +11614,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-165",
@@ -9986,7 +11629,8 @@
 "en":"barrow man",
 "zh":"推车人",
 "mark":"reading",
-"why":"holds the handles"
+"why":"holds the handles",
+"why_zh":"握着车把"
 },
 "now":{
 "en":"Leans forward behind the loaded barrow, gripping its handles, one leg stretched back.",
@@ -10009,7 +11653,25 @@
 ],
 "again":0,
 "pace":0.65,
-"heavy":"barrow"
+"heavy":"barrow",
+"rest":{
+"move":"easy",
+"how":{
+"v":5,
+"hands":{
+"R":[
+-0.17,
+0.47,
+0.2
+],
+"L":[
+0.17,
+0.47,
+0.2
+]
+}
+}
+}
 },
 {
 "id":"bridge-p-166",
@@ -10018,7 +11680,8 @@
 "en":"onlooker",
 "zh":"看热闹的人",
 "mark":"reading",
-"why":"faces the river"
+"why":"faces the river",
+"why_zh":"面朝着河"
 },
 "now":{
 "en":"Leans on a rail at the edge with back to the viewer, facing the river.",
@@ -10048,7 +11711,20 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"at-rail",
+"how":{
+"rail":0.69,
+"reach":0.249,
+"tilt":-0.42
+},
+"at":[
+-0.058,
+-0.055
+],
+"face":-133.5
+}
 },
 {
 "id":"bridge-p-167",
@@ -10057,7 +11733,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Sits on a bench at a table on the far bank, one elbow on the table.",
@@ -10077,7 +11754,23 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"seated",
+"how":{
+"seat":0.254,
+"table":{
+"h":0.515,
+"z":0.227
+},
+"at":"talk"
+},
+"at":[
+-0.168,
+-0.166
+],
+"face":0
+}
 },
 {
 "id":"bridge-p-168",
@@ -10086,7 +11779,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Sits hunched on a bench beside the big umbrella.",
@@ -10106,7 +11800,19 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"seated",
+"how":{
+"seat":0.152,
+"at":"talk"
+},
+"at":[
+0.122,
+-0.231
+],
+"face":-49
+}
 },
 {
 "id":"bridge-p-169",
@@ -10115,7 +11821,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Sits leaning on one arm behind the mat awning.",
@@ -10135,7 +11842,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"on-ground",
+"how":{
+"at":"talk"
+}
+}
 },
 {
 "id":"bridge-p-170",
@@ -10144,7 +11857,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Head and rounded back show above the mat awning, face to the left.",
@@ -10164,7 +11878,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"on-ground",
+"how":{
+"at":"talk"
+}
+}
 },
 {
 "id":"bridge-p-172",
@@ -10173,7 +11893,8 @@
 "en":"porter",
 "zh":"脚夫",
 "mark":"reading",
-"why":"carries a loaded pole"
+"why":"carries a loaded pole",
+"why_zh":"挑着担子"
 },
 "now":{
 "en":"Bends under a pole with a big basket at each end, one hand on the pole.",
@@ -10219,7 +11940,11 @@
 }
 ],
 "again":1,
-"pace":0.8
+"pace":0.8,
+"rest":{
+"move":"stand-pole",
+"how":{}
+}
 },
 {
 "id":"bridge-p-173",
@@ -10228,7 +11953,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"aboard a moored boat"
+"why":"aboard a moored boat",
+"why_zh":"在停泊的船上"
 },
 "now":{
 "en":"Bends in the open part of the moored boat, back to the viewer.",
@@ -10248,7 +11974,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"crouch",
+"how":{
+"low":0
+}
+}
 },
 {
 "id":"bridge-p-174",
@@ -10257,7 +11989,8 @@
 "en":"stallholder",
 "zh":"摊主",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Bends forward beside the goods laid on the ground, one long arm reaching left, mouth open.",
@@ -10277,7 +12010,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"crouch",
+"how":{
+"low":0
+}
+}
 },
 {
 "id":"bridge-p-175",
@@ -10286,7 +12025,8 @@
 "en":"groom",
 "zh":"牵马人",
 "mark":"reading",
-"why":"close behind the ridden animal with a hand toward it"
+"why":"close behind the ridden animal with a hand toward it",
+"why_zh":"紧跟在有人骑的牲口后面，一手伸向它"
 },
 "now":{
 "en":"Leans left with one open hand held out beside the rump of the ridden animal; the lower body is hidden by the barrow.",
@@ -10310,7 +12050,13 @@
 ],
 "again":0,
 "pace":1.0,
-"heavy":"rider"
+"heavy":"rider",
+"rest":{
+"move":"easy",
+"how":{
+"v":4
+}
+}
 },
 {
 "id":"bridge-p-176",
@@ -10319,7 +12065,8 @@
 "en":"barrow man",
 "zh":"推车人",
 "mark":"reading",
-"why":"harnessed to the barrow"
+"why":"harnessed to the barrow",
+"why_zh":"身上套着拉车的带子"
 },
 "now":{
 "en":"Strides in front of the barrow wheel, straps over the shoulders, legs wide.",
@@ -10342,7 +12089,30 @@
 ],
 "again":0,
 "pace":0.65,
-"heavy":"barrow"
+"heavy":"barrow",
+"rest":{
+"move":"easy",
+"how":{
+"v":5,
+"hands":{
+"R":[
+-0.231,
+0.672,
+0.335
+]
+}
+}
+},
+"easy":{
+"v":5,
+"hands":{
+"R":[
+-0.231,
+0.672,
+0.335
+]
+}
+}
 },
 {
 "id":"bridge-p-177",
@@ -10351,7 +12121,8 @@
 "en":"worker",
 "zh":"干活的人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Sits low at a board, face down toward it, both arms resting on it.",
@@ -10371,7 +12142,14 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"on-ground",
+"how":{
+"at":"work",
+"low":0.02
+}
+}
 },
 {
 "id":"bridge-p-179",
@@ -10380,7 +12158,8 @@
 "en":"stallholder",
 "zh":"摊主",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands at the end of the counter on the far bank, body dark.",
@@ -10400,7 +12179,19 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"tend",
+"how":{
+"low":0.327,
+"reach":0.25
+},
+"at":[
+0.1,
+0.1
+],
+"face":165
+}
 },
 {
 "id":"bridge-p-180",
@@ -10409,7 +12200,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands under the edge of the mat awning, beside the post, looking right.",
@@ -10434,13 +12226,13 @@
 },
 {
 "do":"eat",
-"at":"s-36",
+"at":"s-14",
 "for":[
 70,
 130
 ],
-"en":"Sits down to eat at the shed by the river, then pays and goes.",
-"zh":"在河边的棚子坐下吃东西，付钱后离开。",
+"en":"Sits down to eat at the tiled house by the mat sheds, then pays and goes.",
+"zh":"在席棚旁的瓦屋坐下吃东西，付钱后离开。",
 "because":"eat"
 },
 {
@@ -10451,7 +12243,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-182",
@@ -10460,7 +12258,8 @@
 "en":"traveller of some standing",
 "zh":"有身份的行人",
 "mark":"reading",
-"why":"tall hat, long dark robe, mounted, someone at the animal's head"
+"why":"tall hat, long dark robe, mounted, someone at the animal's head",
+"why_zh":"戴高帽，穿深色长袍，骑着牲口，牲口头旁有人"
 },
 "now":{
 "en":"Sits high on an animal in a long dark robe, one booted foot hanging below the hem.",
@@ -10491,7 +12290,8 @@
 "en":"stallholder",
 "zh":"摊主",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Sits behind the counter of an open building on the far bank.",
@@ -10511,7 +12311,19 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"tend",
+"how":{
+"low":0.616,
+"reach":0.25
+},
+"at":[
+0,
+-0.2
+],
+"face":180
+}
 },
 {
 "id":"bridge-p-184",
@@ -10520,7 +12332,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"on the boat's deck"
+"why":"on the boat's deck",
+"why_zh":"在船的甲板上"
 },
 "now":{
 "en":"Stands with feet apart, face to the right, one arm bent at the hip.",
@@ -10540,7 +12353,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":4
+}
+}
 },
 {
 "id":"bridge-p-185",
@@ -10549,7 +12368,8 @@
 "en":"shop servant",
 "zh":"店伙计",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands under the shed looking right, arms folded in front.",
@@ -10569,7 +12389,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-186",
@@ -10578,7 +12404,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"on the boat's deck"
+"why":"on the boat's deck",
+"why_zh":"在船的甲板上"
 },
 "now":{
 "en":"A small face shows between two others in the group, chin tucked down to the right.",
@@ -10598,7 +12425,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-187",
@@ -10607,7 +12440,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"on the boat's deck"
+"why":"on the boat's deck",
+"why_zh":"在船的甲板上"
 },
 "now":{
 "en":"The top of a rounded brown head or cap shows behind the others.",
@@ -10627,7 +12461,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-188",
@@ -10636,7 +12476,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"on the boat's deck"
+"why":"on the boat's deck",
+"why_zh":"在船的甲板上"
 },
 "now":{
 "en":"Face shows above the others in the group on the deck.",
@@ -10656,7 +12497,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-189",
@@ -10665,7 +12512,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Sits with back to the viewer at a table under the shed.",
@@ -10685,7 +12533,23 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"seated",
+"how":{
+"seat":0.267,
+"table":{
+"h":0.422,
+"z":0.324
+},
+"at":"eat"
+},
+"at":[
+0,
+0.212
+],
+"face":179
+}
 },
 {
 "id":"bridge-p-190",
@@ -10694,7 +12558,8 @@
 "en":"groom",
 "zh":"牵马人",
 "mark":"reading",
-"why":"walks at the head of the ridden animal with a rod"
+"why":"walks at the head of the ridden animal with a rod",
+"why_zh":"拿着细棍，走在有人骑的牲口头旁"
 },
 "now":{
 "en":"Strides at the head of the ridden animal, one arm out to its muzzle, a thin rod trailing from the other hand.",
@@ -10718,7 +12583,30 @@
 ],
 "again":0,
 "pace":1.0,
-"heavy":"rider"
+"heavy":"rider",
+"rest":{
+"move":"easy",
+"how":{
+"v":5,
+"hands":{
+"L":[
+0.157,
+0.523,
+0.02
+]
+}
+}
+},
+"easy":{
+"v":5,
+"hands":{
+"L":[
+0.157,
+0.523,
+0.02
+]
+}
+}
 },
 {
 "id":"bridge-p-191",
@@ -10727,7 +12615,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"on the boat's deck"
+"why":"on the boat's deck",
+"why_zh":"在船的甲板上"
 },
 "now":{
 "en":"Stands with back to the viewer, head turned right to the others.",
@@ -10747,7 +12636,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-193",
@@ -10756,7 +12651,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"works at the boat's bow"
+"why":"works at the boat's bow",
+"why_zh":"在船头干活"
 },
 "now":{
 "en":"Bends forward just behind the first person at the bow.",
@@ -10776,7 +12672,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"crouch",
+"how":{
+"low":0
+}
+}
 },
 {
 "id":"bridge-p-194",
@@ -10785,7 +12687,8 @@
 "en":"peddler",
 "zh":"小贩",
 "mark":"reading",
-"why":"holds out goods on a rod"
+"why":"holds out goods on a rod",
+"why_zh":"用杆子挑着货给人看"
 },
 "now":{
 "en":"Stands in a very wide hat, one arm holding out a curved rod hung with strips, a bag in the other hand.",
@@ -10826,7 +12729,40 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":5,
+"hands":{
+"R":[
+-0.073,
+0.795,
+0.334
+],
+"L":[
+0.252,
+0.691,
+0.219
+]
+}
+}
+},
+"easy":{
+"v":5,
+"hands":{
+"R":[
+-0.073,
+0.795,
+0.334
+],
+"L":[
+0.252,
+0.691,
+0.219
+]
+}
+}
 },
 {
 "id":"bridge-p-195",
@@ -10835,7 +12771,8 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"works at the boat's bow"
+"why":"works at the boat's bow",
+"why_zh":"在船头干活"
 },
 "now":{
 "en":"Bends over at the end of the boat with both arms down to the gear.",
@@ -10855,7 +12792,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"crouch",
+"how":{
+"low":0
+}
+}
 },
 {
 "id":"bridge-p-196",
@@ -10864,7 +12807,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Sits at a table under the shed, arms on the table, face toward the viewer.",
@@ -10884,7 +12828,23 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"seated",
+"how":{
+"seat":0.243,
+"table":{
+"h":0.41,
+"z":0.33
+},
+"at":"talk"
+},
+"at":[
+0.162,
+-0.314
+],
+"face":0
+}
 },
 {
 "id":"bridge-p-197",
@@ -10893,7 +12853,8 @@
 "en":"worker",
 "zh":"干活的人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Crouches with rounded back over a wide shallow tray beside a tub.",
@@ -10913,7 +12874,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"crouch",
+"how":{
+"low":0
+}
+}
 },
 {
 "id":"bridge-p-199",
@@ -10922,7 +12889,8 @@
 "en":"carter",
 "zh":"车夫",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Bends forward beside the big cart with one bare arm flung out behind to the left.",
@@ -10942,7 +12910,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-202",
@@ -10951,7 +12925,8 @@
 "en":"carter",
 "zh":"车夫",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Leans over the side of the big cart with one bare arm stretched out to the left.",
@@ -10971,7 +12946,19 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"tend",
+"how":{
+"low":0.368,
+"reach":0.25
+},
+"at":[
+0,
+0
+],
+"face":0
+}
 },
 {
 "id":"bridge-p-203",
@@ -10980,7 +12967,8 @@
 "en":"woman",
 "zh":"妇女",
 "mark":"reading",
-"why":"the atlas note and the long robe"
+"why":"the atlas note and the long robe",
+"why_zh":"依据是图注和所穿的长袍"
 },
 "now":{
 "en":"Stands with back to the viewer in a long robe, one sleeved hand raised toward the hanging strips.",
@@ -11021,7 +13009,13 @@
 }
 ],
 "again":0,
-"pace":0.75
+"pace":0.75,
+"rest":{
+"move":"easy",
+"how":{
+"v":4
+}
+}
 },
 {
 "id":"bridge-p-204",
@@ -11030,7 +13024,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"A small child stands holding on to the side of the long robe.",
@@ -11053,7 +13048,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-205",
@@ -11062,7 +13063,8 @@
 "en":"carter",
 "zh":"车夫",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands at the front of the big cart, a thick dark rope or rolled cloth held out toward it.",
@@ -11082,7 +13084,40 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":5,
+"hands":{
+"R":[
+-0.018,
+0.691,
+0.165
+],
+"L":[
+0.245,
+0.49,
+0.031
+]
+}
+}
+},
+"easy":{
+"v":5,
+"hands":{
+"R":[
+-0.018,
+0.691,
+0.165
+],
+"L":[
+0.245,
+0.49,
+0.031
+]
+}
+}
 },
 {
 "id":"bridge-p-206",
@@ -11091,7 +13126,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Only the lower legs, a trouser hem and one shoe show below a big straw awning.",
@@ -11166,7 +13202,13 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":0
+}
+}
 },
 {
 "id":"bridge-p-207",
@@ -11175,7 +13217,8 @@
 "en":"shop servant",
 "zh":"店伙计",
 "mark":"reading",
-"why":"apron and bowls beside the wineshop"
+"why":"apron and bowls beside the wineshop",
+"why_zh":"系着围裙，端着碗，就在脚店旁"
 },
 "now":{
 "en":"Walks with two stacked bowls in one hand, the other arm held away from the body, face toward the viewer.",
@@ -11216,7 +13259,30 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":5,
+"hands":{
+"L":[
+0.161,
+0.708,
+0.15
+]
+}
+}
+},
+"easy":{
+"v":5,
+"hands":{
+"L":[
+0.161,
+0.708,
+0.15
+]
+}
+}
 },
 {
 "id":"bridge-p-208",
@@ -11225,7 +13291,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Strides beside the table with back to the viewer, a round ribbed thing with a tassel in one hand.",
@@ -11289,7 +13356,30 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":5,
+"hands":{
+"R":[
+-0.11,
+0.581,
+0.185
+]
+}
+}
+},
+"easy":{
+"v":5,
+"hands":{
+"R":[
+-0.11,
+0.581,
+0.185
+]
+}
+}
 },
 {
 "id":"bridge-p-210",
@@ -11298,7 +13388,8 @@
 "en":"stallholder",
 "zh":"摊主",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Sits behind the counter with both arms on it.",
@@ -11318,7 +13409,23 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"seated",
+"how":{
+"seat":0.201,
+"table":{
+"h":0.393,
+"z":0.33
+},
+"at":"talk"
+},
+"at":[
+-0.006,
+-0.385
+],
+"face":180
+}
 },
 {
 "id":"bridge-p-212",
@@ -11327,7 +13434,8 @@
 "en":"stallholder",
 "zh":"摊主",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Sits behind the counter of an open house on the far bank.",
@@ -11347,7 +13455,23 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"seated",
+"how":{
+"seat":0.312,
+"table":{
+"h":0.566,
+"z":0.319
+},
+"at":"talk"
+},
+"at":[
+-0.161,
+-0.273
+],
+"face":180
+}
 },
 {
 "id":"bridge-p-213",
@@ -11356,7 +13480,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Bends over the end of the table, elbows out, face mostly hidden by loose dark hair.",
@@ -11376,7 +13501,19 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"tend",
+"how":{
+"low":0.356,
+"reach":0.25
+},
+"at":[
+0,
+0.1
+],
+"face":150
+}
 },
 {
 "id":"bridge-p-214",
@@ -11385,7 +13522,8 @@
 "en":"guest",
 "zh":"食客",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Sits on a bench at a table on the far bank.",
@@ -11405,7 +13543,23 @@
 }
 ],
 "again":0,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"seated",
+"how":{
+"seat":0.172,
+"table":{
+"h":0.393,
+"z":0.33
+},
+"at":"eat"
+},
+"at":[
+0.346,
+0.131
+],
+"face":200
+}
 },
 {
 "id":"bridge-p-216",
@@ -11414,7 +13568,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands behind a post; a light garment, a dark hem and two legs show.",
@@ -11439,13 +13594,13 @@
 },
 {
 "do":"leave",
-"by":"far-shops",
+"by":"far-front",
 "away":[
 5,
 15
 ],
-"en":"Goes over to the shops on the far bank.",
-"zh":"往对岸的店铺走去。",
+"en":"Goes over to the front of the shops on the far bank.",
+"zh":"往对岸店铺门前走去。",
 "because":"off"
 },
 {
@@ -11467,7 +13622,13 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":1
+}
+}
 },
 {
 "id":"bridge-p-217",
@@ -11476,7 +13637,8 @@
 "en":"passer-by",
 "zh":"过路人",
 "mark":"uncertain",
-"why":"Our guess from where they are and what they do; the painting does not say."
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
 "en":"Stands behind the slanting tree trunk; only a light garment and the feet show.",
@@ -11501,13 +13663,13 @@
 },
 {
 "do":"leave",
-"by":"far-shops",
+"by":"far-front",
 "away":[
 5,
 15
 ],
-"en":"Goes over to the shops on the far bank.",
-"zh":"往对岸的店铺走去。",
+"en":"Goes over to the front of the shops on the far bank.",
+"zh":"往对岸店铺门前走去。",
 "because":"off"
 },
 {
@@ -11529,7 +13691,13 @@
 }
 ],
 "again":1,
-"pace":1.0
+"pace":1.0,
+"rest":{
+"move":"easy",
+"how":{
+"v":2
+}
+}
 }
 ]
 }

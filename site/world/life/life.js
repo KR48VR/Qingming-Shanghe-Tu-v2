@@ -23,6 +23,7 @@
         our reading: about one person on every 4 square metres of the far part, half the painter's own crowding on the near part.
     13  Nobody sets out over the top toward the far end while five others are on their way: they go one by one, not in a column.
     14  A chair, a rider or a string of animals waits on the bank until no other such party is crossing. (At the painted moment several are on the bridge already.)
+    15  Nobody stays as a statue. Within a few seconds everyone eases from the painted pose into one they could keep up: on the seat, the rail or the ground that holds them, at their work, or on their feet; and there they go on living a little.
 
      walkmap.js  where one can walk, and the way there     boat.js    the boat's passage under the bridge
      people.js   the people, the animals and their cards   life.js    this: the rules, the clock, and what a visitor is told */
@@ -30,9 +31,9 @@ import { WalkMap } from './walkmap.js';
 import { Passage } from './boat.js';
 import { People } from './people.js';
 
-const CALM = { rest: 6, stand: 6, sit: 6, squat: 6, lean: 6, 'stand-pole': 6, pull: 2, push: 2, bend: 2, call: 2, point: 2, lead: 2 };
+const CALM = { rest: 6, stand: 6, sit: 6, squat: 6, lean: 6, 'stand-pole': 6, pull: 2, push: 2, bend: 2, call: 2, point: 2, lead: 2, easy: 6, 'at-rail': 6, seated: 6, 'on-ground': 6, tend: 3, crouch: 3, order: 6, waits: 4, 'back-rest': 6 };
 /** Someone who only breathes, or works slowly on the spot: nothing of theirs moves fast enough to need every step of the clock. */
-const calm = f => f.kind !== 'thing' && CALM[f.doing] && f.b >= 1 && !f.job.length && !f.lag && f.sink - f.need < 1e-4 && f.faceTo === null && !f.goal && f.v < 1e-6 && !(f.mount && (f.mount.v > 1e-6 || f.mount.goal || f.mount.doing.startsWith('walk'))) && (f.mount || f.feet.every(q => !q.swing)) ? CALM[f.doing] : 1, OUT = [180, 233];      // beyond the stretch by a few metres, people on foot are stepped every second time: they are far from whatever a visitor came to see
+const calm = f => f.kind !== 'thing' && CALM[f.doing] && f.b >= 1 && !f.job.length && !f.lag && f.sink - f.need < 1e-4 && f.faceTo === null && !f.goal && f.v < 1e-6 && !(f.mount && (f.mount.v > 1e-6 || f.mount.goal || f.mount.doing.startsWith('walk'))) && (f.mount || f.feet.every(q => !q.swing)) ? (f.brisk || f.turns ? min(3, CALM[f.doing]) : CALM[f.doing]) : 1, min = Math.min, OUT = [180, 233];      // beyond the stretch by a few metres, people on foot are stepped every second time: they are far from whatever a visitor came to see
 
 /* No joint turns faster than a body can. The figures' walk straightens a knee by up to 27 degrees in one step of the clock; what is
    over the limit is made up in the next step or two. Nor does a body drop at once: on a slope an animal's back comes down as its legs do. (LIMIT is a little under the 12 degrees of the pass mark.) */
@@ -57,7 +58,9 @@ export function addLife(world, data, walk) {
     says(e, rest) {
       const id = e.kind === 'figure' ? (e.figure.kind === 'thing' ? e.figure.by.at(-1).id : e.id) : null, a = id && people.byId.get(id);
       if (e.thing?.id === 'bridge-b-03' && world.clock.steps) { const [en, zh] = boat.says(), b = data.because.trouble; return [line({ en, zh, because: 'trouble' }, NOW()), ...rest]; }
-      if (!a) return rest; const out = [line(people.now(a), NOW())], next = people.after(a); if (next) out.push(line(next, ['Next: ', '接着：'])); const r = a.c.role; if (world.clock.steps || e.figure.kind === 'thing') out.push({ mark: r.mark, en: `We take them to be ${/^(a|an) /.test(r.en) ? '' : /^[aeiou]/.test(r.en) ? 'an ' : 'a '}${r.en}.`, zh: `我们认为是${r.zh}。` }); return [...out, ...(e.figure.kind === 'thing' ? rest : rest.slice(1))];
+      if (!a) return rest; const out = [line(people.now(a), NOW())], next = people.after(a); if (next) out.push(line(next, ['Next: ', '接着：'])); const r = a.c.role, animal = a.f.kind !== 'person', who = /^(a|an) /.test(r.en) ? r.en : (/^[aeiou]/.test(r.en) ? 'an ' : 'a ') + r.en;
+      const role = animal ? { mark: r.mark, en: `${who[0].toUpperCase()}${who.slice(1)}.`, zh: `${r.zh}。` } : { mark: r.mark, en: `Perhaps ${who}. Why: ${r.why}.`, zh: `可能是${r.zh}。依据：${r.why_zh}。` };
+      if (world.clock.steps || e.figure.kind === 'thing' || !animal) out.push(role); rest = rest.filter(l => !/^可能是：/.test(l.zh || '')); return [...out, ...(e.figure.kind === 'thing' ? rest : rest.slice(1))];
     },
   };
   const NOW = () => { const s = Math.round(world.clock.t); return s ? [`Now, ${s} seconds after the painted moment: `, `现在（画中一刻之后 ${s} 秒）：`] : ['At the painted moment: ', '画中的一刻：']; };
