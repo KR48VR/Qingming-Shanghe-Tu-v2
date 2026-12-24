@@ -25,7 +25,7 @@ function normals(s) {
 
 export class Batch {
   /** items: [{ number, frame, shapes: [fine, plain], colours: { slot: [r, g, b] }, marks(shape) -> { tri, stroke }, homes(shape) -> [[X, Y, Z], ...], each corner's place in the world at the painted moment }] */
-  constructor(items) {
+  constructor(items, { steady = false } = {}) {
     this.n = items.length; this.items = items; this.detail = new Int8Array(this.n).fill(1);
     const pos = [], nor = [], bone = [], col = [], hang = [], tag = [], home = [], stroke = []; this.faces = []; this.lines = [];
     items.forEach((it, f) => {
@@ -42,7 +42,7 @@ export class Batch {
         const corner = (i, mark) => { pos.push(...s.p[i]); nor.push(...n[i]); bone.push(s.b[i][0], s.b[i][1], s.w[i], f); const c = it.colours[s.colour[i]] || it.colours.top || [190, 160, 110]; col.push(c[0], c[1], c[2], Math.round(Math.min(1, s.shade[i]) * 255)); hang.push(s.hang[i]); tag.push(it.number, Math.max(1, mark)); home.push(...(homes ? homes[i] : [0, 0, 0])); };
         s.p.forEach((_, i) => corner(i, own[i])); for (const [i, mark] of extra) corner(i, mark);
         F.push(new Uint32Array(list)); const from = stroke.length / 24, pack = b => b[0] + 32 * (b[1] ?? b[0]) + 1024 * Math.round((b[1] === undefined ? 0 : b[2]) * 63);
-        s.strokes.forEach((k, i) => stroke.push(...k.a.p, pack(k.a.b), ...k.b.p, pack(k.b.b), k.width, k.seed, k.dark, k.taper, f, it.number, Math.max(1, m.stroke[i]), 0, ...k.a.n, k.a.hang || 0, ...k.b.n, k.b.hang || 0));
+        s.strokes.forEach((k, i) => stroke.push(...k.a.p, pack(k.a.b), ...k.b.p, pack(k.b.b), k.width, k.seed, k.dark, k.taper, f, it.number, Math.max(1, m.stroke[i]), k.dab ? 1 : 0, ...k.a.n, k.a.hang || 0, ...k.b.n, k.b.hang || 0));
         L.push([from, stroke.length / 24]);
       }
       this.faces.push(F); this.lines.push(L);
@@ -56,7 +56,7 @@ export class Batch {
     const edge = this.edge = new THREE.BufferGeometry(); for (const k in g.attributes) edge.setAttribute(k, g.attributes[k]); edge.setIndex(g.index);      // the same skins, for the outline: it may stop sooner
     const h = this.line = new THREE.InstancedBufferGeometry(); h.setAttribute('position', f32([0, -1, 0, 1, -1, 0, 1, 1, 0, 0, 1, 0], 3)); h.setIndex([0, 1, 2, 0, 2, 3]);
     h.setAttribute('aStroke', new THREE.InstancedBufferAttribute(new Float32Array(this.lines.reduce((s, L) => s + Math.max(...L.map(([a, b]) => b - a)), 0) || 1), 1));
-    const m = figureMaterials({ bones: this.bones, strokes: this.strokes, strokesWide: WIDE });
+    const m = figureMaterials({ bones: this.bones, strokes: this.strokes, strokesWide: WIDE, steady });
     this.meshes = [new THREE.Mesh(edge, m.outline), new THREE.Mesh(g, m.wash), new THREE.Mesh(h, m.stroke)]; this.meshes.forEach((o, i) => { o.frustumCulled = false; o.renderOrder = [-2.9, -3, 6][i]; });      // people before buildings, skins before outlines: what they hide is then not worked out
     this.list();
   }

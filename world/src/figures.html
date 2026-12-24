@@ -10,6 +10,13 @@
 <style>
   .tag { position: absolute; transform: translate(-50%, 0); font-size: 13px; line-height: 1.25; text-align: center; background: rgba(244, 241, 234, .88); padding: 1px 6px; border-radius: 3px; max-width: 118px; pointer-events: none; }
   #say { position: absolute; left: 12px; top: 10px; max-width: min(560px, calc(100% - 24px)); margin: 0; background: rgba(244, 241, 234, .92); padding: 6px 11px; border-radius: 3px; font-size: 14px; }
+  body.samples { overflow: visible; height: auto; display: block; position: static; } html:has(body.samples) { overflow: auto; height: auto; }
+  .samples main { position: static; display: block; height: auto; overflow: visible; max-width: 780px; margin: 0 auto; padding: 12px 14px 60px; font-size: 16px; line-height: 1.5; }
+  .samples h1 { font-size: 24px; line-height: 1.25; margin: 10px 0; } .samples h2 { font-size: 20px; margin: 28px 0 6px; } .samples h3 { font-size: 16px; margin: 18px 0 6px; }
+  .samples figure { margin: 0; } .samples figure canvas { display: block; width: 100%; height: auto; position: static; border-radius: 2px; } .samples figcaption { font-size: 14px; line-height: 1.35; padding: 4px 0 8px; }
+  .samples .three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; } .samples .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .samples .eight { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  @media (max-width: 620px) { .samples .three { grid-template-columns: 1fr; } }
+  .samples .big { max-width: 460px; margin: 12px auto; } .samples .big canvas { touch-action: pan-y; cursor: grab; } .samples input[type=range] { width: 100%; height: 44px; } .samples details { margin: 10px 0; } .samples summary { min-height: 44px; line-height: 44px; cursor: pointer; } .samples .small { font-size: 14px; }
 </style>
 <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
 </head>
@@ -32,6 +39,6 @@
     <button id="turn" type="button"></button>
   </div></div>
 </main>
-<script type="module" src="figures-page.js"></script>
+<script type="module">import(new URLSearchParams(location.search).get('show') === 'samples' ? './figures-samples.js' : './figures-page.js');</script>
 </body>
 </html>

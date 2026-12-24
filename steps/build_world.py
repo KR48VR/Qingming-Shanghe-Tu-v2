@@ -35,6 +35,12 @@ def figures():                                            # the people: what the
     left = {r['id'] for r in f['left_out']}; out['doubtful'] = [{k: e[k] for k in ('id', 'kind', 'box', 'foot', 'foot_hidden', 'on', 'doing', 'seen') if k in e} for e in c['entries'] if e['id'] in left]      # the count could not tell: kinds/doubtful.js
     json.dump(out, open(os.path.join(OUT, 'data', 'figures-bridge.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 
+def near():                                               # the three samples of the second kit of people, with the words of the rules their dress rests on
+    n = json.load(open(os.path.join(W, 'data', 'sections', 'bridge', 'figures-near.json'))); rules = json.load(open(os.path.join(W, 'data', 'rules', 'dress.json'))); rules = rules if isinstance(rules, list) else next(v for v in rules.values() if isinstance(v, list))
+    used = {p[k]['rule'] for s in n['samples'].values() for r in s['people'] for p in r['parts'] for k in ('rest', 'seam') if p.get(k, {}).get('rule')}
+    n['rules'] = {r['id']: {'mark': r['mark'], 'en': r['en'], 'zh': r['zh']} for r in rules if r['id'] in used}
+    json.dump(n, open(os.path.join(OUT, 'data', 'figures-near.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+
 def main():
     ground = json.load(open(os.path.join(W, 'data', 'ground.json'))); wrong = check(ground)
     if wrong: sys.exit('ground.json:\n  ' + '\n  '.join(wrong))
@@ -43,7 +49,7 @@ def main():
         d = json.load(open(os.path.join(W, 'data', n + '.json')))
         if n == 'painter': d.pop('measurements')          # the page needs the result, not the working; that stays in world/data
         json.dump(d, open(os.path.join(OUT, 'data', n + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
-    figures()
+    figures(); near()
     for n in ('behaviour', 'walk'): json.dump(json.load(open(os.path.join(W, 'data', 'sections', 'bridge', n + '.json'))), open(os.path.join(OUT, 'data', n + '-bridge.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     B = os.path.join(W, 'data', 'sections', 'bridge'); have = os.path.exists(os.path.join(B, 'place.json')); q = json.load(open(os.path.join(B, 'place.json'))) if have else {}      # where things stand: src/place.js
     json.dump({'moves': q.get('moves', {}), 'sizes': q.get('sizes', {}), 'parents': q.get('parents', {}), 'heights': q.get('heights', {}), 'frame': json.load(open(os.path.join(B, 'bridge-frame.json'))), 'deck': json.load(open(os.path.join(B, 'painted-deck.json')))}, open(os.path.join(OUT, 'data', 'place-bridge.json'), 'w'), ensure_ascii=False, separators=(',', ':'))

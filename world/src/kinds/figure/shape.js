@@ -16,11 +16,12 @@ export class Shape {
   /** A skin through rings, from the top ring to the bottom one. A ring: { c: [x, y, z], r: [across, deep], b, shade, hang }
       lies level unless it has its own `u` (a quarter round, toward the left) and `v` (the front). `b` is [joint] or
       [joint, joint, share of the second], or a sum giving that for (angle, point). `wave(angle)` moves a corner:
-      [out, up]. Angles: 0 is the front, a quarter is the left. Returns the skin, on which strokes can be laid. */
+      [out, up]. A ring may give its places itself: `f(angle)` -> [x, y, z]. Angles: 0 is the front, a quarter is the left. Returns the skin, on which strokes can be laid. */
   loft(rings, { n = 8, caps = '', open = 0 } = {}) {
-    if (this.far) { n = this.beast ? Math.max(4, Math.ceil(n * .5)) : /^(hat|load)/.test(this.P) ? Math.max(5, Math.ceil(n * .5)) : Math.max(3, Math.ceil(n * .28)); if (rings.length > 2) { const m = rings.length > 6 ? [Math.round((rings.length - 1) * .3), Math.round((rings.length - 1) * .65)] : rings.length > 3 ? [rings.length >> 1] : []; rings = rings.filter((r, i) => i === 0 || i === rings.length - 1 || m.includes(i)); } } else
+    if (this.far) { n = this.beast ? Math.max(4, Math.ceil(n * .5)) : /^(hat|load)/.test(this.P) ? Math.max(5, Math.ceil(n * (this.near && this.P === 'hat' ? .32 : .5))) : Math.max(3, Math.ceil(n * .28)); if (rings.length > 2) { const m = rings.length > 6 ? [Math.round((rings.length - 1) * .3), Math.round((rings.length - 1) * .65)] : rings.length > 3 ? [rings.length >> 1] : []; rings = rings.filter((r, i) => i === 0 || i === rings.length - 1 || m.includes(i)); } } else
     if (!this.fine) { n = Math.max(4, Math.ceil(n * .55)); if (rings.length > 3) rings = rings.filter((r, i) => i === 0 || i === rings.length - 1 || (r.keep ?? i % 2 === (rings.length > 5 ? 0 : 1))); }
     const at = (r, a) => {
+      if (r.f) return r.f(a);
       const s = Math.sin(a), c = Math.cos(a), w = r.wave ? r.wave(a) : [1, 0], u = r.u || [r.r[0], 0, 0], v = r.v || [0, 0, r.r[1]];
       return [r.c[0] + (u[0] * s + v[0] * c) * w[0], r.c[1] + (u[1] * s + v[1] * c) * w[0] + w[1], r.c[2] + (u[2] * s + v[2] * c) * w[0]];
     };
@@ -32,6 +33,8 @@ export class Shape {
     }
     if (caps.includes('t') && !skip) for (let i = 1; i + 1 < n; i++) this.tris.push([ids[0][0], ids[0][i], ids[0][i + 1]]);
     if (caps.includes('b') && !skip) { const e = ids[ids.length - 1]; for (let i = 1; i + 1 < n; i++) this.tris.push([e[0], e[i + 1], e[i]]); }
+    /* the second kit: an open hem is turned in a little, so that the outline goes round it */
+    if (this.near && !this.far && !caps.includes('b') && /^(top|leg|hips|arm)/.test(this.P) && !(rings[rings.length - 1].hang > .02)) { const e = ids[ids.length - 1], r = rings[rings.length - 1], q = e.map((i, k) => { const c = r.c; return this.corner(this.p[i].map((v, m) => c[m] + (v - c[m]) * (m === 1 ? 1 : .86)), bone(r, TAU * k / n, this.p[i]), .3, r.hang || 0); }); for (let i = 0; i < n; i++) { const j = (i + 1) % n; this.tris.push([e[i], q[i], q[j]], [e[i], q[j], e[j]]); } }
     /* a place on the skin: `a` in turns (0 front, .25 left, .5 back), `t` from 0 at the first ring to 1 at the last, by ring */
     const on = (a, t) => {
       const f = clamp(t, 0, 1) * (rings.length - 1), k = Math.min(Math.floor(f), rings.length - 2), g = f - k, A = a * TAU, seg = ((A / TAU * n) % n + n) % n, i = Math.floor(seg), h = seg - i;
@@ -51,9 +54,9 @@ export class Shape {
     this.line(places.map(([a, t]) => { const o = skin.on(a, y ? skin.byY(t) : t); return { p: o.p.map((v, m) => v + o.n[m] * lift), b: o.b, n: o.n, hang: o.hang }; }), { width, dark, taper, part: skin.part });
   }
   /** An ink stroke through free points: { p, b, n } or [x, y, z] with one `b` for all. `taper` thins the end; -1 both ends. */
-  line(points, { b, width = .0105, dark = .82, taper = 0, part = this.P, n = [0, 0, 0] } = {}) {
+  line(points, { b, width = .0105, dark = .82, taper = 0, part = this.P, n = [0, 0, 0], dab = false } = {}) {
     if (this.far && (width < .0098 || (points.length > 4 && taper))) return; if (this.far && points.length > 4) points = points.filter((_, i) => i % 2 === 0 || i === points.length - 1);
     const q = points.map(p => Array.isArray(p) ? { p, b, n, hang: 0 } : p), m = q.length - 1;
-    for (let i = 0; i < m; i++) this.strokes.push({ a: q[i], b: q[i + 1], width, dark, taper: taper && i === m - 1 ? taper : 0, seed: this.draw(), part });
+    for (let i = 0; i < m; i++) this.strokes.push({ a: q[i], b: q[i + 1], width, dark, taper: taper && i === m - 1 ? taper : 0, seed: this.draw(), part, dab });
   }
 }

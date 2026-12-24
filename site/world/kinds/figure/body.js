@@ -103,17 +103,17 @@ function hatOf(s, d, k, Y, R, skull) {
 }
 
 /* ---- the trunk ---- */
-function trunkOf(s, d, B, robe, loose) {
+export function trunkOf(s, d, B, robe, loose) {
   const bare = d.top === 'bare', R = (y, x, z, c = 0, more) => ({ c: [0, y, c], r: [x * B * (bare ? 1 : 1.10), z * (B * .7 + .3 * B * B) * (bare ? 1 : 1.12)], b: y < .53 ? skirt : trunk(y), ...more }), belt = d.belt || d.hips === 'cloth';
   s.as('top', bare ? 'skin' : 'top');
   let t;
   if (bare) t = s.loft([R(.846, .030, .030, -.006), R(.826, .062, .040, -.008), R(.800, .097, .052, -.006), R(.755, .094, .060, .000), R(.70, .084, .058, .002), R(.63, .074, .056, .004), R(.575, .074, .056, .004), R(.52, .080, .062)], { n: 10 });
   else {
     const f = loose ? 1.12 : 1, hem = robe ? null : d.hips === 'cloth' ? .50 : .435;
-    const rings = [R(.848, .036, .036, -.006), R(.830, .066, .044, -.009), R(.804, .102, .058, -.009), R(.76, .102 * f, .066 * f, -.002, { hang: .006 }), R(.70, .094 * f, .067 * f, .001, { hang: .01 }), R(.635, .090 * f, .068 * f, .003, { hang: .012 })];
+    const rings = [...(s.near ? [R(.852, .0315, .033, -.013, { wave: a => [1, -.018 * (1 + Math.cos(a)) / 2] }), R(.832, .050, .040, -.012, { wave: a => [1, -.006 * (1 + Math.cos(a)) / 2] }), R(.806, .094, .055, -.009)] : [R(.848, .036, .036, -.006), R(.830, .066, .044, -.009), R(.804, .102, .058, -.009)]), R(.76, .102 * f, .066 * f, -.002, { hang: .006 }), R(.70, .094 * f, .067 * f, .001, { hang: .01 }), R(.635, .090 * f, .068 * f, .003, { hang: .012 })];
     if (belt) rings.push(R(.600, .092 * f, .070 * f, .003, { hang: .012, shade: .1 }), R(.580, .076, .056, .001, { shade: .22 }), R(.545, .084, .064)); else rings.push(R(.58, .088 * f, .068 * f, .002));
     if (robe) rings.push(R(.47, .100 * f, .082 * f), R(.36, .104 * f, .088 * f), R(.24, .104 * f, .088 * f), R(.13, .110 * f, .094 * f, 0, { shade: .05 }), R(.055, .114 * f, .098 * f, 0, { shade: .14, wave: a => [1 + .035 * Math.sin(a * 5), .006 * Math.sin(a * 3)] }));
-    else rings.push(R(.50, .092, .072), R(hem, .097, .078, 0, { shade: .1, wave: a => [1 + .03 * Math.sin(a * 5 + 1), .006 * Math.sin(a * 4)] }));
+    else rings.push(R(.50, s.near ? .101 : .092, s.near ? .077 : .072), R(hem, s.near ? .106 : .097, s.near ? .083 : .078, 0, { shade: .1, wave: a => [1 + .03 * Math.sin(a * 5 + 1), .006 * Math.sin(a * 4)] }));
     t = s.loft(rings, { n: 12 });
   }
   const lo = t.rings[t.rings.length - 1].c[1], ring = (y, o) => s.ink(t, Array.from({ length: 9 }, (_, i) => [i / 8, y]), o), r = s.draw;
@@ -142,7 +142,7 @@ function trunkOf(s, d, B, robe, loose) {
 }
 
 /* ---- arms and hands ---- */
-function armOf(s, d, side, B) {
+export function armOf(s, d, side, B) {
   const x = side === 'L' ? 1 : -1, A = I['arm' + side], F_ = I['fore' + side], Hn = I['hand' + side], X = x * .098, bk = (.75 + .25 * B) * 1.17, kind = d.top === 'bare' || d.top === 'sleeveless' ? 'none' : d.sleeves || 'long', hand = d.hands?.[side] || 'open';
   const carry = y => y > .76 ? [chest, A, ease(.835, .78, y)] : y > .585 ? [A, F_, ease(.665, .60, y)] : y > .47 ? [F_] : [Hn], R = (y, a, z, c = 0, more) => ({ c: [X + x * (more?.out || 0), y, c - .004], r: [a * bk, z * bk], b: carry(y), ...more });
   const skin = kind === 'none', half = kind === 'pushed-up', wide = kind === 'wide', part = 'arm' + side;
@@ -155,9 +155,9 @@ function armOf(s, d, side, B) {
     s.as(part, 'sleeve'); const e = half ? .605 : .497, w = wide ? 1 : 0, rings = [R(.836, .014, .018, 0, { out: -.020 }), R(.818, .036, .042, 0, { out: -.006 }), R(.772, .042 + w * .004, .047 + w * .006, 0, { hang: .004 }), R(.70, .040 + w * .006, .044 + w * .010, 0, { hang: .008 })];
     if (half) rings.push(R(.645, .041, .045, 0, { hang: .008 }), R(.622, .037, .041, 0, { shade: .1 }), R(e, .039, .042, 0, { shade: .12 }));
     else rings.push(R(.635, .038 + w * .008, .042 + w * .016, 0, { hang: .008 + w * .02 }), R(.57, .035 + w * .012, .038 + w * .026, 0, { hang: .006 + w * .05 }), R(e, .031 + w * .014, .034 + w * .034, 0, { hang: .004 + w * .085, shade: .08 }));
-    const a = s.loft(rings, { n: 8 }), r = s.draw; s.sleeve = a;
-    s.ink(a, Array.from({ length: 8 }, (_, i) => [i / 7, 1]), { y: false, width: .0105, dark: .85, far: true });
-    if (!half) { s.ink(a, Array.from({ length: 8 }, (_, i) => [i / 7, .955]), { y: false, width: .006, dark: .5 }); }
+    const a = s.loft(rings, s.near ? { n: wide ? 12 : 9, caps: 't' } : { n: 8 }), r = s.draw; s.sleeve = a;
+    if (!s.near || !wide) s.ink(a, Array.from({ length: 8 }, (_, i) => [i / 7, 1]), { y: false, width: .0105, dark: .85, far: true });
+    if (!half && !(s.near && wide)) { s.ink(a, Array.from({ length: 8 }, (_, i) => [i / 7, .955]), { y: false, width: .006, dark: .5 }); }
     for (const c of [.25, .75, .5]) { const j = () => (r() - .5) * .03; s.ink(a, [[c + j(), .665 + j()], [c + .07, .645 + j()], [c + .12, .655 + j()]], { width: .0075, dark: .68, taper: .7 }); if (r() > .4) s.ink(a, [[c + j(), .635 + j() * .5], [c + .08, .622]], { width: .007, dark: .6, taper: .7 }); }
     s.ink(a, [[.02, .775], [.06, .74], [.05, .70]], { width: .0075, dark: .6, taper: .8 }); if (wide) for (const c of [.42, .5, .58]) s.ink(a, [[c, .51], [c + .01, .56], [c, .60]], { width: .0075, dark: .6, taper: .8 });
     if (half) for (let i = 0; i < 5; i++) s.ink(a, [[i / 5, .612], [i / 5 + .03, .632]], { width: .007, dark: .6, taper: .7 });
@@ -178,7 +178,7 @@ function armOf(s, d, side, B) {
 }
 
 /* ---- legs and feet ---- */
-function legOf(s, d, side, B, robe) {
+export function legOf(s, d, side, B, robe) {
   const x = side === 'L' ? 1 : -1, T = I['thigh' + side], S = I['shin' + side], Ft = I['foot' + side], X = x * .052, k = (.8 + .2 * B) * 1.08, kind = d.legs || 'trousers', boots = d.feet === 'boots', part = 'leg' + side;
   const carry = y => y > .33 ? [pelvis, T, ease(.54, .46, y)] : y > .20 ? [T, S, ease(.32, .225, y)] : y > .06 ? [S] : [S, Ft, .5], R = (y, a, z, c = 0, more) => ({ c: [X + x * (more?.out || 0), y, c], r: [a * k, z * k], b: carry(y), ...more });
   const cloth = kind === 'trousers' || kind === 'under-robe', short = kind === 'short-trousers', bare = kind === 'bare' || kind === 'skirt', calf = [R(.27, .0265, .029, .002), R(.215, .027, .032, -.006), R(.14, .021, .024, -.006), R(.075, .0145, .017, -.006), R(.03, .016, .019, -.004)];
@@ -199,7 +199,7 @@ function legOf(s, d, side, B, robe) {
 }
 
 /* ---- what is worn round the hips ---- */
-function hipsOf(s, d, B, robe) {
+export function hipsOf(s, d, B, robe) {
   const r = s.draw, k = robe ? 1.12 : 1, R = (y, x, z, more) => ({ c: [0, y, 0], r: [x * B * k * 1.07, z * B * k * 1.09], b: skirt, ...more });
   if (!robe && d.top !== 'bare' || d.hips) { /* a seat under the hem, so that nothing gapes */ }
   s.as('legs', d.legs === 'bare' ? 'legs' : d.legs === 'skirt' ? 'legs' : 'legs'); if (!robe && d.legs !== 'skirt') s.loft([{ c: [0, .575, 0], r: [.064 * B, .050 * B], b: [pelvis] }, { c: [0, .50, -.004], r: [.080 * B, .060 * B], b: [pelvis] }, { c: [0, .452, -.002], r: [.060 * B, .058 * B], b: [pelvis] }, { c: [0, .43, 0], r: [.02, .03], b: [pelvis] }], { n: 8, caps: 'b' });

@@ -3,6 +3,7 @@
 import { person as FP, beast as FB, thing as FT, place, fromRecord, copy, reach, qMul, qInv, qRot, qMix, qTurn, qYaw, qBetween, add, sub, mul, mix, unit, len, RAD } from './bones.js';
 import { MOVES, BEAST_MOVES, GAIT, goingWith } from './moves.js';
 import { ease, clamp } from './shape.js';
+import { grasp } from './grasp.js';
 const wrap = a => Math.atan2(Math.sin(a), Math.cos(a)), yawOf = q => { const f = qRot(q, [0, 0, 1]); return Math.atan2(f[0], f[2]); };
 const LIMBS = { person: [['thighR', 'shinR', 'footR'], ['thighL', 'shinL', 'footL']], beast: ['fr', 'fl', 'hr', 'hl'].map(n => [n + 'Top', n + 'Knee', n + 'Hoof']) };
 const SOLE = { person: { up: .042, toe: .10, heel: -.036 }, beast: { up: .07, toe: 0, heel: 0 } };
@@ -117,11 +118,14 @@ export class Figure {
       this.need = drop; this.sink = Math.max(drop, (this.sink || 0) - .22 * dt); if (this.sink > 0) { pose.at[1] -= this.sink; now = this.placed(body); }      // down as far as the legs need at once, up again gently
     }
     /* 3. hands that hold something */
-    if (this.kind === 'person') this.carry(now, dt, name); if (m?.hands) for (const s of ['R', 'L']) { let w = m.hands[s]; if (!w) continue; const h = this.holds?.r.type === 'chair' && name === 'walk-chair' ? this.holds : null; const l = ['arm', 'fore', 'hand'].map(n => I[n + s]), sx = s === 'R' ? -1 : 1, el = m.elbow || [.35, -.8, -.4]; if (w === 'pole') { if (!this.ends) continue; w = add(this.ends.at, add(mul(this.ends.dir, .15), [0, -.045, 0])); } else w = h ? h.pole(this, s === 'R' ? -1 : 1) : qRot(R, w); const q0 = l.map(i => pose.q[i].slice()), was = l.map(i => now.Q[i]); reach(this.f, pose, now, l, w, qRot(R, [el[0] * sx, el[1], el[2]])); void was; for (let i = 0; i < 3; i++) pose.q[l[i]] = qMix(q0[i], pose.q[l[i]], e); now = this.redo(pose, now); }
+    if (this.kind === 'person') this.carry(now, dt, name); if (m?.hands) for (const s of ['R', 'L']) { let w = m.hands[s]; if (!w || this.r.grips?.[s]?.on && !this.down) continue; const h = this.holds?.r.type === 'chair' && name === 'walk-chair' ? this.holds : null; const l = ['arm', 'fore', 'hand'].map(n => I[n + s]), sx = s === 'R' ? -1 : 1, el = m.elbow || [.35, -.8, -.4]; if (w === 'pole') { if (!this.ends) continue; w = add(this.ends.at, add(mul(this.ends.dir, .15), [0, -.045, 0])); } else w = h ? h.pole(this, s === 'R' ? -1 : 1) : qRot(R, w); const q0 = l.map(i => pose.q[i].slice()), was = l.map(i => now.Q[i]); reach(this.f, pose, now, l, w, qRot(R, [el[0] * sx, el[1], el[2]])); void was; for (let i = 0; i < 3; i++) pose.q[l[i]] = qMix(q0[i], pose.q[l[i]], e); now = this.redo(pose, now); }
+    if (this.r.grips && !this.down) for (const [s, g] of Object.entries(this.r.grips)) { const c = g.on && now.carried?.[g.on]; if (c) this.closeHand(pose, now, s, g, c, R); }      // the second kit: a hand closed round a cord or a pole stays closed round it
     /* 4. legs to the feet */
     if (!hung) this.limbs.forEach((l, i) => { const f = this.feet[i], a = local(f.p), to = f.own && still ? f.knee : this.knee(i, f), near = 1 - Math.exp(-dt * 7); this.bend[i] = unit(mix(this.bend[i], to, near)); if (len(sub(this.bend[i], to)) < .004) this.bend[i] = to; reach(this.f, pose, now, l, a, this.bend[i]); pose.q[l[2]] = qMul(qInv(now.Q[l[1]]), f.q); });
     now = this.redo(pose, now); this.pose = pose; if (this.kind === 'person') this.carry(now, 0, name, pose); if (m?.pole === 'hands') this.poleInHands(now, pose, e); this.now = now;
   }
+  /** The hand goes to the thing it holds wherever that swings: g: { on: 'loadA' | 'loadB', drop: how far down its cord, elbow }. */
+  closeHand(pose, now, s, g, c, R) { grasp(this.f, pose, now, s, { at: add(c.at, qRot(c.q, [0, -g.drop, 0])), along: qRot(c.q, [0, 1, 0]), elbow: qRot(R, g.elbow || [s === 'R' ? -.6 : .6, -.8, -.3]) }); }
   redo(pose, now) { const c = {}; for (const n of ['pole', 'loadA', 'loadB']) if (now.carried?.[n]) c[n] = now.carried[n]; const q = place(this.f, { at: qRot(qYaw(this.heading), pose.at), q: pose.q.map((v, i) => i ? v : qMul(qYaw(this.heading), v)), carry: c }); q.carried = now.carried; return q; }
   knee(i, f) { const h = f.swing ? this.heading : yawOf(f.q) * .5 + this.heading * .5 + (Math.abs(wrap(yawOf(f.q) - this.heading)) > 2 ? 0 : 0); if (this.kind === 'beast') return [Math.sin(this.heading) * (i < 2 ? 1 : -1), 0, Math.cos(this.heading) * (i < 2 ? 1 : -1)]; const off = wrap(yawOf(f.q) - this.heading) * .5 + (i ? .10 : -.10); void h; return [Math.sin(this.heading + off), .05, Math.cos(this.heading + off)]; }
 
