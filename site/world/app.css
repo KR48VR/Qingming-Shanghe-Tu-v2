@@ -25,7 +25,6 @@ main { position: relative; flex: 1; min-height: 0; }
 #stage { cursor: grab; } #stage:active { cursor: grabbing; } #stage:focus-visible { outline: 0; box-shadow: none; } main:has(#stage:focus-visible)::after { content: ""; position: absolute; inset: 2px; border: 3px solid var(--ink); box-shadow: 0 0 0 2px var(--paper), inset 0 0 0 2px var(--paper); pointer-events: none; z-index: 1; }
 #over { pointer-events: none; background: #dccba4; }
 .wait { position: absolute; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); top: 38%; text-align: center; font-family: var(--serif); font-size: 21px; margin: 0; padding: 8px 18px; background: var(--paper); border-radius: 4px; font-variant-numeric: tabular-nums; pointer-events: none; transition: opacity .8s; }
-.wait.going { pointer-events: auto; display: flex; flex-direction: column; gap: 8px; align-items: center; left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 10px 16px; font-size: 18px; transition: none; z-index: 4; }
 .wait a { pointer-events: auto; display: inline-flex; align-items: center; min-height: 44px; }
 .dead main > :not(.wait):not(h1) { display: none !important; }
 
@@ -66,6 +65,8 @@ main { position: relative; flex: 1; min-height: 0; }
 .sw.disagree { background-image: repeating-linear-gradient(45deg, #fff 0 1.5px, transparent 1.5px 6px), repeating-linear-gradient(135deg, #fff 0 1.5px, transparent 1.5px 6px); }
 .mark { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1.25; font-weight: 600; margin-right: 8px; vertical-align: bottom; }
 .shares { right: 12px; top: 12px; width: 250px; font-size: 14px; } .shares p { margin: 0 0 6px; font-weight: 600; } .shares ul { list-style: none; margin: 0; padding: 0; } .shares li { display: flex; align-items: center; gap: 8px; min-height: 25px; } .shares b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+.shares .close { position: absolute; right: 2px; top: 2px; border: 0; background: none; padding: 0; font-size: 22px; } .shares > p:first-child { margin-right: 36px; min-height: 34px; display: flex; align-items: center; line-height: 1.25; } .shares.folded { width: auto; padding: 0; border: 0; background: none; }
+.shares .edge { margin: 6px 0 0; padding-top: 6px; border-top: 1px solid var(--line); font-weight: 400; line-height: 1.3; }
 #menu { display: none; }
 .cardright .shares { display: none; }
 #draghint { width: max-content; max-width: calc(100% - 24px); pointer-events: none; }
@@ -76,7 +77,7 @@ main { position: relative; flex: 1; min-height: 0; }
 /* Small screens, upright or on their side: short words in the banner, and one thing at a time over the picture. */
 @media (max-width: 620px), (max-height: 480px) {
   .banner { padding: 0 8px; } .banner .long { display: none; } .banner .brief { display: block; } .banner .brief span { display: inline-block; }
-  button, select { padding: 4px 9px; font-size: 14px; } #stretch { max-width: 132px; } .shares { width: 226px; right: 8px; top: 8px; }
+  button, select { padding: 4px 9px; font-size: 14px; } #stretch { max-width: 132px; } .shares { width: 226px; right: 8px; top: 8px; } #arrive { top: calc(var(--key, 0px) + 10px); }
   .bar > div:first-of-type { flex-wrap: nowrap; } .bar > div:first-of-type > .seg { flex: none; } #stretch { flex: 0 1 auto; min-width: 72px; }
   .carded .shares, .carded .pad, .carded .lift { display: none !important; }
 }
@@ -95,7 +96,7 @@ main { position: relative; flex: 1; min-height: 0; }
 }
 @media (max-height: 480px) and (min-width: 621px) {
   .bar { flex-flow: row wrap; justify-content: center; } .row { display: contents; }
-  .shares { left: 8px; right: 8px; width: auto; padding: 5px 10px; display: flex; flex-wrap: wrap; gap: 0 18px; } .shares p { margin: 0; line-height: 25px; } .shares ul { display: contents; } .shares b { margin: 0; }
+  .shares { left: 8px; right: 8px; width: auto; padding: 5px 10px; display: flex; flex-wrap: wrap; gap: 0 18px; } .shares > p:first-child { margin: 0; min-height: 25px; } .shares { padding-right: 48px; } .shares.folded { left: auto; padding: 0; } .shares p { margin: 0; line-height: 25px; } .shares .edge { padding: 0; border: 0; line-height: 1.35; } .shares ul { display: contents; } .shares b { margin: 0; }
   .pad { width: 92px; height: 92px; } .help { width: min(620px, calc(100% - 24px)); right: 12px; margin: 0 auto; }
 }
 /* A phone at double size, upright or on its side: one button brings all the controls, and a card or the help has the whole screen. */
@@ -105,7 +106,7 @@ main { position: relative; flex: 1; min-height: 0; }
   .menu .bar { inset: 0; top: 0; flex-flow: row wrap; align-content: flex-start; justify-content: center; overflow-y: auto; pointer-events: auto; background: var(--paper); z-index: 4; padding: 8px; } .menu .bar > .row { display: contents !important; } .menu #menu { flex: 0 0 auto; margin: 0 20%; }
   .pad { width: 72px; height: 72px; left: 6px; bottom: 60px; } .pad span { width: 30px; height: 30px; margin: -15px; } .lift { right: 6px; bottom: 60px; } .lift button { width: 44px; height: 44px; } .menu .pad, .menu .lift { display: none !important; }
   #card, #card.low, #card.right, .sheet.help { inset: 3px; width: auto; max-height: none; margin: 0; padding: 6px 9px; } .card h2 { font-size: 17px; margin: 44px 0 4px; } .card .short, .card .foot { display: block; } .card canvas, .card.all canvas { max-width: 100%; max-height: 90px; } .card .lead { -webkit-line-clamp: none; display: block; } .card .foot button { margin: 6px 0 0; } .help ul { padding-left: 14px; }
-  .shares { left: 6px; right: 6px; top: 3px; width: auto; max-height: calc(100% - 60px); overflow-y: auto; padding: 2px 8px; } .shares p { display: none; } .shares li { min-height: 17px; line-height: 17px; } .shares .sw { width: 16px; height: 16px; } .stillnote { left: 6px; right: 6px; top: 4px; padding: 4px 8px; }
+  .shares { left: 6px; right: 6px; top: 3px; width: auto; max-height: calc(100% - 56px); overflow-y: auto; padding: 2px 8px; } .shares > p:first-child { display: none; } .shares ul { margin-right: 36px; } .shares.folded { left: auto; padding: 0; } .marked-up .pad, .marked-up .lift { display: none !important; } .shares .edge { display: block; margin: 2px 0 0; padding: 2px 0 0; font-size: 13px; line-height: 15px; } .shares li { min-height: 17px; line-height: 17px; } .shares .sw { width: 16px; height: 16px; } .stillnote { left: 6px; right: 6px; top: 4px; padding: 4px 8px; }
 }
 @media (max-width: 300px) { .banner { flex-wrap: wrap; gap: 0; } .banner p.brief { order: 3; flex: 0 0 100%; } .banner .brief span { display: inline; } .banner a { max-width: none; } #lang { margin-left: auto; } }
-@media (max-height: 240px) { .card h2 { margin: 0 52px 4px 0; } .pad, .lift { bottom: 6px; } .lift { flex-direction: row; } .banner a { max-width: 84px; white-space: normal; } }
+@media (max-height: 240px) { .marked-up .bar { display: none; } .shares { display: flow-root; padding-right: 48px; max-height: calc(100% - 6px); } .shares ul { margin: 0; } .shares li { display: inline-flex; margin-right: 10px; gap: 5px; vertical-align: top; } .shares b { margin: 0; } .card h2 { margin: 0 52px 4px 0; } .pad, .lift { bottom: 6px; } .lift { flex-direction: row; } .banner a { max-width: 84px; white-space: normal; } }
