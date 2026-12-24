@@ -131,7 +131,7 @@ export class Paint {
   }
   /** Take out of one part of the map every patch that is not the surface's own; and all of a part of which too little is left (owners.js). */
   sort(c) {
-    const was = this.kept.get(c); this.own.set(c, this.owners.clear(c, this.pixels)); const px = this.owners.keep(this.own); this.kept.set(c, px.get(c)); void was;
+    this.own.set(c, this.owners.clear(c, this.pixels)); const px = this.owners.keep(this.own, c);
     for (const [k, data] of px) { const q = new THREE.DataTexture(data, CW, CH); q.needsUpdate = true; this.renderer.copyTextureToTexture(q, this.clean, null, new THREE.Vector2((k % COLS) * CW, Math.floor(k / COLS) * CH)); q.dispose(); this.kept.set(k, data); }
     this.pixels = Uint8Array.from(this.kept.get(c));
   }

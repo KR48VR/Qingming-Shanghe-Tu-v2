@@ -31,10 +31,10 @@ export class Owners {
     const after = new Map(); for (let o = 0; o < out.length; o += 4) { const n = out[o + 2] * 256 + out[o + 3]; if (n && before.has(n)) after.set(n, (after.get(n) || 0) + 1); }
     this.sums.set(c, { before, after }); return out;
   }
-  /** Every part of the map whose surfaces must be drawn anew: those with a part that is given up, or no longer given up, and the newest. */
-  keep(own) {
+  /** Every part of the map whose surfaces must be drawn anew: those with a part that is given up, or no longer given up, and the one just looked at. */
+  keep(own, last) {
     const all = new Map(), add = (n, i, v) => { const s = all.get(n) || [0, 0]; s[i] += v; all.set(n, s); }; for (const s of this.sums.values()) { for (const [n, v] of s.before) add(n, 0, v); for (const [n, v] of s.after) add(n, 1, v); }
-    const lost = new Set([...all].filter(([, [b, a]]) => a < KEEP * b).map(q => q[0])), last = [...own.keys()].at(-1), changed = new Set([...lost].filter(n => !this.lost?.has(n))); for (const n of this.lost || []) if (!lost.has(n)) changed.add(n); this.lost = lost;
+    const lost = new Set([...all].filter(([, [b, a]]) => a < KEEP * b).map(q => q[0])), changed = new Set([...lost].filter(n => !this.lost?.has(n))); for (const n of this.lost || []) if (!lost.has(n)) changed.add(n); this.lost = lost;
     const out = new Map(); for (const [c, px] of own) { if (c !== last && ![...changed].some(n => this.sums.get(c).before.has(n))) continue; const q = Uint8Array.from(px); for (let o = 0; o < q.length; o += 4) if (lost.has(q[o + 2] * 256 + q[o + 3]) && (q[o + 2] || q[o + 3])) q[o] = q[o + 1] = q[o + 2] = q[o + 3] = 0; out.set(c, q); }
     return out;
   }
