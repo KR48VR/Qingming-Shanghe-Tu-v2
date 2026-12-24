@@ -23,8 +23,8 @@ export const words = {
   help: ['How this works', '使用说明'], close: ['Close', '关闭'],
   more: ['More', '更多'], lessOf: ['Less', '收起'], source: ['Source: ', '出处：'],
   fromPainting: ['In the painting', '原画细部'],
-  whoShort: ['Translated by an AI assistant; no Chinese reader has checked it yet.', '中文由AI助手翻译，尚未经中文读者核对。'],
-  who: ['The Chinese on this page, and the English of words from Chinese sources, was translated by an AI assistant. No Chinese reader has checked it yet.', '本页的中文，以及外文资料的中译，都由AI助手翻译，尚未经中文读者核对。'],
+  whoShort: ['Translated by an AI assistant; no Chinese reader has checked it yet.', '中文由人工智能助手翻译，尚未经中文读者核对。'],
+  who: ['The Chinese on this page, and the English of words from Chinese sources, was translated by an AI assistant. No Chinese reader has checked it yet.', '本页的中文，以及外文资料的中译，都由人工智能助手翻译，尚未经中文读者核对。'],
   // the help, line by line: main.js picks the lines for the screen and the way of moving
   hPad: ['Slide the round pad to move. Drag the picture to look about.', '滑动圆盘移动，拖动画面四处看。'],
   hHead: ['↑ and ↓ lift and lower your head.', '↑ 和 ↓ 让您抬头、低头。'],

@@ -39,6 +39,12 @@ export const translated = (l, lang) => lang === 'zh' || (l.src || []).some(q => 
 /* One set of words for the marks: these are the words of the badges (words.js). */
 const same = l => ({ ...l, en: l.en.replace(/^Doubtful: /, 'Uncertain: '), zh: l.zh.replace(/存疑/g, '尚不确定').replace(/推定/g, '一种解读').replace(/有据/g, '有文献记载') });
 export const title = name => same(name);
+/** The heading of a card. Where the count guesses what a person is, the heading says so as a guess, and carries the mark of
+    the guess: { en, zh, mark }. A person of no known role, a child, an animal or a thing keeps its plain name. */
+export function heading(e, name, roleZh) {
+  const g = e?.figure?.kind === 'person' && name.en === 'A person' && e.count?.role; if (!g) return title(name);
+  return { en: `Perhaps ${/^(a|an|the) /.test(g.guess) ? '' : /^[aeiou]/.test(g.guess) ? 'an ' : 'a '}${g.guess}`, zh: `可能是${roleZh(g.guess)}`, mark: g.mark };
+}
 
 const LIFE_EN = / \[([a-z0-9, -]+)\] There: [\s\S]*$/, LIFE_ZH = / ?\[[a-z0-9, -]+\]（[\s\S]*）$/;
 function plain(l) {                                       // one line as a builder gave it: its words, and its sources apart from them
@@ -68,7 +74,7 @@ function parts(r) {
   for (const g of by.values()) {
     const q = g[0].rest, [en, zh] = listed(g), ids = q.sources || [], from = (book.rules[q.rule] || []).filter(s => ids.includes(s.id)), src = [...from, ...ids.filter(i => !from.some(s => s.id === i)).map(id => ({ id }))];
     out.push(ids.length ? { mark: q.mark, en: `Where the painter does not show these, they are made after the sources named here: ${en}.`, zh: `画家没有画出的地方，依这里所列的出处补成：${zh}。`, src }
-      : { mark: q.mark, en: `Where the painter does not show these, we added them: ${en}. Why: ${[...new Set(g.map(p => p.rest.why))].join(' ')}`, zh: `画家没有画出的地方，由我们补上：${zh}。按看得见的部分，取最朴素的样式补成。`, src });
+      : { mark: q.mark, en: `Where the painter does not show these, we added them: ${en}. Why: ${[...new Set(g.map(p => p.rest.why))].join(' ')}`, zh: `画家没有画出的地方，由我们补上：${zh}。依据：${[...new Set(g.map(p => p.rest.why_zh || '按看得见的部分，取最朴素的样式补成。'))].join('')}`, src });
   }
   return out;
 }
