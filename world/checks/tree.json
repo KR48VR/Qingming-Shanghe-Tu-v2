@@ -1,0 +1,6 @@
+[
+ {"id":"a","says":"The sample willow from over the water, 15 m","view":"fly,248,3.2,11,-139,-3,0"},
+ {"id":"b","says":"From the bridge's side, along the bank, 15 m","view":"fly,225.5,3.4,14.5,122,-3,0"},
+ {"id":"c","says":"From downstream, 15 m","view":"fly,252.8,3.2,19,-103,-3,0"},
+ {"id":"d","says":"On foot, 4 m","view":"walk,234.3,0,21.5,101,4,0"}
+]

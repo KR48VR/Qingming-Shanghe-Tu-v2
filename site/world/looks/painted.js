@@ -40,9 +40,9 @@ const rgb = h => new THREE.Vector3(...[1, 3, 5].map(i => parseInt(h.slice(i, i +
 
 export const MIST = '#dccba4';                       // bare silk, a little paler than the scroll: what lies beyond
 export const tones = {                               // fallbacks: washes, by name. Kinds name a tone; only a look knows its colour
-  plain: '#b9a27a', wall: '#bda77f', wallShade: '#a8926b', roof: '#8d7a58', roofLight: '#a08b66', earth: '#a68d60', earthShade: '#8d754c',
+  plain: '#a98f69', wall: '#a98e66', wallShade: '#977d58', roof: '#806a50', roofLight: '#927b5c', earth: '#a68d60', earthShade: '#8d754c',
   wood: '#a5834f', woodShade: '#86683d', brick: '#a59069', brickShade: '#8c7852', bark: '#7d6a4b',
-  timber: '#94775a', plank: '#a08a66', pale: '#b5a27c', mat: '#80694a', thatch: '#7d6646', reed: '#94805a', cloth: '#a08d6a', clothDark: '#58503f', valance: '#a3765a', redwood: '#8f5f42', stone: '#9c8562', clay: '#7f6a4d', basket: '#8f7547', hull: '#8d7553', paper: '#d8c8a0', dark: '#4a3d2b', trodden: '#a08a66',      // what the bridge stretch is built of, read from the painting
+  timber: '#94775a', plank: '#a08a66', pale: '#a98f6a', mat: '#80694a', thatch: '#7d6646', reed: '#94805a', cloth: '#9c8564', clothDark: '#58503f', valance: '#a3765a', redwood: '#8f5f42', stone: '#9c8562', clay: '#7f6a4d', basket: '#8f7547', hull: '#8d7553', paper: '#d8c8a0', dark: '#4a3d2b', trodden: '#a08a66',      // what the bridge stretch is built of, read from the painting
 };
 const names = Object.keys(tones);
 /** The number of a tone for aTone. fixed: always this tone, whatever the painting shows. Add a shade from 0 to 0.9. */
@@ -63,6 +63,8 @@ const NOISE = `
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+/* the same for very fine grain: its squares are counted round, or far from the middle of the world the sums of hash run out of places and the grain turns into steps */
+float grainy(vec2 p){ vec2 i = mod(floor(p), 289.), j = mod(i + 1., 289.), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(hash(i), hash(vec2(j.x, i.y)), f.x), mix(hash(vec2(i.x, j.y)), hash(j), f.x), f.y); }
 `;
 const SHOW = `
 precision highp float; precision highp int;
@@ -102,7 +104,7 @@ float drawnInk(int t, vec3 p, vec3 n){
   else if (t == BRICK || t == BRICKSHADE) { float r = floor(b / .085); k = .34 * inkLine(b, .085, .008) + .30 * inkLine(a + mod(r, 2.) * .15, .30, .008) * step(.0, 1.); }
   else if (t == STONE) { float r = floor(b / .34); k = .40 * inkLine(b + wob, .34, .02) + .36 * inkLine(a + hash(vec2(r, 3.)) * .7, .78, .02); }
   else if (t == CLOTH || t == VALANCE || t == CLOTHDARK) k = .20 * smoothstep(.5, 1., noise(vec2(a * 6.5 + 1.6 * noise(vec2(b * 1.4, a)), b * .7)));
-  else if (t == PLANK || t == PALE || t == TIMBER || t == WOOD || t == WOODSHADE || t == REDWOOD) { float f = 1. - smoothstep(.4, 1.4, max(fwidth(a), fwidth(b)) * 64.); k = f * .20 * smoothstep(.60, .84, max(noise(vec2(a * 2.1, b * 64.)), noise(vec2(a * 64. + 5., b * 2.1)) * step(.5, float(t == TIMBER)))); }
+  else if (t == PLANK || t == PALE || t == TIMBER || t == WOOD || t == WOODSHADE || t == REDWOOD) { float f = 1. - smoothstep(.4, 1.4, max(fwidth(a), fwidth(b)) * 64.); k = f * .20 * smoothstep(.60, .84, max(grainy(vec2(a * 2.1, b * 64.)), grainy(vec2(a * 64. + 5., b * 2.1)) * step(.5, float(t == TIMBER)))); }
   else if (t == BARK) k = .62 * smoothstep(.46, .66, noise(vec2(a * 7. + 1.5 * noise(vec2(a * 3., b * 3.)), b * 3.2))) + .3 * smoothstep(.6, .8, noise(vec2(a * 23., b * 9.)));
   else if (t == WALL || t == WALLSHADE) k = .12 * smoothstep(.58, .85, noise(vec2(a * 1.1, b * .7))) + .10 * smoothstep(.7, .9, noise(vec2(a * 9., b * 2.)));
   return k > 0. ? clamp(k * (.55 + .6 * noise(vec2(a * 5.3, b * 5.1))), 0., .62) : 0.;
@@ -110,18 +112,28 @@ float drawnInk(int t, vec3 p, vec3 n){
 `;
 const ADDED = `
 /* The one rule for added faces: the thing's own painted colour, a little paler, on silk that pools unevenly. */
-vec3 addedColour(float entry, float part, int tone, float shade, vec3 where, vec4 beside, vec2 dot, bool front){
+/* bark, as the painter does it: blots of wet ink over bare silk, darker at their rims, and a dark lumpy edge where the trunk turns away. Drawn by the place alone, so no face of the shape shows. */
+float noise3(vec3 p){ float f = floor(p.y), t = p.y - f; t = t * t * (3. - 2. * t); return mix(noise(p.xz + f * vec2(17.3, 5.9)), noise(p.xz + (f + 1.) * vec2(17.3, 5.9)), t); }
+vec3 barkColour(vec3 p, vec3 n, vec3 eye){
+  vec3 w = p + .13 * (vec3(noise3(p * 5.), noise3(p * 5. + 9.), noise3(p * 5. + 21.)) - .5); float big = noise3(w * vec3(3.1, 1.7, 3.1) + 4.), mid = noise3(w * vec3(9., 6., 9.)), dab = noise3(w * vec3(27., 21., 27.)), fine = noise3(p * 74.), f = fwidth(p.x) + fwidth(p.y) + fwidth(p.z);
+  fine = mix(fine, .5, smoothstep(.008, .03, f)); dab = mix(dab, .5, smoothstep(.02, .09, f));
+  float wet = big * .55 + mid * .45, turn = 1. - abs(dot(n, eye));                        // where the ink pools; how far the trunk turns away here
+  float pool = smoothstep(.44, .60, wet + .34 * (dab - .5) + .16 * (fine - .5)), touch = smoothstep(.56, .70, dab + .5 * (mid - .5) + .2 * (fine - .5)), rim = smoothstep(.40, .46, wet + .3 * (dab - .5)) * (1. - smoothstep(.47, .56, wet + .3 * (dab - .5))), edge = smoothstep(.52, .86, turn + .5 * (dab - .5) + .25 * (mid - .5));
+  vec3 c = mix(vec3(.680, .560, .390), vec3(.530, .425, .300), .7 * noise3(p * 2.7) + .25 * (fine - .5)); c = mix(c, vec3(.300, .262, .222), pool * (.62 + .36 * dab)); c = mix(c, vec3(.300, .255, .210), touch * .42 * (1. - .5 * pool));
+  return mix(c, vec3(.150, .130, .115), clamp(.34 * rim * (.4 + dab) + .66 * edge, 0., .8));
+}
+vec3 addedColour(float entry, float part, int tone, float shade, vec3 where, vec4 beside, vec2 dot, float cone){      // cone: how far he looks at it from where we stand; the tone round about a patch is taken only there, or it lies about as a mosaic
   if (tone == TRODDEN + 64) {                                     // the ways up to the bridge: planks that give way to the bank's own trodden earth. shade: how far, 0 to .9
     float w = shade / .9, patchy = .6 * noise(where.xz * 1.6) + .4 * noise(where.xz * 6.); w = w <= 0. ? 0. : smoothstep(.34, .72, w + .5 * (patchy - .5));
     vec3 c = mix(uTones[TRODDEN], EARTHY, w); return c * (.955 + .09 * noise(where.xz * .9) + .05 * (noise(where.xz * 7.) - .5));
   }
   bool fixedTone = tone >= 64; vec4 t = vec4(0.); if (!fixedTone) { t = thingTone(entry, part); if (t.a < .5) t = thingTone(entry, 0.); }
-  vec3 c = fixedTone || t.a < .5 ? uTones[fixedTone ? tone - 64 : tone] : mix(t.rgb, vec3(.86, .79, .64), .24);
+  vec3 c = fixedTone || t.a < .5 ? uTones[fixedTone ? tone - 64 : tone] : mix(t.rgb, vec3(.86, .77, .60), .15);
   vec2 q = where.xz + where.y * vec2(.7, .9);
-  if (front && beside.a < .5) beside = t;                        // a scrap too small to have a tone round about it: the thing's own
+  if (cone > 0. && beside.a < .5) beside = t;                        // a scrap too small to have a tone round about it: the thing's own
   if (!fixedTone && beside.a > .5) {                          // an added patch in the middle of a painted surface: the tone round about it, a little paler, and the silk's threads
     float fine = 1. - smoothstep(.6, 2.4, max(fwidth(dot.x), fwidth(dot.y)));
-    c = mix(beside.rgb, vec3(.86, .79, .64), .10) * (1.04 - .3 * shade); return c * (1. + .05 * (noise(q * .9) - .5) + fine * .11 * (noise(dot * vec2(.09, .55)) + noise(dot * vec2(.55, .09)) - 1.));
+    vec3 plain = c * (1.05 - .42 * shade) * (.955 + .09 * noise(q * .9) + .05 * (noise(q * 7.) - .5)); c = mix(beside.rgb, vec3(.86, .79, .64), .10) * (1.04 - .3 * shade); return mix(plain, c, cone) * (1. + .05 * (noise(q * .9) - .5) + fine * .11 * (noise(dot * vec2(.09, .55)) + noise(dot * vec2(.55, .09)) - 1.));
   }
   return c * (1.05 - .42 * shade) * (.955 + .09 * noise(q * .9) + .05 * (noise(q * 7.) - .5));
 }
@@ -154,8 +166,8 @@ export function washMaterial({ pars = '', pose = '', rest = '' } = {}) {
         if (uShow == 4) { vec2 g = floor(clamp(vDot, 0., 65535.) + .5); float x = mod(g.x, 4096.); gl_FragColor = vec4(floor(x / 16.), mod(x, 16.) * 16. + floor(g.y / 256.), mod(g.y, 256.), saw ? 255. : 0.) / 255.; return; }
         vec3 c = t.rgb; if (much < 1. || t.a < .5) {
           bool front = vTone < 64 && vWear.x > .9 && open > .07 && uPaint > .5 && vDot.y > 9. && vDot.y < 1748.; if (front && mark != 1) { vec4 m = mapAt(vDot, ivec2(0)); front = abs(m.x - nearness(vRest)) < .6; }      // on the side the painter faced, and nothing much before it
-          vec3 face = normalize(cross(rx, ry)), w = addedColour(entry, part, vTone, vShade, vWorld, front ? besideTone(vDot, entry) : vec4(0.), vDot, front);
-          w = mix(w, vec3(.17, .135, .095), drawnInk(vTone >= 64 ? vTone - 64 : vTone, vRest / max(vWear.y, .1), face)); c = mix(w, t.rgb, much * t.a); }
+          vec3 face = normalize(cross(rx, ry)); float cone = front ? uLensOn >= 1. ? 1. : brushAt(vWorld, uTurn) : 0.; vec3 w = vTone == ${64 + names.indexOf('bark')} && vShade < .001 ? barkColour(vWorld, normalize(cross(dFdx(vWorld), dFdy(vWorld))), normalize(uEye - vWorld)) : addedColour(entry, part, vTone, vShade, vWorld, cone > 0. ? besideTone(vDot, entry) : vec4(0.), vDot, cone);
+          w = mix(w, vec3(.17, .135, .095), vTone == ${64 + names.indexOf('bark')} && vShade < .001 ? 0. : drawnInk(vTone >= 64 ? vTone - 64 : vTone, vRest / max(vWear.y, .1), face)); c = mix(w, t.rgb, much * t.a); }
         gl_FragColor = finish(c, mark == 1 && !seen ? 3. : vTag.y, entry, vDist);
       }`,
   });

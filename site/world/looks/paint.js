@@ -10,6 +10,7 @@
 import * as THREE from 'three';
 import * as P from '../painter.js';
 import { lens } from './lens.js';
+import { Owners } from './owners.js';
 
 const { w: W, h: H } = P.PAINTING, WIDE = 2048, CELL = 4, CW = WIDE / CELL, CH = 440, COLS = 4, CHUNKS = Math.ceil(W / WIDE), ROWS = Math.ceil(CHUNKS / COLS);
 const LAYERS = 40, TONES = 512, BLOCK = 16, BW = CHUNKS * WIDE / BLOCK, BH = CH * CELL / BLOCK;
@@ -65,7 +66,8 @@ export class Paint {
     this.map = new THREE.WebGLRenderTarget(CW * COLS, CH * ROWS, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
     this.toneData = new Uint8Array(TONES * TONES * 4); this.tones = new THREE.DataTexture(this.toneData, TONES, TONES); this.tones.needsUpdate = true;
     this.besideData = new Uint8Array(BW * BH * 4); this.beside = new THREE.DataTexture(this.besideData, BW, BH); this.beside.needsUpdate = true; paint.uBeside.value = this.beside;
-    paint.uTiles.value = t; paint.uTileAt.value = this.at; paint.uMap.value = this.map.texture; paint.uThingTone.value = this.tones;
+    paint.uTiles.value = t; paint.uTileAt.value = this.at; paint.uMap.value = this.map.texture;
+    this.clean = new THREE.DataTexture(new Uint8Array(CW * COLS * CH * ROWS * 4), CW * COLS, CH * ROWS); this.clean.needsUpdate = true; renderer.initTexture(this.clean); this.owners = new Owners(world, { CELL, CW, CH, WIDE }); this.own = new Map(); this.kept = new Map();      // the same map, with every patch taken out that is not the surface's own (owners.js) paint.uThingTone.value = this.tones;
     const col = new THREE.Color(), a = renderer.getClearAlpha(); renderer.getClearColor(col); renderer.setClearColor(0, 0); renderer.setRenderTarget(this.map); renderer.clear(); renderer.setRenderTarget(null); renderer.setClearColor(col, a);
   }
 
@@ -73,6 +75,7 @@ export class Paint {
 
   /** need: a list of [box of dots, level wanted]. Called once a picture. */
   want(need) {
+    paint.uMap.value = lens.uLensOn.value >= 1 ? this.map.texture : this.clean;      // in the painter's own view everything shows as he drew it
     this.frame++; this.missing = 0; const keys = new Map();
     for (const [b, L] of need) {
       const l = Math.max(0, Math.min(2, L));
@@ -124,7 +127,13 @@ export class Paint {
     const x = (c % COLS) * CW, y = Math.floor(c / COLS) * CH, t = this.map; t.viewport.set(x, y, CW, CH); t.scissor.set(x, y, CW, CH); t.scissorTest = true;
     paint.uMap.value = this.at; r.setRenderTarget(t); r.setClearColor(0, 0); r.clear(); r.render(w.scene, w.anyCamera); paint.uMap.value = t.texture;      // the map cannot be read while it is drawn
     this.pixels = this.pixels || new Uint8Array(CW * CH * 4); r.readRenderTargetPixels(t, x, y, CW, CH, this.pixels);
-    r.setRenderTarget(null); t.scissorTest = false; r.setClearColor(col, a); w.scene.children.forEach((o, i) => { o.visible = seen[i]; }); lens.uLensBack.value = 1; [s.uShow.value, lens.uLensOn.value] = was; lens.uLensV.value.copy(was[2]);
+    this.sort(c); r.setRenderTarget(null); t.scissorTest = false; r.setClearColor(col, a); w.scene.children.forEach((o, i) => { o.visible = seen[i]; }); lens.uLensBack.value = 1; [s.uShow.value, lens.uLensOn.value] = was; lens.uLensV.value.copy(was[2]);
+  }
+  /** Take out of one part of the map every patch that is not the surface's own; and all of a part of which too little is left (owners.js). */
+  sort(c) {
+    this.own.set(c, this.owners.clear(c, this.pixels)); const px = this.owners.keep(this.own, c);
+    for (const [k, data] of px) { const q = new THREE.DataTexture(data, CW, CH); q.needsUpdate = true; this.renderer.copyTextureToTexture(q, this.clean, null, new THREE.Vector2((k % COLS) * CW, Math.floor(k / COLS) * CH)); q.dispose(); this.kept.set(k, data); }
+    this.pixels = Uint8Array.from(this.kept.get(c));
   }
   /** For added faces that lie in the middle of a painted surface: block by block, the middle tone the painting has within
       80 to 160 dots, taken only where the same entry shows. q: the painting of this chunk an eighth of its size. */
@@ -146,9 +155,9 @@ export class Paint {
     } this.beside.needsUpdate = true;
   }
   tone(c, im) {
-    const k = document.createElement('canvas'); k.width = 256; k.height = 220; const g = k.getContext('2d', { willReadFrequently: true }); g.drawImage(im, -(c & 1) * 256, 0); const q = g.getImageData(0, 0, 256, 220).data, px = this.pixels, mine = new Map();
+    const k = document.createElement('canvas'); k.width = 256; k.height = 220; const g = k.getContext('2d', { willReadFrequently: true }); g.drawImage(im, -(c & 1) * 256, 0); const q = g.getImageData(0, 0, 256, 220).data, mine = new Map(); let px = this.own.get(c);      // the colour of a thing comes from all of it that is its own, also where the patch itself is given up
     for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) { const i = 4 * ((CH - 1 - y) * CW + x), n = px[i + 2] * 256 + px[i + 3]; if (!n || n >= TREE_IN) continue; const slot = n * 4 + (px[i + 1] & 3), j = 4 * (Math.min(219, y >> 1) * 256 + (x >> 1)); let s = mine.get(slot); if (!s) mine.set(slot, s = [0, 0, 0, 0]); s[0] += q[j]; s[1] += q[j + 1]; s[2] += q[j + 2]; s[3]++; }
-    const upright = (x, y) => { const i = 4 * ((CH - 1 - y) * CW + x); return [px[i + 2] * 256 + px[i + 3], ((px[i] * 256 + px[i + 1]) >> 2) / 16383 * 400 - 200]; };
+    px = this.pixels; const upright = (x, y) => { const i = 4 * ((CH - 1 - y) * CW + x); return [px[i + 2] * 256 + px[i + 3], ((px[i] * 256 + px[i + 1]) >> 2) / 16383 * 400 - 200]; };
     const drew = (x, y, d, n) => { const X = Math.floor((x - c * WIDE) / CELL - .5), Y = Math.floor(y / CELL - .5); for (let k = 0; k < 9; k++) { const u = X + (k % 3) * 3 - 3, v = Y + Math.floor(k / 3) * 3 - 3; if (u < 0 || v < 0 || u >= CW || v >= CH) continue; const [m, e] = upright(u, v); if (m === n && e - d < .5) return true; } return false; };
     for (const p of this.world.pools) p.heed?.(c, drew);
     this.world.ground.stood(c * WIDE, CELL, CW, CH, (x, y) => { const i = 4 * ((CH - 1 - y) * CW + x), n = px[i + 2] * 256 + px[i + 3]; return n > 0 && n < TREE_IN; });

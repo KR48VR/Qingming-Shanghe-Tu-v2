@@ -3,7 +3,10 @@
    fork, and at their ends fans of fine twigs before leaf. The painter's own tree, cut from the painting, is seen only
    from his own seat: from anywhere else its strokes fall to scraps. */
 import * as THREE from 'three';
+import { willow as pollard } from './willow.js';
 export const name = { en: 'Tree', zh: '树' };
+const HIS_WAY = ['river-tree-139'];                       // drawn as the painter draws his willows (willow.js): one sample, to be judged before the rest
+export const drawn = new Map();
 
 export function draw(e, { P, pen, draws }) {
   const [x, y] = e.at, f = P.toLevel(x, y), s = P.scaleAt(x), H = Math.min(24, Math.max(1.6 * P.localSize(x, y), P.raised(x, y, e.top[1]))), W = Math.min(H * 1.7, Math.max(1.5, (e.crown || 200) / s));
@@ -13,6 +16,7 @@ export function draw(e, { P, pen, draws }) {
     const up = e.shape.map(([a, b]) => [P.toLevel(a, y).X, Math.max(0, P.raised(a, y, b)), f.Z]);
     for (const t of THREE.ShapeUtils.triangulateShape(e.shape.map(p => new THREE.Vector2(...p)), [])) pen.stand(t.map(i => up[i]), [f.X, f.Z]);
   }
+  if (HIS_WAY.includes(e.id)) { const k = 1 / P.localSize(x, y); drawn.set(e.id, pollard(pen, { X: f.X, Z: f.Z, H: H * k, W: W * k, lean: [lean * .3 * k, 0], r })); return; }
   const willow = form === 'willow' || form === 'old-stump', fork = H * (willow ? .36 : form === 'pine' ? .55 : .42), thick = Math.min(1.1, H * (willow ? .085 : .042)), N = 7;
 
   /* the trunk: rings of a rough round, one above another, wider at the foot; a willow's swells again into its head */

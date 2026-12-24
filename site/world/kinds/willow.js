@@ -1,0 +1,36 @@
+/* A pollarded willow as the painter draws it, looked at eight times its size:
+     the head    a swollen, knotted lump, edged with rounded blots of wet dark ink, bare silk inside; a few stout stubs rise from it
+     the shoots  each one quick stroke, leaving its limb at a narrow angle and sweeping out in a single curve, in families side by side like the teeth of a comb
+     the bark    no lines: dark blots over bare silk, thick wet strokes round the hollows, a lumpy outline
+   The blots and the dark edge are drawn by the look (tone `bark`, painted.js), so they do not follow the faces of the shape.
+   o: X, Z the foot; H, W height and width in metres; lean [x, z] of the head; r() numbered draws. Returns what was drawn, for the try-outs. */
+export function willow(pen, o) {
+  const { X, Z, H, W, lean = [0, 0], r } = o, pm = v => (r() * 2 - 1) * v, add = (a, b, t = 1) => [a[0] + b[0] * t, a[1] + b[1] * t, a[2] + b[2] * t], sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], len = v => Math.hypot(...v), unit = v => { const l = len(v) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const trunk = o.trunk || H * .36, R = o.girth || Math.min(.62, H * .062), at = (t, a, q) => { const w = Math.sin(t * 4.2 + phase[0]) * R * .5 * t, c = [X + lean[0] * t * t + w, trunk * t, Z + lean[1] * t * t + Math.cos(t * 3.1 + phase[1]) * R * .35 * t]; return [c[0] + Math.cos(a) * q, c[1], c[2] + Math.sin(a) * q]; }, phase = Array.from({ length: 9 }, () => r() * 6.2832);
+  /* the trunk's outline round and up: wide at the root, a waist, then the head; lumps large and small */
+  const lump = (t, a) => .5 * Math.sin(2 * a + 5.1 * t + phase[2]) + .42 * Math.sin(3 * a - 7.3 * t + phase[3]) + .34 * Math.sin(5 * a + 13 * t + phase[4]) + .26 * Math.sin(7 * a - 19 * t + phase[5]) + .2 * Math.sin(11 * a + 31 * t + phase[6]);
+  const girth = (t, a) => { const root = Math.pow(1 - t, 5) * .55 * (1 + .5 * Math.sin(4 * a + phase[7])), k = Math.max(0, (t - .66) / .34), head = .62 * Math.sin(Math.min(1, k * 1.15) * Math.PI * .72); return R * (.80 + root + head) * (1 + (.15 + .12 * k) * lump(t, a) + .035 * Math.sin(17 * a + 47 * t + phase[8]) + .03 * Math.sin(13 * a - 61 * t + phase[1])) * (t > .94 ? Math.sqrt(Math.max(0, 1 - ((t - .94) / .06) ** 2 * .92)) : 1); };
+  const shell = (n, m, inn) => { const P = []; for (let i = 0; i <= m; i++) P.push(Array.from({ length: n }, (_, k) => { const t = i / m, a = k / n * 6.2832; return at(t, a, Math.max(.01, girth(t, a) - inn)); })); for (let i = 0; i < m; i++) for (let k = 0; k < n; k++) { const j = (k + 1) % n; pen.face([P[i][k], P[i][j], P[i + 1][j], P[i + 1][k]], { mark: 'reading', tone: 'bark', fixed: true }); } pen.face([...P[m]].reverse(), { mark: 'reading', tone: 'bark', fixed: true }); };
+  const step = .042, n = Math.ceil(2 * Math.PI * R * 1.45 / step), m = Math.ceil(trunk / step); shell(14, 9, .035); shell(n, m, 0);      // a plain skin just inside for far off, where the fine one's faces are too small to draw
+  const ink = (list, w0, w1, dark) => { for (let i = 0; i + 1 < list.length; i++) { const u = i / (list.length - 1), v = (i + 1) / (list.length - 1), a = w0 + (w1 - w0) * u, b = w0 + (w1 - w0) * v; pen.ink([list[i], list[i + 1]], { mark: 'reading', tree: true, width: a, dark, taper: Math.max(0, 1 - b / a) }); } };
+  /* wet strokes on the bark: round hollows, and long wandering ones up it */
+  const skin = (t, a) => at(t, a, girth(t, a) + .012); let strokes = 0;
+  for (let i = 0; i < 9; i++) { const t = .08 + .84 * r(), a = r() * 6.2832, h = (.05 + .08 * r()) , w = .16 + .22 * r(), from = r() * 6.28, arc = 3 + 2.6 * r(), l = []; for (let k = 0; k <= 26; k++) { const g = from + arc * k / 26; l.push(skin(Math.min(.97, Math.max(.01, t + Math.sin(g) * h * (1 + .3 * Math.sin(3 * g)))), a + Math.cos(g) * w)); } ink(l, .05 + .05 * r(), .02, .46); strokes++; }
+  for (let i = 0; i < 11; i++) { let t = r() * .7, a = r() * 6.2832; const l = [], up = .02 + .02 * r(), bend = r() * 6.28; for (let k = 0; k <= 26; k++) { l.push(skin(Math.min(.97, t), a)); t += up * .42; a += .055 * Math.sin(k * .5 + bend); } ink(l, .035 + .04 * r(), .012, .36); strokes++; }
+
+  /* limbs: stout stubs off the head, each opening into two or three that sweep out; then shoots along them and at their ends */
+  const tube = (list, w0, w1) => { const k = 9, rings = list.map((p, i) => { const d = unit(sub(list[Math.min(list.length - 1, i + 1)], list[Math.max(0, i - 1)])), s = unit(cross(d, Math.abs(d[1]) < .9 ? [0, 1, 0] : [1, 0, 0])), q = cross(d, s), w = w0 + (w1 - w0) * i / (list.length - 1); return Array.from({ length: k }, (_, j) => add(add(p, s, Math.cos(j / k * 6.2832) * w), q, Math.sin(j / k * 6.2832) * w)); }); for (let i = 0; i + 1 < rings.length; i++) for (let j = 0; j < k; j++) { const e = (j + 1) % k; pen.face([rings[i][j], rings[i][e], rings[i + 1][e], rings[i + 1][j]], { mark: 'reading', tone: 'bark', fixed: true }); } };
+  const curve = (p, d, l, side, bend, fall, n) => { const out = [p]; let q = p, v = unit(d); for (let i = 0; i < n; i++) { v = unit([v[0] + side[0] * bend / n, v[1] + side[1] * bend / n - fall / n * (.4 + 1.2 * i / n), v[2] + side[2] * bend / n]); q = add(q, v, l / n); out.push(q); } return out; };
+  const shoots = [], SEG = 6, comb = (limb, l, count, fall) => {
+    const L = limb.length - 1, a0 = r() * 6.28; for (let i = 0; i < count; i++) {
+      const u = .12 + .88 * (i + r() * .6) / count, k = Math.min(L - 1, Math.floor(u * L)), p = add(limb[k], sub(limb[k + 1], limb[k]), Math.min(1, u * L - k)), d = unit(sub(limb[k + 1], limb[k])), flat = unit(cross(d, [0, 1, 0])), up = unit(cross(flat, d)), g = i % 2 ? 1 : -1, tilt = Math.sin(a0 + i * .9) * .75, side = unit(add([flat[0] * g, flat[1] * g, flat[2] * g], up, .45 + tilt));
+      const from = unit(add(d, side, .28 + .3 * r())), s = curve(p, from, l * (.72 + .5 * r()) * (1 - .25 * u), side, .62 + .3 * r(), fall * (.8 + .5 * r()), SEG); ink(s, .021, .007, .74); shoots.push(s);
+    }
+  };
+  const stubs = o.stubs || 9, top = t => at(t, 0, 0); for (let i = 0; i < stubs; i++) {
+    const a = i / stubs * 6.2832 + pm(.28), low = i % 3, t = [.80, .88, .95][low], p = at(t, a, girth(t, a) * .72), out = [Math.cos(a), [.55, 1.1, 2.6][low] + pm(.2), Math.sin(a)], reach = (W * .5) * [.52, .46, .34][low] * (.85 + .3 * r()), l0 = reach * .42, w = R * (.17 + .07 * r());
+    const stub = curve(p, unit(out), l0, [Math.cos(a), 0, Math.sin(a)], .35, 0, 4); tube(stub, w, w * .62); ink(stub.map(q => add(q, [0, w * .9, 0])), .03, .016, .55); const e = stub.at(-1), d = unit(sub(e, stub.at(-2)));
+    const forks = low === 2 ? 3 : 3; for (let j = 0; j < forks; j++) { const y = (j - (forks - 1) / 2) * .62 + pm(.16), side = unit(cross(d, [0, 1, 0])), dir = unit(add(add(d, side, y), [0, 1, 0], pm(.12) + (low === 0 ? .05 : .22))), limb = curve(e, dir, reach * (.95 + .3 * r()), add([0, .5, 0], side, y * .9), .5, low === 0 ? .5 : .16, 7); tube(limb.slice(0, 5), w * .5, w * .2); ink(limb, w * .55, .018, .8); comb(limb, reach * .80, o.each || 21, low === 0 ? .85 : low === 1 ? .55 : .3); }
+  } void top;
+  return { shoots, strokes, facet: Math.max(2 * Math.PI * R * 1.6 / n, trunk / m), trunk, R };
+}
