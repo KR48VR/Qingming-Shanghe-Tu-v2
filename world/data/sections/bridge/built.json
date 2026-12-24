@@ -78,9 +78,8 @@
   },
   "raised": {
    "mark": "reading",
-   "source": "yzfs-siku",
-   "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
-   "rule": "buildings-posts-lean"
+   "source": null,
+   "where": "The painter draws this roof lower than a grown person’s head. The height here is our choice, so that a person can walk under the eaves."
   },
   "tea-stove": {
    "mark": "documented",
@@ -179,7 +178,7 @@
   "raised-pole": {
    "mark": "reading",
    "source": null,
-   "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here."
+   "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it."
   },
   "welcome": {
    "mark": "seen",
@@ -220,11 +219,15 @@
    "source": null,
    "where": null
   },
-  "sitter-seat": {
+  "work-board": {
+   "mark": "seen",
+   "source": null,
+   "where": null
+  },
+  "work-board-blocks": {
    "mark": "reading",
-   "source": "yuhui-2012",
-   "where": "the part on customs and craft",
-   "rule": "buildings-furniture"
+   "source": null,
+   "where": "What the board lies on is hidden; two blocks are the plainest way."
   },
   "goods": {
    "mark": "seen",
@@ -283,8 +286,14 @@
    "where": "chapter 1, 河道 (rivers), leaf 3; picture 10 of 95",
    "rule": "bridge-red"
   },
-  "seen-deck": {
-   "mark": "seen",
+  "red-paint-yuhui": {
+   "mark": "disagree",
+   "source": "yuhui-2012b",
+   "where": "printed page 123, from one reading of the page; not yet checked by a second reading",
+   "rule": "bridge-red"
+  },
+  "bare-deck": {
+   "mark": "reading",
    "source": "yang-2018",
    "where": "printed page 44",
    "rule": "bridge-deck"
@@ -306,6 +315,12 @@
    "source": "yang-2018",
    "where": "printed page 35, on the first bridge of this kind, at Qingzhou, not on this one",
    "rule": "bridge-feet"
+  },
+  "far-foot": {
+   "mark": "reading",
+   "source": "hansen-1996",
+   "where": "section 13, read as a page picture",
+   "rule": "bridge-far-foot-seen"
   },
   "far-rail": {
    "mark": "uncertain",
@@ -395,10 +410,20 @@
    "where": "section 12, PDF page 33 of the booklet on the journal’s site",
    "rule": "boats-long-oar"
   },
+  "oar-side": {
+   "mark": "seen",
+   "source": null,
+   "where": null
+  },
   "bow-seen": {
    "mark": "seen",
    "source": null,
    "where": null
+  },
+  "bow-or-oar": {
+   "mark": "reading",
+   "source": null,
+   "where": "The count of this stretch could not tell the end of a boat from a long oar."
   },
   "small-boat": {
    "mark": "reading",
@@ -441,6 +466,102 @@
    "source": "zhang-linsheng-2015",
    "where": "the part on boats: ropes staked on the bank and boarding planks are clearly shown",
    "rule": "boats-gangplank"
+  },
+  "seat-100": {
+   "mark": "reading",
+   "source": "yuhui-2012",
+   "where": "the part on customs and craft",
+   "rule": "buildings-furniture"
+  },
+  "seat-129": {
+   "mark": "reading",
+   "source": "yuhui-2012",
+   "where": "the part on customs and craft",
+   "rule": "buildings-furniture"
+  },
+  "seat-144": {
+   "mark": "reading",
+   "source": "yuhui-2012",
+   "where": "the part on customs and craft",
+   "rule": "buildings-furniture"
+  },
+  "seat-155": {
+   "mark": "reading",
+   "source": "yuhui-2012",
+   "where": "the part on customs and craft",
+   "rule": "buildings-furniture"
+  },
+  "seat-159": {
+   "mark": "reading",
+   "source": "yuhui-2012",
+   "where": "the part on customs and craft",
+   "rule": "buildings-furniture"
+  },
+  "seat-169": {
+   "mark": "reading",
+   "source": "yuhui-2012",
+   "where": "the part on customs and craft",
+   "rule": "buildings-furniture"
+  },
+  "seat-170": {
+   "mark": "reading",
+   "source": "yuhui-2012",
+   "where": "the part on customs and craft",
+   "rule": "buildings-furniture"
+  },
+  "seat-177": {
+   "mark": "reading",
+   "source": "yuhui-2012",
+   "where": "the part on customs and craft",
+   "rule": "buildings-furniture"
+  },
+  "seat-183": {
+   "mark": "reading",
+   "source": "yuhui-2012",
+   "where": "the part on customs and craft",
+   "rule": "buildings-furniture"
+  },
+  "seat-213": {
+   "mark": "reading",
+   "source": "yuhui-2012",
+   "where": "the part on customs and craft",
+   "rule": "buildings-furniture"
+  },
+  "seat-024": {
+   "mark": "reading",
+   "source": "yuhui-2012",
+   "where": "the part on customs and craft",
+   "rule": "buildings-furniture"
+  },
+  "trouble-hansen": {
+   "mark": "disagree",
+   "source": "hansen-1996",
+   "where": "section 13, PDF page 35 of the booklet on the journal’s site",
+   "rule": "boats-trouble-disagree"
+  },
+  "trouble-yuhui": {
+   "mark": "disagree",
+   "source": "yuhui-2012",
+   "where": "the part on the boat at the bridge",
+   "rule": "boats-trouble-disagree"
+  },
+  "trouble-museum": {
+   "mark": "disagree",
+   "source": "dpm-record",
+   "where": "the paragraph on the middle section",
+   "rule": "boats-trouble-disagree"
+  },
+  "kind-yuhui": {
+   "mark": "disagree",
+   "source": "yuhui-2012b",
+   "where": "printed page 130",
+   "rule": "boats-passengers"
+  },
+  "kind-museum": {
+   "mark": "disagree",
+   "source": "dpm-record",
+   "where": "the paragraph on the middle section",
+   "rule": "boats-trouble-disagree"
   }
  },
  "counted_elsewhere": {
@@ -478,6 +599,193 @@
   "trees": "The eight trees stand already, built with the ground.",
   "vehicles": "The wheelbarrows and the sedan chair are built with the figures. The loaded cart, bridge-v-04, is here."
  },
+ "seats": [
+  {
+   "id": "bridge-p-024-seat/it",
+   "for": "bridge-p-024",
+   "name": {
+    "en": "Stool in the open eating shop",
+    "zh": "敞开食店里的凳子"
+   },
+   "on_true_place": [221.14, 30.2],
+   "top_metres": 0.31,
+   "rule": "seat-024",
+   "faces_by_mark": {
+    "reading": 22
+   }
+  },
+  {
+   "id": "bridge-p-100-seat/it",
+   "for": "bridge-p-100",
+   "name": {
+    "en": "Low stool behind the roof ridge",
+    "zh": "屋脊后的矮凳"
+   },
+   "on_true_place": [209.76, 19.31],
+   "top_metres": 0.21,
+   "rule": "seat-100",
+   "faces_by_mark": {
+    "reading": 22
+   }
+  },
+  {
+   "id": "bridge-p-129-seat/it",
+   "for": "bridge-p-129",
+   "name": {
+    "en": "Low stool under the big umbrella",
+    "zh": "大伞下的矮凳"
+   },
+   "on_true_place": [206.38, 12.77],
+   "top_metres": 2.34,
+   "rule": "seat-129",
+   "faces_by_mark": {
+    "reading": 30
+   }
+  },
+  {
+   "id": "bridge-p-144-seat/it",
+   "for": "bridge-p-144",
+   "name": {
+    "en": "Stool behind the drinks stand",
+    "zh": "饮子摊后的凳子"
+   },
+   "on_true_place": [205.22, 26.86],
+   "top_metres": 0.41,
+   "rule": "seat-144",
+   "faces_by_mark": {
+    "reading": 30
+   }
+  },
+  {
+   "id": "bridge-p-155-seat/it",
+   "for": "bridge-p-155",
+   "name": {
+    "en": "Stool at the back of the food stall",
+    "zh": "食摊后面的凳子"
+   },
+   "on_true_place": [203.11, 8.46],
+   "top_metres": 2.9,
+   "rule": "seat-155",
+   "faces_by_mark": {
+    "reading": 30
+   }
+  },
+  {
+   "id": "bridge-p-159-seat/it",
+   "for": "bridge-p-159",
+   "name": {
+    "en": "Low stool behind the round tray",
+    "zh": "大圆盘后的矮凳"
+   },
+   "on_true_place": [202.34, 7.59],
+   "top_metres": 2.42,
+   "rule": "seat-159",
+   "faces_by_mark": {
+    "reading": 22
+   }
+  },
+  {
+   "id": "bridge-p-169-seat/it",
+   "for": "bridge-p-169",
+   "name": {
+    "en": "Low stool behind the mat awning",
+    "zh": "席棚后的矮凳"
+   },
+   "on_true_place": [201.61, 8],
+   "top_metres": 2.09,
+   "rule": "seat-169",
+   "faces_by_mark": {
+    "reading": 22
+   }
+  },
+  {
+   "id": "bridge-p-170-seat/it",
+   "for": "bridge-p-170",
+   "name": {
+    "en": "Stool behind the mat awning",
+    "zh": "席棚后的凳子"
+   },
+   "on_true_place": [201.24, 7.9],
+   "top_metres": 2.28,
+   "rule": "seat-170",
+   "faces_by_mark": {
+    "reading": 30
+   }
+  },
+  {
+   "id": "bridge-p-177-seat/it",
+   "for": "bridge-p-177",
+   "name": {
+    "en": "Low stool at the work board",
+    "zh": "案板前的矮凳"
+   },
+   "on_true_place": [198.52, 17.69],
+   "top_metres": 0.22,
+   "rule": "seat-177",
+   "faces_by_mark": {
+    "reading": 22
+   }
+  },
+  {
+   "id": "bridge-p-177-seat/board",
+   "for": "bridge-p-177",
+   "name": {
+    "en": "Work board on two blocks",
+    "zh": "两块垫木上的案板"
+   },
+   "on_true_place": [198.5, 18.35],
+   "top_metres": 0.28,
+   "rule": "work-board",
+   "faces_by_mark": {
+    "reading": 13,
+    "seen": 3
+   }
+  },
+  {
+   "id": "bridge-p-183-seat/it",
+   "for": "bridge-p-183",
+   "name": {
+    "en": "Low stool behind the counter",
+    "zh": "柜台后的矮凳"
+   },
+   "on_true_place": [189.45, -12.79],
+   "top_metres": 1,
+   "rule": "seat-183",
+   "faces_by_mark": {
+    "reading": 22
+   }
+  },
+  {
+   "id": "bridge-p-213-seat/it",
+   "for": "bridge-p-213",
+   "name": {
+    "en": "Stool at the wineshop table",
+    "zh": "脚店桌边的凳子"
+   },
+   "on_true_place": [190.01, 22.11],
+   "top_metres": 0.51,
+   "rule": "seat-213",
+   "faces_by_mark": {
+    "reading": 30
+   }
+  },
+  {
+   "id": "bridge-p-017-seat/it",
+   "for": "bridge-p-017",
+   "name": {
+    "en": "Table and bench by the tall post",
+    "zh": "高杆旁的桌子和长凳"
+   },
+   "on_true_place": [221.65, -8.88],
+   "top_metres": 0.53,
+   "rule": "goods",
+   "faces_by_mark": {
+    "seen": 21,
+    "reading": 42,
+    "uncertain": 5
+   }
+  }
+ ],
  "things": [
   {
    "census": "bridge-bridge",
@@ -485,6 +793,13 @@
    "name": {
     "en": "The great wooden bridge",
     "zh": "大木桥（虹桥）"
+   },
+   "about": {
+    "en": "A great wooden bridge that crosses the river in one arch, with no post in the water.",
+    "zh": "一座大木桥，单拱跨河，水中不立柱。",
+    "mark": "documented",
+    "src": "yang-2018",
+    "where": "printed page 35: the first such bridge spanned the river without piers"
    },
    "ground": [
     "bridge-bridge-1"
@@ -635,15 +950,13 @@
       "en": "The walking surface, in planks",
       "zh": "桥面木板"
      },
-     "shown": "seen-deck",
+     "shown": "bare-deck",
      "not_shown": "deck",
-     "mark": "seen",
+     "mark": "reading",
      "source": "yang-2018",
      "where": "printed page 44",
      "faces": {
-      "seen-deck": 48,
-      "deck": 75,
-      "hidden": 27
+      "bare-deck": 150
      }
     },
     {
@@ -807,13 +1120,13 @@
       "en": "Stone face at the far foot",
       "zh": "对岸桥脚的石面"
      },
-     "shown": "near-foot",
-     "not_shown": "near-foot",
-     "mark": "uncertain",
-     "source": "yang-2018",
-     "where": "printed page 35, on the first bridge of this kind, at Qingzhou, not on this one",
+     "shown": "far-foot",
+     "not_shown": "far-foot",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 13, read as a page picture",
      "faces": {
-      "near-foot": 22
+      "far-foot": 22
      }
     },
     {
@@ -877,6 +1190,13 @@
     "en": "Walkway and bank wall under the bridge",
     "zh": "桥下的走道与岸墙"
    },
+   "about": {
+    "en": "A stone bank wall under the bridge, with a narrow railed walkway just above the water.",
+    "zh": "桥下的方石岸墙，紧贴水面有一条带栏杆的窄走道。",
+    "mark": "seen",
+    "src": "hansen-1996",
+    "where": "section 13, read as a page picture"
+   },
    "ground": [],
    "census_box": [18430, 420, 19400, 566],
    "fitted_dots": {
@@ -901,14 +1221,14 @@
       "zh": "方石砌成的岸墙"
      },
      "shown": "seen-far-foot",
-     "not_shown": "near-foot",
+     "not_shown": "far-foot",
      "mark": "seen",
      "source": "hansen-1996",
      "where": "section 13, read as a page picture",
      "faces": {
       "seen-far-foot": 1,
       "hidden": 1,
-      "near-foot": 1
+      "far-foot": 1
      }
     },
     {
@@ -949,13 +1269,13 @@
       "zh": "走道后、拱脚处的大木"
      },
      "shown": "seen-far-foot",
-     "not_shown": "near-foot",
+     "not_shown": "far-foot",
      "mark": "seen",
      "source": "hansen-1996",
      "where": "section 13, read as a page picture",
      "faces": {
       "seen-far-foot": 15,
-      "near-foot": 16,
+      "far-foot": 16,
       "hidden": 9
      }
     },
@@ -1002,6 +1322,13 @@
    "name": {
     "en": "House by the water",
     "zh": "临水人家"
+   },
+   "about": {
+    "en": "A house on short posts at the water’s edge; its barred window did not open.",
+    "zh": "水边用短柱架起的房屋，直棂窗不能开启。",
+    "mark": "documented",
+    "src": "yzfs-siku",
+    "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46"
    },
    "ground": [
     "bridge-building-1"
@@ -1108,8 +1435,8 @@
      "shown": "raised",
      "not_shown": "raised",
      "mark": "reading",
-     "source": "yzfs-siku",
-     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "source": null,
+     "where": "The painter draws this roof lower than a grown person’s head. The height here is our choice, so that a person can walk under the eaves.",
      "faces": {
       "raised": 94
      }
@@ -1325,6 +1652,11 @@
     "en": "Courtyard wall",
     "zh": "院墙"
    },
+   "about": {
+    "en": "A plain wall on the far bank, with grass growing along its top and its foot.",
+    "zh": "对岸的一道素墙，墙头和墙脚都长着草。",
+    "mark": "seen"
+   },
    "ground": [
     "bridge-wall-1"
    ],
@@ -1376,6 +1708,11 @@
    "name": {
     "en": "House with a counter in its open front",
     "zh": "敞门设柜台的房屋"
+   },
+   "about": {
+    "en": "A house on the far bank with a counter in its open front and tables under the trees.",
+    "zh": "对岸的房屋，敞开的正面设有柜台，树下摆着桌子。",
+    "mark": "seen"
    },
    "ground": [
     "bridge-building-2"
@@ -1481,8 +1818,8 @@
      "shown": "raised",
      "not_shown": "raised",
      "mark": "reading",
-     "source": "yzfs-siku",
-     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "source": null,
+     "where": "The painter draws this roof lower than a grown person’s head. The height here is our choice, so that a person can walk under the eaves.",
      "faces": {
       "raised": 94
      }
@@ -1693,6 +2030,11 @@
     "en": "Tavern with a woven fence",
     "zh": "编篱酒家"
    },
+   "about": {
+    "en": "A tiled house with a woven fence and tables under a lean-to, perhaps a tavern.",
+    "zh": "一座有编篱的瓦房，披檐下摆着桌子，可能是酒家。",
+    "mark": "reading"
+   },
    "ground": [
     "bridge-building-3"
    ],
@@ -1798,8 +2140,8 @@
      "shown": "raised",
      "not_shown": "raised",
      "mark": "reading",
-     "source": "yzfs-siku",
-     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "source": null,
+     "where": "The painter draws this roof lower than a grown person’s head. The height here is our choice, so that a person can walk under the eaves.",
      "faces": {
       "raised": 146
      }
@@ -2092,6 +2434,11 @@
     "en": "Long eating house on short posts",
     "zh": "短柱架起的长食店"
    },
+   "about": {
+    "en": "A long eating house on the far bank, raised on short posts and open at the front.",
+    "zh": "对岸的长食店，用短柱架起，正面敞开。",
+    "mark": "seen"
+   },
    "ground": [
     "bridge-building-4"
    ],
@@ -2195,8 +2542,8 @@
      "shown": "raised",
      "not_shown": "raised",
      "mark": "reading",
-     "source": "yzfs-siku",
-     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "source": null,
+     "where": "The painter draws this roof lower than a grown person’s head. The height here is our choice, so that a person can walk under the eaves.",
      "faces": {
       "raised": 94
      }
@@ -2459,6 +2806,11 @@
     "en": "Small tiled shed",
     "zh": "小瓦棚"
    },
+   "about": {
+    "en": "A small open shed on the far bank, with a tiled roof, a table and a bench.",
+    "zh": "对岸一间敞开的小瓦棚，里面有桌子和长凳。",
+    "mark": "seen"
+   },
    "ground": [
     "bridge-building-5"
    ],
@@ -2545,8 +2897,8 @@
      "shown": "raised",
      "not_shown": "raised",
      "mark": "reading",
-     "source": "yzfs-siku",
-     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "source": null,
+     "where": "The painter draws this roof lower than a grown person’s head. The height here is our choice, so that a person can walk under the eaves.",
      "faces": {
       "raised": 60
      }
@@ -2605,6 +2957,11 @@
    "name": {
     "en": "Open eating house on the bank",
     "zh": "岸边敞厅食店"
+   },
+   "about": {
+    "en": "An open eating house on the far bank, its tables set out and nobody seen inside.",
+    "zh": "对岸一家敞开的食店，桌凳已摆好，里面不见人。",
+    "mark": "seen"
    },
    "ground": [
     "bridge-building-6"
@@ -3017,6 +3374,11 @@
     "en": "House behind the tavern",
     "zh": "酒家后屋"
    },
+   "about": {
+    "en": "A tiled house on the far bank, partly hidden by a willow.",
+    "zh": "对岸的一座瓦房，被柳树挡住一部分。",
+    "mark": "seen"
+   },
    "ground": [
     "bridge-building-7"
    ],
@@ -3121,8 +3483,8 @@
      "shown": "raised",
      "not_shown": "raised",
      "mark": "reading",
-     "source": "yzfs-siku",
-     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "source": null,
+     "where": "The painter draws this roof lower than a grown person’s head. The height here is our choice, so that a person can walk under the eaves.",
      "faces": {
       "raised": 68
      }
@@ -3273,6 +3635,11 @@
     "en": "Eating shop with an awning edge",
     "zh": "带遮檐的食店"
    },
+   "about": {
+    "en": "The edge of a roof on the far bank, over the tables and benches of an open shop.",
+    "zh": "对岸一家敞开店铺的屋檐，下面摆着桌凳。",
+    "mark": "seen"
+   },
    "ground": [
     "bridge-building-8"
    ],
@@ -3359,8 +3726,8 @@
      "shown": "raised",
      "not_shown": "raised",
      "mark": "reading",
-     "source": "yzfs-siku",
-     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "source": null,
+     "where": "The painter draws this roof lower than a grown person’s head. The height here is our choice, so that a person can walk under the eaves.",
      "faces": {
       "raised": 94
      }
@@ -3525,6 +3892,11 @@
     "en": "House with an open porch",
     "zh": "带敞廊的房屋"
    },
+   "about": {
+    "en": "A house with an open porch near the far end of the bridge, with tables set outside.",
+    "zh": "桥对岸一端附近带敞廊的房屋，外面摆着桌凳。",
+    "mark": "seen"
+   },
    "ground": [
     "bridge-building-9"
    ],
@@ -3632,8 +4004,8 @@
      "shown": "raised",
      "not_shown": "raised",
      "mark": "reading",
-     "source": "yzfs-siku",
-     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "source": null,
+     "where": "The painter draws this roof lower than a grown person’s head. The height here is our choice, so that a person can walk under the eaves.",
      "faces": {
       "raised": 94
      }
@@ -3912,6 +4284,11 @@
     "en": "Reed fence",
     "zh": "芦席篱"
    },
+   "about": {
+    "en": "A fence of upright reeds or straw on the far bank.",
+    "zh": "对岸一道用芦苇或草秆竖着编成的篱笆。",
+    "mark": "seen"
+   },
    "ground": [
     "bridge-wall-2"
    ],
@@ -3950,6 +4327,11 @@
    "name": {
     "en": "Mat-roofed food stall",
     "zh": "席棚食摊"
+   },
+   "about": {
+    "en": "A mat-roofed shed on posts, where people sit at tables.",
+    "zh": "柱子撑起的席顶棚子，有人坐在桌边。",
+    "mark": "seen"
    },
    "ground": [
     "bridge-building-12"
@@ -4037,8 +4419,8 @@
      "shown": "raised",
      "not_shown": "raised",
      "mark": "reading",
-     "source": "yzfs-siku",
-     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "source": null,
+     "where": "The painter draws this roof lower than a grown person’s head. The height here is our choice, so that a person can walk under the eaves.",
      "faces": {
       "raised": 94
      }
@@ -4115,9 +4497,9 @@
      "source": null,
      "where": "painting dots 16784 920 17126 1250",
      "faces": {
-      "seen": 18,
-      "back": 42,
-      "hidden": 8
+      "seen": 5,
+      "hidden": 8,
+      "back": 21
      }
     }
    ],
@@ -4129,6 +4511,11 @@
    "name": {
     "en": "Mat-roofed teahouse by the bridge",
     "zh": "桥边席棚茶摊"
+   },
+   "about": {
+    "en": "A mat-roofed shed by the bridge where people sit at a table, perhaps over tea.",
+    "zh": "桥边的席顶棚子，有人坐在桌旁，也许在喝茶。",
+    "mark": "reading"
    },
    "ground": [
     "bridge-building-17"
@@ -4216,8 +4603,8 @@
      "shown": "raised",
      "not_shown": "raised",
      "mark": "reading",
-     "source": "yzfs-siku",
-     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "source": null,
+     "where": "The painter draws this roof lower than a grown person’s head. The height here is our choice, so that a person can walk under the eaves.",
      "faces": {
       "raised": 94
      }
@@ -4293,6 +4680,11 @@
    "name": {
     "en": "Big tiled house by the bridge",
     "zh": "桥头大瓦房"
+   },
+   "about": {
+    "en": "A big tiled house by the bridge; the painter shows its high roof, not its walls.",
+    "zh": "桥边的一座大瓦房，画中只见高高的屋顶，不见墙。",
+    "mark": "seen"
    },
    "ground": [
     "bridge-building-20"
@@ -4380,8 +4772,8 @@
      "shown": "raised",
      "not_shown": "raised",
      "mark": "reading",
-     "source": "yzfs-siku",
-     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "source": null,
+     "where": "The painter draws this roof lower than a grown person’s head. The height here is our choice, so that a person can walk under the eaves.",
      "faces": {
       "raised": 146
      }
@@ -4561,6 +4953,11 @@
     "en": "Big tiled house by the bridge, left slope and gable",
     "zh": "桥头大瓦房的左坡与山面"
    },
+   "about": {
+    "en": "The left half of the big tiled house by the bridge, with its yard wall.",
+    "zh": "桥边大瓦房的左半边，连着一道院墙。",
+    "mark": "seen"
+   },
    "ground": [
     "bridge-wall-3"
    ],
@@ -4672,6 +5069,11 @@
     "en": "Large tiled house with an open front",
     "zh": "敞门大瓦房"
    },
+   "about": {
+    "en": "A large eating house with an open front, where people sit at tables.",
+    "zh": "一家正面敞开的大食店，里面有人坐在桌边。",
+    "mark": "seen"
+   },
    "ground": [
     "bridge-building-21",
     "bridge-building-22",
@@ -4760,8 +5162,8 @@
      "shown": "raised",
      "not_shown": "raised",
      "mark": "reading",
-     "source": "yzfs-siku",
-     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "source": null,
+     "where": "The painter draws this roof lower than a grown person’s head. The height here is our choice, so that a person can walk under the eaves.",
      "faces": {
       "raised": 120
      }
@@ -5056,8 +5458,8 @@
      "shown": "raised",
      "not_shown": "raised",
      "mark": "reading",
-     "source": "yzfs-siku",
-     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "source": null,
+     "where": "The painter draws this roof lower than a grown person’s head. The height here is our choice, so that a person can walk under the eaves.",
      "faces": {
       "raised": 120
      }
@@ -5209,8 +5611,8 @@
      "shown": "raised",
      "not_shown": "raised",
      "mark": "reading",
-     "source": "yzfs-siku",
-     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "source": null,
+     "where": "The painter draws this roof lower than a grown person’s head. The height here is our choice, so that a person can walk under the eaves.",
      "faces": {
       "raised": 94
      }
@@ -5326,6 +5728,11 @@
     "en": "Large tiled house below the willow",
     "zh": "柳下大瓦房"
    },
+   "about": {
+    "en": "The corner of a large tiled house, cut by the edge of this part of the painting.",
+    "zh": "一座大瓦房的一角，被这一段画面的边缘切断。",
+    "mark": "seen"
+   },
    "ground": [
     "river-building-131"
    ],
@@ -5430,8 +5837,8 @@
      "shown": "raised",
      "not_shown": "raised",
      "mark": "reading",
-     "source": "yzfs-siku",
-     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "source": null,
+     "where": "The painter draws this roof lower than a grown person’s head. The height here is our choice, so that a person can walk under the eaves.",
      "faces": {
       "raised": 146
      }
@@ -5660,6 +6067,11 @@
     "en": "Tiled roof beside the wineshop",
     "zh": "脚店旁的瓦屋顶"
    },
+   "about": {
+    "en": "A tiled house whose roof meets the roof of the wineshop.",
+    "zh": "一座瓦房，屋顶与脚店的屋顶相接。",
+    "mark": "seen"
+   },
    "ground": [
     "street-building-26"
    ],
@@ -5764,8 +6176,8 @@
      "shown": "raised",
      "not_shown": "raised",
      "mark": "reading",
-     "source": "yzfs-siku",
-     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "source": null,
+     "where": "The painter draws this roof lower than a grown person’s head. The height here is our choice, so that a person can walk under the eaves.",
      "faces": {
       "raised": 120
      }
@@ -5964,6 +6376,13 @@
    "name": {
     "en": "The wineshop by the bridge (脚店)",
     "zh": "桥头脚店"
+   },
+   "about": {
+    "en": "A wineshop of two floors, where customers could sit in rooms upstairs.",
+    "zh": "一家两层的酒店，客人可以到楼上的房间里坐。",
+    "mark": "documented",
+    "src": "hansen-1996",
+    "where": "section 16, PDF page 41 of the booklet on the journal’s site"
    },
    "ground": [
     "bridge-building-11",
@@ -6398,6 +6817,11 @@
     "en": "Two big umbrellas over a table",
     "zh": "桌上的两把大伞"
    },
+   "about": {
+    "en": "Two big umbrellas that shade a table where people sit.",
+    "zh": "两把大伞遮着一张桌子，有人坐在桌边。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [19366, 1424, 19638, 1522],
    "fitted_dots": {
@@ -6517,6 +6941,11 @@
     "en": "Big umbrella",
     "zh": "大伞"
    },
+   "about": {
+    "en": "A big umbrella behind a tiled roof, with someone in its shade.",
+    "zh": "瓦屋顶后面的一把大伞，伞下有人。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [18874, 1148, 19012, 1236],
    "fitted_dots": {
@@ -6556,7 +6985,7 @@
      "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
+     "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it.",
      "faces": {
       "raised-pole": 8
      }
@@ -6586,6 +7015,11 @@
    "name": {
     "en": "Big umbrella",
     "zh": "大伞"
+   },
+   "about": {
+    "en": "A big umbrella between two mat roofs, with someone in its shade.",
+    "zh": "两座席顶之间的一把大伞，伞下有人。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [18570, 1054, 18828, 1116],
@@ -6626,7 +7060,7 @@
      "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
+     "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it.",
      "faces": {
       "raised-pole": 8
      }
@@ -6656,6 +7090,11 @@
    "name": {
     "en": "Big umbrella over a stall",
     "zh": "摊上的大伞"
+   },
+   "about": {
+    "en": "A big umbrella on the far bank, over a stall table set with round dishes.",
+    "zh": "对岸的一把大伞，伞下的摊桌上摆着圆盘。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [18606, 0, 18706, 48],
@@ -6697,7 +7136,7 @@
      "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
+     "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it.",
      "faces": {
       "raised-pole": 8
      }
@@ -6726,6 +7165,11 @@
    "name": {
     "en": "Two umbrellas behind a gable end",
     "zh": "山墙后的两把伞"
+   },
+   "about": {
+    "en": "Big umbrellas on the far bank, half hidden behind the end of a house.",
+    "zh": "对岸的大伞，被房屋的山墙挡住一半。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [18250, 54, 18446, 130],
@@ -6766,7 +7210,7 @@
      "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
+     "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it.",
      "faces": {
       "raised-pole": 8
      }
@@ -6847,6 +7291,11 @@
     "en": "Very large umbrella at the bridge foot",
     "zh": "桥脚的特大伞"
    },
+   "about": {
+    "en": "A very large umbrella near the foot of the bridge, with a crowd round it.",
+    "zh": "桥脚附近的一把特大伞，周围聚着许多人。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [17844, 858, 18106, 986],
    "fitted_dots": {
@@ -6886,7 +7335,7 @@
      "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
+     "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it.",
      "faces": {
       "raised-pole": 8
      }
@@ -6916,6 +7365,11 @@
    "name": {
     "en": "Umbrella at the drinks stand, behind",
     "zh": "饮子摊后面的大伞"
+   },
+   "about": {
+    "en": "One of the two big umbrellas that shade a drinks stand on the near bank.",
+    "zh": "近岸饮子摊的两把大伞之一。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [17656, 1338, 17966, 1392],
@@ -6956,7 +7410,7 @@
      "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
+     "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it.",
      "faces": {
       "raised-pole": 8
      }
@@ -6986,6 +7440,13 @@
    "name": {
     "en": "Umbrella at the drinks stand",
     "zh": "饮子摊的大伞"
+   },
+   "about": {
+    "en": "An umbrella at a drinks stand; the small sign on its rim is read as “Drinks”.",
+    "zh": "饮子摊的大伞，伞沿的小牌子读作“饮子”。",
+    "mark": "reading",
+    "src": "hansen-1996",
+    "where": "section 14, PDF page 37 of the booklet on the journal’s site"
    },
    "ground": [],
    "census_box": [17574, 1390, 17906, 1446],
@@ -7085,6 +7546,13 @@
     "en": "Umbrella on the bridge",
     "zh": "桥上的大伞"
    },
+   "about": {
+    "en": "A big umbrella on the bridge, where vendors set up even in the middle of the way.",
+    "zh": "撑在桥上的一把大伞，摊贩甚至摆到桥中间。",
+    "mark": "documented",
+    "src": "yuhui-2012",
+    "where": "the part on the city seen from the air"
+   },
    "ground": [],
    "census_box": [17620, 424, 17784, 502],
    "fitted_dots": {
@@ -7129,7 +7597,7 @@
      "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
+     "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it.",
      "faces": {
       "raised-pole": 8
      }
@@ -7159,6 +7627,11 @@
    "name": {
     "en": "Big umbrella",
     "zh": "大伞"
+   },
+   "about": {
+    "en": "A big umbrella on the far bank, half hidden behind another.",
+    "zh": "对岸的一把大伞，被另一把挡住一半。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [17620, 8, 17722, 36],
@@ -7199,7 +7672,7 @@
      "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
+     "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it.",
      "faces": {
       "raised-pole": 8
      }
@@ -7229,6 +7702,11 @@
    "name": {
     "en": "Big umbrella",
     "zh": "大伞"
+   },
+   "about": {
+    "en": "A big umbrella on the far bank, behind the open eating house.",
+    "zh": "对岸敞厅食店后面的一把大伞。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [17544, 20, 17650, 56],
@@ -7269,7 +7747,7 @@
      "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
+     "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it.",
      "faces": {
       "raised-pole": 8
      }
@@ -7299,6 +7777,11 @@
    "name": {
     "en": "Very large umbrella over a stall",
     "zh": "货摊上的特大伞"
+   },
+   "about": {
+    "en": "A very large umbrella over a stall with folded or bundled goods.",
+    "zh": "一把特大伞，遮着摆有成叠成捆货物的摊子。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [17232, 856, 17504, 978],
@@ -7339,7 +7822,7 @@
      "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
+     "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it.",
      "faces": {
       "raised-pole": 8
      }
@@ -7369,6 +7852,11 @@
    "name": {
     "en": "Dark thatched umbrella by the wineshop",
     "zh": "脚店旁的深色草伞"
+   },
+   "about": {
+    "en": "A big dark umbrella of thatch by the wineshop, over a table with bowls.",
+    "zh": "脚店旁的深色大草伞，遮着一张摆了碗的桌子。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [16500, 1122, 16682, 1298],
@@ -7409,7 +7897,7 @@
      "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
+     "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it.",
      "faces": {
       "raised-pole": 8
      }
@@ -7439,6 +7927,11 @@
    "name": {
     "en": "Awning over a long table",
     "zh": "长桌上的遮棚"
+   },
+   "about": {
+    "en": "An awning over a long table on the far bank, cut by the top edge of the painting.",
+    "zh": "对岸长桌上方的遮棚，被画的上边缘切断。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [18790, 0, 18962, 62],
@@ -7476,7 +7969,7 @@
      "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
+     "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it.",
      "faces": {
       "raised-pole": 76
      }
@@ -7507,6 +8000,11 @@
    "name": {
     "en": "Sloping mat between two tiled roofs",
     "zh": "两座瓦顶之间的斜席"
+   },
+   "about": {
+    "en": "A sloping roof of mats between two tiled roofs; what it shelters is hidden.",
+    "zh": "两座瓦顶之间的一片斜席顶，遮着什么已看不到。",
+    "mark": "seen"
    },
    "ground": [
     "bridge-building-19"
@@ -7548,7 +8046,7 @@
      "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
+     "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it.",
      "faces": {
       "raised-pole": 60
      }
@@ -7562,6 +8060,13 @@
    "name": {
     "en": "Mat awning on poles",
     "zh": "撑杆席棚"
+   },
+   "about": {
+    "en": "A mat awning on poles, a sun screen woven from split bamboo.",
+    "zh": "用杆撑起的席棚，是竹篾编成的遮阳席。",
+    "mark": "documented",
+    "src": "yzfs-siku",
+    "where": "chapter 12, bamboo work, “sun-screen mats” (障日䈴等簟): part 06051720.cn, PDF page 95"
    },
    "ground": [
     "bridge-building-18"
@@ -7602,7 +8107,7 @@
      "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
+     "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it.",
      "faces": {
       "raised-pole": 52
      }
@@ -7650,6 +8155,13 @@
     "en": "Mat awning by the bridge rail",
     "zh": "桥栏边的席棚"
    },
+   "about": {
+    "en": "A mat awning on the bridge itself, where vendors set up though officials complained.",
+    "zh": "搭在桥上的席棚，官员抱怨过，摊贩仍在桥上摆摊。",
+    "mark": "documented",
+    "src": "yuhui-2012",
+    "where": "the part on the city seen from the air"
+   },
    "ground": [
     "bridge-building-16"
    ],
@@ -7694,7 +8206,7 @@
      "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
+     "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it.",
      "faces": {
       "raised-pole": 60
      }
@@ -7708,6 +8220,11 @@
    "name": {
     "en": "Mat awning over a stall on the bridge",
     "zh": "桥上食摊的席棚"
+   },
+   "about": {
+    "en": "A mat awning over a stall on the bridge that sells food from round trays.",
+    "zh": "桥上食摊的席棚，摊上用圆盘盛着食物。",
+    "mark": "seen"
    },
    "ground": [
     "bridge-building-15"
@@ -7753,7 +8270,7 @@
      "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
+     "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it.",
      "faces": {
       "raised-pole": 52
      }
@@ -7783,6 +8300,11 @@
    "name": {
     "en": "Mat awning beside the laid-out tools",
     "zh": "摆放工具旁的席棚"
+   },
+   "about": {
+    "en": "A mat awning on posts, beside small tools laid out in rows on the ground.",
+    "zh": "柱子撑起的席棚，旁边的地上整齐摆着小工具。",
+    "mark": "seen"
    },
    "ground": [
     "bridge-building-13"
@@ -7823,7 +8345,7 @@
      "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
+     "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it.",
      "faces": {
       "raised-pole": 60
      }
@@ -7837,6 +8359,11 @@
    "name": {
     "en": "Two mat awnings by the river edge",
     "zh": "河边两座席棚"
+   },
+   "about": {
+    "en": "Two mat awnings that overlap at the edge of the river, with people behind them.",
+    "zh": "河边一前一后两座席棚，棚后有人。",
+    "mark": "seen"
    },
    "ground": [
     "bridge-building-14"
@@ -7877,7 +8404,7 @@
      "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
+     "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it.",
      "faces": {
       "raised-pole": 60
      }
@@ -7909,7 +8436,7 @@
      "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
+     "where": "The painter hangs this shade lower than a grown person’s head. The height here is our choice, so that a person can walk under it.",
      "faces": {
       "raised-pole": 60
      }
@@ -7923,6 +8450,13 @@
    "name": {
     "en": "Tall post on the far bank",
     "zh": "对岸高柱"
+   },
+   "about": {
+    "en": "A tall post at the bridge’s far end that marked it for boats, by night with a lantern.",
+    "zh": "桥对岸一端的高柱，为船只标示桥的位置，夜间挂灯笼。",
+    "mark": "reading",
+    "src": "hansen-1996",
+    "where": "section 14, PDF page 37 of the booklet on the journal’s site"
    },
    "ground": [],
    "census_box": [19212, 0, 19278, 262],
@@ -8008,6 +8542,11 @@
     "en": "Tall post beside the bridge end",
     "zh": "桥头旁高柱"
    },
+   "about": {
+    "en": "A tall round post beyond the bridge, its top cut off by the edge of the painting.",
+    "zh": "桥那边的一根高圆柱，柱顶被画的边缘切断。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [18362, 0, 18382, 190],
    "fitted_dots": {
@@ -8073,6 +8612,13 @@
    "name": {
     "en": "Tall post with a bird, near bank",
     "zh": "近岸立鸟高柱"
+   },
+   "about": {
+    "en": "A tall post with a bird on top that marked the bridge for boats, by night with a lantern.",
+    "zh": "顶上立鸟的高柱，为船只标示桥的位置，夜间挂灯笼。",
+    "mark": "reading",
+    "src": "hansen-1996",
+    "where": "section 14, PDF page 37 of the booklet on the journal’s site"
    },
    "ground": [],
    "census_box": [18140, 634, 18266, 1245],
@@ -8170,6 +8716,11 @@
    "name": {
     "en": "Tall post with a bird, by the wineshop",
     "zh": "脚店旁立鸟高柱"
+   },
+   "about": {
+    "en": "A tall round post with crossed boards and the figure of a bird on top.",
+    "zh": "一根高圆柱，顶上有交叉的木板和一只鸟形。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [16768, 656, 16860, 1300],
@@ -8283,6 +8834,13 @@
    "name": {
     "en": "Tall frame of poles before the wineshop (欢门)",
     "zh": "脚店门前的彩楼欢门"
+   },
+   "about": {
+    "en": "A tall frame of poles over the door, put up by every wineshop of the capital.",
+    "zh": "门前用木杆捆扎的高架，京城的酒店家家都有。",
+    "mark": "documented",
+    "src": "dongjing-meng-hua-lu",
+    "where": "chapter 2, on wine towers (酒樓): image 22, right page"
    },
    "ground": [],
    "census_box": [16005, 508, 16540, 1255],
@@ -8400,6 +8958,13 @@
    "name": {
     "en": "Wine banner of three strips",
     "zh": "三幅酒旗"
+   },
+   "about": {
+    "en": "A striped banner on a long pole, the sign of a wineshop.",
+    "zh": "挂在长杆上的条纹旗，是酒店的标志。",
+    "mark": "seen",
+    "src": "hansen-1996",
+    "where": "section 15, PDF page 39 of the booklet on the journal’s site"
    },
    "ground": [],
    "census_box": [16574, 880, 16786, 1112],
@@ -8579,6 +9144,11 @@
    "name": {
     "en": "The boat in trouble at the bridge",
     "zh": "桥下遇险的船"
+   },
+   "about": {
+    "en": "A big boat at the bridge, its mast coming down while people hurry to help.",
+    "zh": "桥前的一条大船，桅杆正在放倒，众人忙着相助。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [18700, 180, 19690, 810],
@@ -9214,13 +9784,13 @@
       "en": "Long oar trailing at the side",
       "zh": "拖在船侧的长桨"
      },
-     "shown": "oar",
+     "shown": "oar-side",
      "not_shown": "back",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 12, PDF page 33 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 18700 180 19690 810",
      "faces": {
-      "oar": 5,
+      "oar-side": 5,
       "back": 5
      }
     },
@@ -9230,13 +9800,13 @@
       "en": "Long oar trailing at the side",
       "zh": "拖在船侧的长桨"
      },
-     "shown": "oar",
+     "shown": "oar-side",
      "not_shown": "back",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 12, PDF page 33 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 18700 180 19690 810",
      "faces": {
-      "oar": 5,
+      "oar-side": 5,
       "back": 5
      }
     }
@@ -9478,6 +10048,13 @@
    "name": {
     "en": "Long boat moored on the far bank",
     "zh": "对岸停泊的长船"
+   },
+   "about": {
+    "en": "A long boat lying along the far bank, with its mast laid down on the roof.",
+    "zh": "靠在对岸的一条长船，桅杆放倒在船篷上。",
+    "mark": "seen",
+    "src": "chang-2010",
+    "where": "printed page 75"
    },
    "ground": [],
    "census_box": [16562, 182, 17545, 366],
@@ -9989,6 +10566,13 @@
     "en": "Passenger boat with lattice windows",
     "zh": "有格窗的客船"
    },
+   "about": {
+    "en": "A long boat with lattice windows, taken for a passenger boat by its even cabin.",
+    "zh": "一条带格窗的长船，船舱又长又齐，因此被看作客船。",
+    "mark": "reading",
+    "src": "chang-2010",
+    "where": "printed pages 36 and 37"
+   },
    "ground": [],
    "census_box": [15926, 205, 16548, 388],
    "fitted_dots": {
@@ -10433,6 +11017,13 @@
     "en": "Mat-roofed boat on the far bank, right",
     "zh": "对岸右侧的席篷船"
    },
+   "about": {
+    "en": "One end of a boat with a long mat roof of the kind that covered cargo.",
+    "zh": "一条船的一端，上有长长的席篷，货船常用这样的篷。",
+    "mark": "reading",
+    "src": "chang-2010",
+    "where": "printed pages 36 and 37"
+   },
    "ground": [],
    "census_box": [19590, 256, 19846, 450],
    "fitted_dots": {
@@ -10628,6 +11219,11 @@
    "name": {
     "en": "Boat behind the riverside houses",
     "zh": "临河房屋后的船"
+   },
+   "about": {
+    "en": "A boat behind the riverside houses, its mat roof and coils of rope showing above them.",
+    "zh": "停在临河房屋后面的船，露出席篷和一盘盘绳索。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [18930, 1035, 19846, 1205],
@@ -10927,6 +11523,13 @@
     "en": "Boat with a long oar at its bow",
     "zh": "船头有长桨的船"
    },
+   "about": {
+    "en": "A boat at the bank, with a very long oar at its bow that took several men to work.",
+    "zh": "靠岸的一条船，船头有一支要好几个人合力摇的长桨。",
+    "mark": "seen",
+    "src": "hansen-1996",
+    "where": "section 12, PDF page 33 of the booklet on the journal’s site"
+   },
    "ground": [],
    "census_box": [16712, 652, 17240, 922],
    "fitted_dots": {
@@ -11178,6 +11781,11 @@
    "name": {
     "en": "Small boat moored beside the bridge foot",
     "zh": "桥脚旁停泊的小船"
+   },
+   "about": {
+    "en": "Perhaps the bow of a small boat, bound with rope, behind the foot of the bridge.",
+    "zh": "桥脚后缠着绳的一端，可能是一条小船的船头。",
+    "mark": "reading"
    },
    "ground": [],
    "census_box": [18112, 922, 18462, 982],
@@ -12511,11 +13119,11 @@
    "ground": [],
    "census_box": [16985, 1130, 17060, 1262],
    "fitted_dots": {
-    "shows": [16984, 1136, 17058, 1264],
+    "shows": [16984, 1136, 17060, 1264],
     "whole": [16985, 1136, 17059, 1263]
    },
    "fit": {
-    "cover": 0.929,
+    "cover": 0.955,
     "outside": 0
    },
    "parts": [
@@ -12531,9 +13139,9 @@
      "source": null,
      "where": "painting dots 16985 1130 17060 1262",
      "faces": {
-      "goods": 23,
+      "goods": 25,
       "back": 42,
-      "hidden": 3
+      "hidden": 1
      }
     }
    ],
