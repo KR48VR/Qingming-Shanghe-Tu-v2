@@ -54,7 +54,7 @@ export const shared = {
   uShow: { value: 0 }, uMist: { value: rgb(MIST) }, uMistFar: { value: new THREE.Vector2(60, 260) }, uEye: { value: new THREE.Vector3() },
   uSize: { value: new THREE.Vector2(1, 1) }, uMinInk: { value: 1 }, uTime: { value: 0 }, uFine: { value: 1 }, uGrain: { value: 1 }, uHatch: { value: 1 },
   uMarks: { value: [new THREE.Vector3(), ...MARKS.slice(1).map(m => rgb(MARK_COLOURS[m]))] },
-  uTones: { value: names.map(n => rgb(tones[n])) }, uTurn: { value: 0 }, uEdge: { value: null }, uRiver: { value: null },
+  uTones: { value: names.map(n => rgb(tones[n])) }, uTurn: { value: 0 }, uEdge: { value: null }, uRiver: { value: null }, uRiverFar: { value: null },
 };
 const DRAWN_TONES = () => DRAWN.replace(/\b(PLAIN|ROOF|ROOFLIGHT|THATCH|REED|MAT|BASKET|HULL|BRICK|BRICKSHADE|STONE|CLOTH|VALANCE|CLOTHDARK|PLANK|PALE|TIMBER|WOOD|WOODSHADE|REDWOOD|WALL|WALLSHADE|BARK)\b/g, w => names.findIndex(n => n.toUpperCase() === w));
 const EARTH = [.600, .490, .341];                       // the bank as it shows from above beside the bridge, measured on the screen
@@ -282,14 +282,20 @@ export function inkMaterial() {
 const RIVER = `
 const float PACE = 9., SPAN = 13.;                                // dots a second (at most 14 with the water's own breath); seconds a copy lives
 vec3 riverAt(vec2 d){ return uHatch < .25 ? vec3(.5, 0., 1.) : texture2D(uRiver, vec2((d.x - 15400.) / 5440., 1. - d.y / 1424.)).rgb; }      // uHatch 0: without its lines, for the checks
-/* v: what the river's picture holds here. f: dots to one of the screen, the wider way; g: how many dots down one dot of the screen goes.
-   Near by, a line is drawn from how far above or below it a place lies: always as thin, on the screen, as a hair of a brush, and smooth. Far off, where the strokes would run together, they give way to their middle tone. */
-float strokes(vec3 v, float f, float g){
-  if (f > 6.) return .15; float d = (1. - v.r * 1.0119) * 14.; return mix(clamp(.45 + .374 * uMinInk - abs(v.b * 255. - 128.) / 48. / max(g, 1e-3), 0., 1.) * (1. - smoothstep(1.1, 2.1, d - g * .45)), .15, smoothstep(2.6, 6., f)); }
+vec3 riverFar(vec2 d, float g){ return uHatch < .25 ? vec3(0., 0., 1.) : textureLod(uRiverFar, vec2((d.x - 15400.) / 5440., 1. - d.y / 1424.), log2(max(g * .5, .5))).rgb; }      // how fine is told by the way across the lines: along them nothing is lost
+/* How much ink lies here. d: a dot of the painting; f: dots to one of the screen, the wider way; g: how many dots down one dot of the screen goes. A line is drawn from how far above or below it a
+   place lies: always as thin, on the screen, as a hair of a brush, and smooth. As one rises, his strokes would run together: only the longest stay, and far up they give way to their middle tone. */
+float gDown = 1.;                                                          // how much of the way across the lines goes down the screen: 1 or -1 when all of it does
+float away(float o, float g){ float e = o / g * (gDown < 0. ? -1. : 1.); return abs(e + .06 * gDown * gDown * sin(6.2832 * (gl_FragCoord.y + e))); }      // in dots of the screen; a level line that would fall just between two rows leans to the nearer, or it would look twice as thick
+float strokes(vec2 d, float f, float g){
+  f = max(g, f * .5); float hair = .45 + .374 * uMinInk, all = 1. - smoothstep(1.2, 1.9, f), few = smoothstep(1., 1.7, f) * (1. - smoothstep(7., 12., f)), ink = 0.; g = max(g, 1e-3);
+  if (all > 0.) { vec3 v = riverAt(d); ink = clamp(hair - away((v.b * 255. - 128.) / 48., g), 0., 1.) * (1. - smoothstep(1.1, 2.1, (1. - v.r * 1.0119) * 14. - g * .45)) * all; }
+  if (few > 0.) { vec3 v = riverFar(d, g); ink = max(ink, clamp(hair - away((v.b * 255. - 128.) / 12., g), 0., 1.) * (1. - smoothstep(4., 9., (1. - v.r * 1.0119) * 70. - g)) * few); }
+  return mix(ink, .15, smoothstep(6., 12., f)); }
 vec3 riverLines(vec2 d, float t, float f, float g){                        // how much ink, whose line, and how the ink lies round about
-  if (t <= 0.) { vec3 A = riverAt(d); return vec3(strokes(A, f, g), A.g, A.r); }
+  if (t <= 0.) { vec3 A = riverAt(d); return vec3(strokes(d, f, g), A.g, .5); }
   vec2 sway = min(t * .2, 1.) * vec2(2.5 * sin(d.y * .031 + t * .21), 1.8 * sin(d.x * .017 - t * .27)); float a = fract(t / SPAN + .5) - .5, b = fract(t / SPAN) - .5, k = 1. - 2. * abs(a);
-  vec3 A = riverAt(d + sway - vec2(PACE * SPAN * a, 0.)), B = riverAt(d + sway - vec2(PACE * SPAN * b, 0.)); return vec3(mix(strokes(B, f, g), strokes(A, f, g), k), 0., mix(B.r, A.r, k));
+  return vec3(max(strokes(d + sway - vec2(PACE * SPAN * b, 0.), f, g) * smoothstep(.2, .65, 1. - k), strokes(d + sway - vec2(PACE * SPAN * a, 0.), f, g) * smoothstep(.2, .65, k)), 0., .5);      // one set of strokes gives way to the next: neither fades to a ghost on the way
 }
 `;
 /** The ground and the water: the painting's own brushwork, seen through the painter's view.
@@ -303,7 +309,7 @@ export function groundMaterial({ silk, isWater, isBank }) {
       void main(){ vDot = aDot; vLevel = aLevel; vWorld = position; vDist = distance(position, uEye); gl_Position = seeWorld(position); }`,
     fragmentShader: SHOW_MARKED.replace(HATCH_GLSL, 'uniform vec3 uEye;' + HATCH_GLSL) + NOISE + PAINT_GLSL + BRUSH.replace('uniform vec3 uEye;', '') + (isWater || isBank ? '' : SHADE_GLSL) + `
       uniform sampler2D uEdge; varying vec2 vDot, vLevel; varying vec3 vWorld; varying float vDist; uniform float uTime, uFine, uGrain;
-      uniform sampler2D uTile, uMask, uSilk${isWater ? ', uRiver' : ''}; uniform vec4 uBox, uMaskBox; uniform float uHas;
+      uniform sampler2D uTile, uMask, uSilk${isWater ? ', uRiver, uRiverFar' : ''}; uniform vec4 uBox, uMaskBox; uniform float uHas;
       ${isWater ? RIVER : ''}
       void main(){
         ${isWater || isBank ? '' : 'if (texture2D(uMask, (vLevel - uMaskBox.xy) / uMaskBox.zw).r > .5) discard;'}
@@ -325,7 +331,7 @@ export function groundMaterial({ silk, isWater, isBank }) {
         ${isWater ? 'c *= mix(vec3(.80, .90, .93), vec3(.97, .99, .99), uLensOn);' : ''}
         if (cover > 0.${isWater ? ' && (uShow != 1 || uTime <= 0.)' : ' && uShow != 1'}) {                                         // DRAWN, not painted: the water's lines and the earth's dry strokes, in our own ink
           vec2 q = vWorld.xz; float f = max(fwidth(q.x), fwidth(q.y)); if (f < ${isWater ? '9.' : '.17'}) {
-          ${isWater ? `vec3 r = riverLines(vDot, uTime, fd, length(vec2(dFdx(vDot.y), dFdy(vDot.y)))); his = r.y * (1. - uLensOn); r.xz *= 1. - uLensOn; c *= 1. + (.10 - .13 * mix(.5, r.z, smoothstep(3.2, 5., fd))) * (1. - uLensOn); c = mix(c, vec3(.25, .24, .20), cover * r.x * .52 * uFine);`
+          ${isWater ? `vec2 down = vec2(dFdx(vDot.y), dFdy(vDot.y)); gDown = -down.y / max(length(down), 1e-6); vec3 r = riverLines(vDot, uTime, fd, length(down)); his = r.y * (1. - uLensOn); r.xz *= 1. - uLensOn; c *= 1. + .045 * (1. - uLensOn); c = mix(c, vec3(.25, .24, .20), cover * r.x * .50 * uFine);`
           : `float line = smoothstep(.55, .8, noise(q * .33)); if (line > 0.) line *= smoothstep(.70, .86, noise(vec2(q.x * .55 + q.y * .2, q.y * 5.5))) * (1. - smoothstep(.05, .18, f)); if (line > 0.) c = mix(c, vec3(.30, .235, .16), cover * line * .22 * uFine);`}
         } }
         ${isBank ? 'c *= .9;' : ''}

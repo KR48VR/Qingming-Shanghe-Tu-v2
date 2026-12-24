@@ -45,7 +45,8 @@ const pick = process.argv.slice(2).filter(a => /^P\d|^(JUMP|DECK|SMOOTH|OPEN)$/.
       return { out, still, t: run };
     });
     // the taps: real ones, from the painter's view, on a dot where the cut-out shows
-    const cards = {}; await p.click('#painter'); await p.waitForFunction('!!atlas.paint'); await p.waitForTimeout(900);
+    const cards = {}; await p.click('#painter'); await p.waitForFunction('!!atlas.paint'); await p.evaluate(() => atlas.setSide('world'));      // the button opens the painting itself; the cut-outs stand in our world beside it
+    await p.waitForTimeout(900);
     for (const o of list.out) {
       const at = await p.evaluate(async id => {
         const A = atlas, w = A.world, e = w.byId.get(id), [x0, y0, x1, y1] = e.doubt.box, st = document.getElementById('stage'), r = st.getBoundingClientRect(); document.getElementById('card').hidden = true; A.setPaint({ cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, h: 300 }); await settle(); const W = 600, H = Math.round(W * r.height / r.width), px = w.count(A.renderer, A.camera, W, H, 2), is = (i, j) => { const o = 4 * (j * W + i); return px[o + 1] + 256 * px[o + 2] === e.number; }; let best = null;

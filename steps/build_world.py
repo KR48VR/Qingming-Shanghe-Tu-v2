@@ -73,7 +73,7 @@ def main():
         if n == 'painter': d.pop('measurements')          # the page needs the result, not the working; that stays in world/data
         json.dump(d, open(os.path.join(OUT, 'data', n + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     figures(); near(); sources()
-    shutil.copy(os.path.join(W, 'data', 'river.png'), os.path.join(OUT, 'data', 'river.png'))      # the painter's water lines (checks/make_river.py)
+    for n in ('river.png', 'river-far.png'): shutil.copy(os.path.join(W, 'data', n), os.path.join(OUT, 'data', n))      # the painter's water lines (checks/make_river.py)
     for n in ('behaviour', 'walk'): json.dump(json.load(open(os.path.join(W, 'data', 'sections', 'bridge', n + '.json'))), open(os.path.join(OUT, 'data', n + '-bridge.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
     B = os.path.join(W, 'data', 'sections', 'bridge'); have = os.path.exists(os.path.join(B, 'place.json')); q = json.load(open(os.path.join(B, 'place.json'))) if have else {}      # where things stand: src/place.js
     json.dump({'moves': q.get('moves', {}), 'sizes': q.get('sizes', {}), 'parents': q.get('parents', {}), 'heights': q.get('heights', {}), 'frame': json.load(open(os.path.join(B, 'bridge-frame.json'))), 'deck': json.load(open(os.path.join(B, 'painted-deck.json')))}, open(os.path.join(OUT, 'data', 'place-bridge.json'), 'w'), ensure_ascii=False, separators=(',', ':'))

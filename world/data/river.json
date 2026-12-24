@@ -1,5 +1,5 @@
 {
- "about": "The painter's water lines, traced from the painting by checks/make_river.py. river.png holds one dot for 2 along and 1 down of the painting, from dot x0, y0 on. Red: how near the heart of a stroke lies, 252 on it, 0 at `reach` dots or more, on the river laid flat (a dot of depth counts `deep` dots). Blue: how many dots above or below the nearest stroke the place lies, (blue - 128) / 48, up to 2.5: from it a line can be drawn thin and without steps however close one comes. Green says whose line it is: his own where open water shows (seen), and where a boat, a tree or a person hides the river, or beyond the traced part, windows cut from his open water near by (reading). At the painted moment the lines lie as he painted them; that they drift once time runs is a reading.",
+ "about": "The painter's water lines, traced from the painting by checks/make_river.py. river.png holds one dot for 2 along and 1 down of the painting, from dot x0, y0 on. Red: how near the heart of a stroke lies, 252 on it, 0 at `reach` dots or more, on the river laid flat (a dot of depth counts `deep` dots). Blue: how many dots above or below the nearest stroke the place lies, (blue - 128) / 48, up to 2.5: from it a line can be drawn thin and without steps however close one comes. river-far.png holds only his longest strokes, wide apart, for the view from high above: one dot for 4 along and 2 down, red out of 252 for `far_reach` dots, blue (blue - 128) / 12 dots. Green says whose line it is: his own where open water shows (seen), and where a boat, a tree or a person hides the river, or beyond the traced part, windows cut from his open water near by (reading). At the painted moment the lines lie as he painted them; that they drift once time runs is a reading.",
  "x0": 15400,
  "y0": 0,
  "dots_to_one": [
@@ -7,6 +7,7 @@
   1
  ],
  "reach": 14.0,
+ "far_reach": 70.0,
  "deep": 2.2,
  "size": [
   2720,

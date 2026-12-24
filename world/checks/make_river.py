@@ -61,12 +61,26 @@ for x in range(W):
     live=[t for t in live if x-t['x'][-1]<4]
 tracks=[t for t in tracks if t['x'][-1]-t['x'][0]>=9]; print('strokes',len(tracks))
 h2,w2=H,W//2; field=np.full((h2,w2),FAR,np.float32); off=np.zeros((h2,w2),np.float32)      # how far to the nearest stroke on the river laid flat; how many dots above (-) or below (+) it, for each dot of the picture
-lines=[]
+ROOM=13.; lines=[]                                       # on the river laid flat: six dots of the painting, up and down
 for t in tracks:
     x0,x1=t['x'][0],t['x'][-1]; xs=np.arange(x0,x1+1); y=np.interp(xs,t['x'],t['y']); n=min(9,len(xs)//2); g=np.exp(-np.arange(-n,n+1)**2/2/4.**2); pad=np.concatenate([2*y[0]-y[n:0:-1],y,2*y[-1]-y[-2:-n-2:-1]]); lines.append((xs,np.convolve(pad,g/g.sum(),'valid')))
-def lay(xs,y,crowded=2.):                                # one whole stroke into the picture; not where it would run into another
-    x0,x1=xs[0],xs[-1]; a,b=np.clip((xs[::3]//2).astype(int),0,w2-1),np.clip(np.round(y[::3]).astype(int),0,h2-1)
-    if crowded<1 and (field[b,a]<8.2).mean()>crowded: return
+laid=[]
+def clear_run(xs,y,F,room,sx,sy,least,steep=9.):                  # of a stroke, the longest piece that keeps this far from those already there: where two would meet, the later one stops short
+    ok=F[np.clip(np.round(y/sy).astype(int),0,F.shape[0]-1),np.clip((xs/sx).astype(int),0,F.shape[1]-1)]>=room; ok&=np.abs(np.gradient(y))<steep; best=(0,0); a=None
+    for k,v in enumerate(list(ok)+[False]):
+        if v and a is None: a=k
+        if not v and a is not None:
+            if k-a>best[1]-best[0]: best=(a,k)
+            a=None
+    return (xs[best[0]:best[1]],y[best[0]:best[1]]) if best[1]-best[0]>=least else None
+def lay(xs,y):                                           # one stroke into the picture
+    q=clear_run(xs,y,field,ROOM,2,1,12,.3)
+    if q is None: return
+    rest=[(xs[xs<q[0][0]],y[xs<q[0][0]]),(xs[xs>q[0][-1]],y[xs>q[0][-1]])]; one(*q)
+    for r in rest:
+        if len(r[0])>=12: lay(*r)                       # what is left on either side of the longest piece
+def one(xs,y):
+    q=(xs,y); laid.append(q); x0,x1=xs[0],xs[-1]
     i0,i1=max(0,int((x0-FAR)//2)),min(w2-1,int((x1+FAR)//2)+1); X=np.arange(i0,i1+1)*2+.5; xc=np.clip(X,x0,x1); yl=np.interp(xc,xs,y); m_=np.interp(xc,xs,np.gradient(y)); r0,r1=max(0,int(yl.min())-7),min(h2-1,int(yl.max())+8)
     if r1<=r0 or i1<=i0: return
     dv=np.arange(r0,r1+1)[:,None]-yl[None,:]; dx=np.abs(X-xc)[None,:]
@@ -79,7 +93,7 @@ valid&=conv(valid.astype(np.float32),np.ones((80,80),np.float32)/6400)>.42      
 lines.sort(key=lambda l:-len(l[0]))                      # the longest first: a short one that runs into it is left out
 his=valid.copy(); hole=wat&~valid; mids=np.array([(l[0][len(l[0])//2]//2,l[1][len(l[1])//2]) for l in lines]).astype(int); inside=lambda x,y: 0<=x<w2 and 0<=y<h2 and valid[y,x]
 for l,(a,b) in zip(lines,mids):
-    if inside(a,b): lay(*l,.12)
+    if inside(a,b): lay(*l)
 rg=np.random.default_rng(1101); bw,bh=150,112; f=14; ii=np.pad(valid.astype(np.int64).cumsum(0).cumsum(1),((1,0),(1,0))); full=(ii[bh:,bw:]-ii[:-bh,bw:]-ii[bh:,:-bw]+ii[:-bh,:-bw])==bw*bh; ys,xs=np.nonzero(full); print('windows of open water',len(ys))
 use=np.zeros(len(ys))
 for k,y in enumerate(range(0,h2-bh+1,bh-f)):
@@ -89,10 +103,19 @@ for k,y in enumerate(range(0,h2-bh+1,bh-f)):
         c=rg.integers(len(ys),size=40); d=[abs(ys[q]-y)*.25+use[q]*400+rg.random()*60 for q in c]; q=c[int(np.argmin(d))]; near=(abs(ys-ys[q])<bh//2)&(abs(xs-xs[q])<bw//2); use[near]+=1
         for n in np.nonzero((mids[:,0]>=xs[q]+f//2)&(mids[:,0]<xs[q]+bw-f//2)&(mids[:,1]>=ys[q]+f//2)&(mids[:,1]<ys[q]+bh-f//2))[0]:      # whole strokes, none cut off at a window's edge
             a,b=mids[n][0]+x-xs[q],mids[n][1]+y-ys[q]
-            if not inside(a,b) and inside(*mids[n]): lay(lines[n][0]+2*(x-xs[q]),lines[n][1]+(y-ys[q]),.12)
+            if not inside(a,b) and inside(*mids[n]): lay(lines[n][0]+2*(x-xs[q]),lines[n][1]+(y-ys[q]))
 out=np.where(wat,1-field/FAR,0)
 top,bot=rows[0],rows[-1]+1; r=out[top:bot]; r=np.clip(r,0,1); q=(np.where(r>.62,np.round(r*21),np.round(r*21/4)*4)*12).clip(0,252).astype(np.uint8); g=(his[top:bot]*255).astype(np.uint8); a_=(wat[top:bot]*255).astype(np.uint8)
 o=off[top:bot]; o=np.clip(128+np.round(np.clip(o,-2.3,2.3)*48/4)*4,1,255).astype(np.uint8); q,g,o=q[:,:-30],g[:,:-30],o[:,:-30]      # the last columns lie beyond the windows
+# from high above his strokes would run together: river-far.png holds only his longest, wide apart. A dot of it is 4 along and 2 down.
+FAR2,ROOM2=70.,58.; h3,w3=H//2,W//4; f3=np.full((h3,w3),FAR2,np.float32); o3=np.zeros((h3,w3),np.float32); n3=0
+for xs,y in sorted(laid,key=lambda l:-len(l[0])):
+    c=clear_run(xs,y,f3,ROOM2,4,2,34,.3)
+    if c is None: continue
+    n3+=1; xs,y=c; n=min(24,len(xs)//2); k=np.exp(-np.arange(-n,n+1)**2/2/9.**2); y=np.convolve(np.concatenate([2*y[0]-y[n:0:-1],y,2*y[-1]-y[-2:-n-2:-1]]),k/k.sum(),'valid'); x0,x1=xs[0],xs[-1]
+    i0,i1=max(0,int((x0-FAR2)//4)),min(w3-1,int((x1+FAR2)//4)+1); X=np.arange(i0,i1+1)*4+1.5; xc=np.clip(X,x0,x1); yl=np.interp(xc,xs,y); r0,r1=max(0,int((yl.min()-34)/2)),min(h3-1,int((yl.max()+34)/2)); dv=(np.arange(r0,r1+1)*2+.5)[:,None]-yl[None,:]; d_=np.hypot(np.abs(X-xc)[None,:],DEEP*dv); F=f3[r0:r1+1,i0:i1+1]; b=d_<F; F[b]=d_[b]; o3[r0:r1+1,i0:i1+1][b]=dv[b]
+print('long strokes for the view from above',n3); t2,b2=top//2,(bot+1)//2; q3=(np.round(np.clip(1-f3/FAR2,0,1)[t2:b2]*28)*9).astype(np.uint8); s3=np.clip(128+np.round(np.clip(o3[t2:b2],-10,10)*12/2)*2,1,255).astype(np.uint8); keep3=q.shape[1]//2
+Image.fromarray(np.dstack([q3,np.zeros_like(q3),s3])[:,:keep3]).save(os.path.join(ROOT,'world/data/river-far.png'),optimize=True); print('far',os.path.getsize(os.path.join(ROOT,'world/data/river-far.png')))
 Image.fromarray(np.dstack([q,g,o])).save(os.path.join(ROOT,'world/data/river.png'),optimize=True)
-json.dump({'about':"The painter's water lines, traced from the painting by checks/make_river.py. river.png holds one dot for 2 along and 1 down of the painting, from dot x0, y0 on. Red: how near the heart of a stroke lies, 252 on it, 0 at `reach` dots or more, on the river laid flat (a dot of depth counts `deep` dots). Blue: how many dots above or below the nearest stroke the place lies, (blue - 128) / 48, up to 2.5: from it a line can be drawn thin and without steps however close one comes. Green says whose line it is: his own where open water shows (seen), and where a boat, a tree or a person hides the river, or beyond the traced part, windows cut from his open water near by (reading). At the painted moment the lines lie as he painted them; that they drift once time runs is a reading.",'x0':X0,'y0':int(top),'dots_to_one':[2,1],'reach':FAR,'deep':DEEP,'size':[int(q.shape[1]),int(q.shape[0])],'his_share':round(float(his.sum()/wet.sum()),3)},open(os.path.join(ROOT,'world/data/river.json'),'w'),indent=1)
+json.dump({'about':"The painter's water lines, traced from the painting by checks/make_river.py. river.png holds one dot for 2 along and 1 down of the painting, from dot x0, y0 on. Red: how near the heart of a stroke lies, 252 on it, 0 at `reach` dots or more, on the river laid flat (a dot of depth counts `deep` dots). Blue: how many dots above or below the nearest stroke the place lies, (blue - 128) / 48, up to 2.5: from it a line can be drawn thin and without steps however close one comes. river-far.png holds only his longest strokes, wide apart, for the view from high above: one dot for 4 along and 2 down, red out of 252 for `far_reach` dots, blue (blue - 128) / 12 dots. Green says whose line it is: his own where open water shows (seen), and where a boat, a tree or a person hides the river, or beyond the traced part, windows cut from his open water near by (reading). At the painted moment the lines lie as he painted them; that they drift once time runs is a reading.",'x0':X0,'y0':int(top),'dots_to_one':[2,1],'reach':FAR,'far_reach':FAR2,'deep':DEEP,'size':[int(q.shape[1]),int(q.shape[0])],'his_share':round(float(his.sum()/wet.sum()),3)},open(os.path.join(ROOT,'world/data/river.json'),'w'),indent=1)
 print(open(os.path.join(ROOT,'world/data/river.json')).read(), os.path.getsize(os.path.join(ROOT,'world/data/river.png')))
