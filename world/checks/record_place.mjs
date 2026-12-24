@@ -3,7 +3,7 @@
    It moves nothing that has been settled (checks/make_place.mjs did that): moves, sizes, parents and heights stay as they are in the file. The one
    thing it may still set is a tree that would grow through a house: nobody walks into trees, so no way changes. */
 import fs from 'node:fs'; import path from 'node:path'; import { load, ROOT, J } from './life_world.mjs'; import { hull, inside, pointsOf } from './plan_tools.mjs'; import { addDoubtful } from '../src/kinds/doubtful.js';
-const F = path.join(ROOT, 'world/data/sections/bridge/place.json'), old = J('world/data/sections/bridge/place.json'), { sizes, parents, heights, moves } = old, PUSH = /^(would stand in|at true size too close|keeps |the way |the walkway|a boat of true size|the count sees)/;
+const F = path.join(ROOT, 'world/data/sections/bridge/place.json'), old = J('world/data/sections/bridge/place.json'), { sizes, parents, heights, moves } = old, PUSH = /^(would stand in|at true size too close|keeps |the way |the walkway|a boat of true size|the count sees|is seated on |leans on |reaches down)/;
 for (const k of Object.keys(moves)) if (k.includes('-tree-')) delete moves[k]; const { world, P, crowd } = await load(), Q = await import('../src/place.js'), W = world.places, made = world.made, r3 = v => +v.toFixed(3), count = J('world/data/sections/bridge/census.json');
 for (const k of Object.keys(W.moves)) if (k.includes('-tree-')) delete W.moves[k];
 const why = {}; for (const [k, v] of Object.entries(old.things)) { const q = v.why.filter(s => PUSH.test(s)); if (moves[k] && q.length && !k.includes('-tree-')) why[k] = new Set(q); }

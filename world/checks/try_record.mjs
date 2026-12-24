@@ -21,7 +21,7 @@ for (const [k, v] of Object.entries(T)) {
     if (/^(would stand in|at true size too close|keeps |the way |a boat of true size)/.test(w) && !(v.pushed > 0) ) wrong.push(`${k} "${w}" but pushed ${v.pushed}`);
     const m = w.match(/^(?:goes with|sits on) (bridge-[a-z]+-\d+)/); if (m && !T[m[1]]) wrong.push(`${k} goes with ${m[1]}, which is not there`); if (/^sits on/.test(w) && Math.hypot(v.place[0] - T[m[1]].place[0], v.place[1] - T[m[1]].place[1]) > .5) wrong.push(`${k} is not where ${m[1]} is`);
   }
-  if (v.pushed > .05 && !v.why.some(w => /^(would stand|at true size|keeps|the way|the walkway|a boat of|the count sees|goes with|built as|sits on)/.test(w))) wrong.push(`${k} pushed ${v.pushed} without a reason`);
+  if (v.pushed > .05 && !v.why.some(w => /^(would stand|at true size|keeps|the way|the walkway|a boat of|the count sees|goes with|built as|sits on|is seated on|leans on|reaches down)/.test(w))) wrong.push(`${k} pushed ${v.pushed} without a reason`);
 }
 say(!wrong.length, `reasons that contradict the distance beside them: ${wrong.length}${list(wrong)}`);
 /* against the world as built */
