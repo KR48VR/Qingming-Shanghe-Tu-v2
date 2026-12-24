@@ -34,8 +34,8 @@ export const WORDS = {
 const trunk = y => y < .53 ? [pelvis] : y < .64 ? [pelvis, spine, ease(.53, .63, y)] : y < .74 ? [spine, chest, ease(.64, .73, y)] : y < .815 ? [chest] : [chest, neck, ease(.815, .86, y)];
 /* cloth below the waist: held at the waist, carried by the legs lower down; the middle hangs between the two legs */
 const skirt = (a, [x, y]) => {
-  const m = clamp(Math.abs(x) / .03, 0, 1), side = x < 0 ? ['thighR', 'shinR'] : ['thighL', 'shinL'];
-  if (m < .5) return y > .40 ? [pelvis, x < 0 ? I.thighR : I.thighL, ease(.53, .40, y) * .5] : y > .27 ? [I.thighR, I.thighL, .5] : [I.shinR, I.shinL, .5];
+  const m = clamp(Math.abs(x) / .03, 0, 1), side = x < 0 ? ['thighR', 'clothR'] : ['thighL', 'clothL'];
+  if (m < .5) return y > .40 ? [pelvis, x < 0 ? I.thighR : I.thighL, ease(.53, .40, y) * .5] : y > .27 ? [I.thighR, I.thighL, .5] : [I.clothR, I.clothL, .5];
   return y > .36 ? [pelvis, I[side[0]], ease(.54, .37, y)] : [I[side[0]], I[side[1]], ease(.33, .21, y)];
 };
 const E_ = Math.PI * 2;
@@ -114,7 +114,7 @@ export function trunkOf(s, d, B, robe, loose) {
     if (belt) rings.push(R(.600, .092 * f, .070 * f, .003, { hang: .012, shade: .1 }), R(.580, .076, .056, .001, { shade: .22 }), R(.545, .084, .064)); else rings.push(R(.58, .088 * f, .068 * f, .002));
     if (robe) rings.push(R(.47, .100 * f, .082 * f), R(.36, .104 * f, .088 * f), R(.24, .104 * f, .088 * f), R(.13, .110 * f, .094 * f, 0, { shade: .05 }), R(.055, .114 * f, .098 * f, 0, { shade: .14, wave: a => [1 + .035 * Math.sin(a * 5), .006 * Math.sin(a * 3)] }));
     else rings.push(R(.50, s.near ? .101 : .092, s.near ? .077 : .072), R(hem, s.near ? .106 : .097, s.near ? .083 : .078, 0, { shade: .1, wave: a => [1 + .03 * Math.sin(a * 5 + 1), .006 * Math.sin(a * 4)] }));
-    t = s.loft(rings, { n: 12 });
+    t = s.loft(rings, { n: 12 }); close(s, rings, 8);
   }
   const lo = t.rings[t.rings.length - 1].c[1], ring = (y, o) => s.ink(t, Array.from({ length: 9 }, (_, i) => [i / 8, y]), o), r = s.draw;
   /* the line down the middle of the back that the painter gives many coats */
@@ -170,8 +170,8 @@ export function armOf(s, d, side, B) {
     for (let i = 0; i < 3; i++) s.line([[X + x * .021, .462 - i * .009, -.010], [X + x * .012, .459 - i * .009, .024]], { b: [Hn], width: .005, dark: .6 });
   } else {
     s.loft([h(.50, .013, .016, -.004), h(.476, .013, .021, 0), h(.452, .012, .025, .001), h(.438, .010, .024, .001)], { n: 6, caps: 'tb' });
-    const open = hand === 'open', fan = open ? 1 : .35;
-    for (let i = 0; i < 4; i++) { const z = -.016 + i * .0115, dz = (i - 1.5) * .010 * fan, l = [.046, .052, .054, .046][i], b = [Hn]; if (s.fine) s.loft([{ c: [X, .442, z], r: [.0062, .0062], b }, { c: [X - x * .002, .442 - l * .6, z + dz * .7], r: [.0052, .0052], b }, { c: [X - x * (open ? .004 : .010), .442 - l, z + dz], r: [.0025, .0025], b }], { n: 4, caps: 'b' }); }
+    const open = hand === 'open', fan = d.spread === side ? 1 : open ? .45 : .30, bend = open ? .006 : .010;
+    for (let i = 0; i < 4; i++) { const z = -.016 + i * .0115, dz = (i - 1.5) * .010 * fan, l = [.046, .052, .054, .046][i], b = [Hn]; if (s.fine) s.loft([{ c: [X, .442, z], r: [.0062, .0062], b }, { c: [X - x * bend * .8, .442 - l * .58, z + dz * .7], r: [.0052, .0052], b }, { c: [X - x * bend * 2.6, .442 - l * .95, z + dz], r: [.0025, .0025], b }], { n: 4, caps: 'b' }); }
     if (!s.fine) s.loft([h(.445, .008, .022, .001), h(.39, .004, .018 + .008 * fan, .002)], { n: 4, caps: 'b' });
   }
   if (s.fine) s.loft([{ c: [X, .474, .016], r: [.007, .007], b: [Hn] }, { c: [X - x * .003, .455, .030], r: [.006, .006], b: [Hn] }, { c: [X - x * .006, .437, .036], r: [.003, .003], b: [Hn] }], { n: 4, caps: 'b' });
@@ -179,6 +179,8 @@ export function armOf(s, d, side, B) {
 
 /** How far down the cloth over the legs reaches, on the standing body. */
 export const hem = d => d.top === 'robe' || d.top === 'loose-robe' || d.legs === 'skirt' ? .055 : d.hips === 'short-skirt' ? .33 : d.hips === 'cloth' ? .415 : d.top === 'bare' ? .555 : .435;
+/* Cloth that hangs is closed a little above its hem, from inside: whoever sits on the ground with the knees apart shows cloth there, not the ink of an open tube. */
+const close = (s, rings, n) => { if (s.far) return; const r = rings[rings.length - 1], a = rings[rings.length - 2], t = .22, m = (u, v) => u.map((q, i) => q + (v[i] - q) * t), c = m(r.c, a.c), R = m(r.r, a.r).map(v => v * .93), b = r.b, N = s.fine ? n : 6, ids = Array.from({ length: N }, (_, i) => { const g = i / N * E_, p = [c[0] + R[0] * Math.sin(g), c[1], c[2] + R[1] * Math.cos(g)]; return s.corner(p, typeof b === 'function' ? b(g, p) : b, .34); }), p = [c[0], c[1] + .012, c[2]], mid = s.corner(p, typeof b === 'function' ? b(0, p) : b, .42); for (let i = 0; i < N; i++) s.tris.push([ids[i], mid, ids[(i + 1) % N]]); };
 /* A leg is built only from a little above that hem downward, and narrower there: what cloth hides is not made, and so cannot
    come through the cloth when the leg bends (a pale knee through a dark robe looks like a hole in it). */
 const fromHem = (rings, d) => {
@@ -218,7 +220,7 @@ export function hipsOf(s, d, B, robe) {
     for (let i = 0; i < 26; i++) { const a = (i + r() * .4) / 26; s.ink(q, [[a, .575 - r() * .02], [a + (r() - .5) * .012, .32], [a + (r() - .5) * .01, .055]], { width: .008, dark: .72, far: i % 3 === 0 }); } s.ink(q, Array.from({ length: 13 }, (_, i) => [i / 12, .053]), { width: .0105, dark: .85, far: true });
   }
   if (d.hips === 'short-skirt') {
-    s.as('hips', 'hips'); const q = s.loft([R(.590, .080, .062, { b: [pelvis] }), R(.52, .096, .078), R(.43, .102, .086), R(.33, .106, .090, { shade: .12, wave: a => [1 + .03 * Math.sin(a * 7), .01 * Math.sin(a * 2 + 1)] })], { n: 12 });
+    s.as('hips', 'hips'); const own = [R(.590, .080, .062, { b: [pelvis] }), R(.52, .096, .078), R(.43, .102, .086), R(.33, .106, .090, { shade: .12, wave: a => [1 + .03 * Math.sin(a * 7), .01 * Math.sin(a * 2 + 1)] })], q = s.loft(own, { n: 12 }); close(s, own, 8);
     for (let i = 0; i < 13; i++) { const a = (i + r() * .5) / 13; s.ink(q, [[a, .56], [a + (r() - .5) * .02, .44], [a, .345 + r() * .05]], { width: .008, dark: .68, taper: .4 }); } s.ink(q, Array.from({ length: 11 }, (_, i) => [i / 10, .334]), { width: .0105, dark: .85, far: true });
   }
   if (d.hips === 'apron') {
