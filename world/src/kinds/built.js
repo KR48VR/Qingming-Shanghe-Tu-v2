@@ -10,6 +10,7 @@ import * as shades from './shades.js';
 import * as goods from './goods.js';
 import * as carts from './carts.js';
 import { isCarried } from './figure/carried.js';
+import { unseen } from './unseen.js';
 
 export const name = { en: 'Part of a building', zh: '建筑的一部分' };
 let made = null;
@@ -31,11 +32,13 @@ export function draw(e, { pen }) {
   if (e.thing.boat || e.part.move) return;               // what can move is drawn by moving.js
   put(e.part, pen);
 }
+/** The faces no visitor can see from anywhere (unseen.js): built, but not drawn. A list made for another count of faces is out of date, and is not used. */
+const hidden = p => { const [n, l] = (unseen[p.id] || '').split(':'); return +n === p.faces.length && l ? new Set(l.split(',').flatMap(r => { const [a, z = a] = r.split('-').map(Number); return Array.from({ length: z - a + 1 }, (_, i) => a + i); })) : null; };
 export function put(p, pen) {
   if (isCarried(p.id)) return;                           // in the hands of one of the figures, and drawn with them
-  for (const f of p.faces) pen.face(f.p, { tone: f.tone, fixed: !!f.shades, shades: f.shades, shade: f.shade, mark: RULES[f.r].mark, out: f.n, rest: RULES[f.r].mark === 'seen' && !f.bare ? f.rest : undefined });
+  const none = hidden(p); p.faces.forEach((f, k) => { if (none?.has(k)) return; pen.face(f.p, { tone: f.tone, fixed: !!f.shades, shades: f.shades, shade: f.shade, mark: RULES[f.r].mark, out: f.n, rest: RULES[f.r].mark === 'seen' && !f.bare || !pen.placed ? f.rest : undefined }); });      // a raised roof's under side too says where it would lie in the painting: left at its raised place it stood before the painted tiles in the painter's map, and they lost his brush
   const key = q => q.map(v => v.toFixed(3)).join(), on = new Map(); for (const f of p.faces) for (const q of f.p) on.set(key(q), (on.get(key(q)) || 0) | (RULES[f.r].mark === 'seen' ? 2 : 1));      // a line none of whose faces is seen has no painted line under it
-  for (const l of p.inks) pen.ink(l.p, { over: !l.back && RULES[l.r].mark !== 'seen' && l.p.every(q => on.get(key(q)) === 1), width: l.width, dark: l.dark, taper: l.taper, back: l.back, mark: RULES[l.r].mark });
+  for (const l of p.inks) pen.ink(l.p, { rest: pen.placed ? undefined : l.rest, over: !l.back && RULES[l.r].mark !== 'seen' && l.p.every(q => on.get(key(q)) === 1), width: l.width, dark: l.dark, taper: l.taper, back: l.back, mark: RULES[l.r].mark });
 }
 /** What a visitor is told: which part, and what stands behind the mark of the very face that was tapped. */
 export function says(e, mark) {
