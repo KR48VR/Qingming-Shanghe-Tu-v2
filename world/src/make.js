@@ -8,7 +8,9 @@
    into two objects (its faces, its lines): see pool.js. */
 import * as THREE from 'three';
 import { FacePool, LinePool } from './pool.js';
+import { measure, runs, NARROW, PULLED, SMEAR } from './looks/plain.js';
 
+const WOODS = new Set(['plank', 'pale', 'timber', 'wood', 'woodShade', 'redwood']);
 export class Pen {
   constructor(look) { this.look = look; this.pos = []; this.tone = []; this.tag = []; this.a = []; this.b = []; this.w = []; this.itag = []; this.backs = []; this.over = []; this.out = []; this.starts = []; this.cut = []; this.cutRest = []; this.cutTag = []; this.foot = []; this.entry = 0; this.mark = 'reading'; this.seed = 0; this.rest = []; this.ra = []; this.rb = []; this.placing = null; this.placed = false; }
   /** Take a thing whole to its place (place.js): from here on every point given is the painter's layout, kept as `rest` for
@@ -18,11 +20,11 @@ export class Pen {
   begin(number, mark) { this.entry = number; this.mark = mark; this.starts.push([this.pos.length / 9, this.a.length / 3]); }
   tagOf(o) { const m = this.look.MARKS.indexOf(o.mark || this.mark); if (m < 1) throw new Error('no such mark: ' + (o.mark || this.mark)); return [this.entry, m]; }
 
-  /** o.cut: the picture's edge cuts it, so his brush cannot show it whole: it wears his paint in the painter's view only (rest.w: 6 and a bit). o.shades: a shade for each corner, in place of one for the whole face. */
+  /** o.cut: the picture's edge cuts it, so his brush cannot show it whole: it wears his paint in the painter's view only (rest.w: 6 and a bit); so too a face on which his patch would be drawn out into a smear (looks/plain.js). o.shades: a shade for each corner, in place of one for the whole face. */
   face(p, o = {}) {
-    const t = this.look.toneIndex(o.tone || 'plain', o.fixed) + Math.min(o.shade || 0, 0.9), g = [...this.tagOf(o), (o.part || 0) + (o.painted ? 8 : 0)];
-    const l = this.placing, from = o.rest || (this.placed ? null : p), w = (from ? (o.cut ? 6 : 2) : 4) + .1 * (l ? 1 / l.k : 1);      // rest.w: 2 and a bit, it may wear the painter's pixels; 4 and a bit, it may not; the bit is a tenth of the size at which he drew it
-    for (let i = 1; i + 1 < p.length; i++) for (const j of [0, i, i + 1]) { this.pos.push(...(l ? l.point(p[j]) : p[j])); this.rest.push(...(from || p)[j], w); this.tone.push(o.shades ? this.look.toneIndex(o.tone, o.fixed) + Math.min(o.shades[j], 0.9) : t); this.tag.push(...g); }
+    const t = this.look.toneIndex(o.tone || 'plain', o.fixed) + Math.min(o.shade || 0, 0.9), g = [...this.tagOf(o), (o.part || 0) + (o.painted ? 8 : 0) + (WOODS.has(o.tone) ? 16 * runs(o.rest || p) : 0)];      // the last: whose tone, whether always painted, and which way its grain runs
+    const l = this.placing, from = o.rest || (this.placed ? null : p), at = l ? p.map(q => l.point(q)) : p, m = from && !o.cut && !o.painted ? measure(at, from) : null, w = (from ? (o.cut || m && m.pulled > (m.wide < NARROW ? PULLED : SMEAR) ? 6 : 2) : 4) + .1 * (l ? 1 / l.k : 1);      // rest.w: 2 and a bit, it may wear the painter's pixels; 4 and a bit, it may not; the bit is a tenth of the size at which he drew it
+    for (let i = 1; i + 1 < p.length; i++) for (const j of [0, i, i + 1]) { this.pos.push(...at[j]); this.rest.push(...(from || p)[j], w); this.tone.push(o.shades ? this.look.toneIndex(o.tone, o.fixed) + Math.min(o.shades[j], 0.9) : t); this.tag.push(...g); }
     for (let i = 1; i + 1 < p.length; i++) this.out.push(...(o.out || [0, 0, 0]));
   }
   /** o.rest: the same points where the painter drew them, for a line of something set down higher than he drew it. */

@@ -3,9 +3,11 @@
    So a cell of the map is taken from its surface when
      - it lies outside the outline the count gives that thing (its box, less a rim), or
      - it lies inside the outline, with a rim, of a person, an animal, or a loose thing, umbrella, awning or post that stands nearer to the painter;
-   and a part that keeps less than KEEP of what shows of it is drawn by us altogether: half a patch looks torn.
+   and a part that keeps less than KEEP of what shows of it is drawn by us altogether: half a patch looks torn;
+     - the surface is a post or a thin timber (plain.js).
    Works on plain numbers, four to a cell, as paint.js reads them back; asked for by the try-outs too. */
 import * as P from '../painter.js';
+import { thin } from './plain.js';
 export const RIM = 6, KEEP = .8;                    // dots; share
 
 export class Owners {
@@ -34,7 +36,7 @@ export class Owners {
   /** Every part of the map whose surfaces must be drawn anew: those with a part that is given up, or no longer given up, and the one just looked at. */
   keep(own, last) {
     const all = new Map(), add = (n, i, v) => { const s = all.get(n) || [0, 0]; s[i] += v; all.set(n, s); }; for (const s of this.sums.values()) { for (const [n, v] of s.before) add(n, 0, v); for (const [n, v] of s.after) add(n, 1, v); }
-    const lost = new Set([...all].filter(([, [b, a]]) => a < KEEP * b).map(q => q[0])), changed = new Set([...lost].filter(n => !this.lost?.has(n))); for (const n of this.lost || []) if (!lost.has(n)) changed.add(n); this.lost = lost;
+    this.thin ||= thin(this.world); const lost = new Set([...all].filter(([n, [b, a]]) => a < KEEP * b || this.thin.has(n)).map(q => q[0])), changed = new Set([...lost].filter(n => !this.lost?.has(n))); for (const n of this.lost || []) if (!lost.has(n)) changed.add(n); this.lost = lost;
     const out = new Map(); for (const [c, px] of own) { if (c !== last && ![...changed].some(n => this.sums.get(c).before.has(n))) continue; const q = Uint8Array.from(px); for (let o = 0; o < q.length; o += 4) if (lost.has(q[o + 2] * 256 + q[o + 3]) && (q[o + 2] || q[o + 3])) q[o] = q[o + 1] = q[o + 2] = q[o + 3] = 0; out.set(c, q); }
     return out;
   }
