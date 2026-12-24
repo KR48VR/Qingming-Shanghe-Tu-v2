@@ -112,5 +112,5 @@ export function eating(r, o = {}) {
   const x0 = o.stove !== false && !right ? 1.25 : .3, x1 = o.stove !== false && right ? W - 1.25 : W - .3, n = Math.max(1, Math.floor((x1 - x0 + .55) / 1.7)); for (let z = o.z0 ?? 1.2; z < D - 1.25; z += 1.75) for (let i = 0; i < n; i++) { const x = x0 + (x1 - x0) * (i + .5) / n; if (n > 1 && Math.abs(x - door) < .62) continue; r.table(x, z); }
   if (o.boards) r.boards(o.boards); return r;
 }
-/** A house people live in: a table, a chest, a jar and a shelf. */
-export function home(r, o = {}) { const W = r.wide, D = r.deep; r.table(W * .34, Math.min(1.3, D * .4)); r.chest(-.7, -.42); r.jars(.4, D - .42, 1); if (W > 3.4) r.shelves(Math.min(W - .9, W * .72), 1.2, 'right' === o.side ? 'back' : 'back', { h: [.5, 1.05] }); return r; }
+/** A house people live in: a table, a chest, a jar and a shelf, clear of its back door. door: the door's share of the width. */
+export function home(r, o = {}) { const W = r.wide, D = r.deep, right = (o.door ?? .4) < .5, x = v => (right ? v : W - v); r.table(right ? W * .34 : W * .3, Math.min(1.3, D * .4)); r.chest(x(W - .7), -.42); r.jars(x(right ? .4 : W - .4), D * .62, 1); if (W > 3.4) r.shelves(x(W - 1.95), 1.1, 'back', { h: [.5, 1.05] }); return r; }
