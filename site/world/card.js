@@ -4,7 +4,7 @@
 
      useBook(book, because)   the sources in words (data/sources.json) and the reasons of data/behaviour-bridge.json
      tidy(e, lines)           -> [{ mark, en, zh, src: [{ id, where }] }], ready to be shown
-     lead(e, tidied)          -> { mark, en, zh, src }: one or two sentences for the short card
+     lead(e, tidied, name)    -> { mark, en, zh, src, first, part, then }: what the whole thing is, then the part, for the short card
      cite(src, lang)          -> 'Valerie Hansen 1996, section 13, ...'
 
    Nothing here touches the page, so that a try-out can run it over every card. */
@@ -62,32 +62,57 @@ function plain(l) {                                       // one line as a build
 }
 
 const SIDE = { armR: ['right', '右'], armL: ['left', '左'] };
-function listed(parts) {                                  // 'Long sleeves (right); Face', each once
-  const names = new Map(); for (const p of parts) { const k = p.en + '|' + p.zh; if (!names.has(k)) names.set(k, { p, sides: [] }); if (SIDE[p.part]) names.get(k).sides.push(SIDE[p.part]); }
-  const say = i => [...names.values()].map(({ p, sides }) => (i ? p.zh : p.en) + (sides.length === 1 ? (i ? `（${sides[0][1]}）` : ` (${sides[0][0]})`) : '')).join(i ? '；' : '; ');
+function listed(parts) {                                  // 'Long sleeves (partly shown); Low shoes (not shown)', each once
+  const names = new Map(); for (const p of parts) { const k = p.en + '|' + p.zh; if (!names.has(k)) names.set(k, { p, sides: [], some: false, none: false }); const n = names.get(k); if (SIDE[p.part]) n.sides.push(SIDE[p.part]); if (p.seen) n.some = true; else n.none = true; }
+  const say = i => [...names.values()].map(({ p, sides, some, none }) => { const how = [...(sides.length === 1 ? [sides[0][i]] : []), some ? ['partly shown', '画出一部分'][i] : ['not shown', '画中未见'][i]]; void none; return (i ? p.zh : p.en) + (i ? `（${how.join('，')}）` : ` (${how.join(', ')})`); }).join(i ? '；' : '; ');
   return [say(0), say(1)];
 }
-/** A person has a dozen parts. They are told in groups: what is painted, then what was added, by what it rests on. */
+/** A person has a dozen parts. Each is told once: whether the painting shows some of it, and, beside those it speaks for, the
+    source or the reason of what was added. The mark is that of the added part. */
 function parts(r) {
-  const out = [], seen = r.parts.filter(p => p.seen), by = new Map(); if (seen.length) { const [en, zh] = listed(seen); out.push({ mark: 'seen', en: `The painting shows: ${en}.`, zh: `画中画出的：${zh}。`, src: [] }); }
-  for (const p of r.parts) { const from = (p.rest.sources || []).join(), k = [p.rest.mark, from && p.rest.rule, from].join('|'); if (!by.has(k)) by.set(k, []); by.get(k).push(p); }
+  const by = new Map(), at = new Map(), out = [{ note: true, mark: 'reading', en: 'The painting shows some of these in part and some not at all; the rest of each is added, and its mark is given here.', zh: '下面各样，有的画中只画出一部分，有的完全没有画出；其余是补上的，标记说明补上的部分有多可靠。', src: [] }];
+  const group = p => [p.rest.mark, (p.rest.sources || []).join() && p.rest.rule, (p.rest.sources || []).join()].join('|');
+  for (const p of r.parts) { const name = p.en + '|' + p.zh, g = at.get(name) ?? group(p); at.set(name, g); if (!by.has(g)) by.set(g, []); by.get(g).push(p); }      // a pair of sleeves is one thing to a reader, and stands in one place
   for (const g of by.values()) {
     const q = g[0].rest, [en, zh] = listed(g), ids = q.sources || [], from = (book.rules[q.rule] || []).filter(s => ids.includes(s.id)), src = [...from, ...ids.filter(i => !from.some(s => s.id === i)).map(id => ({ id }))];
-    out.push(ids.length ? { mark: q.mark, en: `Where the painter does not show these, they are made after the sources named here: ${en}.`, zh: `画家没有画出的地方，依这里所列的出处补成：${zh}。`, src }
-      : { mark: q.mark, en: `Where the painter does not show these, we added them: ${en}. Why: ${[...new Set(g.map(p => p.rest.why))].join(' ')}`, zh: `画家没有画出的地方，由我们补上：${zh}。依据：${[...new Set(g.map(p => p.rest.why_zh || '按看得见的部分，取最朴素的样式补成。'))].join('')}`, src });
+    out.push(ids.length ? { mark: q.mark, en: `${en}.`, zh: `${zh}。`, src }
+      : { mark: q.mark, en: `${en}. Why: ${[...new Set(g.map(p => p.rest.why))].join(' ')}`, zh: `${zh}。依据：${[...new Set(g.map(p => p.rest.why_zh || '按看得见的部分，取最朴素的样式补成。'))].join('')}`, src });
   }
   return out;
+}
+/** No reason and no source twice on one card: where the next line rests on what an earlier one has told, it only says its own part. */
+function once(lines) {
+  const why = new Set(); return lines.map(l => { const a = l.en.indexOf(' Why: '), b = l.zh.indexOf('依据：'); if (a < 0 || b < 0) return l; const k = l.en.slice(a + 6); if (why.has(k)) return { ...l, en: l.en.slice(0, a), zh: l.zh.slice(0, b), src: [] }; why.add(k); return l; });
 }
 export function tidy(e, lines) {
   const r = e?.figure?.r, out = []; let told = !r?.parts;
   for (const l of lines) { if (!told && l.part && l.part !== 'pose') { out.push(...parts(r)); told = true; } if (l.part && l.part !== 'pose' && r?.parts) continue; out.push(plain(l)); }
-  return out;
+  return once(out);
 }
 
+/* WHAT THE WHOLE THING IS. A card opens with it, whatever part was tapped. A builder can write it: `about` on a built thing (e.thing.about)
+   or on an entry of ground.json (e.about), { en, zh, mark, src, where }. Until then the name and the kind say it. */
+const WHOLE = {
+  built: ['{name}, built here part by part.', '{name}，这里是一件一件搭建起来的。'], building: ['{name}. It is not built yet: a plain block stands for it.', '{name}。房屋还没有搭建，先用简单的块体代替。'],
+  tree: ['{name}, one of the trees of the scroll.', '{name}，画卷中的一棵树。'], wall: ['{name}, one of the walls and fences of the scroll.', '{name}，画卷中的一道墙或篱笆。'], bridge: ['{name}, one of the bridges of the scroll.', '{name}，画卷中的一座桥。'],
+  water: ['{name}, one of the waters of the scroll.', '{name}，画卷中的一处水面。'], bank: ['{name}: the edge where land and water meet.', '{name}：水陆相接的边缘。'], road: ['{name}, one of the roads of the scroll.', '{name}，画卷中的一条道路。'], path: ['{name}, one of the paths of the scroll.', '{name}，画卷中的一条小路。'],
+  square: ['{name}, one of the open places of the scroll.', '{name}，画卷中的一处空场。'], field: ['{name}, one of the fields of the scroll.', '{name}，画卷中的一块田地。'], land: ['{name} between the roads, the houses and the water.', '{name}，在道路、房屋和水面之间。'],
+};
+/** -> { en, zh, mark?, src }, or null where the first line already speaks of the whole (a person, a shade, a doubtful mark). */
+export function whole(e, name) {
+  const a = e?.thing?.about || e?.about; if (a?.en && a?.zh) return { en: a.en, zh: a.zh, mark: a.mark || 'reading', src: a.src ? [{ id: a.src, where: a.where }] : [] };
+  const w = WHOLE[e?.kind], n = e?.name || name; return w && n ? { en: w[0].replace('{name}', n.en), zh: w[1].replace('{name}', n.zh), src: [] } : null;
+}
+export const partOf = e => e?.part?.name ? { en: `The part you tapped: ${e.part.name.en[0].toLowerCase()}${e.part.name.en.slice(1)}.`, zh: `您点的部分：${e.part.name.zh}。` } : null;
+
 const cap = s => s[0].toUpperCase() + s.slice(1);
-/** The first words of a card: what is seen or done, without the reasons, which stand under "More". */
-export function lead(e, lines) {
-  const l = (e?.figure?.kind === 'thing' && lines.find(q => q.en.startsWith('Painted here'))) || lines[0], short = (s, cut, most, few) => { const out = []; let n = 0; for (const q of s.split(cut).filter(Boolean)) { if (out.length && (n + q.length > most || (out.length > 1 && out[0].length > few))) break; out.push(q); n += q.length; if (out.length > 2 || (out.length === 2 && out[0].length > few)) break; } return out; };
-  const en = l.en.replace(/^(At the painted moment|Now, \d+ seconds after the painted moment): /, '').split(' Why: ')[0], zh = l.zh.replace(/^(画中的一刻|现在（画中一刻之后 \d+ 秒）)：/, '').split('依据：')[0];
-  return { mark: l.mark, src: l.src, en: cap(short(en, /(?<=[.!?])\s+/, 130, 32).join(' ')), zh: short(zh, /(?<=[。！？])/, 52, 12).join('') };
+const short = (s, cut, most, few) => { const out = []; let n = 0; for (const q of s.split(cut).filter(Boolean)) { if (out.length && (n + q.length > most || (out.length > 1 && out[0].length > few))) break; out.push(q); n += q.length; if (out.length > 2 || (out.length === 2 && out[0].length > few)) break; } return out; };
+/** The first words of a card: what the whole thing is, then the part that was tapped or the first thing told of it, without the
+    reasons, which stand under "More". `first` is the whole (null for a person), `part` the part, `then` the line after it with its mark. */
+export function lead(e, lines, name) {
+  const first = whole(e, name), part = partOf(e), p0 = e?.part?.name, l = (e?.figure?.kind === 'thing' && lines.find(q => q.en.startsWith('Painted here'))) || lines[0]; let en = l.en.replace(/^(At the painted moment|Now, \d+ seconds after the painted moment): /, '').split(' Why: ')[0], zh = l.zh.replace(/^(画中的一刻|现在（画中一刻之后 \d+ 秒）)：/, '').split('依据：')[0];
+  if (p0) { if (en.startsWith(p0.en + '. ')) en = en.slice(p0.en.length + 2); if (zh.startsWith(p0.zh + '。')) zh = zh.slice(p0.zh.length + 1); }
+  const tight = !!first, then = { mark: l.mark, src: l.src, en: cap(short(en, /(?<=[.!?])\s+/, tight ? 90 : 130, 32).join(' ')), zh: short(zh, /(?<=[。！？])/, tight ? 36 : 52, 12).join('') };
+  if (!first) return { ...then, first, part, then }; const all = [first, part, first.mark ? null : then].filter(Boolean);      // where the whole has its own words and mark, the part is only named
+  return { mark: first.mark || l.mark, src: [...first.src, ...(first.mark ? [] : l.src || [])], en: all.map(q => q.en).join(' '), zh: all.map(q => q.zh).join(''), first, part, then: first.mark ? null : then };
 }
