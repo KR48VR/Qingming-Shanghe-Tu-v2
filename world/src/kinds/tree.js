@@ -9,13 +9,14 @@ const HIS_WAY = ['river-tree-139'];                       // drawn as the painte
 export const drawn = new Map();
 
 export function draw(e, { P, pen, draws }) {
-  const [x, y] = e.at, f = P.toLevel(x, y), s = P.scaleAt(x), H = Math.min(24, Math.max(1.6 * P.localSize(x, y), P.raised(x, y, e.top[1]))), W = Math.min(H * 1.7, Math.max(1.5, (e.crown || 200) / s));
-  const lean = Math.max(-H * .35, Math.min(H * .35, (e.top[0] - x) / s * .5)), form = e.form || 'bare', r = () => draws(), pm = v => (r() * 2 - 1) * v;
+  const full = e.whole || e, [x, y] = e.at, f = P.toLevel(x, y), s = P.scaleAt(x), H = Math.min(24, Math.max(1.6 * P.localSize(x, y), P.raised(x, y, full.top[1]))), W = Math.min(H * 1.7, Math.max(1.5, (full.crown || 200) / s));      // whole: where the painting's edge cuts it off, the tree as we complete it
+  const lean = Math.max(-H * .35, Math.min(H * .35, (full.top[0] - x) / s * .5)), form = full.form || 'bare', r = () => draws(), pm = v => (r() * 2 - 1) * v;
   const V = (a, b, t) => [a[0] + b[0] * t, a[1] + b[1] * t, a[2] + b[2] * t], unit = v => { const l = Math.hypot(...v) || 1; return v.map(c => c / l); }, line = (pts, o) => pen.ink(pts, { mark: 'reading', tree: true, ...o });
   if (e.shape) {                                          // the painted tree itself, stood up at its foot, facing the painter
     const up = e.shape.map(([a, b]) => [P.toLevel(a, y).X, Math.max(0, P.raised(a, y, b)), f.Z]);
     for (const t of THREE.ShapeUtils.triangulateShape(e.shape.map(p => new THREE.Vector2(...p)), [])) pen.stand(t.map(i => up[i]), [f.X, f.Z]);
   }
+  if (e.part_of) return;                                  // the same tree traced in two pieces: the other piece draws all of it
   if (HIS_WAY.includes(e.id)) { const k = 1 / P.localSize(x, y); drawn.set(e.id, pollard(pen, { X: f.X, Z: f.Z, H: H * k, W: W * k, lean: [lean * .3 * k, 0], r })); return; }
   const willow = form === 'willow' || form === 'old-stump', fork = H * (willow ? .36 : form === 'pine' ? .55 : .42), thick = Math.min(1.1, H * (willow ? .085 : .042)), N = 7;
 
@@ -54,8 +55,9 @@ export function draw(e, { P, pen, draws }) {
   }
 }
 export function says(e) {
+  const w = e.whole && { mark: 'reading', en: e.whole.why, zh: e.whole.why_zh };
   return [
-    e.mark === 'seen' ? { mark: 'seen', en: 'Where it stands, and how tall and wide it is, are traced from the painting.', zh: '它的位置、高低和宽窄依画面描出。' } : { mark: 'reading', en: e.why, zh: e.why_zh },
+    ...(w ? [w] : []), w && e.mark === 'seen' ? { mark: 'seen', en: 'Where it stands, and the part of it that shows, are traced from the painting.', zh: '它的位置和露出的部分依画面描出。' } : e.mark === 'seen' ? { mark: 'seen', en: 'Where it stands, and how tall and wide it is, are traced from the painting.', zh: '它的位置、高低和宽窄依画面描出。' } : { mark: 'reading', en: e.why, zh: e.why_zh },
     { mark: 'reading', en: 'The tree you walk round is drawn by us, in his manner: the painting shows only one side. In the painter’s view you see his own.', zh: '可以绕着走的这棵树，是我们仿他的笔意画的，因为原画只画了一面。在“画家视角”里看到的是他亲笔画的那棵。' },
   ];
 }
