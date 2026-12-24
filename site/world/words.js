@@ -31,7 +31,7 @@ export const words = {
   more: ['More', '更多'], lessOf: ['Less', '收起'], source: ['Source: ', '出处：'], asAbove: ['{name}, the same place as above', '{name}，同上'],
   fromPainting: ['In the painting', '原画细部'],
   whoHelp: ['The Chinese on this page was translated by an AI assistant; no Chinese reader has checked it yet.', '中文由人工智能助手翻译，尚未经中文读者核对。'],
-  whoShort: ['Translated from Chinese by an AI assistant; no Chinese reader has checked it yet.', '中文由人工智能助手翻译，尚未经中文读者核对。'],
+  whoShort: ['An AI assistant’s translation from Chinese. No Chinese reader has checked it yet.', '中文由人工智能助手翻译，尚未经中文读者核对。'],
   who: ['The Chinese on this page, and the English of words from Chinese sources, was translated by an AI assistant. No Chinese reader has checked it yet.', '本页的中文，以及外文资料的中译，都由人工智能助手翻译，尚未经中文读者核对。'],
   // the help, line by line: main.js picks the lines for the screen and the way of moving
   hPad: ['Slide the round pad to move. Drag the picture to look about.', '滑动圆盘移动，拖动画面四处看。'],
