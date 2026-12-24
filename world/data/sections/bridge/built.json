@@ -9253,9 +9253,8 @@
      "source": "chang-2010",
      "where": "printed page 76",
      "faces": {
-      "anchor": 9,
-      "back": 10,
-      "hidden": 1
+      "anchor": 10,
+      "back": 10
      }
     },
     {
@@ -11974,6 +11973,11 @@
     "en": "Tied bag hanging from a pole",
     "zh": "杆上挂的扎口袋"
    },
+   "about": {
+    "en": "A tied bag that hangs from a pole.",
+    "zh": "挂在杆上的一只扎口袋。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [19575, 1575, 19640, 1690],
    "fitted_dots": {
@@ -12010,6 +12014,11 @@
    "name": {
     "en": "Table with benches under the umbrella",
     "zh": "伞下的桌凳"
+   },
+   "about": {
+    "en": "A table with benches, set out for guests under two big umbrellas.",
+    "zh": "两把大伞下为客人摆好的桌凳。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [19350, 1580, 19530, 1695],
@@ -12049,6 +12058,11 @@
     "en": "Tilted board with rows of small rings",
     "zh": "斜立的带圈木板"
    },
+   "about": {
+    "en": "A tilted board with rows of small rings, beside the open eating shop.",
+    "zh": "敞开的食店旁斜立的木板，上有一排排小圈。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [19160, 1520, 19212, 1592],
    "fitted_dots": {
@@ -12085,6 +12099,11 @@
    "name": {
     "en": "Bowls on the tables in the open shop",
     "zh": "店中桌上的碗"
+   },
+   "about": {
+    "en": "Bowls left on the tables of the open eating shop.",
+    "zh": "敞开的食店里桌上的碗。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [18750, 1445, 19170, 1600],
@@ -12124,6 +12143,11 @@
     "en": "Shoulder pole with two baskets",
     "zh": "担子两头挂篮"
    },
+   "about": {
+    "en": "A shoulder pole with a basket at each end.",
+    "zh": "两头各挂一只篮的担子。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [18870, 42, 18954, 106],
    "fitted_dots": {
@@ -12160,6 +12184,11 @@
    "name": {
     "en": "Tall brown pack above the crowd",
     "zh": "人群上方的高背架"
+   },
+   "about": {
+    "en": "A tall brown pack that rises above the crowd on the bridge.",
+    "zh": "高出桥上人群的褐色背架。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [18530, 160, 18590, 215],
@@ -12203,6 +12232,11 @@
     "en": "Bowls on the table under the mat shed",
     "zh": "席棚桌上的碗"
    },
+   "about": {
+    "en": "Bowls on a table under the mat shed by the bridge.",
+    "zh": "桥边席棚下桌上的碗。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [18380, 1190, 18530, 1260],
    "fitted_dots": {
@@ -12240,6 +12274,11 @@
    "name": {
     "en": "Slatted load behind the rider",
     "zh": "骑者身后的条状货"
+   },
+   "about": {
+    "en": "A slatted load carried behind the rider on the bridge.",
+    "zh": "桥上骑者身后驮着的条状货。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [18320, 178, 18415, 240],
@@ -12282,6 +12321,11 @@
    "name": {
     "en": "Large pale sack",
     "zh": "浅色大袋"
+   },
+   "about": {
+    "en": "A large pale sack carried over the bridge.",
+    "zh": "运过桥的一只浅色大袋。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [18120, 225, 18175, 290],
@@ -12326,6 +12370,11 @@
     "en": "Pale hanging loads",
     "zh": "浅色挂货"
    },
+   "about": {
+    "en": "Pale loads that hang above the crowd on the bridge.",
+    "zh": "悬在桥上人群上方的浅色货物。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [18090, 205, 18150, 280],
    "fitted_dots": {
@@ -12369,6 +12418,11 @@
     "en": "Tall bundle of twigs",
     "zh": "高束细枝"
    },
+   "about": {
+    "en": "A tall bundle of twigs, stood on the bridge.",
+    "zh": "立在桥上的一捆高高的细枝。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [18072, 342, 18116, 458],
    "fitted_dots": {
@@ -12411,6 +12465,11 @@
     "en": "Plain round outline above the roof ridge",
     "zh": "屋脊上方的圆形轮廓"
    },
+   "about": {
+    "en": "A plain round outline above a roof ridge; what it is cannot be told.",
+    "zh": "屋脊上方的一个圆形轮廓，看不出是什么。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [18054, 1295, 18084, 1326],
    "fitted_dots": {
@@ -12448,6 +12507,11 @@
     "en": "Stem hung with leaf-shaped goods",
     "zh": "挂满叶形物的杆"
    },
+   "about": {
+    "en": "A stem hung with leaf-shaped goods.",
+    "zh": "一根挂满叶形货物的杆子。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [17922, 1190, 18028, 1355],
    "fitted_dots": {
@@ -12484,6 +12548,11 @@
    "name": {
     "en": "Small bench beside the umbrella",
     "zh": "伞旁小凳"
+   },
+   "about": {
+    "en": "A small bench beside an umbrella on the bridge.",
+    "zh": "桥上大伞旁的一只小凳。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [17800, 496, 17852, 530],
@@ -12526,6 +12595,11 @@
    "name": {
     "en": "Stand with stacked trays",
     "zh": "叠放托盘的架子"
+   },
+   "about": {
+    "en": "A stand with trays stacked on it.",
+    "zh": "叠放着托盘的架子。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [17800, 1038, 17845, 1100],
@@ -12570,6 +12644,11 @@
     "en": "Heaps of coiled and stacked goods",
     "zh": "成堆的盘绕货物"
    },
+   "about": {
+    "en": "Coiled and stacked goods, laid out for sale on the bridge.",
+    "zh": "摆在桥上出售的成堆盘绕货物。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [17755, 515, 17845, 605],
    "fitted_dots": {
@@ -12612,6 +12691,11 @@
    "name": {
     "en": "Turned stand at the drinks stall",
     "zh": "饮子摊的旋制立架"
+   },
+   "about": {
+    "en": "A turned stand under the umbrellas of the drinks stall.",
+    "zh": "饮子摊伞下的一只旋制立架。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [17725, 1445, 17765, 1520],
@@ -12666,6 +12750,11 @@
     "en": "Stall table with round trays of food",
     "zh": "摆圆盘食物的摊桌"
    },
+   "about": {
+    "en": "A stall table on the bridge, set with round trays of food.",
+    "zh": "桥上的摊桌，摆着一盘盘食物。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [17670, 600, 17800, 715],
    "fitted_dots": {
@@ -12709,6 +12798,11 @@
     "en": "Dark woven box at the stall",
     "zh": "摊边的深色编箱"
    },
+   "about": {
+    "en": "A dark woven box that stands beside the food stall.",
+    "zh": "食摊旁的一只深色编箱。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [17684, 722, 17728, 762],
    "fitted_dots": {
@@ -12751,6 +12845,11 @@
     "en": "Shoulder pole with a covered tub",
     "zh": "担子一头的带盖木桶"
    },
+   "about": {
+    "en": "A shoulder pole with a covered tub.",
+    "zh": "挂着带盖木桶的担子。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [17585, 765, 17748, 880],
    "fitted_dots": {
@@ -12792,6 +12891,11 @@
    "name": {
     "en": "Large round tray on a folding stand",
     "zh": "折叠架上的大圆盘"
+   },
+   "about": {
+    "en": "A large round tray of food on a folding stand.",
+    "zh": "架在折叠架上的一只大圆食盘。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [17552, 712, 17646, 812],
@@ -12836,6 +12940,11 @@
     "en": "Shoulder pole with two woven baskets",
     "zh": "担子两头的编篮"
    },
+   "about": {
+    "en": "A shoulder pole with two woven baskets.",
+    "zh": "挂着两只编篮的担子。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [17408, 1100, 17616, 1268],
    "fitted_dots": {
@@ -12872,6 +12981,11 @@
    "name": {
     "en": "Shoulder pole with a hanging tray of goods",
     "zh": "担子挂着的货盘"
+   },
+   "about": {
+    "en": "A shoulder pole with a hanging tray of goods.",
+    "zh": "挂着货盘的担子。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [17510, 890, 17610, 980],
@@ -12916,6 +13030,11 @@
     "en": "Small bench beside the umbrella",
     "zh": "伞旁小凳"
    },
+   "about": {
+    "en": "A small bench beside a big umbrella.",
+    "zh": "大伞旁的一只小凳。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [17480, 886, 17540, 922],
    "fitted_dots": {
@@ -12959,6 +13078,11 @@
     "en": "Pole and covered loads set down",
     "zh": "放下的担子与带盖货"
    },
+   "about": {
+    "en": "A shoulder pole and its covered loads, set down on the ground.",
+    "zh": "放在地上的担子和带盖的货。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [17440, 1535, 17552, 1712],
    "fitted_dots": {
@@ -12996,6 +13120,11 @@
    "name": {
     "en": "Low table with bundled goods",
     "zh": "摆捆扎货物的矮桌"
+   },
+   "about": {
+    "en": "A low stall table with bundled goods.",
+    "zh": "摆着成捆货物的矮摊桌。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [17350, 965, 17465, 1065],
@@ -13040,6 +13169,11 @@
     "en": "Shoulder pole with two large baskets",
     "zh": "担子两头的大编篮"
    },
+   "about": {
+    "en": "A shoulder pole with two large baskets.",
+    "zh": "挂着两只大编篮的担子。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [17330, 1545, 17480, 1748],
    "fitted_dots": {
@@ -13077,6 +13211,11 @@
    "name": {
     "en": "Small tools in rows on a cloth",
     "zh": "布上成排的小工具"
+   },
+   "about": {
+    "en": "Small tools laid out in rows on a cloth.",
+    "zh": "在布上摆成排的小工具。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [17265, 1040, 17425, 1175],
@@ -13116,6 +13255,11 @@
     "en": "Tables and stools under the shed",
     "zh": "棚下桌凳"
    },
+   "about": {
+    "en": "Tables and stools for the guests of the mat-roofed shed.",
+    "zh": "席顶棚子里供客人用的桌凳。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [16985, 1130, 17060, 1262],
    "fitted_dots": {
@@ -13154,6 +13298,11 @@
     "en": "Curved rod hung with narrow strips",
     "zh": "挂窄条的弯杆"
    },
+   "about": {
+    "en": "A curved rod hung with narrow strips.",
+    "zh": "挂着窄条的一根弯杆。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [16814, 1548, 16905, 1618],
    "fitted_dots": {
@@ -13190,6 +13339,11 @@
    "name": {
     "en": "Bottles on small stands and a tray",
     "zh": "小架和托盘上的瓶"
+   },
+   "about": {
+    "en": "Bottles on small stands and a tray.",
+    "zh": "摆在小架和托盘上的瓶子。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [16784, 1118, 16975, 1250],
@@ -13229,6 +13383,11 @@
     "en": "Table with bowls under the thatched umbrella",
     "zh": "草伞下摆碗的桌"
    },
+   "about": {
+    "en": "A table with bowls under the thatched umbrella by the wineshop.",
+    "zh": "脚店旁草伞下摆着碗的桌子。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [16508, 1316, 16634, 1425],
    "fitted_dots": {
@@ -13267,6 +13426,11 @@
     "en": "String of tassels by the wineshop door",
     "zh": "脚店门边的流苏串"
    },
+   "about": {
+    "en": "A string of tassels that hangs by the door of the wineshop.",
+    "zh": "挂在脚店门边的一串流苏。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [16522, 1420, 16562, 1600],
    "fitted_dots": {
@@ -13304,6 +13468,11 @@
     "en": "Red-brown slatted fence before the door",
     "zh": "门前的赤褐色栅栏"
    },
+   "about": {
+    "en": "A red-brown fence of slats before the door of the wineshop.",
+    "zh": "脚店门前的赤褐色栅栏。",
+    "mark": "seen"
+   },
    "ground": [],
    "census_box": [16158, 1440, 16526, 1757],
    "fitted_dots": {
@@ -13340,6 +13509,11 @@
    "name": {
     "en": "Loaded cart with no animals before it",
     "zh": "卸了牲口的货车"
+   },
+   "about": {
+    "en": "A loaded cart whose animals have been taken out, waiting near the wineshop.",
+    "zh": "停在脚店附近的一辆货车，牲口已经卸下。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [16632, 1278, 17030, 1552],

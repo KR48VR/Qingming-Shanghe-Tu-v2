@@ -131,7 +131,6 @@ export const covered = {
   'bridge-s-43/spires': { f: '166,198' },
   'bridge-b-03/hull': { f: '16', i: '1,19,60,77,101,119,161' },
   'bridge-b-03/bow-beams': { f: '4,22,35,38', i: '0,14,17' },
-  'bridge-b-03/windlass': { f: '19' },
   'bridge-b-03/roof': { f: '15,31,45,47,61,63,77,79,95,111,127,133-135', i: '1,3' },
   'bridge-b-03/side-wall': { i: '8,12' },
   'bridge-b-03/roof-gear': { f: '0-1,6-7,9-10,15-16,18-19,24-25', i: '0-2,5-29' },

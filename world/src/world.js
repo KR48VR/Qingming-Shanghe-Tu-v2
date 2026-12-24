@@ -158,11 +158,17 @@ export class World {
   /* ---- each picture ---- */
 
   /** view: see Ground.update. Hides what is out of sight, then nothing more: the page draws. */
+  /** The painter's view, "The world from his side": every built thing, boat and person stands where he drew it. The place itself is not touched. */
+  seat(on) {
+    const turned = !!this.seated !== on; if (turned) { this.seated = on; for (const p of this.pools) p.seat?.(on); this.moving.seat(on); const boat = this.life?.boat; if (!on && boat) { boat.dirty = true; boat.flush(); } }
+    const list = this.figures?.list || []; if (turned || on) for (const f of list) f.changed = true; if (!on) return null; const was = list.map(f => [f.X, f.Y, f.Z, f.size]);
+    for (const f of list) { const l = f.layout; if (!l) continue; const [X, Z] = Q.go(l.X, l.Z); f.X = X; f.Y = l.Y || 0; f.Z = Z; f.size = l.size; } return () => list.forEach((f, i) => { [f.X, f.Y, f.Z, f.size] = was[i]; });
+  }
   prepare(view) {
-    this.figures?.prepare(view);
+    const back = this.seat(!view.eye); try { this.figures?.prepare(view); } finally { back?.(); }
     if (this.renderer) { this.shade ||= this.figures && new Shade(this, this.renderer); this.shade?.prepare(view, (X, Z) => Q.groundAt(X, Z).on); }
     this.ground.update(view); this.look.shared.uTime.value = this.water.phase;
-    for (const o of this.parts) o.visible = !o.userData.hidden && view.sees(o.userData.box, null);
+    for (const o of this.parts) o.visible = !o.userData.hidden && (view.sees(o.userData.box, null) || !view.eye && !!o.userData.restDots && view.sees(o.userData.box, o.userData.restDots));
     if (this.paint) {                                      // the painting, as sharp as each thing in sight needs it
       const need = []; let x0 = 1e9, x1 = -1e9; for (const o of this.parts) { const d = o.userData.restDots || (o.userData.cut && view.dotsOf(o.userData.box)); if (!o.visible || !d) continue; for (const c of view.cells(d, o.userData.box)) { x0 = Math.min(x0, c[0].x0); x1 = Math.max(x1, c[0].x1); need.push(c); } }
       this.paint.want(need); if (x1 > x0) this.paint.see({ x0: Math.max(0, x0), x1: Math.min(P.PAINTING.w - 1, x1) }); else this.paint.unmapped = 0;
