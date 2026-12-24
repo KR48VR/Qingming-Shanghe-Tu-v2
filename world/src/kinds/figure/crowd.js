@@ -4,6 +4,7 @@ import * as P from '../../painter.js';
 import * as Q from '../../place.js';
 import { qYaw, qRot, qMul, RAD } from './bones.js';
 import { person } from './body.js';
+import { near } from './near.js';
 import { beast } from './beast.js';
 import { Batch, skinned, hexRgb } from './batch.js';
 import { Figure, Thing } from './mover.js';
@@ -23,10 +24,10 @@ export function coloursOf(r) {
   if (r.kind === 'animal') { const c = r.colours || {}; return Object.fromEntries(Object.entries({ body: c.body || PLAIN.body, mane: c.mane || PLAIN.mane, load: c.load || PLAIN.load, cloth: PLAIN.cloth, top: PLAIN.body }).map(([k, v]) => [k, lift(v)])); }
   const of = n => r.parts.find(p => p.part === n)?.colour, top = of('top') || PLAIN.top, head = of('head') || PLAIN.head, dark = h => { const c = hexRgb(h), l = (c[0] + c[1] + c[2]) / 3; return l > 105 ? c.map(v => Math.round(v * 80 / l)) : c; }, hat = r.dress.head;
   const c = Object.fromEntries(Object.entries({ skin: soft(of('face') || of('hands') || PLAIN.skin), top, sleeve: of('armR') || of('armL') || top, legs: of('legs') || PLAIN.legs, hips: of('hips') || PLAIN.hips, load: PLAIN.load, wood: PLAIN.wood, shoe: PLAIN.shoe }).map(([k, v]) => [k, lift(v)]));
-  c.hat = hat === 'headcloth-pale' ? lift(head) : ['wide-hat', 'round-hat', 'pointed-hat'].includes(hat) ? hexRgb(head) : dark(head); c.hair = ['hair', 'hair-knot', 'tufts', 'bald'].includes(hat) ? dark(head) : hexRgb('#4a4238'); return c;
+  c.hat = hat === 'headcloth-pale' ? lift(head) : ['wide-hat', 'round-hat', 'pointed-hat'].includes(hat) ? hexRgb(head) : dark(head); c.hair = ['hair', 'hair-knot', 'tufts', 'bald'].includes(hat) ? dark(head) : hexRgb('#4a4238'); c.beard = c.hair.map((v, i) => Math.round(v * .72 + c.skin[i] * .28)); return c;
 }
 /** A figure's three shapes: fine (close by), plain, and far, for when it is no taller than a finger's breadth on the screen. */
-export const shapesOf = r => [true, false, 'far'].map(fine => r.kind === 'thing' ? vehicle(r.type, { id: r.id, fine }) : r.kind === 'animal' ? beast({ kind: r.animal === 'unclear' ? 'donkey' : r.animal, loads: r.loads }, { id: r.id, fine }) : person({ ...r.dress, build: r.build, loads: r.loads }, { id: r.id, fine }));
+export const shapesOf = r => [true, false, 'far'].map(fine => r.kind === 'thing' ? vehicle(r.type, { id: r.id, fine, r }) : r.kind === 'animal' ? beast({ kind: r.animal === 'unclear' ? 'donkey' : r.animal, loads: r.loads }, { id: r.id, fine }) : (r.kit === 2 ? near : person)({ ...r.dress, build: r.build, loads: r.loads }, { id: r.id, fine }));
 
 /** Which record part a piece of the body belongs to. */
 const PART = { neck: 'top', chest: 'top', hair: 'head', beard: 'face', handR: 'hands', handL: 'hands', legR: 'legs', legL: 'legs', footR: 'feet', footL: 'feet' }, LEG = { fr: 'legs', fl: 'legs', hr: 'legs', hl: 'legs', mane: 'neck' };
@@ -59,7 +60,7 @@ export class Crowd {
       const c = this.census.get(r.id), b = c.box, e = { id: r.id, kind: 'figure', figure: f, count: c, mark: 'seen', shape: [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], at: r.foot }; e.name = nameOf(r, c); world.entries.push(e); e.number = world.entries.length; world.byId.set(e.id, e); f.entry = e;
     }
     for (const r of things) if (!world.byId.has(r.id)) {      // chair and barrows, unless someone has built them already
-      const lay = this.layoutOf(r), t = new Thing(r, this.placeOf(r, lay), this.sizeOf(r, lay)), c = this.census.get(r.id), b = c.box; t.layout = lay; this.list.push(t); this.byId.set(r.id, t); const e = { id: r.id, kind: 'figure', figure: t, count: c, mark: 'seen', shape: [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], at: r.foot, name: { en: r.name[0], zh: r.name[1] } }; world.entries.push(e); e.number = world.entries.length; world.byId.set(e.id, e); t.entry = e; t.heldBy(...r.by.map(i => this.byId.get(i)));
+      const lay = this.layoutOf(r), t = new Thing(r, this.placeOf(r, lay), this.sizeOf(r, lay)), c = this.census.get(r.id), b = c.box; t.layout = lay; this.list.push(t); this.byId.set(r.id, t); const e = { id: r.id, kind: 'figure', figure: t, count: c, mark: 'seen', shape: [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], at: r.foot, name: { en: r.name[0], zh: r.name[1] } }; world.entries.push(e); e.number = world.entries.length; world.byId.set(e.id, e); t.entry = e; if (r.by?.length) t.heldBy(...r.by.map(i => this.byId.get(i)));
     }
     for (const f of this.list) if (f.r.rides) f.ride(this.byId.get(f.r.rides));
     this.items = this.list.map(f => this.item(f)); this.make(); if (world.rememberPlaces) this.stillCopy();
@@ -126,7 +127,7 @@ export class Crowd {
     const m = this.copy = new Mesh(g, this.world.washes); m.frustumCulled = false; m.visible = false; this.world.scene.add(m); this.world.rememberPlaces(m);
   }
   make() {
-    const old = this.batch; this.batch = new Batch(this.items); if (old) { old.meshes.forEach(m => { this.world.scene.remove(m); this.world.parts.splice(this.world.parts.indexOf(m), 1); }); old.dispose(); }
+    const old = this.batch; this.batch = new Batch(this.items, { steady: this.list.some(f => f.r.kit === 2) }); if (old) { old.meshes.forEach(m => { this.world.scene.remove(m); this.world.parts.splice(this.world.parts.indexOf(m), 1); }); old.dispose(); }
     for (const m of this.batch.meshes) { this.world.addObject(m); m.userData.box = { distanceToPoint: () => 0, min: { x: -1e6, y: -1e6, z: -1e6 }, max: { x: 1e6, y: 1e6, z: 1e6 }, dots: { x0: -1e9, x1: 1e9, y0: -1e9, y1: 1e9 } }; m.userData.figures = true; }
     this.list.forEach(f => { f.changed = true; }); this.write();
   }
