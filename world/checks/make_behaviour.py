@@ -77,7 +77,7 @@ PLACES = {  # metres of the place (src/place.js), a fourth number in front of th
 }
 P = {k: {'X': v[0], 'Z': v[1], 'about': v[2], 'en': v[3], 'zh': v[4], **({'within': True} if len(v) > 5 else {}), **({'Y': v[6]} if len(v) > 6 else {})} for k, v in PLACES.items()}
 # free seats at a table, from the built shops: middle of the seat, which way a guest faces, its height, the height of the table and how far off its edge is, and where one stands at the end of the bench; metres
-SEATS = [('s-15', 212.42, 15.13, 0, .42, (.74, .34), (211.95, 15.14)), ('s-15', 212.84, 15.13, 0, .42, (.74, .34), (213.30, 15.13)), ('s-36', 195.82, 14.54, 3, .42, (.75, .34), (195.38, 14.57)), ('s-14', 212.41, 32.13, -14, .42, (.74, .36), (211.90, 32.00)), ('s-14', 213.11, 30.42, -14, .42, (.74, .36), (212.60, 30.30))]
+SEATS = [('s-15', 212.42, 15.13, 0, .42, (.74, .34), (211.87, 15.14)), ('s-15', 212.84, 15.13, 0, .42, (.74, .34), (213.38, 15.13)), ('s-36', 195.82, 14.54, 3, .42, (.75, .34), (195.29, 14.57)), ('s-14', 212.41, 32.13, -14, .42, (.74, .36), (211.82, 31.98)), ('s-14', 213.11, 30.42, -14, .42, (.74, .36), (212.52, 30.28))]
 SHOP = {'s-06': ('the open eating shop', '敞开的食店'), 's-15': ('the mat shed by the bridge', '桥边的席棚'), 's-36': ('the shed by the river', '河边的棚子'), 's-14': ('the tiled house by the mat sheds', '席棚旁的瓦屋')}
 
 # ---------- the words for a step ----------

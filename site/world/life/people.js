@@ -11,7 +11,7 @@ const UPRIGHT = ['waits', 'rest', 'stand', 'stand-pole', 'easy', 'tend', 'at-rai
 export class People {
   constructor(world, data, map, boat) {
     this.world = world; this.map = map; this.boat = boat; this.data = data; this.places = data.places; this.crowd = world.figures; this.byId = new Map(); this.list = [];
-    for (const c of data.cards) { const f = this.crowd.byId.get(c.id); if (!f) throw new Error('a card for nobody: ' + c.id); const a = { id: c.id, c, f, size0: f.size, aboard: /^(boat|roof)/.test(f.r.on), wide: WIDE[f.kind], firm: FIRM.test(f.r.posture || '') || /outside|stall|tied|driverless|eat/.test(c.then[0].because) && !c.then[0].for }; this.byId.set(c.id, a); this.list.push(a); }
+    for (const c of data.cards) { const f = this.crowd.byId.get(c.id); if (!f) throw new Error('a card for nobody: ' + c.id); const a = { id: c.id, c, f, size0: f.size, aboard: /^(boat|roof)/.test(f.r.on), wide: WIDE[f.kind], firm: FIRM.test(f.r.posture || '') || ['seated', 'on-ground', 'crouch'].includes(c.rest?.move) || /outside|stall|tied|driverless|eat/.test(c.then[0].because) && !c.then[0].for }; this.byId.set(c.id, a); this.list.push(a); }
     const order = new Map(this.crowd.list.map((f, i) => [f.id, i])); this.list.sort((a, b) => (a.c.order ? 0 : 1) - (b.c.order ? 0 : 1) || order.get(a.id) - order.get(b.id));
     /* the ground under a walker: the world's own, eased into the painted footing near the painted place (the figures' own rule
        holds the painted height for a whole body length and then lets go, which on the bridge's slope is a drop) */
@@ -58,7 +58,7 @@ export class People {
   crest(a, to) {
     const F = this.world.places.frame, c = F.near_foot.centre, along = q => (q.X - c[0]) * F.along[0] + (q.Z - c[1]) * F.along[1]; if (a.leads || a.part < 0 || along(a.f) > 9 || along(to) < 9.5) return true; let n = 0, great = 0;
     for (const b of this.list) { if (b === a || b.part < 0 || b.f.kind !== 'person') continue; const h = b.head, T = h.trip || b.f.mount && this.byId.get(b.f.mount.id).trip; if (!T || along(T.to) < 9.5) continue; const s = along(b.f); if (s > 18 || h.meet) continue; if (h.leads && b.party !== b.id && !h.f.r.rides && ['chair', 'rider'].includes(h.c.heavy)) { if (s > 2) great = 1; } else if (s > 5) n++; }
-    return n < (great ? 2 : along(a.f) < 3 ? 3 : this.t < 20 ? 4 : 5);
+    return n < (great ? 2 : along(a.f) < 3 ? 3 : this.t < 20 ? 4 : this.t < 26 ? 5 : 6);
   }
   /** Rule 14: a chair, a rider or a string of animals waits on the bank until no other such party is crossing the bridge */
   clearWay(a, to) { if (!a.leads || !a.c.heavy || this.inPart(a.f) >= 0) return true; const F = this.world.places.frame, c = F.near_foot.centre, over = (p, q) => ((p.X - c[0]) * F.along[0] + (p.Z - c[1]) * F.along[1] - 9) * ((q.X - c[0]) * F.along[0] + (q.Z - c[1]) * F.along[1] - 9) < 0; if (!over(a.f, to)) return true; return !this.list.some(b => b !== a && b.leads && b.c.heavy && b.trip && (this.onBridge(b) || over(b.f, b.trip.to))); }
@@ -190,7 +190,7 @@ export class People {
     const f = a.f; if (this.asPainted(a)) { if ((a.mine || this.t >= 2.5 * a.lag + (a.trip ? 3 : 0)) && !(f.kind !== 'person' && a.trip)) this.easeIn(a); return; }
     if (f.kind !== 'person' && f.doing.startsWith('walk') && hypot(f.X - a.wx, f.Z - a.wz) < .12) { a.waits += .1; if (a.waits > 3 && f.v < .02) { a.waits = 0; f.play('waits', { seed: a.lag, over: 1.6 }); } return; } if (f.kind !== 'person') { a.waits = 0; a.wx = f.X; a.wz = f.Z; if (f.doing === 'stand' && f.b >= 1 && f.s > .9 && !f.goal && !a.trip) f.play('waits', { seed: a.lag, over: 1.6 }); return; }
     /* held up on the way for more than a moment: they stand, and set off again when there is room */
-    if (f.kind === 'person' && f.doing.startsWith('walk') && !f.home && !f.mount && !a.c.heavy && !a.trip?.last && hypot(f.X - a.wx, f.Z - a.wz) < .12) { a.waits += .1; if (a.waits > 3) { a.waits = 0; f.play('stand'); } return; } a.waits = 0; a.wx = f.X; a.wz = f.Z;
+    if (f.kind === 'person' && f.doing.startsWith('walk') && !f.home && !f.mount && !a.c.heavy && !a.trip?.last && hypot(f.X - a.wx, f.Z - a.wz) < .12) { a.waits += .1; if (a.waits > 1.8) { a.waits = 0; f.play('stand'); } return; } a.waits = 0; a.wx = f.X; a.wz = f.Z;
     if (['point', 'call', 'lead'].includes(f.doing) && f.s > 6 && !f.goal && !a.speak && !a.over && !['act', 'crew', 'eat'].includes(a.c.then[a.i].do)) { const face = f.faceTo; f.play('stand'); f.faceTo = face; return; }
     if (f.doing !== 'stand' || f.b < 1 || f.s < .9 || f.goal || f.mount || a.over || a.speak || a.sitting || f.job.length || a.c.heavy === 'chair') return; const q = { seed: a.lag, over: 1.4 }, to = a.s.to;
     if (f.painted.load?.pole && !f.down) { f.play('stand-pole', q); return; } if (f.faceTo === null && to?.inn > 0 && to.inn < 1 && !a.c.heavy && !f.painted.load && hypot(to.X - f.X, to.Z - f.Z) < .3) { const F = this.world.places.frame, c = F.near_foot.centre, u = abs((f.X - c[0]) * F.across[0] + (f.Z - c[1]) * F.across[1]), o = this.outward(to); if (abs(wrap(atan2(o.X - f.X, o.Z - f.Z) - f.heading)) < .12) { f.play('at-rail', { ...q, rail: 1 / f.size, reach: max(.17, min(.33, (4.35 - u) / f.size)), tilt: (this.world.places.height(to.s + .3) - this.world.places.height(to.s - .3)) / .6 * (to.side ? -1 : 1) }); return; } }

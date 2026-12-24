@@ -21,7 +21,7 @@
         and stays a little longer, though not for ever, where the deck would grow thin without them; staying on, they stroll now and then to another place near by. What we aim at once time runs
         is about 36 staying on the near part, 20 over the middle and 29 on the far part, besides those who only pass; the painter has 52, 29 and 8. That is
         our reading: about one person on every 4 square metres of the far part, half the painter's own crowding on the near part.
-    13  Nobody sets out over the top toward the far end while five others are on their way: they go one by one, not in a column.
+    13  Nobody sets out over the top toward the far end while four to six others (the first few leave more room) are on their way: they go one by one, not in a column.
     14  A chair, a rider or a string of animals waits on the bank until no other such party is crossing. (At the painted moment several are on the bridge already.)
     15  Nobody stays as a statue. Within a few seconds everyone eases from the painted pose into one they could keep up: on the seat, the rail or the ground that holds them, at their work, or on their feet; and there they go on living a little.
 
