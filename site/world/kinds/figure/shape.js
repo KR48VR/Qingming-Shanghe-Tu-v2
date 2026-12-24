@@ -17,8 +17,9 @@ export class Shape {
       lies level unless it has its own `u` (a quarter round, toward the left) and `v` (the front). `b` is [joint] or
       [joint, joint, share of the second], or a sum giving that for (angle, point). `wave(angle)` moves a corner:
       [out, up]. A ring may give its places itself: `f(angle)` -> [x, y, z]. Angles: 0 is the front, a quarter is the left. Returns the skin, on which strokes can be laid. */
-  loft(rings, { n = 8, caps = '', open = 0 } = {}) {
-    if (this.far) { n = this.beast ? Math.max(4, Math.ceil(n * .5)) : /^(hat|load)/.test(this.P) ? Math.max(5, Math.ceil(n * (this.near && this.P === 'hat' ? .32 : .5))) : Math.max(3, Math.ceil(n * .28)); if (rings.length > 2) { const m = rings.length > 6 ? [Math.round((rings.length - 1) * .3), Math.round((rings.length - 1) * .65)] : rings.length > 3 ? [rings.length >> 1] : []; rings = rings.filter((r, i) => i === 0 || i === rings.length - 1 || m.includes(i)); } } else
+  loft(rings, { n = 8, caps = '', open = 0, full = false } = {}) {
+    if (full && !this.fine) { n = this.far ? 7 : 10; rings = rings.filter((r, i) => i === 0 || i === rings.length - 1 || r.keep); }      // a big full sack goes flat when it loses the rings a coat can spare
+    else if (this.far) { n = this.beast ? Math.max(4, Math.ceil(n * .5)) : /^(hat|load)/.test(this.P) ? Math.max(5, Math.ceil(n * (this.near && this.P === 'hat' ? .32 : .5))) : Math.max(3, Math.ceil(n * .28)); if (rings.length > 2) { const m = rings.length > 6 ? [Math.round((rings.length - 1) * .3), Math.round((rings.length - 1) * .65)] : rings.length > 3 ? [rings.length >> 1] : []; rings = rings.filter((r, i) => i === 0 || i === rings.length - 1 || m.includes(i)); } } else
     if (!this.fine) { n = Math.max(4, Math.ceil(n * .55)); if (rings.length > 3) rings = rings.filter((r, i) => i === 0 || i === rings.length - 1 || (r.keep ?? i % 2 === (rings.length > 5 ? 0 : 1))); }
     const at = (r, a) => {
       if (r.f) return r.f(a);

@@ -14,6 +14,12 @@ export function measure(now, rest) {
   const s = J[0][0] ** 2 + J[0][1] ** 2 + J[1][0] ** 2 + J[1][1] ** 2, d = Math.abs(J[0][0] * J[1][1] - J[0][1] * J[1][0]), least = Math.sqrt(Math.max(0, (s - Math.sqrt(Math.max(0, s * s - 4 * d * d))) / 2)), g = P.toPainting(rest[0][0], 0, rest[0][2])[1], due = P.scaleAt(D[0][0]) * P.localSize(D[0][0], g);
   return { wide, pulled: due / Math.max(least, 1e-6), area: at.reduce((q, p, k) => { const r = at[(k + 1) % at.length]; return q + p[0] * r[1] - r[0] * p[1]; }, 0) / 2 * Math.sign(best.det), due };
 }
+/** The way a face looks, in one whole number (1 to 65536; 0: it has none): what the screen would guess from dot to dot flickers. Read back in looks/painted.js. */
+export function faceCode(q) {
+  let n = [0, 0, 0]; for (let i = 1; i + 1 < q.length; i++) { const a = sub(q[i], q[0]), b = sub(q[i + 1], q[0]); n = [n[0] + a[1] * b[2] - a[2] * b[1], n[1] + a[2] * b[0] - a[0] * b[2], n[2] + a[0] * b[1] - a[1] * b[0]]; }
+  const w = Math.abs(n[0]) + Math.abs(n[1]) + Math.abs(n[2]); if (!(w > 1e-9)) return 0; let [x, y, z] = n.map(v => v / w); if (z < 0) [x, y] = [(1 - Math.abs(y)) * (x < 0 ? -1 : 1), (1 - Math.abs(x)) * (y < 0 ? -1 : 1)];
+  return 1 + Math.round((x * .5 + .5) * 254) * 256 + Math.round((y * .5 + .5) * 254);
+}
 /** Which way a face runs, for the grain of its wood: eighths of a half turn from level, in the measures looks/painted.js draws by (level along the face, and up it). */
 export function runs(q) {
   let d = null, l = 0; for (let i = 0; i < q.length; i++) { const e = sub(q[(i + 1) % q.length], q[i]), m = len(e); if (m > l * 1.001) { l = m; d = e; } } if (!d) return 0;
