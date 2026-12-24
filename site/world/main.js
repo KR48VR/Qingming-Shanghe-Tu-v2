@@ -293,7 +293,7 @@ const area = o => { let s = 0; for (let i = 0; i < o.length; i++) { const p = o[
 function whatPainted(sx, sy) {
   const b = paintBox(), dot = [b.x0 + (b.x1 - b.x0) * sx / stage.clientWidth, b.y0 + (b.y1 - b.y0) * sy / stage.clientHeight]; if (dot[0] < 0 || dot[0] > P.PAINTING.w || dot[1] < 0 || dot[1] > P.PAINTING.h) return { mark: 'uncertain', dot, off: true };
   const near = 9 * (b.x1 - b.x0) / stage.clientWidth, holds = o => inside(o, ...dot), wide = o => { const xs = o.map(p => p[0]), ys = o.map(p => p[1]); return [[Math.min(...xs) - near, Math.min(...ys) - near], [Math.max(...xs) + near, Math.min(...ys) - near], [Math.max(...xs) + near, Math.max(...ys) + near], [Math.min(...xs) - near, Math.max(...ys) + near]]; };
-  const list = world.entries.filter(e => kinds[e.kind] && e.kind !== 'cover' && !world.made.replaced.has(e.id)).map(e => ({ e, o: e.shape || e.footprint })).filter(q => q.o?.length > 2).sort((p, q) => area(p.o) - area(q.o));
+  const list = world.entries.filter(e => kinds[e.kind] && !['cover', 'shade'].includes(e.kind) && !world.made.replaced.has(e.id)).map(e => ({ e, o: e.shape || e.footprint })).filter(q => q.o?.length > 2).sort((p, q) => area(p.o) - area(q.o));
   const hit = list.find(q => holds(q.o)) || list.find(q => ['figure', 'doubtful'].includes(q.e.kind) && holds(wide(q.o)));      // a finger just beside someone small means them
   if (hit) return { e: hit.e, mark: 'seen', dot, painting: true }; const g = P.toGround(...dot); return { e: world.groundEntry(dot[0], dot[1], g.on === 'water'), mark: 'seen', dot, ground: true, painting: true };
 }
@@ -303,12 +303,13 @@ function what(sx, sy) {                                   // read the counting p
   const x = Math.min(w - 1, Math.floor(sx / stage.clientWidth * w)), y = Math.min(h - 1, Math.floor((1 - sy / stage.clientHeight) * h)); let i = 4 * (y * w + x);
   if (!px[i + 1] && !px[i + 2]) { let best = 17; for (let b = -4; b <= 4; b++) for (let a = -4; a <= 4; a++) { const X = x + a, Y = y + b, d = a * a + b * b, k = 4 * (Y * w + X); if (d < best && X >= 0 && Y >= 0 && X < w && Y < h && (px[k + 1] || px[k + 2])) { best = d; i = k; } } }      // a finger just beside a thin thing means the thing
   const mark = painted.MARKS[px[i]], number = px[i + 1] + 256 * px[i + 2];
-  if (number) { const e = world.entries[number - 1]; const s = e.shape || e.footprint || e.line || e.outline, m = s ? s.reduce((a, p) => [a[0] + p[0] / s.length, a[1] + p[1] / s.length], [0, 0]) : e.at; return { e, mark, dot: m }; }
+  const shade = world.entries[number - 1]?.kind === 'shade' ? world.entries[number - 1] : null;      // it has no place of its own: it is asked about where the finger is
+  if (number && !shade) { const e = world.entries[number - 1]; const s = e.shape || e.footprint || e.line || e.outline, m = s ? s.reduce((a, p) => [a[0] + p[0] / s.length, a[1] + p[1] / s.length], [0, 0]) : e.at; return { e, mark, dot: m }; }
   let dot;
   if (paint) { const b = paintBox(); dot = [b.x0 + (b.x1 - b.x0) * sx / stage.clientWidth, b.y0 + (b.y1 - b.y0) * sy / stage.clientHeight]; }
   else { corner.set(sx / stage.clientWidth * 2 - 1, 1 - sy / stage.clientHeight * 2, .5).unproject(camera).sub(eye).normalize(); if (corner.y > -1e-3) return { mark: 'none' }; const hit = Y => { const k = (Y - eye.y) / corner.y; return [eye.x + corner.x * k, Y, eye.z + corner.z * k]; }; let q = hit(0); if (Q.groundAt(q[0], q[2]).on === 'water') q = hit(P.waterLevel()); dot = Q.seenAt(...q); }
   if (mark === 'none' || dot[0] < 0 || dot[0] > P.PAINTING.w || dot[1] < 0 || dot[1] > P.PAINTING.h) return { mark: 'uncertain', dot, off: true };
-  const g = P.toGround(...dot), cover = world.entries.filter(e => e.kind === 'cover' && inside(e.shape, ...dot)).sort((a, b) => area(a.shape) - area(b.shape))[0];
+  if (shade) return { e: shade, mark, dot }; const g = P.toGround(...dot), cover = world.entries.filter(e => e.kind === 'cover' && inside(e.shape, ...dot)).sort((a, b) => area(a.shape) - area(b.shape))[0];
   return { e: world.groundEntry(dot[0], dot[1], g.on === 'water'), mark, dot, ground: true, cover };
 }
 function ask(sx, sy) { asking = { a: what(sx, sy), x: sx, y: sy, all: false }; $('helpbox').hidden = true; showCard(); if (document.activeElement === stage) $('card').focus({ preventScroll: true }); }
@@ -318,6 +319,7 @@ function everything(a) {
   if (a.ground && !a.painting) line(a.mark, a.mark === 'reading' ? words.hidden : words.brush); if (a.ground && !paint && mover.mode === 'walk') line('reading', words.grain);
   if (a.cover && a.mark === 'reading') { const n = words[a.cover.of] || words.other; line('seen', words.stood.map((w, i) => w.replace('{thing}', n[i]))); }
   for (const s of world.life.says(e, kinds[e.kind].says(e, a.mark))) list.push(s);
+  if (e.kind === 'shade') return tidy(e, list);
   const foot = a.ground ? a.dot : e.at || (e.footprint && e.footprint[0]), how = foot && P.localSize(...foot); if (how && Math.abs(how - 1) > .15) { const n = Math.round(how < 1 ? how * 10 : (how - 1) * 10); line('reading', (how < 1 ? words.smaller : words.larger).map(w => w.replace('{n}', n))); }
   const far = a.ground ? 0 : world.places.moved(e); if (far > .5) line('reading', words.shifted.map(w => w.replace('{n}', far.toFixed(1))));
   return tidy(e, list);
@@ -328,7 +330,7 @@ function badge(m) { const s = make('span', 'mark'), i = make('i', 'sw ' + m); i.
 function detail(a) {
   const e = a.e, pts = a.ground || !(e.shape || e.footprint) ? null : e.shape || e.footprint, xs = pts && pts.map(p => p[0]), ys = pts && pts.map(p => p[1]), W = P.PAINTING.w, H = P.PAINTING.h;
   const b = pts ? { x0: Math.min(...xs) - 30, x1: Math.max(...xs) + 30, y0: Math.min(...ys) - 30, y1: Math.max(...ys) + 30 } : { x0: a.dot[0] - 230, x1: a.dot[0] + 230, y0: a.dot[1] - 170, y1: a.dot[1] + 170 };
-  let w = Math.max(b.x1 - b.x0, 60), h = Math.min(H, Math.max(b.y1 - b.y0, 60)); if (w < h) w = h; if (w > h * 1.8) { h = Math.min(H, w / 1.8); } const cx = Math.min(W - w / 2, Math.max(w / 2, (b.x0 + b.x1) / 2)), cy = Math.min(H - h / 2, Math.max(h / 2, (b.y0 + b.y1) / 2));
+  let w = Math.max(b.x1 - b.x0, 170), h = Math.min(H, Math.max(b.y1 - b.y0, 150)); if (w < h) w = h; if (w > h * 1.8) { h = Math.min(H, w / 1.8); } const cx = Math.min(W - w / 2, Math.max(w / 2, (b.x0 + b.x1) / 2)), cy = Math.min(H - h / 2, Math.max(h / 2, (b.y0 + b.y1) / 2));
   const c = make('canvas'), box = { x0: cx - w / 2, x1: cx + w / 2, y0: cy - h / 2, y1: cy + h / 2 }; c.width = 680; c.height = Math.round(680 * h / w); c.setAttribute('role', 'img'); c.setAttribute('aria-label', t('detail'));
   const g = c.getContext('2d'); let tries = 0; const paintIt = () => { if (!drawPainting(g, box, c.width, c.height) && tries++ < 60) setTimeout(paintIt, 120); }; paintIt(); return c;
 }

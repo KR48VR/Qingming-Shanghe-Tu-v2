@@ -90,6 +90,6 @@ main { position: relative; flex: 1; min-height: 0; }
 @media (max-width: 300px) {                               /* a phone at double size */
   .banner { flex-wrap: wrap; gap: 0; font-size: 13px; line-height: 17px; padding: 0 6px 2px; } .banner p.brief { order: 3; flex: 0 0 100%; } .banner .brief span { display: inline; } .banner a { max-width: none; font-size: 14px; } #lang { margin-left: auto; }
   .bar { max-height: 128px; overflow-y: auto; pointer-events: auto; background: rgba(244, 241, 234, .6); border-top: 1px solid var(--line); } .clock { position: static; }
-  .pad { width: 72px; height: 72px; left: 8px; } .pad span { width: 30px; height: 30px; margin: -15px; } .lift { flex-direction: row; right: 8px; } .shares { left: 8px; width: auto; padding: 4px 8px; } .shares p { display: none; } .shares li { min-height: 18px; line-height: 18px; } .shares .sw { width: 16px; height: 16px; }
+  .pad { width: 72px; height: 72px; left: 8px; } .pad span { width: 30px; height: 30px; margin: -15px; } .lift { flex-direction: row; right: 8px; } .shares { left: 8px; top: 3px; width: auto; padding: 2px 8px; } .shares p { display: none; } .shares li { min-height: 17px; line-height: 17px; } .shares .sw { width: 16px; height: 16px; }
   .sheet h2 { font-size: 17px; }
 }
