@@ -177,7 +177,7 @@ export class Figure {
         const p = (this.phase + G.order[i]) % 1, T = this.T || 1;
         if (p >= G.down) {                               // in the air
           if (!f.swing || !f.swing.gait) { f.swing = { gait: true, p: f.p, q: f.q, from: (p - G.down) / (1 - G.down) }; f.base = null; }
-          const s0 = f.swing.from, s = clamp(((p - G.down) / (1 - G.down) - s0) / (1 - s0), 0, 1), left = (1 - p) * T, h = this.heading, ahead = this.v * left + (this.o.spot ? 0 : this.v * T * G.down * .5), X = this.X + Math.sin(h) * ahead, Z = this.Z + Math.cos(h) * ahead;
+          /* whoever walks behind a sedan chair sets the feet down shorter: on the slope its box hangs low in front of the shins */ const s0 = f.swing.from, s = clamp(((p - G.down) / (1 - G.down) - s0) / (1 - s0), 0, 1), left = (1 - p) * T, h = this.heading, behindChair = this.holds?.pair && this.holds.by[1] === this, ahead = this.v * left + (this.o.spot ? 0 : this.v * T * G.down * (behindChair ? .28 : .5)), X = this.X + Math.sin(h) * ahead, Z = this.Z + Math.cos(h) * ahead;
           const x = (i % 2 ? 1 : -1) * G.wide, z = this.kind === 'beast' ? (i < 2 ? .34 : -.48) : 0, to = this.footAt(x, z, h + (i % 2 ? 4 : -4) * RAD * (this.kind === 'beast' ? 0 : 1), qYaw(h), X, Z), end = this.kind === 'beast' || this.o.spot ? to : this.tipped(to, -10), e = ease(0, 1, s), up = Math.sin(Math.PI * s) ** 2 * G.lift * sz * (.55 + .45 * this.going);
           f.p = mix(f.swing.p, end.p, e); f.p[1] += up; f.q = qMul(qMix(f.swing.q, end.q, e), qTurn([(this.kind === 'beast' ? 26 : 14) * Math.sin(Math.PI * Math.min(1, s * 1.3)) * (s < .77 ? 1 : 0), 0, 0])); f.to = to; f.own = false; f.planted = false;
         } else {                                         // on the ground
