@@ -49,7 +49,7 @@
   "back-roof": {
    "mark": "reading",
    "source": "yzfs-siku",
-   "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is the director’s reading",
+   "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is our reading",
    "rule": "buildings-roof-slope"
   },
   "under-roof": {
@@ -114,7 +114,7 @@
   "door": {
    "mark": "reading",
    "source": "yzfs-siku",
-   "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is the director’s reading",
+   "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
    "rule": "buildings-doors"
   },
   "stairs": {
@@ -994,7 +994,7 @@
      "not_shown": "back-roof",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is the director’s reading",
+     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is our reading",
      "faces": {
       "back-roof": 21
      }
@@ -1173,7 +1173,7 @@
      "not_shown": "door",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is the director’s reading",
+     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
       "door": 14
      }
@@ -1281,7 +1281,7 @@
      "not_shown": "back-roof",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is the director’s reading",
+     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is our reading",
      "faces": {
       "back-roof": 21
      }
@@ -1392,7 +1392,7 @@
      "not_shown": "door",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is the director’s reading",
+     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
       "door": 14
      }
@@ -1493,7 +1493,7 @@
      "not_shown": "back-roof",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is the director’s reading",
+     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is our reading",
      "faces": {
       "back-roof": 21
      }
@@ -1635,7 +1635,7 @@
      "not_shown": "door",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is the director’s reading",
+     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
       "door": 14
      }
@@ -1771,7 +1771,7 @@
      "not_shown": "back-roof",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is the director’s reading",
+     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is our reading",
      "faces": {
       "back-roof": 21
      }
@@ -1931,7 +1931,7 @@
      "not_shown": "door",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is the director’s reading",
+     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
       "door": 14
      }
@@ -2079,7 +2079,7 @@
      "not_shown": "back-roof",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is the director’s reading",
+     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is our reading",
      "faces": {
       "back-roof": 21
      }
@@ -2182,7 +2182,7 @@
      "not_shown": "back-roof",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is the director’s reading",
+     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is our reading",
      "faces": {
       "back-roof": 21
      }
@@ -2309,7 +2309,7 @@
      "not_shown": "door",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is the director’s reading",
+     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
       "door": 14
      }
@@ -2508,7 +2508,7 @@
      "not_shown": "back-roof",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is the director’s reading",
+     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is our reading",
      "faces": {
       "back-roof": 21
      }
@@ -2634,7 +2634,7 @@
      "not_shown": "door",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is the director’s reading",
+     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
       "door": 14
      }
@@ -2705,7 +2705,7 @@
      "not_shown": "back-roof",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is the director’s reading",
+     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is our reading",
      "faces": {
       "back-roof": 21
      }
@@ -2783,7 +2783,7 @@
      "not_shown": "door",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is the director’s reading",
+     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
       "door": 14
      }
@@ -2885,7 +2885,7 @@
      "not_shown": "back-roof",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is the director’s reading",
+     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is our reading",
      "faces": {
       "back-roof": 21
      }
@@ -3674,7 +3674,7 @@
      "not_shown": "back-roof",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is the director’s reading",
+     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is our reading",
      "faces": {
       "back-roof": 21
      }
@@ -3783,7 +3783,7 @@
      "not_shown": "door",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is the director’s reading",
+     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
       "door": 14
      }
@@ -3894,7 +3894,7 @@
      "not_shown": "back-roof",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is the director’s reading",
+     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is our reading",
      "faces": {
       "back-roof": 21
      }
@@ -4029,7 +4029,7 @@
      "not_shown": "back-roof",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is the director’s reading",
+     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is our reading",
      "faces": {
       "back-roof": 21
      }
@@ -4185,7 +4185,7 @@
      "not_shown": "door",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is the director’s reading",
+     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
       "door": 14
      }
@@ -4240,7 +4240,7 @@
      "not_shown": "back-roof",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is the director’s reading",
+     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is our reading",
      "faces": {
       "back-roof": 21
      }
@@ -4366,7 +4366,7 @@
      "not_shown": "door",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is the director’s reading",
+     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
       "door": 14
      }
@@ -4534,7 +4534,7 @@
      "not_shown": "door",
      "mark": "reading",
      "source": "yzfs-siku",
-     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is the director’s reading",
+     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
       "door": 14
      }
