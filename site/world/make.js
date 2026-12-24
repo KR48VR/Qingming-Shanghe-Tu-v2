@@ -49,7 +49,7 @@ export class Pen {
       const g = new THREE.BufferGeometry(); g.setAttribute('position', f32(this.pos, 3)); g.setAttribute('aTone', f32(this.tone, 1)); g.setAttribute('aTag', f32(this.tag, 3)); g.setAttribute('aRest', f32(this.rest, 4));
       const m = new THREE.Mesh(g, washes); m.frustumCulled = false; m.renderOrder = -2; out.push(m);
     }
-    if (this.a.length && lines) out.push(new LinePool(this, lines).mesh);
+    if (this.a.length && lines) { const l = new LinePool(this, lines), tag = out[0]?.geometry.attributes.aTag.array; l.faces = tag && { pos: pooled ? out[0].userData.pool.here : out[0].geometry.attributes.position.array.slice(), entry: i => tag[9 * i] }; out.push(l.mesh); }
     if (this.cut.length && cuts) {
       const g = new THREE.BufferGeometry(); g.setAttribute('position', f32(this.cut, 3)); g.setAttribute('aDrawn', f32(this.cutRest, 3)); g.setAttribute('aTag', f32(this.cutTag, 3)); g.setAttribute('aFoot', f32(this.foot, 2));
       const m = new THREE.Mesh(g, cuts); m.frustumCulled = false; m.renderOrder = 4; m.userData.cut = true; out.push(m);

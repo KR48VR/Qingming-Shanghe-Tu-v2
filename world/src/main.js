@@ -14,6 +14,7 @@ import { World, P, Q, lens, inside } from './world.js';
 import { Mover, EYE } from './move.js';
 import { kinds } from './kinds/index.js';
 import * as painted from './looks/painted.js';
+import { hang } from './looks/patterns.js';
 import { addFigures } from './kinds/figure.js';
 import { Smooth } from './smooth.js';
 import { addLife } from './life/life.js';
@@ -101,10 +102,14 @@ async function openView(link) {
   const v = readView(link); if (!v) { ready = true; return; }
   const c = world.clock; c.running = false; c.paintedMoment(); const steps = Math.round(v.seconds * 30); for (let i = 0; i < steps;) { const end = performance.now() + 60; while (i < steps && performance.now() < end) { c.step(); i++; } await new Promise(q => setTimeout(q, 0)); }
   mover.put(v.way, { ...v, exactly: true });
-  if (v.way === 'walk') { const s = world.standAt(v.X, v.Z, v.Y - EYE); if (Math.abs(s.Y - (v.Y - EYE)) < .5 && world.canStand(v.X, v.Z, s.Y)) { mover.X = v.X; mover.Z = v.Z; mover.floor = s.Y; mover.Y = s.Y + EYE; } }      // on the deck, not on the walkway beneath it
+  if (v.way === 'walk') stepOn(v.X, v.Z, v.Y - EYE);
   ready = true; state(); redraw();
 }
-function linkTo() { const m = mover, f = (q, k = 2) => +q.toFixed(k); return `${location.origin}${location.pathname}?view=${[m.mode, f(m.X), f(m.Y), f(m.Z), f(m.yaw * 180 / Math.PI, 1), f(m.pitch * 180 / Math.PI, 1), Math.round(world.clock.t)]}`; }
+/** Stand at the height the link tells: on the deck, not on the walkway or the bank beneath it. A link gives whole centimetres, and at the very edge of the deck that is enough to lie beside it: then the nearest place on it is meant. */
+function stepOn(X, Z, floor) {
+  for (const r of [0, .02, .05, .1, .2, .35]) for (let a = 0; a < (r ? 12 : 1); a++) { const x = X + r * Math.cos(a * Math.PI / 6), z = Z + r * Math.sin(a * Math.PI / 6), s = world.standAt(x, z, floor); if (Math.abs(s.Y - floor) < .28 && world.canStand(x, z, floor)) { mover.X = x; mover.Z = z; mover.floor = s.Y; mover.Y = s.Y + EYE; return true; } } return false;
+}
+function linkTo() { const m = mover, f = (q, k = 2) => +q.toFixed(k); return `${location.origin}${location.pathname}?view=${[m.mode, f(m.X), f(m.mode === 'walk' ? m.floor + EYE * m.size : m.Y), f(m.Z), f(m.yaw * 180 / Math.PI, 1), f(m.pitch * 180 / Math.PI, 1), Math.round(world.clock.t)]}`; }
 
 /** Good places to stand by the bridge, with it in view and room ahead: [X, Z, heading in degrees]. The first is where the page opens. */
 const SPOTS = [[224.7, 21.1, -48], [216, 16, -21], [208, 20, 10], [200, 20, 33], [188, 16, 61], [208, -12, 169], [220, -16, -155], [228, -12, -131]];
@@ -131,7 +136,7 @@ function setWay(m) {
   if (m === mover.mode) { state(); return; }
   const from = mover.state(), s = { X: mover.X, Z: mover.Z, yaw: mover.yaw };
   if (m === 'soar') { s.yaw = clampAngle(mover.yaw) * .3; s.Z += 34; }
-  const high = mover.mode === 'soar'; mover.put(m, s); if (m === 'walk' && !(high && here === 'bridge' && nearBridge(s))) clearAhead(); if (!still) glide = { from, to: mover.state(), at: 0 }; redraw(); if (!$('helpbox').hidden) showHelp(); state(); news(t('nowWay').replace('{name}', t(m)));
+  const high = mover.mode === 'soar'; if (m === 'walk' && high) setDown(s); else { mover.put(m, s); if (m === 'walk') clearAhead(); } if (!still) glide = { from, to: mover.state(), at: 0 }; redraw(); if (!$('helpbox').hidden) showHelp(); state(); news(t('nowWay').replace('{name}', t(m)));
 }
 /** For someone just set down on their feet: the way to face, nearest to the one given, with nothing built and nobody within
     CLEAR metres ahead, a little to each side and a little up and down. If people stand all round, only what is built counts;
@@ -145,10 +150,20 @@ function clearAhead() {
   }
   [mover.X, mover.Z] = was; mover.yaw = first.yaw;
 }
-/** Down from high above the bridge: at the nearest of the good places, facing it. */
-function nearBridge(from) {
-  for (const [X, Z, h] of [...SPOTS].sort((a, b) => Math.hypot(a[0] - from.X, a[1] - from.Z) - Math.hypot(b[0] - from.X, b[1] - from.Z))) { const yaw = h * Math.PI / 180; mover.put('walk', { X, Z, yaw }); const w = wayFrom(yaw); if (w.free && Math.abs(clampAngle(w.yaw - yaw)) < .3) { mover.yaw = w.yaw; return true; } }
-  mover.put('walk', from); return false;
+/** Down from high above: on the ground the visitor was looking at, or as near to it as one can stand, with room ahead. Where the bridge is within SIGHT
+    it is what they face, and it must be seen, not only be there: a small counting picture tells. Close by, the good places are tried first. */
+const SIGHT = 42;                                         // metres
+function setDown(s) {
+  const d = Math.min(70, Math.max(0, (mover.Y - EYE) / Math.tan(Math.max(.35, -mover.pitch)))), at = { X: s.X + Math.sin(mover.yaw) * d, Z: s.Z - Math.cos(mover.yaw) * d, yaw: s.yaw }, span = world.decks.filter(k => !k.floor && k.e?.thing?.id === 'bridge-bridge' || k.e?.id === 'bridge-bridge-1').flatMap(k => k.d.map(q => [(q.n[0] + q.f[0]) / 2, (q.n[1] + q.f[1]) / 2])), far = (X, Z) => Math.min(...span.map(q => Math.hypot(q[0] - X, q[1] - Z)));
+  mover.put('walk', at); const first = [mover.X, mover.Z], list = far(...first) < SIGHT + 20 ? [...SPOTS].sort((a, b) => Math.hypot(a[0] - at.X, a[1] - at.Z) - Math.hypot(b[0] - at.X, b[1] - at.Z)).slice(0, 5) : []; list.push(first); for (let r = 2; r <= 17; r += 3) for (let a = 0; a < 8; a++) list.push([first[0] + r * Math.cos(a * Math.PI / 4), first[1] + r * Math.sin(a * Math.PI / 4)]);
+  let spare = null; for (const [X, Z] of list) {
+    mover.put('walk', { X, Z, yaw: at.yaw }); if (!world.canStand(mover.X, mover.Z, mover.floor)) continue; const close = far(mover.X, mover.Z) < SIGHT, mid = span[span.length >> 1], aims = close ? [mid, span[0], span.at(-1)].map(q => Math.atan2(q[0] - mover.X, mover.Z - q[1])) : [at.yaw];
+    for (const y of aims) { const w = wayFrom(y); if (!w.free || w.snug) break; mover.yaw = w.yaw; spare ||= { X: mover.X, Z: mover.Z, yaw: w.yaw }; if (!close || bridgeShows()) return; }
+  }
+  mover.put('walk', spare || at); if (!spare) clearAhead();
+}
+function bridgeShows() {
+  world.prepare(look()); const w = 160, h = Math.max(40, Math.round(160 / shape())), px = world.count(renderer, camera, w, h); let n = 0; for (let i = 0; i < w * h; i++) { const e = world.entries[px[4 * i + 1] + 256 * px[4 * i + 2] - 1]; if (e && (e.thing?.id === 'bridge-bridge' || e.id === 'bridge-bridge-1')) n++; } return n > w * h * .008;
 }
 function wayFrom(yaw) {
   const o = [mover.X, mover.floor + EYE, mover.Z], near = [], R = CLEAR + .1;
@@ -160,8 +175,8 @@ function wayFrom(yaw) {
     const e = [t[3] - t[0], t[4] - t[1], t[5] - t[2]], f = [t[6] - t[0], t[7] - t[1], t[8] - t[2]], p = [d[1] * f[2] - d[2] * f[1], d[2] * f[0] - d[0] * f[2], d[0] * f[1] - d[1] * f[0]], det = e[0] * p[0] + e[1] * p[1] + e[2] * p[2]; if (Math.abs(det) < 1e-9) return 1e9;
     const u = -(t[0] * p[0] + t[1] * p[1] + t[2] * p[2]) / det; if (u < 0 || u > 1) return 1e9; const q = [-t[1] * e[2] + t[2] * e[1], -t[2] * e[0] + t[0] * e[2], -t[0] * e[1] + t[1] * e[0]], v = (d[0] * q[0] + d[1] * q[1] + d[2] * q[2]) / det; if (v < 0 || u + v > 1) return 1e9; const s = (f[0] * q[0] + f[1] * q[1] + f[2] * q[2]) / det; return s > 0 ? s : 1e9; };
   const people = world.figures.list.filter(f => Math.abs(f.Y - mover.floor) < 2).map(f => [f.X - o[0], f.Z - o[2]]).filter(q => Math.hypot(...q) < CLEAR);
-  const room = y => { let least = 1e9; for (const a of [0, -.05, .05, -.1, .1, -.15, .15, -.2, .2]) for (const b of [0, -.14, .14]) { const d = [Math.sin(y + a) * Math.cos(b), Math.sin(b), -Math.cos(y + a) * Math.cos(b)]; for (const t of near) least = Math.min(least, hit(d, t)); } return least; }, crowded = y => [0, -.2, .2].some(a => { const x = Math.sin(y + a), z = -Math.cos(y + a); return people.some(q => q[0] * x + q[1] * z > 0 && Math.abs(q[0] * z - q[1] * x) < .4); });
-  const ways = Array.from({ length: 72 }, (_, i) => yaw + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * Math.PI / 36), rooms = ways.map(room), free = ways.filter((_, i) => rooms[i] >= CLEAR); return { free: free.length > 0, yaw: free.find(y => !crowded(y)) ?? free[0] ?? ways[rooms.indexOf(Math.max(...rooms))] };
+  const room = y => { let least = 1e9; for (const a of [0, -.05, .05, -.1, .1, -.15, .15, -.2, .2, -.28, .28]) for (const b of [0, -.14, .14, .22]) { const d = [Math.sin(y + a) * Math.cos(b), Math.sin(b), -Math.cos(y + a) * Math.cos(b)]; for (const t of near) least = Math.min(least, hit(d, t)); } return least; }, crowded = y => [0, -.2, .2].some(a => { const x = Math.sin(y + a), z = -Math.cos(y + a); return people.some(q => q[0] * x + q[1] * z > 0 && Math.abs(q[0] * z - q[1] * x) < .4); });
+  const ways = Array.from({ length: 72 }, (_, i) => yaw + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * Math.PI / 36), rooms = ways.map(room), free = ways.filter((_, i) => rooms[i] >= CLEAR); return { free: free.length > 0, snug: Math.min(...rooms) < .9, yaw: free.find(y => !crowded(y)) ?? free[0] ?? ways[rooms.indexOf(Math.max(...rooms))] };
 }
 const clampAngle = a => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -235,7 +250,7 @@ function look() {                                         // what this picture c
     const hit = d => d.x1 > b.x0 - 30 && d.x0 < b.x1 + 30 && d.y1 > b.y0 - 30 && d.y0 < b.y1 + 30;
     return { sees: (box, d) => hit(d || boxDots(box)), dotsPerPixel: () => paint.h / (h * ratio), dotsOf: boxDots, cells: d => { const q = { x0: Math.max(d.x0, b.x0), x1: Math.min(d.x1, b.x1), y0: Math.max(d.y0, b.y0), y1: Math.min(d.y1, b.y1) }; return q.x1 > q.x0 && q.y1 > q.y0 ? [[q, level(paint.h / (h * ratio))]] : []; } };
   }
-  lens.uLensOn.value = 0; s.uGrain.value = mover.mode === 'walk' ? mover.size : 0; camera.aspect = w / h; mover.aim(camera, lensFor(w, h)); eye.copy(camera.position); s.uEye.value.copy(eye); s.uMistFar.value.set(...MISTS[mover.mode]);
+  lens.uLensOn.value = 0; s.uGrain.value = mover.mode === 'walk' ? mover.size : 0; camera.aspect = w / h; mover.aim(camera, lensFor(w, h)); eye.copy(camera.position); s.uEye.value.copy(eye); s.uMistFar.value.set(...MISTS[mover.mode]); hang(s, camera);
   frustum.setFromProjectionMatrix(M.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)); const far = MISTS[mover.mode][1], per = 2 * Math.tan(camera.fov * Math.PI / 360) / (h * ratio);
   const cells = (d, box) => {                              // a thing standing where it was painted, or one that has moved: judged by where it is now
     const out = [], still = d.x1 - d.x0 > 600; if (!still) return [[d, level(Math.max(.4, box.distanceToPoint(eye)) * per * 82)]];

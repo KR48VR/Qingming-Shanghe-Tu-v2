@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import * as P from './painter.js';
 import { seenAt } from './place.js';
+import { slim } from './looks/slim.js';
 
 const WIDE = 1024 * 4;                                   // dots across the lines' table: a line takes 4
 const LINE_W = .5, LINE_L = 7, FACE = 1.8, PACE = .5;             // in dots of the screen: a line thinner or shorter, or a face smaller, is not drawn
@@ -75,6 +76,8 @@ export class LinePool {
   }
   /** The painter's view: as for the faces. */
   seat(on) { if (!!this.seated === on || !this.homeA) return; this.seated = on; for (let i = 0; i < this.n; i++) this.data[16 * i + 3] = on ? this.homeW[i] : this.width[i]; this.places(on ? this.homeA : this.a, on ? this.homeB : this.b); this.sign = null; if (on) for (const c of this.list) c.home ||= dotsIn(this.homeA, c.lines[0] * 3, c.lines[1] * 3, this.homeB); }
+  /** Evidence is shown for the first time: which lines carry the mark of a part too thin for a pattern. Kept with the mark: 8 for each centimetre of the part's width. */
+  slim() { if (this.slimmed) return; this.slimmed = true; const d = this.data, w = slim(this.a, this.b, this.n, i => d[16 * i + 10], this.faces, this.tree); for (let i = 0; i < this.n; i++) if (w[i]) d[16 * i + 11] += 8 * w[i]; this.table.needsUpdate = true; }
   places(a, b) { const d = this.data; for (let i = 0; i < this.n; i++) { const o = i * 16; d[o] = a[3 * i]; d[o + 1] = a[3 * i + 1]; d[o + 2] = a[3 * i + 2]; d[o + 4] = b[3 * i]; d[o + 5] = b[3 * i + 1]; d[o + 6] = b[3 * i + 2]; } if (this.table) this.table.needsUpdate = true; }
   /** Lines in three groups, each from the most to the least visible: always wanted; hidden or drawn by the painter as seen from his side; a tree's branches. */
   sort(list) {
