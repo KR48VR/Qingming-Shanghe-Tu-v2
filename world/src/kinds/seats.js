@@ -12,13 +12,13 @@ const SEATS = {
   100: { hips: [209.76, .20, 19.31], face: 174, foot: [209.72, 0, 18.68], laid: [209.723, 0, 18.672, 1.467], wide: .36, deep: .26, name: ['Low stool behind the roof ridge', '屋脊后的矮凳'] },
   129: { hips: [206.38, 2.33, 12.77], face: 110, foot: [206.64, 1.97, 12.60], laid: [206.984, 1.28, 11.749, 1.026], wide: .32, deep: .24, name: ['Low stool under the big umbrella', '大伞下的矮凳'] },
   144: { hips: [205.22, .40, 26.86], face: -91, foot: [204.96, 0, 26.78], laid: [205.144, 0, 26.917, 1.128], name: ['Stool behind the drinks stand', '饮子摊后的凳子'] },
-  155: { hips: [203.11, 2.89, 8.46], face: 129, foot: [203.19, 2.27, 8.33], laid: [203.059, 1.96, 8.664, 1.149], wide: .26, deep: .2, name: ['Stool at the back of the food stall', '食摊后面的凳子'] },
+  155: { hips: [203.207, 2.91, 8.453], face: 129, foot: [203.283, 2.27, 8.328], laid: [203.059, 1.96, 8.664, 1.149], wide: .26, deep: .2, name: ['Stool at the back of the food stall', '食摊后面的凳子'] },
   159: { hips: [202.34, 2.41, 7.59], face: 5, foot: [202.35, 2.16, 7.90], laid: [202.104, 1.72, 8.478, 1.112], wide: .32, deep: .24, name: ['Low stool behind the round tray', '大圆盘后的矮凳'] },
   169: { hips: [201.70, 2.08, 7.99], face: 9, foot: [201.73, 1.88, 8.24], laid: [201.378, 1.12, 8.882, 1.19], wide: .24, deep: .24, on: [0, -.09], name: ['Low stool behind the mat awning', '席棚后的矮凳'] },
-  170: { hips: [201.24, 2.27, 7.90], face: -77, foot: [201.04, 1.83, 7.73], laid: [200.496, 1, 8.641, 1.112], wide: .32, deep: .24, name: ['Stool behind the mat awning', '席棚后的凳子'] },
+  170: { hips: [201.126, 2.27, 7.763], face: -77, foot: [200.917, 1.83, 7.587], laid: [200.496, 1, 8.641, 1.112], wide: .32, deep: .24, name: ['Stool behind the mat awning', '席棚后的凳子'] },
   177: { hips: [198.52, .21, 17.69], face: -2, foot: [198.49, 0, 17.89], laid: [198.487, 0, 17.888, 1.719], wide: .36, deep: .26, name: ['Low stool at the work board', '案板前的矮凳'] },
   183: { hips: [189.45, 1.00, -12.79], face: 1, foot: [189.46, .74, -12.43], laid: [197.115, 0, -11.863, .53], wide: .34, deep: .22, name: ['Low stool behind the counter', '柜台后的矮凳'] },
-  213: { hips: [190.01, .50, 22.11], face: 62, foot: [190.18, 0, 21.97], laid: [190.023, 0, 21.801, 1.342], wide: .32, deep: .26, name: ['Stool at the wineshop table', '脚店桌边的凳子'] },
+  213: { hips: [190.01, .475, 22.11], face: 62, foot: [190.18, 0, 21.97], laid: [190.023, 0, 21.801, 1.342], wide: .32, deep: .26, name: ['Stool at the wineshop table', '脚店桌边的凳子'] },
 };
 export const seatOf = id => 'bridge-p-' + id + '-seat';
 
