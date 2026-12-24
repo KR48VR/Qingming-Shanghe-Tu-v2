@@ -21,7 +21,7 @@
         and stays a little longer, though not for ever, where the deck would grow thin without them; staying on, they stroll now and then to another place near by. What we aim at once time runs
         is about 36 staying on the near part, 20 over the middle and 29 on the far part, besides those who only pass; the painter has 52, 29 and 8. That is
         our reading: about one person on every 4 square metres of the far part, half the painter's own crowding on the near part.
-    13  Nobody sets out over the top toward the far end while four to six others (the first few leave more room) are on their way: they go one by one, not in a column.
+    13  Nobody sets out over the top toward the far end while five or six others are on their way: they go one by one, not in a column.
     14  A chair, a rider or a string of animals waits on the bank until no other such party is crossing. (At the painted moment several are on the bridge already.)
     15  Nobody stays as a statue. Within a few seconds everyone eases from the painted pose into one they could keep up: on the seat, the rail or the ground that holds them, at their work, or on their feet; and there they go on living a little.
 
@@ -30,6 +30,7 @@
 import { WalkMap } from './walkmap.js';
 import { Passage } from './boat.js';
 import { People } from './people.js';
+import { copyOf, setBack } from './keep.js';
 import { RULES, SOURCES } from '../kinds/evidence.js';
 
 const CALM = { rest: 6, stand: 6, sit: 6, squat: 6, lean: 6, 'stand-pole': 6, pull: 2, push: 2, bend: 2, call: 2, point: 2, lead: 2, easy: 9, 'at-rail': 9, seated: 9, 'on-ground': 9, tend: 5, crouch: 5, order: 9, waits: 5, 'back-rest': 9 };
@@ -55,6 +56,17 @@ export function addLife(world, data, walk) {
     reset(draw) { n = 0; for (const q of list) { q.left = 0; q.f.stepped = q.f.brisk = q.f.turns = q.f.spin = q.f.spinAt = q.f.moved = q.f.T = undefined; } for (const a of people.list) a.f.size = a.size0; people.reset(draw); for (const { t } of people.things) { t.reset(); t.heldBy(...t.by); } crowd.reset(); boat.reset(); },
     step(dt, t, draw) { boat.step(dt, t); people.step(dt, t, draw); },
     state() { return [boat.state(), people.state()]; },
+    /** the world as it is now, put by; and set back again, held (keep.js) */
+    keep() {
+      const c = world.clock, map = people.map, W = world.water, M = world.moving, never = new Set([world, crowd, c, people.data, people.places, people.world, map.open, map.Y, map.far, map.next, map.fine, map.steps, M, boat.moving, boat.body, boat.plan, boat.ropes, life]);
+      for (const f of crowd.list) for (const k of ['r', 'f', 'painted', 'moves', 'gait', 'sole', 'limbs', 'layout', 'entry', 'asPainted']) if (f[k]) never.add(f[k]); for (const a of people.list) never.add(a.c);
+      const poses = [...M.bodies.values()].map(b => [b, { ...b.pose }]), by = [...M.parts.values()].map(p => [p, p.by]); never.add(boat.mast);
+      return { steps: c.steps, left: c.left, n, water: [W.phase, W.pace], draws: [...c.movers].map(([k, m]) => [k, m.draw.state()[1]]), poses, by, hull: boat.hull && boat.hull.b, all: copyOf([...crowd.list, people, boat, ...list], never.add(boat.hull), new Set([map.cost, map.from, map.seen, map.shut, map.crowd])) };
+    },
+    back(k) {
+      const c = world.clock; c.running = false; setBack(k.all); c.steps = k.steps; c.left = k.left; n = k.n; [world.water.phase, world.water.pace] = k.water; for (const [name, m] of k.draws) { const d = c.movers.get(name).draw; d.restart(); for (let i = 0; i < m; i++) d(); }      // each list of numbers goes on from where it was
+      for (const [b, pose] of k.poses) { b.pose = { ...pose }; world.moving.set(b); } for (const [p, v] of k.by) p.by = v; if (k.hull) boat.shut(k.hull); boat.dirty = true; for (const f of crowd.list) f.changed = true;
+    },
     /** What this person or animal is doing now, what comes next, and what each rests on; then what the painting tells of them. */
     says(e, rest) {
       const id = e.kind === 'figure' ? (e.figure.kind === 'thing' ? e.figure.by.at(-1).id : e.id) : null, a = id && people.byId.get(id);

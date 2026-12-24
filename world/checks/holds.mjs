@@ -30,3 +30,27 @@ export const HIP = .105;      // from the pelvis joint down to the underside of 
 /** how far the trunk leans from upright, in degrees */
 export const lean = f => { const I = f.f.index, a = f.now.P[I.pelvis], b = f.now.P[I.neck]; return Math.atan2(Math.hypot(b[0] - a[0], b[2] - a[2]), b[1] - a[1]) * 180 / Math.PI; };
 export const ground = (world, f) => f.floor(f.X, f.Z, f.Y); void Q; void skinned;
+const FLOOR = /\/(deck|ramp|far-ramp|landing|far-landing|road|quay|stone-face|floor)/, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const meets = (p, q, [a, b, c]) => { const d = sub(q, p), e1 = sub(b, a), e2 = sub(c, a), h = cross(d, e2), k = dot(e1, h); if (Math.abs(k) < 1e-12) return null; const s = sub(p, a), u = dot(s, h) / k; if (u < 0 || u > 1) return null; const g = cross(s, e1), v = dot(d, g) / k; if (v < 0 || u + v > 1) return null; const t = dot(e2, g) / k; return t >= 0 && t <= 1 ? p.map((x, i) => x + d[i] * t) : null; };
+/** what a figure's drawn surface passes through, but for the floor it stands on: Map of built thing -> { n: edges, parts, at }. Every edge of its shape against every built surface near it */
+export const through = (world, H, f) => {
+  const s = world.figures.items[world.figures.list.indexOf(f)].shapes[0], P = skinned(s, f.now, f.f.rest).map(q => [f.X + q[0] * f.size, f.Y + q[1] * f.size, f.Z + q[2] * f.size]), done = new Set(), hits = new Map();
+  for (const T of s.tris) for (let j = 0; j < 3; j++) { const a = Math.min(T[j], T[(j + 1) % 3]), b = Math.max(T[j], T[(j + 1) % 3]), key = a * 65536 + b; if (done.has(key)) continue; done.add(key); const p = P[a], q = P[b], lo = [0, 1, 2].map(k => Math.floor(Math.min(p[k], q[k]) / C)), hi = [0, 1, 2].map(k => Math.floor(Math.max(p[k], q[k]) / C)), seen = new Set();
+    for (let x = lo[0]; x <= hi[0]; x++) for (let y = lo[1]; y <= hi[1]; y++) for (let z = lo[2]; z <= hi[2]; z++) for (const i of H.cells.get(x + ',' + y + ',' + z) || []) { if (seen.has(i)) continue; seen.add(i); const { t, id } = H.all[i]; if (FLOOR.test(id)) continue; const m = meets(p, q, t); if (!m) continue; const k = id.replace('bridge-', ''), h = hits.get(k) || { n: 0, parts: new Set(), at: m }; h.n++; h.parts.add(s.part[a]); hits.set(k, h); } }
+  return hits; };
+/* ---- seats, by the drawn surface (V6) ---- */
+export const SITTERS = ['017', '024', '100', '129', '144', '155', '159', '169', '170', '177', '183', '189', '213'];
+const inside = (o, x, z) => { let c = false; for (let i = 0, j = o.length - 1; i < o.length; j = i++) if (o[i][2] > z !== o[j][2] > z && x < (o[j][0] - o[i][0]) * (z - o[i][2]) / (o[j][2] - o[i][2]) + o[i][0]) c = !c; return c; };
+/** the upper face of the seat that is someone's own (kinds/seats.js, and the stool o-38 for p-189): its corners, or null */
+export function seatOf(world, f) {
+  const n = f.id.slice(9), e = world.made.things.find(t => t.id === (n === '189' ? 'bridge-o-38' : f.id + '-seat')), put = e.placed ? null : world.places.built(e), hip = f.now.P[f.f.index.pelvis], x = f.X + hip[0] * f.size, z = f.Z + hip[2] * f.size, l = [];
+  for (const p of e.parts) for (const q0 of p.faces) { const q = put ? q0.p.map(v => put.point(v)) : q0.p, Y = q.map(v => v[1]); if (Math.max(...Y) - Math.min(...Y) < .02 && inside(q, x, z)) l.push(q); }
+  return l.filter(q => n !== '017' || q[0][1] < .48).sort((a, b) => b[0][1] - a[0][1])[0] || null;      // (over p-017's bench stands his table)
+}
+/** how the drawn surface of someone's hips and legs, with the cloth on them, lies to a seat: { deep: how far the lowest of it goes into it, gap: how far over it the lowest is, part, at, knees: how far each is bent, in degrees } */
+export function onSeat(world, f, q) {
+  const C = world.figures, s = C.items[C.list.indexOf(f)].shapes[0], P = skinned(s, f.now, f.f.rest).map(v => [f.X + v[0] * f.size, f.Y + v[1] * f.size, f.Z + v[2] * f.size]), top = q[0][1]; let low = 9, part = '', at = null;
+  for (const T of s.tris) for (let j = 0; j < 3; j++) { const a = P[T[j]], b = P[T[(j + 1) % 3]], k = s.part[T[j]]; if (!/^(top|hips|leg|chest|belt|cloth|skirt|apron)/.test(k)) continue; for (let u = 0; u < 1; u += .1) { const p = [0, 1, 2].map(i => a[i] + (b[i] - a[i]) * u); if (p[1] - top >= low || p[1] < top - .3 || !inside(q, p[0], p[2])) continue; low = p[1] - top; part = k; at = p; } }
+  const I = f.f.index, N = f.now.P, bend = k => { const a = N[I['thigh' + k]], b = N[I['shin' + k]], c = N[I['foot' + k]], u = sub(b, a), v = sub(c, b); return Math.acos(Math.max(-1, Math.min(1, dot(u, v) / Math.hypot(...u) / Math.hypot(...v)))) * 180 / Math.PI; };
+  return { deep: Math.max(0, -low), gap: Math.max(0, low), part, at, knees: [bend('R'), bend('L')], hips: f.Y + (N[I.pelvis][1] - HIP) * f.size - top, over: inside(q, f.X + N[I.pelvis][0] * f.size, f.Z + N[I.pelvis][2] * f.size) };
+}

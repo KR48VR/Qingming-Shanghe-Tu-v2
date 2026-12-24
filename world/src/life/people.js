@@ -28,8 +28,8 @@ export class People {
   }
   /** places to stand along a rail, looking down at the water: 0 the near one, 1 the far one. s: metres along the bridge from its near foot */
   railPlaces(side) { const W = this.world.places, out = [], half = W.frame.width / 2; for (let s = 1; s <= W.frame.length + 2.6; s += .6) for (const inn of [.8, 1.35]) { const [X, Y, Z] = W.onFrame(s, (side ? 1 : -1) * (half - inn)), c = this.map.square(X, Z, Y); if (c >= this.map.n && this.map.open[c]) out.push({ X, Z, Y, inn, s, side, u: (side ? 1 : -1) * (half - inn), part: this.data.parts.findIndex(d => s >= d.from && s < d.to) }); } return out.sort((a, b) => a.inn - b.inn); }
-  /** places to stop on the open deck, out of the way of the middle where chairs and riders pass */
-  midPlaces() { const W = this.world.places, out = []; for (let s = 1; s <= W.frame.length + 3; s += .8) for (const u of [-2.7, -1.6, 1.6, 2.7]) { const [X, Y, Z] = W.onFrame(s, u), c = this.map.square(X, Z, Y); if (c >= this.map.n && this.map.open[c]) out.push({ X, Z, Y, inn: 0, s, side: u > 0 ? 1 : 0, u, mid: true, part: this.data.parts.findIndex(d => s >= d.from && s < d.to) }); } return out; }
+  /** places to stop on the open deck: either side of the middle line, where chairs and riders pass, with two metres and more left free between them */
+  midPlaces() { const W = this.world.places, out = []; for (let s = 1; s <= W.frame.length + 3; s += .8) for (const u of [-2.7, -1.2, 1.2, 2.7]) { const [X, Y, Z] = W.onFrame(s, u), c = this.map.square(X, Z, Y); if (c >= this.map.n && this.map.open[c]) out.push({ X, Z, Y, inn: 0, s, side: u > 0 ? 1 : 0, u, mid: true, part: this.data.parts.findIndex(d => s >= d.from && s < d.to) }); } return out; }
   /** nobody there, and nobody on the way there */
   spare(p, a) { return this.room(p.X, p.Z, p.Y, .3 * a.f.size, a) && !this.list.some(q => q !== a && q.trip && hypot(q.trip.to.X - p.X, q.trip.to.Z - p.Z) < .55); }
   /** the way a man at the rail faces: out over the water */
@@ -58,7 +58,7 @@ export class People {
   crest(a, to) {
     const F = this.world.places.frame, c = F.near_foot.centre, along = q => (q.X - c[0]) * F.along[0] + (q.Z - c[1]) * F.along[1]; if (a.leads || a.part < 0 || along(a.f) > 9 || along(to) < 9.5) return true; let n = 0, great = 0;
     for (const b of this.list) { if (b === a || b.part < 0 || b.f.kind !== 'person') continue; const h = b.head, T = h.trip || b.f.mount && this.byId.get(b.f.mount.id).trip; if (!T || along(T.to) < 9.5) continue; const s = along(b.f); if (s > 18 || h.meet) continue; if (h.leads && b.party !== b.id && !h.f.r.rides && ['chair', 'rider'].includes(h.c.heavy)) { if (s > 2) great = 1; } else if (s > 5) n++; }
-    return n < (great ? 2 : along(a.f) < 3 ? 3 : this.t < 20 ? 4 : this.t < 26 ? 5 : 6);
+    return n < (great ? 2 : along(a.f) < 3 ? 3 : this.t < 20 ? 5 : 6);
   }
   /** Rule 14: a chair, a rider or a string of animals waits on the bank until no other such party is crossing the bridge */
   clearWay(a, to) { if (!a.leads || !a.c.heavy || this.inPart(a.f) >= 0) return true; const F = this.world.places.frame, c = F.near_foot.centre, over = (p, q) => ((p.X - c[0]) * F.along[0] + (p.Z - c[1]) * F.along[1] - 9) * ((q.X - c[0]) * F.along[0] + (q.Z - c[1]) * F.along[1] - 9) < 0; if (!over(a.f, to)) return true; return !this.list.some(b => b !== a && b.leads && b.c.heavy && b.trip && (this.onBridge(b) || over(b.f, b.trip.to))); }
