@@ -70,7 +70,7 @@ class Boat {
   coil(x, y, inn, r, k = 4) { const { c, s } = this, p = this.at(x, y, inn); for (let i = 0; i < k; i++) { const l = [], q = r * s * (1 - .1 * i); for (let a = 0; a <= 12; a++) l.push([p[0] + q * Math.cos(a / 12 * 6.283), p[1] + (.03 + .05 * i) * s, p[2] + .8 * q * Math.sin(a / 12 * 6.283)]); c.ink(l, { width: .035 * s, dark: .75 }); } return this; }
 }
 
-export function build(c) { trouble(c); far5(c); far7(c); right1(c); near2(c); bank6(c); oar4(c); }
+export function build(c) { trouble(c); far5(c); far7(c); right1(c); near2(c); bank6(c); moored4(c); }
 
 /** The boat in trouble at the bridge, its mast being laid down: the centre of the whole painting. */
 function trouble(c) {
@@ -193,9 +193,18 @@ function bank6(c) {
   b.barrel('roof', ['Mat roof, behind the awnings', '席棚后的船篷'], [[17270, 838], [17440, 852]], .3, W - .6, .4, { r: 'hidden' }); b.inside([[17340, 1.2]]); b.rudder([[17440, 948], [17496, 946], [17510, 968], [17442, 970]], [17452, 900, 954], 'rudder-guess');
 }
 
-/** Only a long curved timber shows, reaching out from behind the foot of the bridge. */
-function oar4(c) {
-  const T = c.begin('bridge-b-04', 'boat', { name: ['Long curved oar beside the bridge foot', '桥脚旁伸出的弯长桨'], box: [18112, 922, 18462, 982], notes: 'The count is unsure whether this is the edge of a boat or a long oar. It is built as an oar; no boat is invented for it.' }); T.boat = true; const top = [[18118, 921], [18200, 942], [18300, 959], [18360, 958], [18410, 948], [18456, 928]], low = [[18118, 940], [18200, 964], [18300, 976], [18360, 978], [18410, 972], [18461, 945]], g = 1012, s = c.m(18300, g);
-  c.as('oar', ['Long curved timber bound with rope', '缠绳的弯长木'], 'oar-seen', 'oar-odd', { move: { boat: T.id, kind: 'turn', at: c.at(18118, 930, g), axis: [0, 1, 0], range: [-20, 20], en: 'Taken to turn on the end of the boat behind the bridge foot.', zh: '这里认为它以桥脚后那条船的船端为支点转动。' } }); for (let i = 0; i + 1 < top.length; i++) { const a = c.at(...top[i], g), b = c.at(...top[i + 1], g), d = c.at(...low[i + 1], g), e = c.at(...low[i], g), k = p => add(p, [0, 0, -.16 * s]), mid = mix(a, k(d), .5); c.face([e, d, b, a], { tone: 'pale', shade: .08, out: mid }); c.face([k(e), k(d), k(b), k(a)], { tone: 'pale', shade: .25, out: mid }); c.face([a, b, k(b), k(a)], { tone: 'pale', shade: .03, out: mid }); c.face([e, d, k(d), k(e)], { tone: 'pale', shade: .4, out: mid }); c.ink([a, b], { width: .04 * s, dark: .85 }); c.ink([e, d], { width: .04 * s, dark: .85 }); }
-  for (const x of [18308, 18320, 18366, 18378, 18390, 18398, 18416]) c.ink([c.at(x, along(top, x), g + 1), c.at(x, along(low, x), g + 1)], { width: .035 * s, dark: .7 }); c.ink([c.at(18456, 928, g), c.at(18461, 945, g)], { width: .04 * s, dark: .8 });
+/** Only one end shows, low and curved, reaching out from behind the near foot of the bridge. The count could not tell a long oar from the edge of a boat.
+    It is built as a boat: a small open one of planks, its painted end the bow, lying at its rope with its stern in under the bridge. */
+function moored4(c) {
+  const b = new Boat(c, 'bridge-b-04', ['Small boat moored beside the bridge foot', '桥脚旁停泊的小船'], [18112, 922, 18462, 982], { water: [[17910, 962], [17995, 976], [18200, 978], [18300, 980], [18360, 980], [18410, 976]], low: [[17850, 936], [17910, 958], [17995, 974], [18118, 976], [18200, 977], [18300, 979], [18360, 979], [18410, 972], [18461, 945]], top: [[17850, 906], [17910, 922], [17995, 938], [18118, 942], [18200, 944], [18300, 957], [18360, 956], [18410, 947], [18456, 927]], wide: 1.25, narrow: t => t < .3 ? .5 + 1.67 * t : t > .72 ? 1 - (t - .72) * 1.9 : 1 }), { s } = b, W = b.wide, at = (x, y, i) => b.at(x, y, i);
+  b.T.notes = 'The count is unsure whether this is the edge of a boat or a long oar. The painted end is kept as it is drawn; the rest of the boat is our reading.';
+  b.hull({ planks: 3, pinch: true, r: 'bow-seen', deck: 'small-boat', drop: .2, xs: Array.from({ length: 19 }, (_, i) => 17850 + 606 * i / 18) });
+  c.as('bow-ties', ['Rope bound round the bow', '船头缠的绳'], 'bow-seen', 'small-boat'); for (const x of [18308, 18320, 18366, 18378, 18390, 18398, 18416]) c.ink([at(x, along([[18200, 944], [18300, 957], [18360, 956], [18410, 947], [18456, 927]], x), -.02), at(x, along([[18200, 964], [18300, 976], [18360, 978], [18410, 972], [18461, 945]], x), -.02)], { width: .035 * s, dark: .7 });
+  c.as('thwarts', ['Boards across to sit on', '横坐板'], 'small-boat', 'small-boat'); for (const x of [17945, 18150, 18230, 18350]) { const y = along([[17850, 906], [17910, 922], [17995, 938], [18118, 942], [18200, 944], [18300, 957], [18360, 956]], x) + 3, k = (1 - b.half(x)) * W / 2; c.timber(at(x, y, k + .03), add(at(x, y, k + .03), mul(b.perp, (W * b.half(x) - .06) * s)), .2, .04, { s, tone: 'plank' }); }
+  b.barrel('roof', ['Low mat roof amidships', '船中的矮席篷'], [[17975, 930], [18050, 934], [18125, 936]], .06, W - .12, .5, { r: 'small-boat' });
+  c.as('gear', ['Basket and rope in the boat', '船里的筐和绳'], 'small-boat', 'small-boat'); { const p = at(18185, 950, W * .55); c.basket(p, .8, { s }); b.coil(18395, 950, W * .5, .16, 4); }
+  b.mover('pole', ['Pole laid along the boat', '顺船放着的篙'], 'small-boat', 'small-boat', { kind: 'slide', at: at(18170, 934, W * .3), axis: b.dir, range: [-1.2, 1.2], en: 'Lies loose and can be slid along the boat.', zh: '松放着，可顺着船身滑动。' }); c.log(at(18160, 940, W * .28), at(18440, 922, W * .4), .025, { s, n: 5, tone: 'pale' });
+  b.mover('mooring', ['Mooring rope', '缆绳'], 'mooring-guess', 'mooring-guess', { kind: 'stay', at: at(18440, 936, W * .5), axis: [0, 0, 1], range: [0, 0], en: 'Its shore end stays fast while the boat moves.', zh: '船动时，岸上一端不动。' }); c.rope(at(18440, 936, W * .5), c.on(18445, 1135, .3), .12, { width: .04 });
+  // the stake is a stroke, not a solid: what settles the boats (checks/make_place.mjs) reads the solids as the boat
+  c.as('stake', ['Mooring stake on the bank', '岸上的系船桩'], 'mooring-guess', 'mooring-guess'); { const p = c.on(18445, 1135); c.ink([[p[0], 0, p[2]], [p[0], .5, p[2]]], { width: .1 * s, dark: .8 }); }
 }

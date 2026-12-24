@@ -76,6 +76,36 @@
    "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
    "rule": "buildings-posts-lean"
   },
+  "raised": {
+   "mark": "reading",
+   "source": "yzfs-siku",
+   "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+   "rule": "buildings-posts-lean"
+  },
+  "tea-stove": {
+   "mark": "documented",
+   "source": "yzfs-siku",
+   "where": "chapter 13, plaster work, “tea stoves” (茶鑪): part 06051720.cn, PDF pages 124 and 125",
+   "rule": "buildings-tea-stove"
+  },
+  "tub": {
+   "mark": "reading",
+   "source": "yuhui-2012b",
+   "where": "printed page 127",
+   "rule": "buildings-roof-openings"
+  },
+  "shutters": {
+   "mark": "uncertain",
+   "source": null,
+   "where": "How an open shop front was closed at night has not been found in a source. Loose upright boards are the plainest form.",
+   "rule": "buildings-shop-front-closing"
+  },
+  "wineshop-court": {
+   "mark": "documented",
+   "source": "dongjing-meng-hua-lu",
+   "where": "chapter 2, on food and drink (飲食果子): image 25, left page",
+   "rule": "buildings-inside-wineshop"
+  },
   "back-wall": {
    "mark": "documented",
    "source": "yzfs-siku",
@@ -146,6 +176,11 @@
    "source": null,
    "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand."
   },
+  "raised-pole": {
+   "mark": "reading",
+   "source": null,
+   "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here."
+  },
   "welcome": {
    "mark": "seen",
    "source": "dongjing-meng-hua-lu",
@@ -197,7 +232,7 @@
    "rule": "bridge-two-sets"
   },
   "underside": {
-   "mark": "disagree",
+   "mark": "reading",
    "source": "yang-2018",
    "where": "printed page 43, with figures 2-12 and 2-13",
    "rule": "bridge-two-sets"
@@ -231,10 +266,16 @@
    "rule": "bridge-cross-logs"
   },
   "bindings": {
-   "mark": "uncertain",
+   "mark": "disagree",
    "source": "yang-2018",
    "where": "printed page 43, with figure 2-14; against it hansen-1996, section 13",
    "rule": "bridge-bound"
+  },
+  "red-paint": {
+   "mark": "disagree",
+   "source": "dongjing-meng-hua-lu",
+   "where": "chapter 1, 河道 (rivers), leaf 3; picture 10 of 95",
+   "rule": "bridge-red"
   },
   "seen-deck": {
    "mark": "seen",
@@ -348,15 +389,16 @@
    "where": "section 12, PDF page 33 of the booklet on the journal’s site",
    "rule": "boats-long-oar"
   },
-  "oar-seen": {
+  "bow-seen": {
    "mark": "seen",
    "source": null,
    "where": null
   },
-  "oar-odd": {
+  "small-boat": {
    "mark": "reading",
-   "source": null,
-   "where": "Only a long curved timber bound with rope is seen, reaching out from behind the bridge foot. It is taken for the long oar of a boat that is out of sight."
+   "source": "green-1997",
+   "where": "printed pages 9 and 11, on the hull types and on flush planks and nails",
+   "rule": "boats-planks-nails"
   },
   "anchor": {
    "mark": "seen",
@@ -448,7 +490,7 @@
    },
    "fit": {
     "cover": 0.996,
-    "outside": 0.079
+    "outside": 0.075
    },
    "notes": "Built at true size on world/data/sections/bridge/bridge-frame.json. It no longer lies on its painted places; each face keeps the place where the painter saw it.",
    "true_size": {
@@ -482,7 +524,7 @@
      },
      "shown": "underside",
      "not_shown": "underside",
-     "mark": "disagree",
+     "mark": "reading",
      "source": "yang-2018",
      "where": "printed page 43, with figures 2-12 and 2-13",
      "faces": {
@@ -497,7 +539,7 @@
      },
      "shown": "underside",
      "not_shown": "underside",
-     "mark": "disagree",
+     "mark": "reading",
      "source": "yang-2018",
      "where": "printed page 43, with figures 2-12 and 2-13",
      "faces": {
@@ -548,9 +590,9 @@
      "source": null,
      "where": "painting dots 17480 150 19420 1230",
      "faces": {
-      "seen-plates": 14,
+      "seen-plates": 12,
       "cross-logs": 25,
-      "hidden": 11
+      "hidden": 13
      }
     },
     {
@@ -561,7 +603,7 @@
      },
      "shown": "bindings",
      "not_shown": "bindings",
-     "mark": "uncertain",
+     "mark": "disagree",
      "source": "yang-2018",
      "where": "printed page 43, with figure 2-14; against it hansen-1996, section 13",
      "faces": {}
@@ -832,7 +874,7 @@
    "ground": [],
    "census_box": [18430, 420, 19400, 566],
    "fitted_dots": {
-    "shows": [18330, 256, 19602, 774],
+    "shows": [18334, 256, 19602, 774],
     "whole": [18244, 256, 19601, 774]
    },
    "fit": {
@@ -960,12 +1002,12 @@
    ],
    "census_box": [15926, 20, 16102, 206],
    "fitted_dots": {
-    "shows": [15926, 10, 16134, 206],
-    "whole": [15773, 11, 16134, 204]
+    "shows": [15926, 10, 16134, 190],
+    "whole": [15773, 11, 16134, 189]
    },
    "fit": {
-    "cover": 1,
-    "outside": 0.018
+    "cover": 0.914,
+    "outside": 0.008
    },
    "parts": [
     {
@@ -1040,12 +1082,12 @@
       "zh": "前檐柱与梁"
      },
      "shown": "frame",
-     "not_shown": "back-frame",
+     "not_shown": "raised",
      "mark": "seen",
      "source": "hansen-1996",
      "where": "section 2, PDF page 13 of the booklet on the journal’s site",
      "faces": {
-      "back-frame": 16,
+      "raised": 16,
       "off-picture": 2,
       "frame": 2,
       "hidden": 6
@@ -1057,14 +1099,27 @@
       "en": "Back posts and roof beams",
       "zh": "后檐柱与屋架"
      },
-     "shown": "back-frame",
-     "not_shown": "back-frame",
+     "shown": "raised",
+     "not_shown": "raised",
      "mark": "reading",
      "source": "yzfs-siku",
      "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
      "faces": {
-      "back-frame": 56
+      "raised": 94
      }
+    },
+    {
+     "id": "rafters",
+     "name": {
+      "en": "Rafters under the tiles",
+      "zh": "瓦下的椽"
+     },
+     "shown": "under-roof",
+     "not_shown": "under-roof",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 13, “tile sizes”: part 06051720.cn, PDF page 103",
+     "faces": {}
     },
     {
      "id": "floor",
@@ -1078,9 +1133,24 @@
      "source": null,
      "where": "painting dots 15926 20 16102 206",
      "faces": {
-      "seen": 2,
-      "back": 3,
-      "hidden": 1
+      "seen": 1,
+      "hidden": 2,
+      "back": 3
+     }
+    },
+    {
+     "id": "stilts-behind",
+     "name": {
+      "en": "Short posts under the floor, behind",
+      "zh": "地板后部的短柱"
+     },
+     "shown": "back-frame",
+     "not_shown": "back-frame",
+     "mark": "reading",
+     "source": "yzfs-siku",
+     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "faces": {
+      "back-frame": 12
      }
     },
     {
@@ -1095,8 +1165,9 @@
      "source": null,
      "where": "painting dots 15926 20 16102 206",
      "faces": {
-      "seen": 1,
-      "back": 1
+      "seen": 7,
+      "back": 11,
+      "hidden": 2
      }
     },
     {
@@ -1111,8 +1182,8 @@
      "source": null,
      "where": "painting dots 15926 20 16102 206",
      "faces": {
-      "seen": 16,
-      "back": 45,
+      "seen": 18,
+      "back": 43,
       "hidden": 3
      }
     },
@@ -1128,7 +1199,7 @@
      "source": "yzfs-siku",
      "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
      "faces": {
-      "back-wall": 4
+      "back-wall": 36
      }
     },
     {
@@ -1143,24 +1214,9 @@
      "source": null,
      "where": "painting dots 15926 20 16102 206",
      "faces": {
-      "seen": 1,
-      "back-wall": 2,
-      "hidden": 1
-     }
-    },
-    {
-     "id": "back-wall",
-     "name": {
-      "en": "Back wall",
-      "zh": "后墙"
-     },
-     "shown": "back-wall",
-     "not_shown": "back-wall",
-     "mark": "documented",
-     "source": "yzfs-siku",
-     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
-     "faces": {
-      "back-wall": 2
+      "seen": 11,
+      "back-wall": 19,
+      "hidden": 6
      }
     },
     {
@@ -1175,7 +1231,82 @@
      "source": "yzfs-siku",
      "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
-      "door": 14
+      "door": 58
+     }
+    },
+    {
+     "id": "back-window",
+     "name": {
+      "en": "Barred window in the back wall",
+      "zh": "后墙上的直棂窗"
+     },
+     "shown": "bar-window",
+     "not_shown": "bar-window",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
+     "faces": {
+      "bar-window": 64
+     }
+    },
+    {
+     "id": "tables-inside",
+     "name": {
+      "en": "Tables and benches inside",
+      "zh": "室内桌凳"
+     },
+     "shown": "furniture",
+     "not_shown": "furniture",
+     "mark": "reading",
+     "source": "yuhui-2012",
+     "where": "the part on customs and craft",
+     "faces": {
+      "furniture": 138
+     }
+    },
+    {
+     "id": "chest",
+     "name": {
+      "en": "Wooden chest",
+      "zh": "木箱"
+     },
+     "shown": "shop-inside",
+     "not_shown": "shop-inside",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 26, PDF page 61 of the booklet on the journal’s site",
+     "faces": {
+      "shop-inside": 12
+     }
+    },
+    {
+     "id": "jar",
+     "name": {
+      "en": "Water jars",
+      "zh": "水缸"
+     },
+     "shown": "jars",
+     "not_shown": "jars",
+     "mark": "uncertain",
+     "source": null,
+     "where": "No jar is painted here. An eating shop kept water; a plain jar is the simplest vessel for it.",
+     "faces": {
+      "jars": 60
+     }
+    },
+    {
+     "id": "shelves",
+     "name": {
+      "en": "Shelves with jars and bowls",
+      "zh": "摆坛罐和碗的木架"
+     },
+     "shown": "shop-inside",
+     "not_shown": "shop-inside",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 26, PDF page 61 of the booklet on the journal’s site",
+     "faces": {
+      "shop-inside": 308
      }
     }
    ],
@@ -1245,12 +1376,12 @@
    ],
    "census_box": [16400, 0, 16600, 150],
    "fitted_dots": {
-    "shows": [16410, 0, 16620, 150],
+    "shows": [16410, 0, 16622, 150],
     "whole": [16410, -106, 16684, 148]
    },
    "fit": {
     "cover": 0.95,
-    "outside": 0.002
+    "outside": 0.003
    },
    "parts": [
     {
@@ -1326,14 +1457,14 @@
       "zh": "前檐柱与梁"
      },
      "shown": "frame",
-     "not_shown": "back-frame",
+     "not_shown": "raised",
      "mark": "seen",
      "source": "hansen-1996",
      "where": "section 2, PDF page 13 of the booklet on the journal’s site",
      "faces": {
-      "back-frame": 16,
-      "frame": 4,
-      "hidden": 6
+      "raised": 16,
+      "frame": 6,
+      "hidden": 4
      }
     },
     {
@@ -1342,14 +1473,27 @@
       "en": "Back posts and roof beams",
       "zh": "后檐柱与屋架"
      },
-     "shown": "back-frame",
-     "not_shown": "back-frame",
+     "shown": "raised",
+     "not_shown": "raised",
      "mark": "reading",
      "source": "yzfs-siku",
      "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
      "faces": {
-      "back-frame": 56
+      "raised": 94
      }
+    },
+    {
+     "id": "rafters",
+     "name": {
+      "en": "Rafters under the tiles",
+      "zh": "瓦下的椽"
+     },
+     "shown": "under-roof",
+     "not_shown": "under-roof",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 13, “tile sizes”: part 06051720.cn, PDF page 103",
+     "faces": {}
     },
     {
      "id": "front-1",
@@ -1368,10 +1512,10 @@
      }
     },
     {
-     "id": "back-wall",
+     "id": "left-wall",
      "name": {
-      "en": "Back wall",
-      "zh": "后墙"
+      "en": "Left end wall",
+      "zh": "左山墙"
      },
      "shown": "back-wall",
      "not_shown": "back-wall",
@@ -1379,7 +1523,37 @@
      "source": "yzfs-siku",
      "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
      "faces": {
-      "back-wall": 2
+      "back-wall": 48
+     }
+    },
+    {
+     "id": "right-wall",
+     "name": {
+      "en": "Right end wall",
+      "zh": "右山墙"
+     },
+     "shown": "back-wall",
+     "not_shown": "back-wall",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
+     "faces": {
+      "back-wall": 48
+     }
+    },
+    {
+     "id": "back-window",
+     "name": {
+      "en": "Barred window in the back wall",
+      "zh": "后墙上的直棂窗"
+     },
+     "shown": "bar-window",
+     "not_shown": "bar-window",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
+     "faces": {
+      "bar-window": 56
      }
     },
     {
@@ -1394,22 +1568,7 @@
      "source": "yzfs-siku",
      "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
-      "door": 14
-     }
-    },
-    {
-     "id": "tables-inside",
-     "name": {
-      "en": "Tables and benches inside",
-      "zh": "室内桌凳"
-     },
-     "shown": "furniture",
-     "not_shown": "furniture",
-     "mark": "reading",
-     "source": "yuhui-2012",
-     "where": "the part on customs and craft",
-     "faces": {
-      "furniture": 66
+      "door": 58
      }
     },
     {
@@ -1424,7 +1583,82 @@
      "source": "yzfs-siku",
      "where": "chapter 13, plaster work, “standing stoves” (立竈): part 06051720.cn, PDF page 119",
      "faces": {
-      "stove": 47
+      "stove": 119
+     }
+    },
+    {
+     "id": "tub-inside",
+     "name": {
+      "en": "Wooden tub",
+      "zh": "木桶"
+     },
+     "shown": "tub",
+     "not_shown": "tub",
+     "mark": "reading",
+     "source": "yuhui-2012b",
+     "where": "printed page 127",
+     "faces": {
+      "tub": 48
+     }
+    },
+    {
+     "id": "jar",
+     "name": {
+      "en": "Water jars",
+      "zh": "水缸"
+     },
+     "shown": "jars",
+     "not_shown": "jars",
+     "mark": "uncertain",
+     "source": null,
+     "where": "No jar is painted here. An eating shop kept water; a plain jar is the simplest vessel for it.",
+     "faces": {
+      "jars": 120
+     }
+    },
+    {
+     "id": "shelves",
+     "name": {
+      "en": "Shelves with jars and bowls",
+      "zh": "摆坛罐和碗的木架"
+     },
+     "shown": "shop-inside",
+     "not_shown": "shop-inside",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 26, PDF page 61 of the booklet on the journal’s site",
+     "faces": {
+      "shop-inside": 610
+     }
+    },
+    {
+     "id": "tables-inside",
+     "name": {
+      "en": "Tables and benches inside",
+      "zh": "室内桌凳"
+     },
+     "shown": "furniture",
+     "not_shown": "furniture",
+     "mark": "reading",
+     "source": "yuhui-2012",
+     "where": "the part on customs and craft",
+     "faces": {
+      "furniture": 138
+     }
+    },
+    {
+     "id": "shutters",
+     "name": {
+      "en": "Boards that close the front at night",
+      "zh": "夜间上店面的门板"
+     },
+     "shown": "shutters",
+     "not_shown": "shutters",
+     "mark": "uncertain",
+     "source": null,
+     "where": "How an open shop front was closed at night has not been found in a source. Loose upright boards are the plainest form.",
+     "faces": {
+      "shutters": 10
      }
     },
     {
@@ -1439,9 +1673,9 @@
      "source": null,
      "where": "painting dots 16400 0 16600 150",
      "faces": {
-      "seen": 35,
+      "seen": 28,
       "back": 63,
-      "hidden": 4
+      "hidden": 11
      }
     }
    ],
@@ -1538,14 +1772,14 @@
       "zh": "前檐柱与梁"
      },
      "shown": "frame",
-     "not_shown": "back-frame",
+     "not_shown": "raised",
      "mark": "seen",
      "source": "hansen-1996",
      "where": "section 2, PDF page 13 of the booklet on the journal’s site",
      "faces": {
-      "back-frame": 28,
-      "frame": 9,
-      "hidden": 9
+      "raised": 28,
+      "frame": 11,
+      "hidden": 7
      }
     },
     {
@@ -1554,14 +1788,27 @@
       "en": "Back posts and roof beams",
       "zh": "后檐柱与屋架"
      },
-     "shown": "back-frame",
-     "not_shown": "back-frame",
+     "shown": "raised",
+     "not_shown": "raised",
      "mark": "reading",
      "source": "yzfs-siku",
      "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
      "faces": {
-      "back-frame": 96
+      "raised": 146
      }
+    },
+    {
+     "id": "rafters",
+     "name": {
+      "en": "Rafters under the tiles",
+      "zh": "瓦下的椽"
+     },
+     "shown": "under-roof",
+     "not_shown": "under-roof",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 13, “tile sizes”: part 06051720.cn, PDF page 103",
+     "faces": {}
     },
     {
      "id": "front-1",
@@ -1575,8 +1822,9 @@
      "source": null,
      "where": "painting dots 16595 0 17078 160",
      "faces": {
-      "seen": 1,
-      "back": 1
+      "seen": 6,
+      "back": 7,
+      "hidden": 1
      }
     },
     {
@@ -1596,6 +1844,21 @@
      }
     },
     {
+     "id": "left-wall",
+     "name": {
+      "en": "Left end wall",
+      "zh": "左山墙"
+     },
+     "shown": "back-wall",
+     "not_shown": "back-wall",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
+     "faces": {
+      "back-wall": 48
+     }
+    },
+    {
      "id": "right-wall",
      "name": {
       "en": "Right end wall",
@@ -1607,7 +1870,22 @@
      "source": "yzfs-siku",
      "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
      "faces": {
-      "back-wall": 4
+      "back-wall": 56
+     }
+    },
+    {
+     "id": "back-window",
+     "name": {
+      "en": "Barred window in the back wall",
+      "zh": "后墙上的直棂窗"
+     },
+     "shown": "bar-window",
+     "not_shown": "bar-window",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
+     "faces": {
+      "bar-window": 196
      }
     },
     {
@@ -1622,7 +1900,7 @@
      "source": "yzfs-siku",
      "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
      "faces": {
-      "back-wall": 6
+      "back-wall": 14
      }
     },
     {
@@ -1637,22 +1915,7 @@
      "source": "yzfs-siku",
      "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
-      "door": 14
-     }
-    },
-    {
-     "id": "tables-inside",
-     "name": {
-      "en": "Tables and benches inside",
-      "zh": "室内桌凳"
-     },
-     "shown": "furniture",
-     "not_shown": "furniture",
-     "mark": "reading",
-     "source": "yuhui-2012",
-     "where": "the part on customs and craft",
-     "faces": {
-      "furniture": 198
+      "door": 58
      }
     },
     {
@@ -1667,7 +1930,82 @@
      "source": "yzfs-siku",
      "where": "chapter 13, plaster work, “standing stoves” (立竈): part 06051720.cn, PDF page 119",
      "faces": {
-      "stove": 47
+      "stove": 180
+     }
+    },
+    {
+     "id": "tub-inside",
+     "name": {
+      "en": "Wooden tub",
+      "zh": "木桶"
+     },
+     "shown": "tub",
+     "not_shown": "tub",
+     "mark": "reading",
+     "source": "yuhui-2012b",
+     "where": "printed page 127",
+     "faces": {
+      "tub": 48
+     }
+    },
+    {
+     "id": "jar",
+     "name": {
+      "en": "Water jars",
+      "zh": "水缸"
+     },
+     "shown": "jars",
+     "not_shown": "jars",
+     "mark": "uncertain",
+     "source": null,
+     "where": "No jar is painted here. An eating shop kept water; a plain jar is the simplest vessel for it.",
+     "faces": {
+      "jars": 120
+     }
+    },
+    {
+     "id": "shelves",
+     "name": {
+      "en": "Shelves with jars and bowls",
+      "zh": "摆坛罐和碗的木架"
+     },
+     "shown": "shop-inside",
+     "not_shown": "shop-inside",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 26, PDF page 61 of the booklet on the journal’s site",
+     "faces": {
+      "shop-inside": 778
+     }
+    },
+    {
+     "id": "tables-inside",
+     "name": {
+      "en": "Tables and benches inside",
+      "zh": "室内桌凳"
+     },
+     "shown": "furniture",
+     "not_shown": "furniture",
+     "mark": "reading",
+     "source": "yuhui-2012",
+     "where": "the part on customs and craft",
+     "faces": {
+      "furniture": 828
+     }
+    },
+    {
+     "id": "shutters",
+     "name": {
+      "en": "Boards that close the front at night",
+      "zh": "夜间上店面的门板"
+     },
+     "shown": "shutters",
+     "not_shown": "shutters",
+     "mark": "uncertain",
+     "source": null,
+     "where": "How an open shop front was closed at night has not been found in a source. Loose upright boards are the plainest form.",
+     "faces": {
+      "shutters": 10
      }
     },
     {
@@ -1682,9 +2020,25 @@
      "source": null,
      "where": "painting dots 16595 0 17078 160",
      "faces": {
-      "seen": 13,
-      "mats": 18,
-      "hidden": 2
+      "seen": 11,
+      "mats": 10
+     }
+    },
+    {
+     "id": "lean-posts",
+     "name": {
+      "en": "Posts of the lean-to",
+      "zh": "披檐的柱子"
+     },
+     "shown": "seen",
+     "not_shown": "back-frame",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 16595 0 17078 160",
+     "faces": {
+      "back-frame": 12,
+      "seen": 3,
+      "hidden": 3
      }
     },
     {
@@ -1699,9 +2053,9 @@
      "source": null,
      "where": "painting dots 16595 0 17078 160",
      "faces": {
-      "seen": 61,
+      "seen": 60,
       "back": 105,
-      "hidden": 4
+      "hidden": 5
      }
     },
     {
@@ -1736,12 +2090,12 @@
    ],
    "census_box": [17070, 0, 17432, 198],
    "fitted_dots": {
-    "shows": [17066, 0, 17506, 200],
+    "shows": [17066, 0, 17496, 200],
     "whole": [17066, -123, 17516, 198]
    },
    "fit": {
     "cover": 1,
-    "outside": 0.029
+    "outside": 0.024
    },
    "parts": [
     {
@@ -1815,14 +2169,14 @@
       "zh": "前檐柱与梁"
      },
      "shown": "frame",
-     "not_shown": "back-frame",
+     "not_shown": "raised",
      "mark": "seen",
      "source": "hansen-1996",
      "where": "section 2, PDF page 13 of the booklet on the journal’s site",
      "faces": {
-      "back-frame": 16,
-      "frame": 3,
-      "hidden": 7
+      "raised": 16,
+      "frame": 4,
+      "hidden": 6
      }
     },
     {
@@ -1831,14 +2185,27 @@
       "en": "Back posts and roof beams",
       "zh": "后檐柱与屋架"
      },
-     "shown": "back-frame",
-     "not_shown": "back-frame",
+     "shown": "raised",
+     "not_shown": "raised",
      "mark": "reading",
      "source": "yzfs-siku",
      "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
      "faces": {
-      "back-frame": 56
+      "raised": 94
      }
+    },
+    {
+     "id": "rafters",
+     "name": {
+      "en": "Rafters under the tiles",
+      "zh": "瓦下的椽"
+     },
+     "shown": "under-roof",
+     "not_shown": "under-roof",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 13, “tile sizes”: part 06051720.cn, PDF page 103",
+     "faces": {}
     },
     {
      "id": "floor",
@@ -1852,9 +2219,24 @@
      "source": null,
      "where": "painting dots 17070 0 17432 198",
      "faces": {
-      "seen": 2,
-      "back": 3,
-      "hidden": 1
+      "seen": 1,
+      "hidden": 2,
+      "back": 3
+     }
+    },
+    {
+     "id": "stilts-behind",
+     "name": {
+      "en": "Short posts under the floor, behind",
+      "zh": "地板后部的短柱"
+     },
+     "shown": "back-frame",
+     "not_shown": "back-frame",
+     "mark": "reading",
+     "source": "yzfs-siku",
+     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "faces": {
+      "back-frame": 12
      }
     },
     {
@@ -1885,7 +2267,7 @@
      "source": "yzfs-siku",
      "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
      "faces": {
-      "back-wall": 4
+      "back-wall": 56
      }
     },
     {
@@ -1900,25 +2282,10 @@
      "source": null,
      "where": "painting dots 17070 0 17432 198",
      "faces": {
-      "seen": 41,
-      "back-wall": 151,
-      "hidden": 2,
-      "off-picture": 12
-     }
-    },
-    {
-     "id": "back-wall",
-     "name": {
-      "en": "Back wall",
-      "zh": "后墙"
-     },
-     "shown": "back-wall",
-     "not_shown": "back-wall",
-     "mark": "documented",
-     "source": "yzfs-siku",
-     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
-     "faces": {
-      "back-wall": 2
+      "seen": 45,
+      "back-wall": 165,
+      "hidden": 21,
+      "off-picture": 13
      }
     },
     {
@@ -1933,22 +2300,22 @@
      "source": "yzfs-siku",
      "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
-      "door": 14
+      "door": 58
      }
     },
     {
-     "id": "tables-inside",
+     "id": "back-window",
      "name": {
-      "en": "Tables and benches inside",
-      "zh": "室内桌凳"
+      "en": "Barred window in the back wall",
+      "zh": "后墙上的直棂窗"
      },
-     "shown": "furniture",
-     "not_shown": "furniture",
-     "mark": "reading",
-     "source": "yuhui-2012",
-     "where": "the part on customs and craft",
+     "shown": "bar-window",
+     "not_shown": "bar-window",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
      "faces": {
-      "furniture": 132
+      "bar-window": 96
      }
     },
     {
@@ -1963,13 +2330,28 @@
      "source": "yzfs-siku",
      "where": "chapter 13, plaster work, “standing stoves” (立竈): part 06051720.cn, PDF page 119",
      "faces": {
-      "stove": 48
+      "stove": 181
+     }
+    },
+    {
+     "id": "tub-inside",
+     "name": {
+      "en": "Wooden tub",
+      "zh": "木桶"
+     },
+     "shown": "tub",
+     "not_shown": "tub",
+     "mark": "reading",
+     "source": "yuhui-2012b",
+     "where": "printed page 127",
+     "faces": {
+      "tub": 48
      }
     },
     {
      "id": "jar",
      "name": {
-      "en": "Water jar",
+      "en": "Water jars",
       "zh": "水缸"
      },
      "shown": "jars",
@@ -1978,7 +2360,37 @@
      "source": null,
      "where": "No jar is painted here. An eating shop kept water; a plain jar is the simplest vessel for it.",
      "faces": {
-      "jars": 60
+      "jars": 120
+     }
+    },
+    {
+     "id": "shelves",
+     "name": {
+      "en": "Shelves with jars and bowls",
+      "zh": "摆坛罐和碗的木架"
+     },
+     "shown": "shop-inside",
+     "not_shown": "shop-inside",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 26, PDF page 61 of the booklet on the journal’s site",
+     "faces": {
+      "shop-inside": 778
+     }
+    },
+    {
+     "id": "tables-inside",
+     "name": {
+      "en": "Tables and benches inside",
+      "zh": "室内桌凳"
+     },
+     "shown": "furniture",
+     "not_shown": "furniture",
+     "mark": "reading",
+     "source": "yuhui-2012",
+     "where": "the part on customs and craft",
+     "faces": {
+      "furniture": 552
      }
     },
     {
@@ -2045,11 +2457,11 @@
    ],
    "census_box": [17420, 30, 17548, 160],
    "fitted_dots": {
-    "shows": [17418, 18, 17552, 156],
-    "whole": [17420, 20, 17552, 155]
+    "shows": [17414, 24, 17562, 166],
+    "whole": [17415, 25, 17560, 166]
    },
    "fit": {
-    "cover": 0.969,
+    "cover": 1,
     "outside": 0
    },
    "parts": [
@@ -2085,35 +2497,94 @@
      }
     },
     {
-     "id": "posts",
+     "id": "ridge-pole",
      "name": {
-      "en": "Posts",
-      "zh": "立柱"
+      "en": "Ridge",
+      "zh": "屋脊"
+     },
+     "shown": "seen",
+     "not_shown": "ridge",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 17420 30 17548 160",
+     "faces": {
+      "ridge": 3,
+      "seen": 3
+     }
+    },
+    {
+     "id": "front-posts",
+     "name": {
+      "en": "Front posts and beam",
+      "zh": "前檐柱与梁"
      },
      "shown": "frame",
-     "not_shown": "back-frame",
+     "not_shown": "raised",
      "mark": "seen",
      "source": "hansen-1996",
      "where": "section 2, PDF page 13 of the booklet on the journal’s site",
      "faces": {
-      "back-frame": 8,
-      "frame": 2,
+      "raised": 10,
+      "frame": 4,
       "hidden": 2
      }
     },
     {
-     "id": "back-posts",
+     "id": "frame",
      "name": {
-      "en": "Back posts",
-      "zh": "后柱"
+      "en": "Back posts and roof beams",
+      "zh": "后檐柱与屋架"
      },
-     "shown": "back-frame",
-     "not_shown": "back-frame",
+     "shown": "raised",
+     "not_shown": "raised",
      "mark": "reading",
      "source": "yzfs-siku",
      "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
      "faces": {
-      "back-frame": 20
+      "raised": 60
+     }
+    },
+    {
+     "id": "rafters",
+     "name": {
+      "en": "Rafters under the tiles",
+      "zh": "瓦下的椽"
+     },
+     "shown": "under-roof",
+     "not_shown": "under-roof",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 13, “tile sizes”: part 06051720.cn, PDF page 103",
+     "faces": {}
+    },
+    {
+     "id": "back-wall",
+     "name": {
+      "en": "Back wall",
+      "zh": "后墙"
+     },
+     "shown": "back-wall",
+     "not_shown": "back-wall",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
+     "faces": {
+      "back-wall": 14
+     }
+    },
+    {
+     "id": "jar",
+     "name": {
+      "en": "Water jars",
+      "zh": "水缸"
+     },
+     "shown": "jars",
+     "not_shown": "jars",
+     "mark": "uncertain",
+     "source": null,
+     "where": "No jar is painted here. An eating shop kept water; a plain jar is the simplest vessel for it.",
+     "faces": {
+      "jars": 60
      }
     },
     {
@@ -2128,9 +2599,9 @@
      "source": null,
      "where": "painting dots 17420 30 17548 160",
      "faces": {
-      "seen": 25,
+      "seen": 23,
       "back": 42,
-      "hidden": 1
+      "hidden": 3
      }
     }
    ],
@@ -2148,13 +2619,14 @@
    ],
    "census_box": [17548, 20, 17890, 300],
    "fitted_dots": {
-    "shows": [17544, 0, 18110, 294],
-    "whole": [17545, 1, 18110, 294]
+    "shows": [17544, 0, 18188, 294],
+    "whole": [17545, 1, 18186, 323]
    },
    "fit": {
     "cover": 0.979,
-    "outside": 0.166
+    "outside": 0.288
    },
+   "notes": "A little more than a quarter lies outside the count’s box: the box ends at x 17890, and the far half of the long eave, which runs on to x 18046 behind the willow, is part of the same house.",
    "parts": [
     {
      "id": "roof",
@@ -2215,8 +2687,8 @@
      "source": null,
      "where": "painting dots 17548 20 17890 300",
      "faces": {
-      "back": 41,
-      "seen": 29,
+      "back": 40,
+      "seen": 30,
       "hidden": 10
      }
     },
@@ -2232,9 +2704,9 @@
      "source": "hansen-1996",
      "where": "section 2, PDF page 13 of the booklet on the journal’s site",
      "faces": {
-      "back-frame": 16,
-      "frame": 5,
-      "hidden": 5
+      "back-frame": 28,
+      "frame": 7,
+      "hidden": 11
      }
     },
     {
@@ -2249,8 +2721,21 @@
      "source": "yzfs-siku",
      "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
      "faces": {
-      "back-frame": 56
+      "back-frame": 146
      }
+    },
+    {
+     "id": "rafters",
+     "name": {
+      "en": "Rafters under the tiles",
+      "zh": "瓦下的椽"
+     },
+     "shown": "under-roof",
+     "not_shown": "under-roof",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 13, “tile sizes”: part 06051720.cn, PDF page 103",
+     "faces": {}
     },
     {
      "id": "floor",
@@ -2264,9 +2749,54 @@
      "source": null,
      "where": "painting dots 17548 20 17890 300",
      "faces": {
-      "seen": 2,
-      "hidden": 1,
+      "seen": 1,
+      "hidden": 2,
       "back": 3
+     }
+    },
+    {
+     "id": "stilts-behind",
+     "name": {
+      "en": "Short posts under the floor, behind",
+      "zh": "地板后部的短柱"
+     },
+     "shown": "back-frame",
+     "not_shown": "back-frame",
+     "mark": "reading",
+     "source": "yzfs-siku",
+     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "faces": {
+      "back-frame": 20
+     }
+    },
+    {
+     "id": "front-2",
+     "name": {
+      "en": "Front wall",
+      "zh": "前墙"
+     },
+     "shown": "bar-window",
+     "not_shown": "bar-window",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
+     "faces": {
+      "bar-window": 76
+     }
+    },
+    {
+     "id": "front-3",
+     "name": {
+      "en": "Front wall",
+      "zh": "前墙"
+     },
+     "shown": "bar-window",
+     "not_shown": "bar-window",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
+     "faces": {
+      "bar-window": 56
      }
     },
     {
@@ -2285,6 +2815,36 @@
      }
     },
     {
+     "id": "right-wall",
+     "name": {
+      "en": "Right end wall",
+      "zh": "右山墙"
+     },
+     "shown": "back-wall",
+     "not_shown": "back-wall",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
+     "faces": {
+      "back-wall": 188
+     }
+    },
+    {
+     "id": "back-window",
+     "name": {
+      "en": "Barred window in the back wall",
+      "zh": "后墙上的直棂窗"
+     },
+     "shown": "bar-window",
+     "not_shown": "bar-window",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
+     "faces": {
+      "bar-window": 88
+     }
+    },
+    {
      "id": "back-wall",
      "name": {
       "en": "Back wall",
@@ -2296,7 +2856,7 @@
      "source": "yzfs-siku",
      "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
      "faces": {
-      "back-wall": 2
+      "back-wall": 22
      }
     },
     {
@@ -2311,22 +2871,7 @@
      "source": "yzfs-siku",
      "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
-      "door": 14
-     }
-    },
-    {
-     "id": "tables-inside",
-     "name": {
-      "en": "Tables and benches inside",
-      "zh": "室内桌凳"
-     },
-     "shown": "furniture",
-     "not_shown": "furniture",
-     "mark": "reading",
-     "source": "yuhui-2012",
-     "where": "the part on customs and craft",
-     "faces": {
-      "furniture": 66
+      "door": 58
      }
     },
     {
@@ -2341,13 +2886,28 @@
      "source": "yzfs-siku",
      "where": "chapter 13, plaster work, “standing stoves” (立竈): part 06051720.cn, PDF page 119",
      "faces": {
-      "stove": 48
+      "stove": 181
+     }
+    },
+    {
+     "id": "tub-inside",
+     "name": {
+      "en": "Wooden tub",
+      "zh": "木桶"
+     },
+     "shown": "tub",
+     "not_shown": "tub",
+     "mark": "reading",
+     "source": "yuhui-2012b",
+     "where": "printed page 127",
+     "faces": {
+      "tub": 48
      }
     },
     {
      "id": "jar",
      "name": {
-      "en": "Water jar",
+      "en": "Water jars",
       "zh": "水缸"
      },
      "shown": "jars",
@@ -2356,7 +2916,22 @@
      "source": null,
      "where": "No jar is painted here. An eating shop kept water; a plain jar is the simplest vessel for it.",
      "faces": {
-      "jars": 60
+      "jars": 120
+     }
+    },
+    {
+     "id": "shelves",
+     "name": {
+      "en": "Shelves with jars and bowls",
+      "zh": "摆坛罐和碗的木架"
+     },
+     "shown": "shop-inside",
+     "not_shown": "shop-inside",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 26, PDF page 61 of the booklet on the journal’s site",
+     "faces": {
+      "shop-inside": 778
      }
     },
     {
@@ -2387,41 +2962,8 @@
      "source": null,
      "where": "painting dots 17548 20 17890 300",
      "faces": {
-      "back": 40,
-      "seen": 22,
-      "hidden": 4
-     }
-    },
-    {
-     "id": "side-wall",
-     "name": {
-      "en": "Wall with a barred window",
-      "zh": "带直棂窗的墙"
-     },
-     "shown": "seen",
-     "not_shown": "back-wall",
-     "mark": "seen",
-     "source": null,
-     "where": "painting dots 17548 20 17890 300",
-     "faces": {
-      "seen": 15,
-      "back-wall": 33
-     }
-    },
-    {
-     "id": "side-floor",
-     "name": {
-      "en": "Floor beside the open hall",
-      "zh": "敞厅旁的地板"
-     },
-     "shown": "seen",
-     "not_shown": "back",
-     "mark": "seen",
-     "source": null,
-     "where": "painting dots 17548 20 17890 300",
-     "faces": {
-      "seen": 2,
-      "back": 4
+      "back": 28,
+      "seen": 18
      }
     },
     {
@@ -2452,9 +2994,9 @@
      "source": null,
      "where": "painting dots 17548 20 17890 300",
      "faces": {
-      "seen": 61,
+      "seen": 28,
       "back": 105,
-      "hidden": 4
+      "hidden": 37
      }
     }
    ],
@@ -2472,12 +3014,12 @@
    ],
    "census_box": [17740, 0, 18370, 178],
    "fitted_dots": {
-    "shows": [17898, 0, 18458, 222],
-    "whole": [17855, -9, 18457, 228]
+    "shows": [17898, 0, 18458, 220],
+    "whole": [17855, -9, 18457, 221]
    },
    "fit": {
     "cover": 0.749,
-    "outside": 0.051
+    "outside": 0.102
    },
    "notes": "Covers less than four fifths of the count’s box, and must: the box begins at x 17740, where the painter shows the roof of the eating house in front (bridge-s-29). This roof first shows at about x 17870.",
    "parts": [
@@ -2493,9 +3035,9 @@
      "source": null,
      "where": "painting dots 17740 0 18370 178",
      "faces": {
-      "seen": 7,
+      "seen": 8,
       "under-roof": 10,
-      "hidden": 4
+      "hidden": 3
      }
     },
     {
@@ -2542,8 +3084,8 @@
      "where": "painting dots 17740 0 18370 178",
      "faces": {
       "back": 40,
-      "seen": 20,
-      "hidden": 20
+      "seen": 21,
+      "hidden": 19
      }
     },
     {
@@ -2553,14 +3095,13 @@
       "zh": "前檐柱与梁"
      },
      "shown": "frame",
-     "not_shown": "back-frame",
+     "not_shown": "raised",
      "mark": "seen",
      "source": "hansen-1996",
      "where": "section 2, PDF page 13 of the booklet on the journal’s site",
      "faces": {
-      "back-frame": 10,
-      "hidden": 5,
-      "frame": 1
+      "raised": 10,
+      "hidden": 6
      }
     },
     {
@@ -2569,14 +3110,27 @@
       "en": "Back posts and roof beams",
       "zh": "后檐柱与屋架"
      },
-     "shown": "back-frame",
-     "not_shown": "back-frame",
+     "shown": "raised",
+     "not_shown": "raised",
      "mark": "reading",
      "source": "yzfs-siku",
      "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
      "faces": {
-      "back-frame": 36
+      "raised": 68
      }
+    },
+    {
+     "id": "rafters",
+     "name": {
+      "en": "Rafters under the tiles",
+      "zh": "瓦下的椽"
+     },
+     "shown": "under-roof",
+     "not_shown": "under-roof",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 13, “tile sizes”: part 06051720.cn, PDF page 103",
+     "faces": {}
     },
     {
      "id": "front-0",
@@ -2590,8 +3144,8 @@
      "source": null,
      "where": "painting dots 17740 0 18370 178",
      "faces": {
-      "hidden": 1,
-      "back": 1
+      "hidden": 9,
+      "back": 11
      }
     },
     {
@@ -2606,7 +3160,7 @@
      "source": "yzfs-siku",
      "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
      "faces": {
-      "back-wall": 4
+      "back-wall": 68
      }
     },
     {
@@ -2621,7 +3175,7 @@
      "source": "yzfs-siku",
      "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
      "faces": {
-      "back-wall": 4
+      "back-wall": 68
      }
     },
     {
@@ -2636,7 +3190,52 @@
      "source": "yzfs-siku",
      "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
-      "door": 14
+      "door": 58
+     }
+    },
+    {
+     "id": "tables-inside",
+     "name": {
+      "en": "Tables and benches inside",
+      "zh": "室内桌凳"
+     },
+     "shown": "furniture",
+     "not_shown": "furniture",
+     "mark": "reading",
+     "source": "yuhui-2012",
+     "where": "the part on customs and craft",
+     "faces": {
+      "furniture": 138
+     }
+    },
+    {
+     "id": "chest",
+     "name": {
+      "en": "Wooden chest",
+      "zh": "木箱"
+     },
+     "shown": "shop-inside",
+     "not_shown": "shop-inside",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 26, PDF page 61 of the booklet on the journal’s site",
+     "faces": {
+      "shop-inside": 12
+     }
+    },
+    {
+     "id": "jar",
+     "name": {
+      "en": "Water jars",
+      "zh": "水缸"
+     },
+     "shown": "jars",
+     "not_shown": "jars",
+     "mark": "uncertain",
+     "source": null,
+     "where": "No jar is painted here. An eating shop kept water; a plain jar is the simplest vessel for it.",
+     "faces": {
+      "jars": 60
      }
     },
     {
@@ -2651,8 +3250,9 @@
      "source": null,
      "where": "painting dots 17740 0 18370 178",
      "faces": {
-      "back": 13,
-      "seen": 11
+      "back": 21,
+      "hidden": 2,
+      "seen": 17
      }
     }
    ],
@@ -2670,12 +3270,12 @@
    ],
    "census_box": [18380, 0, 18612, 82],
    "fitted_dots": {
-    "shows": [18376, 0, 18636, 84],
+    "shows": [18376, 0, 18632, 84],
     "whole": [18378, -77, 18644, 83]
    },
    "fit": {
     "cover": 1,
-    "outside": 0.002
+    "outside": 0.001
    },
    "parts": [
     {
@@ -2732,15 +3332,14 @@
       "zh": "前檐柱与梁"
      },
      "shown": "frame",
-     "not_shown": "back-frame",
+     "not_shown": "raised",
      "mark": "seen",
      "source": "hansen-1996",
      "where": "section 2, PDF page 13 of the booklet on the journal’s site",
      "faces": {
-      "back-frame": 16,
-      "frame": 5,
-      "hidden": 1,
-      "off-picture": 4
+      "raised": 16,
+      "frame": 7,
+      "off-picture": 3
      }
     },
     {
@@ -2749,20 +3348,33 @@
       "en": "Back posts and roof beams",
       "zh": "后檐柱与屋架"
      },
-     "shown": "back-frame",
-     "not_shown": "back-frame",
+     "shown": "raised",
+     "not_shown": "raised",
      "mark": "reading",
      "source": "yzfs-siku",
      "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
      "faces": {
-      "back-frame": 56
+      "raised": 94
      }
     },
     {
-     "id": "back-wall",
+     "id": "rafters",
      "name": {
-      "en": "Back wall",
-      "zh": "后墙"
+      "en": "Rafters under the tiles",
+      "zh": "瓦下的椽"
+     },
+     "shown": "under-roof",
+     "not_shown": "under-roof",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 13, “tile sizes”: part 06051720.cn, PDF page 103",
+     "faces": {}
+    },
+    {
+     "id": "left-wall",
+     "name": {
+      "en": "Left end wall",
+      "zh": "左山墙"
      },
      "shown": "back-wall",
      "not_shown": "back-wall",
@@ -2770,7 +3382,37 @@
      "source": "yzfs-siku",
      "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
      "faces": {
-      "back-wall": 76
+      "back-wall": 28
+     }
+    },
+    {
+     "id": "right-wall",
+     "name": {
+      "en": "Right end wall",
+      "zh": "右山墙"
+     },
+     "shown": "back-wall",
+     "not_shown": "back-wall",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
+     "faces": {
+      "back-wall": 28
+     }
+    },
+    {
+     "id": "back-window",
+     "name": {
+      "en": "Barred window in the back wall",
+      "zh": "后墙上的直棂窗"
+     },
+     "shown": "bar-window",
+     "not_shown": "bar-window",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
+     "faces": {
+      "bar-window": 80
      }
     },
     {
@@ -2785,22 +3427,7 @@
      "source": "yzfs-siku",
      "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
-      "door": 14
-     }
-    },
-    {
-     "id": "tables-inside",
-     "name": {
-      "en": "Tables and benches inside",
-      "zh": "室内桌凳"
-     },
-     "shown": "furniture",
-     "not_shown": "furniture",
-     "mark": "reading",
-     "source": "yuhui-2012",
-     "where": "the part on customs and craft",
-     "faces": {
-      "furniture": 132
+      "door": 58
      }
     },
     {
@@ -2815,7 +3442,52 @@
      "source": "yzfs-siku",
      "where": "chapter 13, plaster work, “standing stoves” (立竈): part 06051720.cn, PDF page 119",
      "faces": {
-      "stove": 47
+      "stove": 119
+     }
+    },
+    {
+     "id": "tub-inside",
+     "name": {
+      "en": "Wooden tub",
+      "zh": "木桶"
+     },
+     "shown": "tub",
+     "not_shown": "tub",
+     "mark": "reading",
+     "source": "yuhui-2012b",
+     "where": "printed page 127",
+     "faces": {
+      "tub": 48
+     }
+    },
+    {
+     "id": "jar",
+     "name": {
+      "en": "Water jars",
+      "zh": "水缸"
+     },
+     "shown": "jars",
+     "not_shown": "jars",
+     "mark": "uncertain",
+     "source": null,
+     "where": "No jar is painted here. An eating shop kept water; a plain jar is the simplest vessel for it.",
+     "faces": {
+      "jars": 120
+     }
+    },
+    {
+     "id": "shelves",
+     "name": {
+      "en": "Shelves with jars and bowls",
+      "zh": "摆坛罐和碗的木架"
+     },
+     "shown": "shop-inside",
+     "not_shown": "shop-inside",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 26, PDF page 61 of the booklet on the journal’s site",
+     "faces": {
+      "shop-inside": 778
      }
     },
     {
@@ -2830,9 +3502,9 @@
      "source": null,
      "where": "painting dots 18380 0 18612 82",
      "faces": {
-      "seen": 75,
+      "seen": 68,
       "back": 126,
-      "hidden": 3
+      "hidden": 10
      }
     }
    ],
@@ -2855,7 +3527,7 @@
    },
    "fit": {
     "cover": 1,
-    "outside": 0.411
+    "outside": 0.431
    },
    "notes": "More than a quarter lies outside the count’s box, and must: the box ends at x 19566, but the painter carries the house on behind the willow, with posts and tables seen as far as x 19735.",
    "parts": [
@@ -2932,14 +3604,14 @@
       "zh": "前檐柱与梁"
      },
      "shown": "frame",
-     "not_shown": "back-frame",
+     "not_shown": "raised",
      "mark": "seen",
      "source": "hansen-1996",
      "where": "section 2, PDF page 13 of the booklet on the journal’s site",
      "faces": {
-      "back-frame": 10,
-      "frame": 2,
-      "hidden": 3,
+      "raised": 16,
+      "frame": 1,
+      "hidden": 8,
       "off-picture": 1
      }
     },
@@ -2949,14 +3621,27 @@
       "en": "Back posts and roof beams",
       "zh": "后檐柱与屋架"
      },
-     "shown": "back-frame",
-     "not_shown": "back-frame",
+     "shown": "raised",
+     "not_shown": "raised",
      "mark": "reading",
      "source": "yzfs-siku",
      "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
      "faces": {
-      "back-frame": 36
+      "raised": 94
      }
+    },
+    {
+     "id": "rafters",
+     "name": {
+      "en": "Rafters under the tiles",
+      "zh": "瓦下的椽"
+     },
+     "shown": "under-roof",
+     "not_shown": "under-roof",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 13, “tile sizes”: part 06051720.cn, PDF page 103",
+     "faces": {}
     },
     {
      "id": "front-0",
@@ -2964,21 +3649,20 @@
       "en": "Front wall",
       "zh": "前墙"
      },
-     "shown": "seen",
-     "not_shown": "back",
-     "mark": "seen",
-     "source": null,
-     "where": "painting dots 19238 0 19566 262",
+     "shown": "bar-window",
+     "not_shown": "bar-window",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
      "faces": {
-      "hidden": 1,
-      "back": 1
+      "bar-window": 64
      }
     },
     {
-     "id": "right-wall",
+     "id": "front-1",
      "name": {
-      "en": "Right end wall",
-      "zh": "右山墙"
+      "en": "Front wall",
+      "zh": "前墙"
      },
      "shown": "back-wall",
      "not_shown": "back-wall",
@@ -2986,7 +3670,52 @@
      "source": "yzfs-siku",
      "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
      "faces": {
-      "back-wall": 4
+      "back-wall": 14
+     }
+    },
+    {
+     "id": "right-wall",
+     "name": {
+      "en": "Right end wall with a doorway",
+      "zh": "开有门洞的右山墙"
+     },
+     "shown": "back-wall",
+     "not_shown": "back-wall",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
+     "faces": {
+      "back-wall": 100
+     }
+    },
+    {
+     "id": "back-wall",
+     "name": {
+      "en": "Back wall",
+      "zh": "后墙"
+     },
+     "shown": "back-wall",
+     "not_shown": "back-wall",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
+     "faces": {
+      "back-wall": 14
+     }
+    },
+    {
+     "id": "back-window",
+     "name": {
+      "en": "Barred window in the back wall",
+      "zh": "后墙上的直棂窗"
+     },
+     "shown": "bar-window",
+     "not_shown": "bar-window",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
+     "faces": {
+      "bar-window": 64
      }
     },
     {
@@ -3001,9 +3730,100 @@
      "source": null,
      "where": "painting dots 19238 0 19566 262",
      "faces": {
-      "seen": 17,
-      "back-wall": 49,
-      "hidden": 2
+      "back-wall": 48,
+      "seen": 18
+     }
+    },
+    {
+     "id": "gable-wall",
+     "name": {
+      "en": "Wall under the gable, open in the middle",
+      "zh": "山面下的墙，中间敞开"
+     },
+     "shown": "seen",
+     "not_shown": "back-wall",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 19238 0 19566 262",
+     "faces": {
+      "seen": 73,
+      "back-wall": 152,
+      "hidden": 9
+     }
+    },
+    {
+     "id": "stove",
+     "name": {
+      "en": "Stove",
+      "zh": "灶"
+     },
+     "shown": "stove",
+     "not_shown": "stove",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 13, plaster work, “standing stoves” (立竈): part 06051720.cn, PDF page 119",
+     "faces": {
+      "stove": 119
+     }
+    },
+    {
+     "id": "tub-inside",
+     "name": {
+      "en": "Wooden tub",
+      "zh": "木桶"
+     },
+     "shown": "tub",
+     "not_shown": "tub",
+     "mark": "reading",
+     "source": "yuhui-2012b",
+     "where": "printed page 127",
+     "faces": {
+      "tub": 48
+     }
+    },
+    {
+     "id": "jar",
+     "name": {
+      "en": "Water jars",
+      "zh": "水缸"
+     },
+     "shown": "jars",
+     "not_shown": "jars",
+     "mark": "uncertain",
+     "source": null,
+     "where": "No jar is painted here. An eating shop kept water; a plain jar is the simplest vessel for it.",
+     "faces": {
+      "jars": 120
+     }
+    },
+    {
+     "id": "shelves",
+     "name": {
+      "en": "Shelves with jars and bowls",
+      "zh": "摆坛罐和碗的木架"
+     },
+     "shown": "shop-inside",
+     "not_shown": "shop-inside",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 26, PDF page 61 of the booklet on the journal’s site",
+     "faces": {
+      "shop-inside": 778
+     }
+    },
+    {
+     "id": "tables-inside",
+     "name": {
+      "en": "Tables and benches inside",
+      "zh": "室内桌凳"
+     },
+     "shown": "furniture",
+     "not_shown": "furniture",
+     "mark": "reading",
+     "source": "yuhui-2012",
+     "where": "the part on customs and craft",
+     "faces": {
+      "furniture": 414
      }
     },
     {
@@ -3018,8 +3838,9 @@
      "source": null,
      "where": "painting dots 19238 0 19566 262",
      "faces": {
-      "seen": 11,
-      "mats": 10
+      "seen": 10,
+      "mats": 10,
+      "hidden": 1
      }
     },
     {
@@ -3040,22 +3861,6 @@
      }
     },
     {
-     "id": "inner-front",
-     "name": {
-      "en": "Barred front behind the porch",
-      "zh": "廊后的直棂墙"
-     },
-     "shown": "seen",
-     "not_shown": "back",
-     "mark": "seen",
-     "source": null,
-     "where": "painting dots 19238 0 19566 262",
-     "faces": {
-      "seen": 34,
-      "back": 78
-     }
-    },
-    {
      "id": "tables",
      "name": {
       "en": "Tables and benches",
@@ -3067,9 +3872,9 @@
      "source": null,
      "where": "painting dots 19238 0 19566 262",
      "faces": {
-      "seen": 68,
+      "seen": 67,
       "back": 147,
-      "hidden": 23
+      "hidden": 24
      }
     },
     {
@@ -3104,11 +3909,11 @@
    ],
    "census_box": [19766, 96, 19846, 222],
    "fitted_dots": {
-    "shows": [19768, 92, 19846, 222],
+    "shows": [19768, 92, 19846, 220],
     "whole": [19767, 83, 19900, 220]
    },
    "fit": {
-    "cover": 0.975,
+    "cover": 0.96,
     "outside": 0
    },
    "parts": [
@@ -3148,7 +3953,7 @@
    },
    "fit": {
     "cover": 0.982,
-    "outside": 0.016
+    "outside": 0.023
    },
    "parts": [
     {
@@ -3199,35 +4004,95 @@
      }
     },
     {
-     "id": "posts",
+     "id": "front-posts",
      "name": {
-      "en": "Posts",
-      "zh": "立柱"
+      "en": "Front posts and beam",
+      "zh": "前檐柱与梁"
      },
-     "shown": "seen",
-     "not_shown": "back-frame",
+     "shown": "frame",
+     "not_shown": "raised",
      "mark": "seen",
-     "source": null,
-     "where": "painting dots 16784 920 17126 1250",
+     "source": "hansen-1996",
+     "where": "section 2, PDF page 13 of the booklet on the journal’s site",
      "faces": {
-      "back-frame": 12,
-      "seen": 3,
-      "hidden": 3
+      "raised": 16,
+      "frame": 8,
+      "hidden": 2
      }
     },
     {
-     "id": "back-posts",
+     "id": "frame",
      "name": {
-      "en": "Back posts",
-      "zh": "后柱"
+      "en": "Back posts and roof beams",
+      "zh": "后檐柱与屋架"
      },
-     "shown": "back-frame",
-     "not_shown": "back-frame",
+     "shown": "raised",
+     "not_shown": "raised",
      "mark": "reading",
      "source": "yzfs-siku",
      "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
      "faces": {
-      "back-frame": 30
+      "raised": 94
+     }
+    },
+    {
+     "id": "stove",
+     "name": {
+      "en": "Stove",
+      "zh": "灶"
+     },
+     "shown": "stove",
+     "not_shown": "stove",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 13, plaster work, “standing stoves” (立竈): part 06051720.cn, PDF page 119",
+     "faces": {
+      "stove": 58
+     }
+    },
+    {
+     "id": "jar",
+     "name": {
+      "en": "Water jars",
+      "zh": "水缸"
+     },
+     "shown": "jars",
+     "not_shown": "jars",
+     "mark": "uncertain",
+     "source": null,
+     "where": "No jar is painted here. An eating shop kept water; a plain jar is the simplest vessel for it.",
+     "faces": {
+      "jars": 60
+     }
+    },
+    {
+     "id": "tub-inside",
+     "name": {
+      "en": "Wooden tub",
+      "zh": "木桶"
+     },
+     "shown": "tub",
+     "not_shown": "tub",
+     "mark": "reading",
+     "source": "yuhui-2012b",
+     "where": "printed page 127",
+     "faces": {
+      "tub": 48
+     }
+    },
+    {
+     "id": "tables-inside",
+     "name": {
+      "en": "Tables and benches inside",
+      "zh": "室内桌凳"
+     },
+     "shown": "furniture",
+     "not_shown": "furniture",
+     "mark": "reading",
+     "source": "yuhui-2012",
+     "where": "the part on customs and craft",
+     "faces": {
+      "furniture": 138
      }
     },
     {
@@ -3245,21 +4110,6 @@
       "seen": 18,
       "back": 42,
       "hidden": 8
-     }
-    },
-    {
-     "id": "tables-inside",
-     "name": {
-      "en": "Another table under the mats",
-      "zh": "席棚内补的一桌"
-     },
-     "shown": "furniture",
-     "not_shown": "furniture",
-     "mark": "reading",
-     "source": "yuhui-2012",
-     "where": "the part on customs and craft",
-     "faces": {
-      "furniture": 66
      }
     }
    ],
@@ -3333,35 +4183,80 @@
      }
     },
     {
-     "id": "posts",
+     "id": "front-posts",
      "name": {
-      "en": "Posts",
-      "zh": "立柱"
+      "en": "Front posts and beam",
+      "zh": "前檐柱与梁"
      },
-     "shown": "seen",
-     "not_shown": "back-frame",
+     "shown": "frame",
+     "not_shown": "raised",
      "mark": "seen",
-     "source": null,
-     "where": "painting dots 18200 992 18625 1260",
+     "source": "hansen-1996",
+     "where": "section 2, PDF page 13 of the booklet on the journal’s site",
      "faces": {
-      "back-frame": 12,
+      "raised": 16,
       "hidden": 4,
-      "seen": 2
+      "frame": 6
      }
     },
     {
-     "id": "back-posts",
+     "id": "frame",
      "name": {
-      "en": "Back posts",
-      "zh": "后柱"
+      "en": "Back posts and roof beams",
+      "zh": "后檐柱与屋架"
      },
-     "shown": "back-frame",
-     "not_shown": "back-frame",
+     "shown": "raised",
+     "not_shown": "raised",
      "mark": "reading",
      "source": "yzfs-siku",
      "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
      "faces": {
-      "back-frame": 30
+      "raised": 94
+     }
+    },
+    {
+     "id": "tea-stove",
+     "name": {
+      "en": "Tea stove with a kettle",
+      "zh": "茶炉与水壶"
+     },
+     "shown": "tea-stove",
+     "not_shown": "tea-stove",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 13, plaster work, “tea stoves” (茶鑪): part 06051720.cn, PDF pages 124 and 125",
+     "faces": {
+      "tea-stove": 116
+     }
+    },
+    {
+     "id": "jar",
+     "name": {
+      "en": "Water jars",
+      "zh": "水缸"
+     },
+     "shown": "jars",
+     "not_shown": "jars",
+     "mark": "uncertain",
+     "source": null,
+     "where": "No jar is painted here. An eating shop kept water; a plain jar is the simplest vessel for it.",
+     "faces": {
+      "jars": 60
+     }
+    },
+    {
+     "id": "tables-inside",
+     "name": {
+      "en": "Tables and benches inside",
+      "zh": "室内桌凳"
+     },
+     "shown": "furniture",
+     "not_shown": "furniture",
+     "mark": "reading",
+     "source": "yuhui-2012",
+     "where": "the part on customs and craft",
+     "faces": {
+      "furniture": 138
      }
     },
     {
@@ -3380,21 +4275,6 @@
       "back": 42,
       "hidden": 19
      }
-    },
-    {
-     "id": "tables-inside",
-     "name": {
-      "en": "Another table under the mats",
-      "zh": "席棚内补的一桌"
-     },
-     "shown": "furniture",
-     "not_shown": "furniture",
-     "mark": "reading",
-     "source": "yuhui-2012",
-     "where": "the part on customs and craft",
-     "faces": {
-      "furniture": 66
-     }
     }
    ],
    "moving": []
@@ -3411,12 +4291,12 @@
    ],
    "census_box": [18200, 1160, 18860, 1757],
    "fitted_dots": {
-    "shows": [17678, 1120, 18850, 1758],
-    "whole": [17679, 1120, 18850, 1940]
+    "shows": [17716, 1114, 18854, 1758],
+    "whole": [17626, 1115, 18852, 1911]
    },
    "fit": {
-    "cover": 0.985,
-    "outside": 0.112
+    "cover": 0.991,
+    "outside": 0.106
    },
    "parts": [
     {
@@ -3464,39 +4344,156 @@
      "source": null,
      "where": "painting dots 18200 1160 18860 1757",
      "faces": {
-      "back": 26,
-      "seen": 26
+      "back": 28,
+      "seen": 28
      }
+    },
+    {
+     "id": "front-posts",
+     "name": {
+      "en": "Front posts and beam",
+      "zh": "前檐柱与梁"
+     },
+     "shown": "off-picture",
+     "not_shown": "raised",
+     "mark": "uncertain",
+     "source": null,
+     "where": "Beyond the edge of the painting; carried on by the plainest line.",
+     "faces": {
+      "off-picture": 46
+     }
+    },
+    {
+     "id": "frame",
+     "name": {
+      "en": "Back posts and roof beams",
+      "zh": "后檐柱与屋架"
+     },
+     "shown": "raised",
+     "not_shown": "raised",
+     "mark": "reading",
+     "source": "yzfs-siku",
+     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "faces": {
+      "raised": 146
+     }
+    },
+    {
+     "id": "rafters",
+     "name": {
+      "en": "Rafters under the tiles",
+      "zh": "瓦下的椽"
+     },
+     "shown": "under-roof",
+     "not_shown": "under-roof",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 13, “tile sizes”: part 06051720.cn, PDF page 103",
+     "faces": {}
     },
     {
      "id": "walls",
      "name": {
-      "en": "Walls and posts",
-      "zh": "墙与柱"
+      "en": "Side and back walls",
+      "zh": "侧墙与后墙"
      },
-     "shown": "off-picture",
+     "shown": "back-wall",
      "not_shown": "back-wall",
-     "mark": "uncertain",
-     "source": null,
-     "where": "Beyond the edge of the painting; carried on by the plainest line.",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
      "faces": {
-      "off-picture": 13,
-      "back-wall": 5
+      "back-wall": 100
      }
     },
     {
-     "id": "open-front",
+     "id": "windows",
      "name": {
-      "en": "Open front beyond the edge of the painting",
-      "zh": "画外的敞门"
+      "en": "Barred window",
+      "zh": "直棂窗"
      },
-     "shown": "off-picture",
-     "not_shown": "off-picture",
+     "shown": "bar-window",
+     "not_shown": "bar-window",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
+     "faces": {
+      "bar-window": 232
+     }
+    },
+    {
+     "id": "doors",
+     "name": {
+      "en": "Wall with a doorway",
+      "zh": "开有门洞的墙"
+     },
+     "shown": "door",
+     "not_shown": "door",
+     "mark": "reading",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
+     "faces": {
+      "door": 124
+     }
+    },
+    {
+     "id": "stove",
+     "name": {
+      "en": "Stove",
+      "zh": "灶"
+     },
+     "shown": "stove",
+     "not_shown": "stove",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 13, plaster work, “standing stoves” (立竈): part 06051720.cn, PDF page 119",
+     "faces": {
+      "stove": 180
+     }
+    },
+    {
+     "id": "tub-inside",
+     "name": {
+      "en": "Wooden tub",
+      "zh": "木桶"
+     },
+     "shown": "tub",
+     "not_shown": "tub",
+     "mark": "reading",
+     "source": "yuhui-2012b",
+     "where": "printed page 127",
+     "faces": {
+      "tub": 48
+     }
+    },
+    {
+     "id": "jar",
+     "name": {
+      "en": "Water jars",
+      "zh": "水缸"
+     },
+     "shown": "jars",
+     "not_shown": "jars",
      "mark": "uncertain",
      "source": null,
-     "where": "Beyond the edge of the painting; carried on by the plainest line.",
+     "where": "No jar is painted here. An eating shop kept water; a plain jar is the simplest vessel for it.",
      "faces": {
-      "off-picture": 24
+      "jars": 120
+     }
+    },
+    {
+     "id": "shelves",
+     "name": {
+      "en": "Shelves with jars and bowls",
+      "zh": "摆坛罐和碗的木架"
+     },
+     "shown": "shop-inside",
+     "not_shown": "shop-inside",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 26, PDF page 61 of the booklet on the journal’s site",
+     "faces": {
+      "shop-inside": 778
      }
     },
     {
@@ -3511,7 +4508,22 @@
      "source": "yuhui-2012",
      "where": "the part on customs and craft",
      "faces": {
-      "furniture": 264
+      "furniture": 552
+     }
+    },
+    {
+     "id": "shutters",
+     "name": {
+      "en": "Boards that close the front at night",
+      "zh": "夜间上店面的门板"
+     },
+     "shown": "shutters",
+     "not_shown": "shutters",
+     "mark": "uncertain",
+     "source": null,
+     "where": "How an open shop front was closed at night has not been found in a source. Loose upright boards are the plainest form.",
+     "faces": {
+      "shutters": 10
      }
     },
     {
@@ -3546,12 +4558,12 @@
    ],
    "census_box": [17614, 1450, 18245, 1757],
    "fitted_dots": {
-    "shows": [17462, 1164, 18400, 1758],
-    "whole": [17463, 1144, 18400, 1892]
+    "shows": [17462, 1164, 18476, 1758],
+    "whole": [17463, 1144, 18537, 1909]
    },
    "fit": {
     "cover": 1,
-    "outside": 0.245
+    "outside": 0.237
    },
    "parts": [
     {
@@ -3584,15 +4596,15 @@
      "where": "painting dots 17614 1450 18245 1757",
      "faces": {
       "back": 28,
-      "seen": 27,
-      "hidden": 1
+      "hidden": 2,
+      "seen": 26
      }
     },
     {
      "id": "gable",
      "name": {
-      "en": "Open gable: post, tie beam and wall",
-      "zh": "山面：侏儒柱、梁与墙"
+      "en": "Gable end: posts, tie beam and wall",
+      "zh": "山面：柱、梁与墙"
      },
      "shown": "seen",
      "not_shown": "back-wall",
@@ -3600,9 +4612,28 @@
      "source": null,
      "where": "painting dots 17614 1450 18245 1757",
      "faces": {
-      "seen": 17,
-      "back-wall": 31,
-      "hidden": 2
+      "hidden": 10,
+      "back-wall": 115,
+      "seen": 41,
+      "off-picture": 28
+     }
+    },
+    {
+     "id": "gable-door",
+     "name": {
+      "en": "Doorway in the gable end",
+      "zh": "山面的门"
+     },
+     "shown": "seen",
+     "not_shown": "door",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 17614 1450 18245 1757",
+     "faces": {
+      "hidden": 9,
+      "door": 33,
+      "seen": 8,
+      "off-picture": 12
      }
     },
     {
@@ -3641,11 +4672,11 @@
    "census_box": [18640, 1145, 19700, 1757],
    "fitted_dots": {
     "shows": [18724, 1138, 19846, 1758],
-    "whole": [18666, 1138, 19930, 2073]
+    "whole": [18706, 1138, 19930, 2084]
    },
    "fit": {
     "cover": 0.921,
-    "outside": 0.095
+    "outside": 0.1
    },
    "parts": [
     {
@@ -3702,14 +4733,14 @@
       "zh": "前檐柱与梁"
      },
      "shown": "frame",
-     "not_shown": "back-frame",
+     "not_shown": "raised",
      "mark": "seen",
      "source": "hansen-1996",
      "where": "section 2, PDF page 13 of the booklet on the journal’s site",
      "faces": {
-      "back-frame": 22,
-      "frame": 5,
-      "hidden": 9
+      "raised": 22,
+      "frame": 4,
+      "hidden": 10
      }
     },
     {
@@ -3718,13 +4749,74 @@
       "en": "Back posts and roof beams",
       "zh": "后檐柱与屋架"
      },
-     "shown": "back-frame",
-     "not_shown": "back-frame",
+     "shown": "raised",
+     "not_shown": "raised",
      "mark": "reading",
      "source": "yzfs-siku",
      "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
      "faces": {
-      "back-frame": 76
+      "raised": 120
+     }
+    },
+    {
+     "id": "rafters",
+     "name": {
+      "en": "Rafters under the tiles",
+      "zh": "瓦下的椽"
+     },
+     "shown": "under-roof",
+     "not_shown": "under-roof",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 13, “tile sizes”: part 06051720.cn, PDF page 103",
+     "faces": {}
+    },
+    {
+     "id": "front-0",
+     "name": {
+      "en": "Front wall",
+      "zh": "前墙"
+     },
+     "shown": "seen",
+     "not_shown": "back",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 18640 1145 19700 1757",
+     "faces": {
+      "hidden": 7,
+      "back": 9
+     }
+    },
+    {
+     "id": "front-1",
+     "name": {
+      "en": "Front wall",
+      "zh": "前墙"
+     },
+     "shown": "seen",
+     "not_shown": "back",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 18640 1145 19700 1757",
+     "faces": {
+      "hidden": 5,
+      "back": 5
+     }
+    },
+    {
+     "id": "front-2",
+     "name": {
+      "en": "Front wall",
+      "zh": "前墙"
+     },
+     "shown": "seen",
+     "not_shown": "back",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 18640 1145 19700 1757",
+     "faces": {
+      "hidden": 8,
+      "back": 10
      }
     },
     {
@@ -3739,7 +4831,7 @@
      "source": "yzfs-siku",
      "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
      "faces": {
-      "back-wall": 8
+      "back-wall": 36
      }
     },
     {
@@ -3754,23 +4846,24 @@
      "source": null,
      "where": "painting dots 18640 1145 19700 1757",
      "faces": {
-      "seen": 2,
-      "back-wall": 2
+      "hidden": 6,
+      "back-wall": 24,
+      "seen": 14
      }
     },
     {
-     "id": "back-wall",
+     "id": "back-window",
      "name": {
-      "en": "Back wall",
-      "zh": "后墙"
+      "en": "Barred window in the back wall",
+      "zh": "后墙上的直棂窗"
      },
-     "shown": "back-wall",
-     "not_shown": "back-wall",
+     "shown": "bar-window",
+     "not_shown": "bar-window",
      "mark": "documented",
      "source": "yzfs-siku",
-     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
+     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
      "faces": {
-      "back-wall": 4
+      "bar-window": 192
      }
     },
     {
@@ -3785,22 +4878,7 @@
      "source": "yzfs-siku",
      "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
-      "door": 14
-     }
-    },
-    {
-     "id": "tables-inside",
-     "name": {
-      "en": "Tables and benches inside",
-      "zh": "室内桌凳"
-     },
-     "shown": "furniture",
-     "not_shown": "furniture",
-     "mark": "reading",
-     "source": "yuhui-2012",
-     "where": "the part on customs and craft",
-     "faces": {
-      "furniture": 132
+      "door": 38
      }
     },
     {
@@ -3815,13 +4893,28 @@
      "source": "yzfs-siku",
      "where": "chapter 13, plaster work, “standing stoves” (立竈): part 06051720.cn, PDF page 119",
      "faces": {
-      "stove": 47
+      "stove": 180
+     }
+    },
+    {
+     "id": "tub-inside",
+     "name": {
+      "en": "Wooden tub",
+      "zh": "木桶"
+     },
+     "shown": "tub",
+     "not_shown": "tub",
+     "mark": "reading",
+     "source": "yuhui-2012b",
+     "where": "printed page 127",
+     "faces": {
+      "tub": 48
      }
     },
     {
      "id": "jar",
      "name": {
-      "en": "Water jar",
+      "en": "Water jars",
       "zh": "水缸"
      },
      "shown": "jars",
@@ -3830,7 +4923,22 @@
      "source": null,
      "where": "No jar is painted here. An eating shop kept water; a plain jar is the simplest vessel for it.",
      "faces": {
-      "jars": 60
+      "jars": 240
+     }
+    },
+    {
+     "id": "shelves",
+     "name": {
+      "en": "Shelves with jars and bowls",
+      "zh": "摆坛罐和碗的木架"
+     },
+     "shown": "shop-inside",
+     "not_shown": "shop-inside",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 26, PDF page 61 of the booklet on the journal’s site",
+     "faces": {
+      "shop-inside": 1092
      }
     },
     {
@@ -3845,9 +4953,9 @@
      "source": null,
      "where": "painting dots 18640 1145 19700 1757",
      "faces": {
-      "seen": 40,
+      "seen": 36,
       "back": 105,
-      "hidden": 25
+      "hidden": 29
      }
     },
     {
@@ -3887,7 +4995,7 @@
     {
      "id": "wing-roof-far",
      "name": {
-      "en": "Lower wing, far slope",
+      "en": "The lower wing, far slope",
       "zh": "前排瓦房背坡"
      },
      "shown": "back-roof",
@@ -3916,33 +5024,106 @@
      }
     },
     {
-     "id": "posts",
+     "id": "wing-front-posts",
      "name": {
-      "en": "Posts",
-      "zh": "立柱"
+      "en": "Front posts and beam",
+      "zh": "前檐柱与梁"
      },
      "shown": "off-picture",
-     "not_shown": "back-frame",
+     "not_shown": "raised",
      "mark": "uncertain",
      "source": null,
      "where": "Beyond the edge of the painting; carried on by the plainest line.",
      "faces": {
-      "off-picture": 24
+      "off-picture": 36
      }
     },
     {
-     "id": "back-posts",
+     "id": "wing-frame",
      "name": {
-      "en": "Back posts",
-      "zh": "后柱"
+      "en": "Back posts and roof beams",
+      "zh": "后檐柱与屋架"
      },
-     "shown": "back-frame",
-     "not_shown": "back-frame",
+     "shown": "raised",
+     "not_shown": "raised",
      "mark": "reading",
      "source": "yzfs-siku",
      "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
      "faces": {
-      "back-frame": 40
+      "raised": 120
+     }
+    },
+    {
+     "id": "wing-rafters",
+     "name": {
+      "en": "Rafters under the tiles",
+      "zh": "瓦下的椽"
+     },
+     "shown": "under-roof",
+     "not_shown": "under-roof",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 13, “tile sizes”: part 06051720.cn, PDF page 103",
+     "faces": {}
+    },
+    {
+     "id": "wing-window",
+     "name": {
+      "en": "Barred window",
+      "zh": "直棂窗"
+     },
+     "shown": "bar-window",
+     "not_shown": "bar-window",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
+     "faces": {
+      "bar-window": 96
+     }
+    },
+    {
+     "id": "wing-wall",
+     "name": {
+      "en": "Wall of the lower wing",
+      "zh": "前排瓦房的墙"
+     },
+     "shown": "back-wall",
+     "not_shown": "back-wall",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
+     "faces": {
+      "back-wall": 72
+     }
+    },
+    {
+     "id": "wing-door",
+     "name": {
+      "en": "Wall with a doorway",
+      "zh": "开有门洞的墙"
+     },
+     "shown": "door",
+     "not_shown": "door",
+     "mark": "reading",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
+     "faces": {
+      "door": 116
+     }
+    },
+    {
+     "id": "tables-inside",
+     "name": {
+      "en": "Tables and benches inside",
+      "zh": "室内桌凳"
+     },
+     "shown": "furniture",
+     "not_shown": "furniture",
+     "mark": "reading",
+     "source": "yuhui-2012",
+     "where": "the part on customs and craft",
+     "faces": {
+      "furniture": 414
      }
     },
     {
@@ -3958,9 +5139,23 @@
      "where": "painting dots 18640 1145 19700 1757",
      "faces": {
       "seen": 5,
-      "under-roof": 21,
-      "off-picture": 11,
-      "hidden": 5
+      "under-roof": 10,
+      "off-picture": 6
+     }
+    },
+    {
+     "id": "cross-roof-far",
+     "name": {
+      "en": "The cross wing, far slope",
+      "zh": "横屋背坡"
+     },
+     "shown": "back-roof",
+     "not_shown": "back-roof",
+     "mark": "reading",
+     "source": "yzfs-siku",
+     "where": "chapter 5, “raising and bending the roof” (舉折): part 06051719.cn, PDF pages 28 and 29; for shops this is our reading",
+     "faces": {
+      "back-roof": 21
      }
     },
     {
@@ -3977,6 +5172,124 @@
      "faces": {
       "ridge": 3,
       "seen": 3
+     }
+    },
+    {
+     "id": "cross-front-posts",
+     "name": {
+      "en": "Front posts and beam",
+      "zh": "前檐柱与梁"
+     },
+     "shown": "off-picture",
+     "not_shown": "raised",
+     "mark": "uncertain",
+     "source": null,
+     "where": "Beyond the edge of the painting; carried on by the plainest line.",
+     "faces": {
+      "off-picture": 26
+     }
+    },
+    {
+     "id": "cross-frame",
+     "name": {
+      "en": "Back posts and roof beams",
+      "zh": "后檐柱与屋架"
+     },
+     "shown": "raised",
+     "not_shown": "raised",
+     "mark": "reading",
+     "source": "yzfs-siku",
+     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "faces": {
+      "raised": 94
+     }
+    },
+    {
+     "id": "cross-rafters",
+     "name": {
+      "en": "Rafters under the tiles",
+      "zh": "瓦下的椽"
+     },
+     "shown": "under-roof",
+     "not_shown": "under-roof",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 13, “tile sizes”: part 06051720.cn, PDF page 103",
+     "faces": {}
+    },
+    {
+     "id": "cross-window",
+     "name": {
+      "en": "Barred window",
+      "zh": "直棂窗"
+     },
+     "shown": "bar-window",
+     "not_shown": "bar-window",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
+     "faces": {
+      "bar-window": 56
+     }
+    },
+    {
+     "id": "cross-door",
+     "name": {
+      "en": "Wall with a doorway",
+      "zh": "开有门洞的墙"
+     },
+     "shown": "door",
+     "not_shown": "door",
+     "mark": "reading",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
+     "faces": {
+      "door": 58
+     }
+    },
+    {
+     "id": "cross-wall",
+     "name": {
+      "en": "Wall of the cross wing",
+      "zh": "横屋的墙"
+     },
+     "shown": "back-wall",
+     "not_shown": "back-wall",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
+     "faces": {
+      "back-wall": 112
+     }
+    },
+    {
+     "id": "chest",
+     "name": {
+      "en": "Wooden chest",
+      "zh": "木箱"
+     },
+     "shown": "shop-inside",
+     "not_shown": "shop-inside",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 26, PDF page 61 of the booklet on the journal’s site",
+     "faces": {
+      "shop-inside": 12
+     }
+    },
+    {
+     "id": "stores",
+     "name": {
+      "en": "Sacks and baskets of stores",
+      "zh": "成袋成篮的存货"
+     },
+     "shown": "shop-inside",
+     "not_shown": "shop-inside",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 26, PDF page 61 of the booklet on the journal’s site",
+     "faces": {
+      "shop-inside": 108
      }
     }
    ],
@@ -3995,12 +5308,13 @@
    "census_box": [19764, 1480, 19846, 1700],
    "fitted_dots": {
     "shows": [19780, 1516, 19846, 1758],
-    "whole": [19780, 1282, 21150, 2004]
+    "whole": [19780, 1282, 21094, 1976]
    },
    "fit": {
     "cover": 0.673,
-    "outside": 0.155
+    "outside": 0.15
    },
+   "notes": "Only the corner of this roof lies inside the stretch, and it is cut by its edge.",
    "parts": [
     {
      "id": "roof",
@@ -4075,12 +5389,12 @@
       "zh": "前檐柱与梁"
      },
      "shown": "off-picture",
-     "not_shown": "back-frame",
+     "not_shown": "raised",
      "mark": "uncertain",
      "source": null,
      "where": "Beyond the edge of the painting; carried on by the plainest line.",
      "faces": {
-      "off-picture": 26
+      "off-picture": 46
      }
     },
     {
@@ -4089,14 +5403,27 @@
       "en": "Back posts and roof beams",
       "zh": "后檐柱与屋架"
      },
-     "shown": "back-frame",
-     "not_shown": "back-frame",
+     "shown": "raised",
+     "not_shown": "raised",
      "mark": "reading",
      "source": "yzfs-siku",
      "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
      "faces": {
-      "back-frame": 56
+      "raised": 146
      }
+    },
+    {
+     "id": "rafters",
+     "name": {
+      "en": "Rafters under the tiles",
+      "zh": "瓦下的椽"
+     },
+     "shown": "under-roof",
+     "not_shown": "under-roof",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 13, “tile sizes”: part 06051720.cn, PDF page 103",
+     "faces": {}
     },
     {
      "id": "front-0",
@@ -4110,8 +5437,10 @@
      "source": null,
      "where": "painting dots 19764 1480 19846 1700",
      "faces": {
-      "seen": 1,
-      "back": 1
+      "seen": 19,
+      "back": 43,
+      "hidden": 1,
+      "off-picture": 1
      }
     },
     {
@@ -4126,8 +5455,40 @@
      "source": null,
      "where": "painting dots 19764 1480 19846 1700",
      "faces": {
-      "off-picture": 1,
-      "back": 1
+      "off-picture": 7,
+      "back": 7
+     }
+    },
+    {
+     "id": "front-2",
+     "name": {
+      "en": "Front wall with a doorway",
+      "zh": "开有门洞的前墙"
+     },
+     "shown": "seen",
+     "not_shown": "back",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 19764 1480 19846 1700",
+     "faces": {
+      "off-picture": 27,
+      "back": 31
+     }
+    },
+    {
+     "id": "front-3",
+     "name": {
+      "en": "Front wall",
+      "zh": "前墙"
+     },
+     "shown": "seen",
+     "not_shown": "back",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 19764 1480 19846 1700",
+     "faces": {
+      "off-picture": 16,
+      "back": 28
      }
     },
     {
@@ -4142,7 +5503,7 @@
      "source": "yzfs-siku",
      "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
      "faces": {
-      "back-wall": 16
+      "back-wall": 56
      }
     },
     {
@@ -4157,22 +5518,22 @@
      "source": "yzfs-siku",
      "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
      "faces": {
-      "back-wall": 4
+      "back-wall": 56
      }
     },
     {
-     "id": "back-wall",
+     "id": "back-window",
      "name": {
-      "en": "Back wall",
-      "zh": "后墙"
+      "en": "Barred window in the back wall",
+      "zh": "后墙上的直棂窗"
      },
-     "shown": "back-wall",
-     "not_shown": "back-wall",
+     "shown": "bar-window",
+     "not_shown": "bar-window",
      "mark": "documented",
      "source": "yzfs-siku",
-     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
+     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
      "faces": {
-      "back-wall": 2
+      "bar-window": 108
      }
     },
     {
@@ -4187,7 +5548,82 @@
      "source": "yzfs-siku",
      "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
-      "door": 14
+      "door": 58
+     }
+    },
+    {
+     "id": "back-wall",
+     "name": {
+      "en": "Back wall",
+      "zh": "后墙"
+     },
+     "shown": "back-wall",
+     "not_shown": "back-wall",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
+     "faces": {
+      "back-wall": 14
+     }
+    },
+    {
+     "id": "tables-inside",
+     "name": {
+      "en": "Tables and benches inside",
+      "zh": "室内桌凳"
+     },
+     "shown": "furniture",
+     "not_shown": "furniture",
+     "mark": "reading",
+     "source": "yuhui-2012",
+     "where": "the part on customs and craft",
+     "faces": {
+      "furniture": 138
+     }
+    },
+    {
+     "id": "chest",
+     "name": {
+      "en": "Wooden chest",
+      "zh": "木箱"
+     },
+     "shown": "shop-inside",
+     "not_shown": "shop-inside",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 26, PDF page 61 of the booklet on the journal’s site",
+     "faces": {
+      "shop-inside": 12
+     }
+    },
+    {
+     "id": "jar",
+     "name": {
+      "en": "Water jars",
+      "zh": "水缸"
+     },
+     "shown": "jars",
+     "not_shown": "jars",
+     "mark": "uncertain",
+     "source": null,
+     "where": "No jar is painted here. An eating shop kept water; a plain jar is the simplest vessel for it.",
+     "faces": {
+      "jars": 60
+     }
+    },
+    {
+     "id": "shelves",
+     "name": {
+      "en": "Shelves with jars and bowls",
+      "zh": "摆坛罐和碗的木架"
+     },
+     "shown": "shop-inside",
+     "not_shown": "shop-inside",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 26, PDF page 61 of the booklet on the journal’s site",
+     "faces": {
+      "shop-inside": 308
      }
     }
    ],
@@ -4206,7 +5642,7 @@
    "census_box": [15926, 1168, 16110, 1660],
    "fitted_dots": {
     "shows": [15926, 1170, 16108, 1758],
-    "whole": [15577, 1156, 16107, 1944]
+    "whole": [15588, 1156, 16107, 1942]
    },
    "fit": {
     "cover": 0.985,
@@ -4287,12 +5723,12 @@
       "zh": "前檐柱与梁"
      },
      "shown": "off-picture",
-     "not_shown": "back-frame",
+     "not_shown": "raised",
      "mark": "uncertain",
      "source": null,
      "where": "Beyond the edge of the painting; carried on by the plainest line.",
      "faces": {
-      "off-picture": 16
+      "off-picture": 36
      }
     },
     {
@@ -4301,14 +5737,27 @@
       "en": "Back posts and roof beams",
       "zh": "后檐柱与屋架"
      },
-     "shown": "back-frame",
-     "not_shown": "back-frame",
+     "shown": "raised",
+     "not_shown": "raised",
      "mark": "reading",
      "source": "yzfs-siku",
      "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
      "faces": {
-      "back-frame": 36
+      "raised": 120
      }
+    },
+    {
+     "id": "rafters",
+     "name": {
+      "en": "Rafters under the tiles",
+      "zh": "瓦下的椽"
+     },
+     "shown": "under-roof",
+     "not_shown": "under-roof",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 13, “tile sizes”: part 06051720.cn, PDF page 103",
+     "faces": {}
     },
     {
      "id": "front-0",
@@ -4322,8 +5771,44 @@
      "source": null,
      "where": "painting dots 15926 1168 16110 1660",
      "faces": {
+      "seen": 3,
+      "back": 7,
+      "hidden": 4
+     }
+    },
+    {
+     "id": "front-1",
+     "name": {
+      "en": "Front wall",
+      "zh": "前墙"
+     },
+     "shown": "seen",
+     "not_shown": "back",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 15926 1168 16110 1660",
+     "faces": {
+      "seen": 18,
+      "back": 46,
+      "hidden": 4
+     }
+    },
+    {
+     "id": "front-2",
+     "name": {
+      "en": "Front wall",
+      "zh": "前墙"
+     },
+     "shown": "seen",
+     "not_shown": "back",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 15926 1168 16110 1660",
+     "faces": {
       "seen": 1,
-      "back": 1
+      "back": 7,
+      "off-picture": 4,
+      "hidden": 2
      }
     },
     {
@@ -4338,7 +5823,7 @@
      "source": "yzfs-siku",
      "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
      "faces": {
-      "back-wall": 4
+      "back-wall": 48
      }
     },
     {
@@ -4353,7 +5838,22 @@
      "source": "yzfs-siku",
      "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
      "faces": {
-      "back-wall": 4
+      "back-wall": 48
+     }
+    },
+    {
+     "id": "back-window",
+     "name": {
+      "en": "Barred window in the back wall",
+      "zh": "后墙上的直棂窗"
+     },
+     "shown": "bar-window",
+     "not_shown": "bar-window",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
+     "faces": {
+      "bar-window": 144
      }
     },
     {
@@ -4368,7 +5868,67 @@
      "source": "yzfs-siku",
      "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
      "faces": {
-      "door": 14
+      "door": 58
+     }
+    },
+    {
+     "id": "tables-inside",
+     "name": {
+      "en": "Tables and benches inside",
+      "zh": "室内桌凳"
+     },
+     "shown": "furniture",
+     "not_shown": "furniture",
+     "mark": "reading",
+     "source": "yuhui-2012",
+     "where": "the part on customs and craft",
+     "faces": {
+      "furniture": 138
+     }
+    },
+    {
+     "id": "chest",
+     "name": {
+      "en": "Wooden chest",
+      "zh": "木箱"
+     },
+     "shown": "shop-inside",
+     "not_shown": "shop-inside",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 26, PDF page 61 of the booklet on the journal’s site",
+     "faces": {
+      "shop-inside": 12
+     }
+    },
+    {
+     "id": "jar",
+     "name": {
+      "en": "Water jars",
+      "zh": "水缸"
+     },
+     "shown": "jars",
+     "not_shown": "jars",
+     "mark": "uncertain",
+     "source": null,
+     "where": "No jar is painted here. An eating shop kept water; a plain jar is the simplest vessel for it.",
+     "faces": {
+      "jars": 60
+     }
+    },
+    {
+     "id": "shelves",
+     "name": {
+      "en": "Shelves with jars and bowls",
+      "zh": "摆坛罐和碗的木架"
+     },
+     "shown": "shop-inside",
+     "not_shown": "shop-inside",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 26, PDF page 61 of the booklet on the journal’s site",
+     "faces": {
+      "shop-inside": 308
      }
     }
    ],
@@ -4387,12 +5947,12 @@
    ],
    "census_box": [15926, 1118, 16546, 1757],
    "fitted_dots": {
-    "shows": [15992, 996, 16546, 1758],
-    "whole": [15992, 997, 16544, 1774]
+    "shows": [15992, 934, 16546, 1758],
+    "whole": [15992, 934, 16544, 1774]
    },
    "fit": {
     "cover": 0.894,
-    "outside": 0.033
+    "outside": 0.095
    },
    "parts": [
     {
@@ -4510,36 +6070,6 @@
      }
     },
     {
-     "id": "back-wall",
-     "name": {
-      "en": "Walls of the shop",
-      "zh": "店堂的墙"
-     },
-     "shown": "back-wall",
-     "not_shown": "back-wall",
-     "mark": "documented",
-     "source": "yzfs-siku",
-     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
-     "faces": {
-      "back-wall": 2
-     }
-    },
-    {
-     "id": "back-door",
-     "name": {
-      "en": "Back wall with a doorway",
-      "zh": "开有门洞的后墙"
-     },
-     "shown": "door",
-     "not_shown": "door",
-     "mark": "reading",
-     "source": "yzfs-siku",
-     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
-     "faces": {
-      "door": 14
-     }
-    },
-    {
      "id": "screen",
      "name": {
       "en": "Panels and screens inside the door",
@@ -4556,10 +6086,70 @@
      }
     },
     {
+     "id": "back-wall",
+     "name": {
+      "en": "Walls of the shop",
+      "zh": "店堂的墙"
+     },
+     "shown": "back-wall",
+     "not_shown": "back-wall",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 12, bamboo work, “woven partition walls” (隔截編道): part 06051720.cn, PDF pages 91 and 92; chapter 13, “mixing plaster” (用泥): PDF page 117",
+     "faces": {
+      "back-wall": 46
+     }
+    },
+    {
+     "id": "side-window",
+     "name": {
+      "en": "Barred window at the side",
+      "zh": "侧面的直棂窗"
+     },
+     "shown": "bar-window",
+     "not_shown": "bar-window",
+     "mark": "documented",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “split-bar windows” (破子欞窗): part 06051719.cn, PDF page 46",
+     "faces": {
+      "bar-window": 60
+     }
+    },
+    {
+     "id": "back-door",
+     "name": {
+      "en": "Back wall with a doorway",
+      "zh": "开有门洞的后墙"
+     },
+     "shown": "door",
+     "not_shown": "door",
+     "mark": "reading",
+     "source": "yzfs-siku",
+     "where": "chapter 6, “plank doors” (版門): part 06051719.cn, PDF pages 34 to 38; for ordinary houses this is our reading",
+     "faces": {
+      "door": 58
+     }
+    },
+    {
+     "id": "back-posts",
+     "name": {
+      "en": "Posts at the back and side",
+      "zh": "后面与侧面的柱子"
+     },
+     "shown": "back-frame",
+     "not_shown": "back-frame",
+     "mark": "reading",
+     "source": "yzfs-siku",
+     "where": "chapter 5, “posts” (柱): part 06051719.cn, PDF page 14",
+     "faces": {
+      "back-frame": 30
+     }
+    },
+    {
      "id": "rooms",
      "name": {
-      "en": "Small rooms divided by screens",
-      "zh": "以屏相隔的小阁子"
+      "en": "Partition of a small room",
+      "zh": "小阁子的隔断"
      },
      "shown": "shop-inside",
      "not_shown": "shop-inside",
@@ -4567,7 +6157,7 @@
      "source": "hansen-1996",
      "where": "section 26, PDF page 61 of the booklet on the journal’s site",
      "faces": {
-      "shop-inside": 4
+      "shop-inside": 22
      }
     },
     {
@@ -4582,23 +6172,52 @@
      "source": "yuhui-2012",
      "where": "the part on customs and craft",
      "faces": {
-      "furniture": 132
+      "furniture": 414
      }
     },
     {
-     "id": "table",
+     "id": "shelves",
      "name": {
-      "en": "Table just inside the door",
-      "zh": "门内的桌子"
+      "en": "Shelves with jars and bowls",
+      "zh": "摆坛罐和碗的木架"
      },
-     "shown": "seen",
-     "not_shown": "back",
-     "mark": "seen",
-     "source": null,
-     "where": "painting dots 15926 1118 16546 1757",
+     "shown": "shop-inside",
+     "not_shown": "shop-inside",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 26, PDF page 61 of the booklet on the journal’s site",
      "faces": {
-      "seen": 13,
-      "back": 21
+      "shop-inside": 466
+     }
+    },
+    {
+     "id": "jar",
+     "name": {
+      "en": "Water jars",
+      "zh": "水缸"
+     },
+     "shown": "jars",
+     "not_shown": "jars",
+     "mark": "uncertain",
+     "source": null,
+     "where": "No jar is painted here. An eating shop kept water; a plain jar is the simplest vessel for it.",
+     "faces": {
+      "jars": 60
+     }
+    },
+    {
+     "id": "bamboo",
+     "name": {
+      "en": "Bamboo in a pot",
+      "zh": "盆竹"
+     },
+     "shown": "wineshop-court",
+     "not_shown": "wineshop-court",
+     "mark": "documented",
+     "source": "dongjing-meng-hua-lu",
+     "where": "chapter 2, on food and drink (飲食果子): image 25, left page",
+     "faces": {
+      "wineshop-court": 30
      }
     },
     {
@@ -4617,18 +6236,18 @@
      }
     },
     {
-     "id": "stove",
+     "id": "terrace-sides",
      "name": {
-      "en": "Stove",
-      "zh": "灶"
+      "en": "Railing at the side and back",
+      "zh": "侧面与后面的栏杆"
      },
-     "shown": "stove",
-     "not_shown": "stove",
-     "mark": "documented",
-     "source": "yzfs-siku",
-     "where": "chapter 13, plaster work, “standing stoves” (立竈): part 06051720.cn, PDF page 119",
+     "shown": "upstairs",
+     "not_shown": "upstairs",
+     "mark": "reading",
+     "source": "hansen-1996",
+     "where": "section 16, PDF page 41 of the booklet on the journal’s site",
      "faces": {
-      "stove": 47
+      "upstairs": 114
      }
     },
     {
@@ -4694,6 +6313,22 @@
      "faces": {
       "seen": 2,
       "back": 4
+     }
+    },
+    {
+     "id": "table",
+     "name": {
+      "en": "Table just inside the door",
+      "zh": "门内的桌子"
+     },
+     "shown": "seen",
+     "not_shown": "back",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 15926 1118 16546 1757",
+     "faces": {
+      "seen": 13,
+      "back": 21
      }
     },
     {
@@ -4893,13 +6528,13 @@
       "en": "Umbrella pole",
       "zh": "伞杆"
      },
-     "shown": "hidden-pole",
-     "not_shown": "hidden-pole",
+     "shown": "raised-pole",
+     "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand.",
+     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
      "faces": {
-      "hidden-pole": 8
+      "raised-pole": 8
      }
     },
     {
@@ -4963,13 +6598,13 @@
       "en": "Umbrella pole",
       "zh": "伞杆"
      },
-     "shown": "hidden-pole",
-     "not_shown": "hidden-pole",
+     "shown": "raised-pole",
+     "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand.",
+     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
      "faces": {
-      "hidden-pole": 8
+      "raised-pole": 8
      }
     },
     {
@@ -5034,13 +6669,13 @@
       "en": "Umbrella pole",
       "zh": "伞杆"
      },
-     "shown": "hidden-pole",
-     "not_shown": "hidden-pole",
+     "shown": "raised-pole",
+     "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand.",
+     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
      "faces": {
-      "hidden-pole": 8
+      "raised-pole": 8
      }
     },
     {
@@ -5071,11 +6706,11 @@
    "ground": [],
    "census_box": [18250, 54, 18446, 130],
    "fitted_dots": {
-    "shows": [18248, 50, 18446, 200],
+    "shows": [18280, 50, 18446, 186],
     "whole": [18248, 51, 18446, 213]
    },
    "fit": {
-    "cover": 1,
+    "cover": 0.847,
     "outside": 0.044
    },
    "parts": [
@@ -5091,9 +6726,9 @@
      "source": null,
      "where": "painting dots 18250 54 18446 130",
      "faces": {
-      "seen": 46,
+      "seen": 44,
       "under-umbrella": 24,
-      "hidden": 6,
+      "hidden": 8,
       "back": 4
      }
     },
@@ -5103,13 +6738,13 @@
       "en": "Umbrella pole",
       "zh": "伞杆"
      },
-     "shown": "hidden-pole",
-     "not_shown": "hidden-pole",
+     "shown": "raised-pole",
+     "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand.",
+     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
      "faces": {
-      "hidden-pole": 8
+      "raised-pole": 8
      }
     },
     {
@@ -5140,9 +6775,9 @@
      "source": null,
      "where": "painting dots 18250 54 18446 130",
      "faces": {
-      "seen": 35,
+      "hidden": 40,
+      "seen": 12,
       "under-umbrella": 24,
-      "hidden": 17,
       "back": 4
      }
     },
@@ -5173,7 +6808,8 @@
      "source": null,
      "where": "painting dots 18250 54 18446 130",
      "faces": {
-      "seen": 15,
+      "seen": 10,
+      "hidden": 5,
       "back": 5
      }
     }
@@ -5222,13 +6858,13 @@
       "en": "Umbrella pole",
       "zh": "伞杆"
      },
-     "shown": "hidden-pole",
-     "not_shown": "hidden-pole",
+     "shown": "raised-pole",
+     "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand.",
+     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
      "faces": {
-      "hidden-pole": 8
+      "raised-pole": 8
      }
     },
     {
@@ -5292,13 +6928,13 @@
       "en": "Umbrella pole",
       "zh": "伞杆"
      },
-     "shown": "hidden-pole",
-     "not_shown": "hidden-pole",
+     "shown": "raised-pole",
+     "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand.",
+     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
      "faces": {
-      "hidden-pole": 8
+      "raised-pole": 8
      }
     },
     {
@@ -5363,12 +6999,12 @@
       "zh": "伞杆"
      },
      "shown": "seen",
-     "not_shown": "hidden-pole",
+     "not_shown": "raised-pole",
      "mark": "seen",
      "source": null,
      "where": "painting dots 17574 1390 17906 1446",
      "faces": {
-      "hidden-pole": 5,
+      "raised-pole": 5,
       "hidden": 3
      }
     },
@@ -5437,7 +7073,7 @@
    },
    "true_size": {
     "moved_m": 0.611,
-    "higher_by_m": -1,
+    "higher_by_m": 0.022,
     "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
    },
    "parts": [
@@ -5465,13 +7101,13 @@
       "en": "Umbrella pole",
       "zh": "伞杆"
      },
-     "shown": "hidden-pole",
-     "not_shown": "hidden-pole",
+     "shown": "raised-pole",
+     "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand.",
+     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
      "faces": {
-      "hidden-pole": 8
+      "raised-pole": 8
      }
     },
     {
@@ -5535,13 +7171,13 @@
       "en": "Umbrella pole",
       "zh": "伞杆"
      },
-     "shown": "hidden-pole",
-     "not_shown": "hidden-pole",
+     "shown": "raised-pole",
+     "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand.",
+     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
      "faces": {
-      "hidden-pole": 8
+      "raised-pole": 8
      }
     },
     {
@@ -5578,7 +7214,7 @@
    },
    "fit": {
     "cover": 0.891,
-    "outside": 0.005
+    "outside": 0.004
    },
    "parts": [
     {
@@ -5593,9 +7229,9 @@
      "source": null,
      "where": "painting dots 17544 20 17650 56",
      "faces": {
-      "seen": 46,
+      "seen": 47,
       "under-umbrella": 26,
-      "hidden": 2,
+      "hidden": 1,
       "back": 6
      }
     },
@@ -5605,13 +7241,13 @@
       "en": "Umbrella pole",
       "zh": "伞杆"
      },
-     "shown": "hidden-pole",
-     "not_shown": "hidden-pole",
+     "shown": "raised-pole",
+     "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand.",
+     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
      "faces": {
-      "hidden-pole": 8
+      "raised-pole": 8
      }
     },
     {
@@ -5675,13 +7311,13 @@
       "en": "Umbrella pole",
       "zh": "伞杆"
      },
-     "shown": "hidden-pole",
-     "not_shown": "hidden-pole",
+     "shown": "raised-pole",
+     "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand.",
+     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
      "faces": {
-      "hidden-pole": 8
+      "raised-pole": 8
      }
     },
     {
@@ -5745,13 +7381,13 @@
       "en": "Umbrella pole",
       "zh": "伞杆"
      },
-     "shown": "hidden-pole",
-     "not_shown": "hidden-pole",
+     "shown": "raised-pole",
+     "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand.",
+     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
      "faces": {
-      "hidden-pole": 8
+      "raised-pole": 8
      }
     },
     {
@@ -5812,13 +7448,13 @@
       "en": "Pole under the mat",
       "zh": "席下的撑杆"
      },
-     "shown": "hidden-pole",
-     "not_shown": "hidden-pole",
+     "shown": "raised-pole",
+     "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand.",
+     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
      "faces": {
-      "hidden-pole": 60
+      "raised-pole": 76
      }
     },
     {
@@ -5833,9 +7469,9 @@
      "source": null,
      "where": "painting dots 18790 0 18962 62",
      "faces": {
-      "seen": 25,
+      "seen": 24,
       "back": 42,
-      "hidden": 1
+      "hidden": 2
      }
     }
    ],
@@ -5853,12 +7489,12 @@
    ],
    "census_box": [18758, 1236, 18992, 1440],
    "fitted_dots": {
-    "shows": [18776, 1246, 18990, 1556],
+    "shows": [18782, 1246, 18990, 1556],
     "whole": [18757, 1244, 18992, 1569]
    },
    "fit": {
-    "cover": 0.87,
-    "outside": 0.105
+    "cover": 0.845,
+    "outside": 0.114
    },
    "parts": [
     {
@@ -5884,13 +7520,13 @@
       "en": "Pole under the mat",
       "zh": "席下的撑杆"
      },
-     "shown": "hidden-pole",
-     "not_shown": "hidden-pole",
+     "shown": "raised-pole",
+     "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand.",
+     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
      "faces": {
-      "hidden-pole": 60
+      "raised-pole": 60
      }
     }
    ],
@@ -5938,13 +7574,13 @@
       "en": "Pole under the mat",
       "zh": "席下的撑杆"
      },
-     "shown": "hidden-pole",
-     "not_shown": "hidden-pole",
+     "shown": "raised-pole",
+     "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand.",
+     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
      "faces": {
-      "hidden-pole": 52
+      "raised-pole": 52
      }
     },
     {
@@ -5954,12 +7590,12 @@
       "zh": "席下的撑杆"
      },
      "shown": "seen",
-     "not_shown": "hidden-pole",
+     "not_shown": "raised-pole",
      "mark": "seen",
      "source": null,
      "where": "painting dots 18536 1120 18930 1222",
      "faces": {
-      "hidden-pole": 5,
+      "raised-pole": 5,
       "seen": 3
      }
     },
@@ -6004,7 +7640,7 @@
    },
    "true_size": {
     "moved_m": 1.589,
-    "higher_by_m": -0.262,
+    "higher_by_m": 0.913,
     "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
    },
    "parts": [
@@ -6030,13 +7666,13 @@
       "en": "Pole under the mat",
       "zh": "席下的撑杆"
      },
-     "shown": "hidden-pole",
-     "not_shown": "hidden-pole",
+     "shown": "raised-pole",
+     "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand.",
+     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
      "faces": {
-      "hidden-pole": 60
+      "raised-pole": 60
      }
     }
    ],
@@ -6063,7 +7699,7 @@
    },
    "true_size": {
     "moved_m": 0.241,
-    "higher_by_m": -0.225,
+    "higher_by_m": 0.456,
     "why": "set down on the true deck, as far along and across it as painted, clear of the fence"
    },
    "parts": [
@@ -6089,13 +7725,13 @@
       "en": "Pole under the mat",
       "zh": "席下的撑杆"
      },
-     "shown": "hidden-pole",
-     "not_shown": "hidden-pole",
+     "shown": "raised-pole",
+     "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand.",
+     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
      "faces": {
-      "hidden-pole": 52
+      "raised-pole": 52
      }
     },
     {
@@ -6105,12 +7741,12 @@
       "zh": "席下的撑杆"
      },
      "shown": "seen",
-     "not_shown": "hidden-pole",
+     "not_shown": "raised-pole",
      "mark": "seen",
      "source": null,
      "where": "painting dots 17504 488 17804 606",
      "faces": {
-      "hidden-pole": 5,
+      "raised-pole": 5,
       "seen": 3
      }
     }
@@ -6134,7 +7770,7 @@
    },
    "fit": {
     "cover": 0.981,
-    "outside": 0.074
+    "outside": 0.067
    },
    "parts": [
     {
@@ -6159,13 +7795,13 @@
       "en": "Pole under the mat",
       "zh": "席下的撑杆"
      },
-     "shown": "hidden-pole",
-     "not_shown": "hidden-pole",
+     "shown": "raised-pole",
+     "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand.",
+     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
      "faces": {
-      "hidden-pole": 60
+      "raised-pole": 60
      }
     }
    ],
@@ -6213,13 +7849,13 @@
       "en": "Pole under the mat",
       "zh": "席下的撑杆"
      },
-     "shown": "hidden-pole",
-     "not_shown": "hidden-pole",
+     "shown": "raised-pole",
+     "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand.",
+     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
      "faces": {
-      "hidden-pole": 60
+      "raised-pole": 60
      }
     },
     {
@@ -6245,13 +7881,13 @@
       "en": "Pole under the mat",
       "zh": "席下的撑杆"
      },
-     "shown": "hidden-pole",
-     "not_shown": "hidden-pole",
+     "shown": "raised-pole",
+     "not_shown": "raised-pole",
      "mark": "reading",
      "source": null,
-     "where": "The foot is hidden in the painting. A pole must stand on the ground under the middle, or the shade could not stand.",
+     "where": "The painter hangs this shade so low that a grown person under it would strike their head. The pole is made longer here.",
      "faces": {
-      "hidden-pole": 60
+      "raised-pole": 60
      }
     }
    ],
@@ -6351,11 +7987,11 @@
    "ground": [],
    "census_box": [18362, 0, 18382, 190],
    "fitted_dots": {
-    "shows": [18364, 0, 18384, 200],
+    "shows": [18364, 0, 18382, 180],
     "whole": [18362, -42, 18383, 208]
    },
    "fit": {
-    "cover": 0.9,
+    "cover": 0.853,
     "outside": 0
    },
    "parts": [
@@ -6632,7 +8268,7 @@
    },
    "fit": {
     "cover": 1,
-    "outside": 0.037
+    "outside": 0.036
    },
    "parts": [
     {
@@ -6679,8 +8315,8 @@
      "where": "chapter 2, on wine towers (酒樓): image 22, right page",
      "faces": {
       "welcome-back": 63,
-      "welcome": 44,
-      "hidden": 1
+      "welcome": 42,
+      "hidden": 3
      }
     },
     {
@@ -8972,12 +10608,12 @@
    "ground": [],
    "census_box": [18930, 1035, 19846, 1205],
    "fitted_dots": {
-    "shows": [18930, 1002, 19846, 1250],
+    "shows": [18930, 1002, 19846, 1202],
     "whole": [18931, 1004, 20190, 1282]
    },
    "fit": {
-    "cover": 1,
-    "outside": 0.074
+    "cover": 0.982,
+    "outside": 0.068
    },
    "parts": [
     {
@@ -9516,47 +11152,186 @@
    "census": "bridge-b-04",
    "kind": "boat",
    "name": {
-    "en": "Long curved oar beside the bridge foot",
-    "zh": "桥脚旁伸出的弯长桨"
+    "en": "Small boat moored beside the bridge foot",
+    "zh": "桥脚旁停泊的小船"
    },
    "ground": [],
    "census_box": [18112, 922, 18462, 982],
    "fitted_dots": {
-    "shows": [18118, 914, 18462, 980],
-    "whole": [18118, 913, 18461, 978]
+    "shows": [18074, 850, 18464, 990],
+    "whole": [17852, 843, 18463, 1135]
    },
    "fit": {
-    "cover": 0.95,
-    "outside": 0
+    "cover": 1,
+    "outside": 0.195
    },
-   "notes": "The count is unsure whether this is the edge of a boat or a long oar. It is built as an oar; no boat is invented for it.",
+   "notes": "The count is unsure whether this is the edge of a boat or a long oar. The painted end is kept as it is drawn; the rest of the boat is our reading.",
    "parts": [
     {
-     "id": "oar",
+     "id": "hull",
      "name": {
-      "en": "Long curved timber bound with rope",
-      "zh": "缠绳的弯长木"
+      "en": "Plank hull",
+      "zh": "木板船身"
      },
-     "shown": "oar-seen",
-     "not_shown": "oar-odd",
+     "shown": "bow-seen",
+     "not_shown": "hull-back",
      "mark": "seen",
      "source": null,
      "where": "painting dots 18112 922 18462 982",
      "faces": {
-      "oar-seen": 10,
-      "oar-odd": 10
+      "hidden": 7,
+      "hull-back": 19,
+      "bow-seen": 12
      }
+    },
+    {
+     "id": "bottom",
+     "name": {
+      "en": "Flat bottom, under water",
+      "zh": "水下的平底"
+     },
+     "shown": "hull-bottom",
+     "not_shown": "hull-bottom",
+     "mark": "documented",
+     "source": "chang-2010",
+     "where": "printed page 35, quoting the Song collection of government papers (宋會要, 食貨 50.4)",
+     "faces": {
+      "hull-bottom": 46
+     }
+    },
+    {
+     "id": "deck",
+     "name": {
+      "en": "Deck",
+      "zh": "甲板"
+     },
+     "shown": "small-boat",
+     "not_shown": "boat-roof-back",
+     "mark": "reading",
+     "source": "green-1997",
+     "where": "printed pages 9 and 11, on the hull types and on flush planks and nails",
+     "faces": {
+      "small-boat": 18
+     }
+    },
+    {
+     "id": "bow-ties",
+     "name": {
+      "en": "Rope bound round the bow",
+      "zh": "船头缠的绳"
+     },
+     "shown": "bow-seen",
+     "not_shown": "small-boat",
+     "mark": "seen",
+     "source": null,
+     "where": "painting dots 18112 922 18462 982",
+     "faces": {}
+    },
+    {
+     "id": "thwarts",
+     "name": {
+      "en": "Boards across to sit on",
+      "zh": "横坐板"
+     },
+     "shown": "small-boat",
+     "not_shown": "small-boat",
+     "mark": "reading",
+     "source": "green-1997",
+     "where": "printed pages 9 and 11, on the hull types and on flush planks and nails",
+     "faces": {
+      "small-boat": 24
+     }
+    },
+    {
+     "id": "roof",
+     "name": {
+      "en": "Low mat roof amidships",
+      "zh": "船中的矮席篷"
+     },
+     "shown": "small-boat",
+     "not_shown": "boat-roof-back",
+     "mark": "reading",
+     "source": "green-1997",
+     "where": "printed pages 9 and 11, on the hull types and on flush planks and nails",
+     "faces": {
+      "small-boat": 48
+     }
+    },
+    {
+     "id": "gear",
+     "name": {
+      "en": "Basket and rope in the boat",
+      "zh": "船里的筐和绳"
+     },
+     "shown": "small-boat",
+     "not_shown": "small-boat",
+     "mark": "reading",
+     "source": "green-1997",
+     "where": "printed pages 9 and 11, on the hull types and on flush planks and nails",
+     "faces": {
+      "small-boat": 48
+     }
+    },
+    {
+     "id": "pole",
+     "name": {
+      "en": "Pole laid along the boat",
+      "zh": "顺船放着的篙"
+     },
+     "shown": "small-boat",
+     "not_shown": "small-boat",
+     "mark": "reading",
+     "source": "green-1997",
+     "where": "printed pages 9 and 11, on the hull types and on flush planks and nails",
+     "faces": {
+      "small-boat": 7
+     }
+    },
+    {
+     "id": "mooring",
+     "name": {
+      "en": "Mooring rope",
+      "zh": "缆绳"
+     },
+     "shown": "mooring-guess",
+     "not_shown": "mooring-guess",
+     "mark": "reading",
+     "source": "chang-2010",
+     "where": "printed page 76",
+     "faces": {}
+    },
+    {
+     "id": "stake",
+     "name": {
+      "en": "Mooring stake on the bank",
+      "zh": "岸上的系船桩"
+     },
+     "shown": "mooring-guess",
+     "not_shown": "mooring-guess",
+     "mark": "reading",
+     "source": "chang-2010",
+     "where": "printed page 76",
+     "faces": {}
     }
    ],
    "moving": [
     {
-     "part": "bridge-b-04/oar",
-     "kind": "turn",
-     "pivot": [18118, 930, 1012],
-     "axis": [0, 1, 0],
-     "range": [-20, 20],
+     "part": "bridge-b-04/pole",
+     "kind": "slide",
+     "pivot": [18170, 934, 875.5],
+     "axis": [0.998, 0, 0.066],
+     "range": [-1.2, 1.2],
      "rest": 0,
-     "how": "Taken to turn on the end of the boat behind the bridge foot."
+     "how": "Lies loose and can be slid along the boat."
+    },
+    {
+     "part": "bridge-b-04/mooring",
+     "kind": "stay",
+     "pivot": [18440, 936, 864.1],
+     "axis": [0, 0, 1],
+     "range": [0, 0],
+     "rest": 0,
+     "how": "Its shore end stays fast while the boat moves."
     }
    ]
   },
@@ -9682,11 +11457,11 @@
    "ground": [],
    "census_box": [18750, 1445, 19170, 1600],
    "fitted_dots": {
-    "shows": [18780, 1450, 19174, 1584],
+    "shows": [18780, 1454, 19174, 1584],
     "whole": [18752, 1451, 19173, 1598]
    },
    "fit": {
-    "cover": 0.803,
+    "cover": 0.779,
     "outside": 0
    },
    "parts": [
@@ -9703,8 +11478,8 @@
      "where": "painting dots 18750 1445 19170 1600",
      "faces": {
       "back": 66,
-      "goods": 75,
-      "hidden": 23
+      "goods": 73,
+      "hidden": 25
      }
     }
    ],

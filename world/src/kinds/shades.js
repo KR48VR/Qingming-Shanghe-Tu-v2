@@ -1,6 +1,7 @@
 /* What gives shade or stands alone: umbrellas, mat awnings, tall posts, the banner and the tall frame of poles before
    the wineshop. */
 import { V } from './craft.js';
+import { LOW, lifted, lifter } from './hall.js';
 import { surface, between } from './rainbow.js';
 const { add, sub, mul, mix, unit } = V;
 
@@ -18,24 +19,28 @@ function umbrella(c, id, name, box, list, o = {}) {
   const T = c.begin(id, 'umbrella', { name, box, ground: o.ground });
   for (const [i, u] of list.entries()) {
     const [x0, x1, y0, y1, fy, more = {}] = u, k = i ? '-' + (i + 1) : '', f = foot(c, (x0 + x1) / 2, fy, { half: 1 });
+    const dry = c.umbrella(x0, x1, y0, y1, f.g, { ...more, dry: true }), s = c.size([dry.C[0], 0, dry.C[2]]), lift = lifter(f.Y, dry.Y - .03 * s, LOW.umbrella * s - (dry.Y - .03 * s - f.Y)); T.raised = lift ? lift.by / s : 0;      // where the painter's rim would strike a grown person's head, the pole is longer
+    lifted(c, lift, () => {
     c.as('cover' + k, ['Umbrella cover', '伞面'], more.r || 'seen', 'back'); const e = c.umbrella(x0, x1, y0, y1, f.g, { tone: o.tone, ...more });
-    c.as('pole' + k, ['Umbrella pole', '伞杆'], o.pole || 'hidden-pole', 'hidden-pole'); const p = [e.C[0], f.Y, e.C[2]]; c.log(p, [e.C[0], e.top - .02, e.C[2]], .05); if (!f.deck) post4(c, p);
-    c.as('hub' + k, ['Ring at the top', '伞顶'], more.cut ? 'hidden' : 'seen', 'back'); c.round([e.C[0], e.top - .02, e.C[2]], [[.12, 0], [.1, .04], [0, .06]], { n: 10, tone: o.tone || 'cloth' });
+    c.as('pole' + k, ['Umbrella pole', '伞杆'], o.pole || (lift ? 'raised-pole' : 'hidden-pole'), lift ? 'raised-pole' : 'hidden-pole'); const p = [e.C[0], f.Y, e.C[2]]; c.log(p, [e.C[0], e.top - .02, e.C[2]], .05); if (!f.deck) post4(c, p);
+    c.as('hub' + k, ['Ring at the top', '伞顶'], more.cut ? 'hidden' : 'seen', 'back'); c.round([e.C[0], e.top - .02, e.C[2]], [[.12, 0], [.1, .04], [0, .06]], { n: 10, tone: o.tone || 'cloth' }); });
   }
   return T;
 }
-const SQUARE = Math.sin(44 * Math.PI / 180);
+const SQUARE = Math.sin(89 * Math.PI / 180);
 function awning(c, id, name, box, ground, list, o = {}) {
   const T = c.begin(id, 'awning', { name, box, ground });
   for (const [i, a] of list.entries()) {
     const k = i ? '-' + (i + 1) : '', [e0, e1, r1, r0, fy, more = {}] = a, mid = foot(c, (e0[0] + e1[0]) / 2, fy, { half: 1.15, bank: more.bank }), dg = mid.g - (e0[1] + e1[1]) / 2, E = [[...e0, e0[1] + dg], [...e1, e1[1] + dg]], P = E.map(p => c.at(...p)); const Y = (P[0][1] + P[1][1]) / 2, L = E.map(p => c.high(p[0], p[1], Y));   // the front edge is taken level
     const E2 = L.map((p, j) => [E[j][0], E[j][1], c.P.toPainting(p[0], 0, p[2])[1]]), R = c.ridgeOver([r0, r1], E2, more.k ?? .42);
     if (list.length === 1 && !mid.deck) { const d = [R[1][0] - R[0][0], R[1][2] - R[0][2]], q = [(L[0][0] + L[1][0] - R[0][0] - R[1][0]) / 2, (L[0][2] + L[1][2] - R[0][2] - R[1][2]) / 2]; if (Math.abs(d[0] * q[1] - d[1] * q[0]) / Math.hypot(...d) / Math.hypot(...q) < SQUARE) T.square = { d, q }; }      // drawn aslant: square corners in the place, as with houses
+    const s = c.size(L[0]), under = Math.min(L[0][1], L[1][1], R[0][1], R[1][1]) - .03 * s, lift = lifter(mid.Y, under, LOW.mat * s - (under - mid.Y)); T.raised = lift ? lift.by / s : 0; T.lift = lift; const hidden = lift ? 'raised-pole' : 'hidden-pole';
+    lifted(c, lift, () => {
     c.as('mat' + k, ['Mat of woven bamboo', '竹席'], more.r || 'seen', 'mats'); c.slope(R[0], R[1], L[0], L[1], { kind: 'mat', sag: .03, ...more.slope });
     if (more.cross !== false) { const up = p => add(p, [0, .03, 0]), q = (u, t) => up(mix(mix(R[0], R[1], u), mix(L[0], L[1], u), t)); c.ink([q(.05, 0), q(.95, 1)], { width: .05, dark: .6 }); c.ink([q(.95, 0), q(.3, 1)], { width: .05, dark: .6 }); }
     const floorAt = p => { if (!mid.deck) return 0; const S = surface(c), [t, u] = between(c).inv(p[0], p[2]); return u > -.05 && u < 1.05 ? S.Y(t) : mid.Y; };
-    const corners = [mix(L[0], L[1], .06), mix(L[0], L[1], .94), mix(R[0], R[1], .94), mix(R[0], R[1], .06)]; corners.forEach((p, j) => { const front = j < 2 && (more.seenPost || []).includes(j); c.as(front ? 'posts' + k : 'poles' + k, ['Pole under the mat', '席下的撑杆'], front ? 'seen' : 'hidden-pole', 'hidden-pole'); const b = [p[0], Math.max(0, floorAt(p)), p[2]]; if (p[1] - b[1] > .3) c.log(b, [p[0], p[1] - .03, p[2]], .045); if (!mid.deck) post4(c, b); });
-    c.as('poles' + k, ['Pole under the mat', '席下的撑杆'], 'hidden-pole', 'hidden-pole'); for (const [a1, b1] of [[0, 1], [3, 2], [0, 3], [1, 2]]) c.log(add(corners[a1], [0, -.05, 0]), add(corners[b1], [0, -.05, 0]), .035, { n: 5 });
+    const corners = [mix(L[0], L[1], .06), mix(L[0], L[1], .94), mix(R[0], R[1], .94), mix(R[0], R[1], .06)]; (V.len(sub(L[1], L[0])) > 3 * s ? [...corners, mix(L[0], L[1], .5), mix(R[0], R[1], .5)] : corners).forEach((p, j) => { const front = j < 2 && (more.seenPost || []).includes(j); c.as(front ? 'posts' + k : 'poles' + k, ['Pole under the mat', '席下的撑杆'], front ? 'seen' : hidden, hidden); const b = [p[0], Math.max(0, floorAt(p)), p[2]]; if (p[1] - b[1] > .3) c.log(b, [p[0], p[1] - .03, p[2]], .045); if (!mid.deck) post4(c, b); });
+    c.as('poles' + k, ['Pole under the mat', '席下的撑杆'], hidden, hidden); for (const [a1, b1] of [[0, 1], [3, 2], [0, 3], [1, 2]]) c.log(add(corners[a1], [0, -.05, 0]), add(corners[b1], [0, -.05, 0]), .035, { n: 5 }); });
   }
   return T;
 }
@@ -86,7 +91,8 @@ export function build(c) {
 
 /* the tall frame of lashed poles: [x at the top, y at the top, x at the foot, y where it goes behind the railing] */
 function frame(c) {
-  c.begin('bridge-s-43', 'gate-frame', { name: ['Tall frame of poles before the wineshop (欢门)', '脚店门前的彩楼欢门'], box: [16005, 508, 16540, 1255] }); const s = c.m(16300, 1550), F = 1546, B = 1500, side = x => (x < 16345 ? 0 : (x - 16345) * .95), at = (x, y, d = 0) => c.at(x, y, F - side(x) + d);
+  c.begin('bridge-s-43', 'gate-frame', { name: ['Tall frame of poles before the wineshop (欢门)', '脚店门前的彩楼欢门'], box: [16005, 508, 16540, 1255] }); c.thing.same = c.things.find(t => t.id === 'bridge-s-42');      // it stands round the wineshop's front, and is set down with it
+  const s = c.m(16300, 1550), F = 1546, B = 1500, side = x => (x < 16345 ? 0 : (x - 16345) * .95), at = (x, y, d = 0) => c.at(x, y, F - side(x) + d);
   const pole = (a, b, r, o = {}) => c.log(at(...b, o.d || 0), at(...a, o.d || 0), r, { n: 5, tone: 'timber', s, line: .02, ends: false, ...o }), lash = (x, y, d = 1) => { const p = at(x, y, d); for (const k of [-1, 1]) c.ink([[p[0] - .07 * s, p[1] - .06 * k * s, p[2]], [p[0] + .07 * s, p[1] + .06 * k * s, p[2]]], { width: .035 * s, dark: .85 }); };
   c.as('masts', ['Tall poles', '高杆'], 'welcome', 'welcome-back'); for (const [x, y, x2] of [[16078, 632, 16104], [16214, 512, 16244], [16287, 601, 16312], [16428, 480, 16462]]) { pole([x, y], [x2, 1252], .075, { r2: .05 }); const b = at(x2, 1252), q = [b[0], 0, b[2]]; c.as('mast-feet', ['Feet of the tall poles', '高杆的脚'], 'hidden-pole', 'hidden-pole'); c.log(q, b, .08, { n: 5, tone: 'timber', s, ends: false }); c.as('masts', ['Tall poles', '高杆'], 'welcome', 'welcome-back'); }
   // the level bars, tier over tier, with uprights between them
@@ -107,7 +113,8 @@ function frame(c) {
   c.as('back-poles', ['Second row of poles behind', '后面一排杆子'], 'welcome-back', 'welcome-back'); for (const [x, y] of [[16110, 960], [16200, 950], [16250, 900], [16318, 950]]) { const p = c.at(x, y, B - 24), q = [p[0], 0, p[2]]; c.log(q, p, .06, { n: 5, tone: 'timber', s, ends: false }); for (const yy of [1024, 1100, 1165]) { const a = at(x, yy), d = [p[0], a[1], p[2]]; c.timber(a, d, .045, .045, { s, few: true, ends: false, tone: 'timber' }); } }
 }
 function banner(c) {
-  c.begin('bridge-s-39', 'banner', { name: ['Wine banner of three strips', '三幅酒旗'], box: [16574, 880, 16786, 1112] }); const g = 1430, s = c.m(16680, g), at = (x, y, d = 0) => c.at(x, y, g + d);
+  c.begin('bridge-s-39', 'banner', { name: ['Wine banner of three strips', '三幅酒旗'], box: [16574, 880, 16786, 1112] }); c.thing.same = c.things.find(t => t.id === 'bridge-s-42');      // its pole is tied to the frame
+  const g = 1430, s = c.m(16680, g), at = (x, y, d = 0) => c.at(x, y, g + d);
   c.as('pole', ['Long pole from the frame', '从欢门伸出的长杆'], 'banner', 'back'); c.log(at(16416, 896), at(16786, 881), .055, { r2: .04, n: 6, tone: 'timber', s }); c.as('cord', ['Cord that steadies the banner', '牵住酒旗的绳'], 'banner', 'back'); c.through([at(16628, 898), at(16590, 1000), at(16553, 1090)], { width: .035 }); c.timber(at(16626, 903, 1), at(16768, 898, 1), .04, .04, { s, few: true });
   for (const [i, [a, b, name]] of [[16632, 16652, ['Left strip', '左幅']], [16684, 16712, ['Middle strip with writing', '写字的中幅']], [16744, 16766, ['Right strip', '右幅']]].entries()) {
     c.as('strip-' + (i + 1), name, 'banner', 'back', { move: { kind: 'hang', at: at((a + b) / 2, 903), axis: [1, 0, 0], range: [-50, 50], en: 'Hangs from the pole and can blow in the wind.', zh: '挂在杆上，可以随风飘动。' } });
