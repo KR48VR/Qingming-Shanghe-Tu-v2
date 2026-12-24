@@ -1,0 +1,17 @@
+/* W1: what a visitor who reads Chinese meets on the cards of every person and animal, in a real browser, at 0 and 200 s.
+     NODE_PATH=... node world/checks/try_people_zh.js [another build of site/world] [show]
+   Counted: each line of the whole card (short words, "More" opened) that holds four or more Latin letters in a row. Left out:
+   the names of sources, and only those: the very text the page itself puts in for a source (cite() of card.js) is taken out
+   of a line before it is looked at. */
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), R = path.join(__dirname, '../../site'), W = process.argv[2] && process.argv[2] !== 'show' ? path.resolve(process.argv[2]) : path.join(R, 'world'), M = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.jpg': 'image/jpeg', '.png': 'image/png' };
+(async () => {
+  const srv = http.createServer((q, r) => { const u = decodeURIComponent(q.url.split('?')[0]), f = u.startsWith('/world/') ? path.join(W, u.slice(7)) : path.join(R, u); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': M[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); }); await new Promise(ok => srv.listen(0, ok));
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }); await p.addInitScript(() => localStorage.setItem('river-atlas-lang', 'zh')); await p.goto(`http://localhost:${srv.address().port}/world/index.html?at=bridge`); await p.waitForFunction('window.atlas && atlas.ready', null, { timeout: 90000 });
+  let bad = 0; for (const t of [0, 200]) { const q = await p.evaluate(async t => {
+    const { cite } = await import('./card.js'), c = atlas.clock, box = document.getElementById('card'), out = { cards: 0, lines: 0, latin: [], none: 0, lang: document.documentElement.lang }; let a = performance.now(); const rest = async () => { if (performance.now() - a > 200) { await new Promise(r => setTimeout(r)); a = performance.now(); } };
+    while (c.t < t - 1e-6) { c.step(); await rest(); }
+    for (const e of atlas.world.entries) { const k = e.figure?.kind; if (k !== 'person' && k !== 'beast') continue; out.cards++; const names = []; for (const q of atlas.everything({ e, mark: e.mark, dot: [18000, 900] })) if (q.src?.length) names.push(cite(q.src, 'zh'), ...q.src.map(s => cite([s], 'zh')), ...q.src.map(s => cite([{ id: s.id }], 'zh'))); names.sort((x, y) => y.length - x.length);
+      atlas.card({ e, mark: e.mark, dot: [18000, 900] }, 200, 100, true); for (const s of box.innerText.split('\n').map(s => s.trim()).filter(Boolean)) { let l = s; for (const n of names) if (n) l = l.split(n).join(''); out.lines++; if (/[A-Za-z]{4,}/.test(l)) out.latin.push(e.id.slice(7) + ': ' + l.slice(0, 160)); } await rest(); } return out; }, t);
+    if (q.latin.length) bad++; console.log(`${q.latin.length ? 'FAIL' : 'pass'}  W1  at ${t} s, page in ${q.lang}: ${q.cards} cards, ${q.lines} lines; with four or more Latin letters in a row: ${q.latin.length}`); if (process.argv.includes('show')) { const n = new Map(); for (const l of q.latin) { const k = l.replace(/^[^:]*: /, ''); n.set(k, (n.get(k) || 0) + 1); } for (const [k, v] of [...n].sort((a, b) => b[1] - a[1]).slice(0, 14)) console.log(`          ${v} × ${k}`); } }
+  await b.close(); srv.close(); process.exitCode = bad ? 1 : 0;
+})();
