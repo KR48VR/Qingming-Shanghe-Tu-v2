@@ -36,11 +36,17 @@ const only = process.argv.slice(2), figures = [], left = [], NONE = 'Nothing rea
 function rest(rule, why) { const r = rule && rules[rule]; if (rule && !r) throw new Error('no rule ' + rule); return r && r.ids.length ? { mark: 'reading', rule, sources: r.ids } : { mark: 'uncertain', why: why || NONE }; }
 const SEEN = { mark: 'seen', sources: ['dpm-record'] };
 const SPREAD = { 'bridge-p-052': 'R' };      // whose fingers he draws spread: the hand of the arm flung out
+/* Whose back is to us while the head is turned, so that some of the face shows after all: each looked at in the painting, and named by what shows. */
+const SIDE_FACE = {
+  'bridge-p-028': ['An ear and a cheek; the eyes and mouth are turned away', '一只耳朵和一边脸颊；眉眼和嘴都背着我们'], 'bridge-p-107': ['Side of the face, turned to the right', '转向右边的侧脸'], 'bridge-p-112': ['Side of the face, turned to the right', '转向右边的侧脸'],
+  'bridge-p-122': ['Side of the face, turned to the right, with a beard', '转向右边的侧脸，有须'], 'bridge-p-129': ['Side of the face, turned to the right, with a beard', '转向右边的侧脸，有须'], 'bridge-p-130': ['Side of the face, turned to the left, with a beard', '转向左边的侧脸，有须'],
+  'bridge-p-140': ['Side of the face, turned to the right', '转向右边的侧脸'], 'bridge-p-155': ['Side of the face, turned to the right, with a beard', '转向右边的侧脸，有须'], 'bridge-p-191': ['An ear and the side of the face, turned to the right', '一只耳朵和转向右边的侧脸'], 'bridge-p-203': ['One cheek; the eyes and mouth are turned away', '一边脸颊；眉眼和嘴都背着我们'],
+};
 function dressOf(m, e) {
   const d = m.dress, S = new Set(m.seen_parts), parts = [], put = (part, type, seen, words, rule, colour, why) => parts.push({ part, type, seen: !!seen, ...(colour && { colour }), en: words[0], zh: words[1], rest: rest(rule, why) });
   const c = m.colours, w = (k, t) => WORDS[k][t] || (() => { throw new Error(`${e.id}: no word for ${k} ${t}`); })(), headSeen = S.has('head');
   put('head', d.head, headSeen, w('head', d.head), w('head', d.head)[2], c.head, headSeen ? 'Its far side is carried round from the side that is painted.' : NONE);
-  put('face', d.beard && d.beard !== 'none' ? d.beard : 'plain', S.has('face'), d.beard === 'beard' ? ['Face, with a beard', '面部，有须'] : d.beard === 'moustache' ? ['Face, with a moustache', '面部，有髭'] : ['Face', '面部'], null, c.skin, S.has('face') ? 'The far cheek is the near one turned over.' : 'The painter shows this person from behind or hidden; the face is a plain one, made in his manner.');
+  put('face', d.beard && d.beard !== 'none' ? d.beard : 'plain', S.has('face'), SIDE_FACE[e.id] || (d.beard === 'beard' ? ['Face, with a beard', '面部，有须'] : d.beard === 'moustache' ? ['Face, with a moustache', '面部，有髭'] : ['Face', '面部']), null, c.skin, S.has('face') ? 'The far cheek is the near one turned over.' : 'The painter shows this person from behind or hidden; the face is a plain one, made in his manner.');
   put('top', d.top, S.has('torso'), w('top', d.top), w('top', d.top)[2], d.top === 'bare' ? c.skin : c.top); if (d.top !== 'bare') parts.at(-1).seam = rest('dress-back-seam');
   const arms = d.top === 'bare' || d.top === 'sleeveless' ? 'none' : d.sleeves; put('armR', arms, S.has('armR'), w('sleeves', arms), w('sleeves', arms)[2], c.top); put('armL', arms, S.has('armL'), w('sleeves', arms), w('sleeves', arms)[2], c.top);
   put('hands', m.hands.R + '/' + m.hands.L, S.has('handR') || S.has('handL'), ['Hands', '双手'], null, c.skin, 'A hidden hand is made like a seen one.');

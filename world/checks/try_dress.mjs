@@ -18,4 +18,5 @@ for (const r of list) for (const [level, s] of shapesOf(r).entries()) {
   see += lo; poke += hi; if (lo || hi) bad.push([r.id.slice(7), level, lo, hi, `${r.dress.top}/${r.dress.legs}/${r.dress.hips || '-'} ${r.posture}`]); void parts;
 }
 console.log(`${see + poke ? 'FAIL' : 'pass'}  F1  ${list.length} people, three shapes each, from four sides: see-through dots ${see}, dots of leg poking through the cloth over it ${poke}, on ${new Set(bad.map(b => b[0])).size} people`);
+process.exitCode = see + poke ? 1 : 0;
 if (process.argv.includes('list') || only.length) for (const b of bad.sort((a, b) => b[3] - a[3])) console.log('          ' + b.join('  '));

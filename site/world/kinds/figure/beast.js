@@ -40,24 +40,32 @@ export function beast(dress, { id = 'a', fine = true } = {}) {
   s.as('tail', k.tail === 'full' ? 'mane' : 'body'); const tl = k.tail === 'full' ? 1 : .55; s.loft([{ c: [0, .93, -.62], r: [.020, .020], b: [I.tail] }, { c: [0, .84, -.66], r: [.035 * tl, .030 * tl], b: [I.tail] }, { c: [0, .66, -.68], r: [.045 * tl, .035 * tl], b: [I.tail, I.tailEnd, .5] }, { c: [0, .46, -.68], r: [(k.tail === 'thin' ? .012 : .040), .030], b: [I.tailEnd] }, { c: [0, .34, -.68], r: [.006, .006], b: [I.tailEnd] }], { n: 6, caps: 'tb' });
   gearOf(s, dress.loads || [], bw, bh, body); return s;
 }
+/** Rings square to the way a full sack lies: each row is [out to the side, up, half thickness, half length along the animal]; `side` turns it over. */
+function hung(rows, side, z, b, keep) {
+  return rows.map(([q, y, th, long], i, L) => { const A = L[Math.max(0, i - 1)], B = L[Math.min(L.length - 1, i + 1)], d = [B[0] - A[0], B[1] - A[1]], n = Math.hypot(...d); return { c: [side * q, y, z(i)], r: [th, long], u: [-side * d[1] / n * th, d[0] / n * th, 0], v: [0, 0, side * long], b, keep: keep(i) }; });      // turned over it would be inside out, dark and without its outline: so the ring runs the other way too
+}
 function gearOf(s, loads, bw, bh, body) {
   const L = [I.load], ring = (z, o) => s.ink(body, Array.from({ length: 11 }, (_, i) => [i / 10, z]), { y: false, width: .018, dark: .8, lift: .012, ...o }); void L;
   for (const l of loads) {
-    /* two full sacks of pale cloth, their gathered necks tied together over the spine; the folds run out from the tie */
+    /* two full sacks of pale cloth, their gathered necks tied together over the spine (bridge-a-07): each hangs down the flank from its neck, slack
+       at the top, heavy at the bottom, one a little ahead of the other; the folds run out from the tie */
     if (l === 'sacks') {
-      const b = [I.load], tie = 1.05, z0 = -.08;
+      const b = [I.load], tie = 1.075;
       for (const x of [-1, 1]) {
-        s.as('load', 'load'); const X = q => x * q, w = bw + .02, k = s.loft([[.028, tie + .022, .026, .030], [.062, tie + .018, .030, .040], [w * .62, tie + .004, .078, .125], [w + .060, tie - .075, .135, .205], [w + .118, tie - .205, .150, .225], [w + .100, tie - .325, .120, .190], [w + .062, tie - .395, .052, .090]].map(([q, y, th, long], i, L) => { const A = L[Math.max(0, i - 1)], B = L[Math.min(L.length - 1, i + 1)], d = [B[0] - A[0], B[1] - A[1]], n = Math.hypot(...d); return { c: [X(q), y, z0], r: [th, long], u: [X(-d[1] / n * th), d[0] / n * th, 0], v: [0, 0, long], b, keep: i % 2 === 1 }; }), { n: 11, caps: 'tb' });
-        for (let i = 0; i < 9; i++) { const a = (i + .5) / 9 + (s.draw() - .5) * .04, e = .46 + s.draw() * .22; s.ink(k, [[a, .17], [a + .01, .32], [a + .02, e]], { y: false, width: .012, dark: .68, taper: .75, far: i % 4 === 0 }); } s.ink(k, [[.12, .86], [.25, .80], [.38, .86]], { y: false, width: .011, dark: .5, taper: .6 });
+        s.as('load', 'load'); const z = -.09 + x * .035, w = bw - .185, k = s.loft(hung([[.026, tie, .026, .030], [.066, tie + .018, .038, .054], [.132 + w, tie - .018, .074, .118], [.206 + w, tie - .110, .112, .196], [.252 + w, tie - .230, .140, .254], [.264 + w, tie - .355, .144, .268], [.248 + w, tie - .460, .110, .220], [.222 + w, tie - .515, .052, .124]], x, i => z + x * .012 * i, b, i => i === 2 || i === 4 || i === 6), { n: 12, caps: 'tb' });
+        for (let i = 0; i < 12; i++) { const a = (i + .5) / 12 + (s.draw() - .5) * .04, e = .56 + s.draw() * .22; s.ink(k, [[a, .13], [a + .010, .34], [a + .026, e]], { y: false, width: .015, dark: .80, taper: .6, far: i % 3 === 0 }); }
+        for (const [a, q, d] of [[.06, .80, .05], [.24, .86, .04], [.44, .78, .05], [.62, .85, .04], [.82, .80, .05]]) s.ink(k, [[a, q], [a + .06, q + d], [a + .13, q + d * .3]], { y: false, width: .012, dark: .6, taper: .7 });      // it sags into the bottom
       }
-      s.as('load', 'cloth'); s.loft([{ c: [-.040, tie + .02, z0], r: [.034, .040] }, { c: [0, tie + .026, z0], r: [.026, .030] }, { c: [.040, tie + .02, z0], r: [.034, .040] }].map(r => ({ ...r, u: [0, r.r[0], 0], v: [0, 0, r.r[1]], b })), { n: 7, caps: 'tb' });
+      s.as('load', 'cloth'); s.loft([{ c: [-.044, tie + .004, -.09], r: [.036, .042] }, { c: [0, tie + .012, -.09], r: [.027, .031] }, { c: [.044, tie + .004, -.09], r: [.036, .042] }].map(r => ({ ...r, u: [0, r.r[0], 0], v: [0, 0, r.r[1]], b })), { n: 7, caps: 'tb' });
+      for (const z of [-.105, -.075]) s.line([[-.012, tie - .02, z], [0, tie + .046, z], [.012, tie - .02, z]], { b, width: .013, dark: .85, part: 'load' });
     }
-    /* one long sack laid across, both ends gathered and tied */
+    /* one long full sack laid across, so heavy that both ends bend down the flanks; each end is gathered, tied, and its loose cloth stands out below the cord (bridge-a-09) */
     if (l === 'sack-across') {
-      const b = [I.load], at = q => [q, 1.17 - .06 * q * q - .34 * Math.max(0, Math.abs(q) - .12) ** 1.15, -.06]; s.as('load', 'load');
-      const k = s.loft([[-.80, .040, .045], [-.76, .034, .040], [-.72, .12, .13], [-.62, .205, .225], [-.42, .262, .285], [-.14, .255, .285], [.14, .255, .285], [.42, .262, .285], [.62, .205, .225], [.72, .12, .13], [.76, .034, .040], [.80, .040, .045]].map(([q, h, d], i) => ({ c: at(q), r: [h, d], u: [0, h, 0], v: [0, 0, d], b, keep: [2, 4, 7, 9].includes(i) })), { n: 12, caps: 'tb' });
-      for (const e of [0, 1]) for (let i = 0; i < 8; i++) { const a = (i + .5) / 8, t = v => e ? 1 - v : v; s.ink(k, [[a, t(.14)], [a + .015, t(.23)], [a + .02, t(.30 + s.draw() * .08)]], { y: false, width: .013, dark: .68, taper: .75, far: i % 4 === 0 }); }
-      for (const x of [-1, 1]) { const c = at(x * .77); s.as('load', 'cloth'); s.line(Array.from({ length: 7 }, (_, i) => { const a = i / 6 * TAU; return [c[0], c[1] + .040 * Math.cos(a), c[2] + .046 * Math.sin(a)]; }), { b, width: .016, dark: .85, part: 'load' }); for (const z of [-.03, .01, .035]) s.line([[c[0] + x * .02, c[1] - .01, c[2] + z * .6], [c[0] + x * .055, c[1] - .055, c[2] + z * 1.4]], { b, width: .014, dark: .75, taper: .4, part: 'load' }); }
+      const b = [I.load], half = [[.75, .605, .062, .070], [.742, .640, .034, .038], [.728, .690, .070, .080], [.692, .775, .150, .170], [.610, .900, .208, .238], [.470, 1.030, .242, .274], [.250, 1.125, .256, .286]], whole = [...half.map(([q, ...r]) => [-q, ...r]), [0, 1.150, .256, .286], ...half.slice().reverse()]; s.as('load', 'load');
+      const k = s.loft(hung(whole, 1, () => -.06, b, i => [3, 5, 9, 11].includes(i)), { n: 13, caps: 'tb' });
+      for (const e of [0, 1]) for (let i = 0; i < 11; i++) { const a = (i + .5) / 11, t = v => e ? 1 - v : v; s.ink(k, [[a, t(.075)], [a + .012, t(.15)], [a + .018, t(.22 + s.draw() * .10)]], { y: false, width: .014, dark: .74, taper: .75, far: i % 3 === 0 }); }
+      for (const a of [.12, .40, .62, .88]) s.ink(k, [[a, .40], [a + .015, .5], [a, .60]], { y: false, width: .010, dark: .45, taper: .7 });
+      for (const x of [-1, 1]) { s.as('load', 'cloth'); for (const d of [0, .014]) s.line(Array.from({ length: 9 }, (_, i) => { const a = i / 8 * TAU; return [x * (.742 + .040 * Math.cos(a)), .640 + d + .010 * Math.cos(a) * -1, -.06 + .044 * Math.sin(a)]; }), { b, width: .015, dark: .88, part: 'load' }); for (const z of [-.040, -.014, .014, .040]) s.line([[x * .780, .632, -.06 + z * .7], [x * .806, .585, -.06 + z * 1.4]], { b, width: .013, dark: .78, taper: .4, part: 'load' }); }
     }
     if (l === 'saddle-cloth' || l === 'saddle') {
       s.as('load', 'cloth'); const z = l === 'saddle' ? [-.20, .12] : [-.30, .22], a = l === 'saddle' ? .13 : .30, A = [-1, -.6, -.25, 0, .25, .6, 1], r = l === 'saddle' ? 1.16 : 1.07, p = q => A.map(t => { const w = t * a * TAU; return [Math.sin(w) * bw * r * 1.04, .775 + Math.cos(w) * bh * r * 1.02 - (Math.abs(t) > .9 && l !== 'saddle' ? .05 : 0), q]; }), P = p(z[0]), Q = p(z[1]), M = p((z[0] + z[1]) / 2);

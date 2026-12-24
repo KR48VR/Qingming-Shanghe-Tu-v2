@@ -12,4 +12,4 @@ for (const f of crowd.list) {
   }
 }
 for (const [id, who, name, cm, board] of rows) { const ok = cm >= 15 || board; if (!ok) bad++; console.log(`${ok ? '    ' : 'THIN'}  ${id} (${who}): ${name}, ${cm.toFixed(0)} cm at its thinnest${board && cm < 15 ? ' (he shows a flat tray)' : ''}`); }
-console.log(`${bad ? 'FAIL' : 'pass'}  F3  ${rows.length} loads, thinner than 15 cm: ${bad}`);
+console.log(`${bad ? 'FAIL' : 'pass'}  F3  ${rows.length} loads, thinner than 15 cm: ${bad}`); process.exitCode = bad ? 1 : 0;
