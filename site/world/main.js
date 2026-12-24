@@ -62,7 +62,7 @@ function state() {
   $('evidence').hidden = onlyPainting(); $('evidence').setAttribute('aria-pressed', String(evidence)); $('shares').hidden = !shown;
   $('time').hidden = still || !!paint; $('time').textContent = t(on ? 'pause' : 'time'); $('pace').hidden = still || !!paint || !on; $('moment').hidden = still || !!paint || !world || (!on && !world.clock.steps);
   $('help').setAttribute('aria-expanded', String(!$('helpbox').hidden)); document.body.classList.toggle('carded', !$('card').hidden); document.body.classList.toggle('cardlow', $('card').classList.contains('low')); document.body.classList.toggle('cardright', !$('card').hidden && $('card').classList.contains('right')); document.body.classList.toggle('helped', !$('helpbox').hidden);
-  $('prevnext').hidden = !still || !!paint; $('stillnote').hidden = !still || !open || !!paint || evidence || !$('card').hidden || !$('helpbox').hidden; document.body.classList.toggle('still', still); document.body.classList.toggle('paint', !!paint); $('draghint').hidden = dragged || !onlyPainting() || !byTouch() || !$('card').hidden || !$('helpbox').hidden; tellTime();
+  $('prevnext').hidden = !still || !!paint; $('stillnote').hidden = !still || !open || !!paint || evidence || !$('card').hidden || !$('helpbox').hidden; document.body.classList.toggle('still', still); document.body.classList.toggle('paint', !!paint); $('draghint').hidden = dragged || !onlyPainting() || !byTouch() || !$('card').hidden || !$('helpbox').hidden; barHeight(); tellTime();
 }
 let told = '', dragged = false; try { dragged = !!localStorage.getItem('river-atlas-dragged'); } catch { /* fine */ }
 function noteDrag() { if (dragged || !onlyPainting()) return; dragged = true; $('draghint').hidden = true; try { localStorage.setItem('river-atlas-dragged', '1'); } catch { /* fine */ } }
@@ -191,7 +191,9 @@ $('painter').onclick = () => { if (open) paint ? leavePaint() : enterPaint(); };
 /* ---------- each picture ---------- */
 function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); over.width = w * ratio; over.height = h * ratio; if (paint) keepPaint(); redraw(); }
 new ResizeObserver(() => { if (renderer && !failed) resize(); }).observe(stage);
-new ResizeObserver(() => { const h = $('bar').offsetHeight; if (h) document.documentElement.style.setProperty('--bar', h + 'px'); }).observe($('bar'));
+/** The pad, the arrows and the panels stand clear of the controls, however many rows these take: at once when a button changes them, not a picture later. */
+function barHeight() { const h = $('bar').offsetHeight; if (h) document.documentElement.style.setProperty('--bar', h + 'px'); }
+new ResizeObserver(barHeight).observe($('bar'));
 
 /* THE LENS. 60 degrees from corner to corner, on any screen: a little wider than the 53 of a normal lens (so that a phone
    held upright is not a keyhole), and far from the wide lens this page had before, which pulled things apart at the edges
