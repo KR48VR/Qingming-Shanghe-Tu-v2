@@ -24,6 +24,7 @@ export class Mover {
   /** Standing room for whoever comes on foot. eye: how high the eye was, if it is known. On the deck, if it lies under the eye; else on the ground, a raised floor or the walkway
       there; and from over the water, or where there is no room, on the nearest such place. exactly: the eye is a walker's own: whoever stood on something stands on it still. */
   settle(eye, exactly) {
+    if (eye < 1) eye = undefined;      // lower than the eye of anyone on their feet, even on the walkway: a link that tells no height
     const w = this.world, { X, Z } = this; if (exactly && eye !== undefined) { const s = w.standAt(X, Z, eye - EYE); if (Math.abs(s.Y - eye + EYE) < .5 && w.canStand(X, Z, eye - EYE)) { this.floor = s.Y; return; } }
     const deck = w.deckHeight(X, Z); if (deck && (eye === undefined || deck.Y <= eye) && w.canStand(X, Z, deck.Y)) { this.floor = deck.Y; return; }
     for (let r = 0; r < 80; r += .5) for (let a = 0; a < (r ? 6.28 : .1); a += r < 6 ? .35 : 2.2 / r) { const x = X + Math.cos(a) * r, z = Z + Math.sin(a) * r, floor = w.landing(x, z); if (floor !== null) { this.X = x; this.Z = z; this.floor = floor; return; } }

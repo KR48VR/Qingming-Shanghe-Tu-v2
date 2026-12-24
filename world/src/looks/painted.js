@@ -117,7 +117,7 @@ float drawnInk(int t, vec3 p, vec3 n){
   else if (t == PLANK || t == PALE || t == TIMBER || t == WOOD || t == WOODSHADE || t == REDWOOD) { float e = cos(gGrain), o = sin(gGrain), along = a * e + b * o, over = b * e - a * o, g = max(fwidth(a), fwidth(b)), f = 1. - smoothstep(.4, 1.4, g * 64.);      // the grain, always along the piece: broad dry strokes, and close by finer ones between
     if (f > 0.) { k = f * .13 * smoothstep(.62, .84, grainy(vec2(along * 1.7, over * 64.))); float h = 1. - smoothstep(.4, 1.2, g * 190.); if (h > 0.) k += h * .20 * smoothstep(.64, .80, grainy(vec2(along * 1.1 + 7., over * 190.))); } }
   else if (t == BARK) k = .62 * smoothstep(.46, .66, noise(vec2(a * 7. + 1.5 * noise(vec2(a * 3., b * 3.)), b * 3.2))) + .3 * smoothstep(.6, .8, noise(vec2(a * 23., b * 9.)));
-  else if (t == WALL || t == WALLSHADE) k = (1. - smoothstep(.003, .012, f0)) * (.30 * smoothstep(.64, .78, noise(vec2(a * 2.6 + 2. * noise(vec2(b * 1.7, a * .4)), b * 62.))) * smoothstep(.40, .62, noise(vec2(a * 1.7 + 7., b * 3.1))) + .13 * smoothstep(.62, .8, noise(vec2(a * 8., b * 130.)))) + .12 * smoothstep(.58, .85, noise(vec2(a * 1.1, b * .7))) + .10 * smoothstep(.7, .9, noise(vec2(a * 9., b * 2.)));
+  else if (t == WALL || t == WALLSHADE) { k = .12 * smoothstep(.58, .85, noise(vec2(a * 1.1, b * .7))) + .10 * smoothstep(.7, .9, noise(vec2(a * 9., b * 2.))); if (f0 < .0042) k += (1. - smoothstep(.0022, .0042, f0)) * (.30 * smoothstep(.64, .78, noise(vec2(a * 2.6 + 2. * noise(vec2(b * 1.7, a * .4)), b * 62.))) * smoothstep(.40, .62, noise(vec2(a * 1.7 + 7., b * 3.1))) + .13 * smoothstep(.62, .8, noise(vec2(a * 8., b * 130.)))); }
   return k > 0. ? clamp(k * (.55 + .6 * noise(vec2(a * 5.3, b * 5.1))), 0., .62) : 0.;
 }
 `;
