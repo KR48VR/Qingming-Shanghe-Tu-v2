@@ -53,16 +53,17 @@ import { Figure } from './figure/mover.js';
 export const name = { en: 'A person', zh: '人物' };
 export function draw() { /* drawn by the crowd */ }
 
+const zhOf = q => (q.why_zh || '按可见部分，取最朴素的样式补成。').replace(/。$/, '');
 /** What a visitor is told on tapping a figure: what the count says is seen, the guessed role as a reading, then each part. */
 export function says(e) {
   const r = e.figure.r, c = e.count, out = []; const src = l => l.length ? ` [${l.join(', ')}]` : '';
-  if (r.kind === 'person') out.push({ mark: 'seen', en: c.doing.en, zh: c.doing.zh }); else if (r.kind === 'thing') out.push({ mark: 'seen', en: `Painted here: ${c.wheels === 'none' ? '' : c.wheels + '; '}${c.load}.`, zh: `画中可见：${r.name[1]}。` }); else out.push({ mark: 'seen', en: `Painted here: ${c.seen}.`, zh: `画中可见：${r.name[1]}${r.loads.length ? '，带有驮具或鞍具' : ''}。` });
+  if (r.kind === 'person') out.push({ mark: 'seen', en: c.doing.en, zh: c.doing.zh }); else if (r.kind === 'thing') out.push({ mark: 'seen', en: `Painted here: ${c.wheels === 'none' ? '' : c.wheels + '; '}${c.load}.`, zh: `画中可见：${r.name[1]}。${r.seen_zh ? r.seen_zh + '。' : ''}` }); else out.push({ mark: 'seen', en: `Painted here: ${c.seen}.`, zh: `画中可见：${r.name[1]}${r.loads.length ? '，带有驮具或鞍具' : ''}。${r.seen_zh ? r.seen_zh + '。' : ''}` });
   if (c.role) out.push({ mark: 'reading', en: `Perhaps: ${c.role.guess}. Why: ${c.role.why}.`, zh: `可能是：${roleZh(c.role.guess)}（据画面推测）。` });
   const word = { reading: ['a reading', '推定'], uncertain: ['uncertain', '存疑'], documented: ['documented', '有据'] };
   for (const p of r.parts) {
     const w = word[p.rest.mark] || word.reading, why = p.rest.sources ? src(p.rest.sources) : '', en = p.part === 'armR' ? ' (right)' : p.part === 'armL' ? ' (left)' : '', zh = p.part === 'armR' ? '（右）' : p.part === 'armL' ? '（左）' : '';
-    if (p.seen) out.push({ mark: 'seen', part: p.part, en: `${p.en}${en}. What the painter does not show of it: ${w[0]}${why || '; ' + lower(p.rest.why)}`, zh: `${p.zh}${zh}。画中未显示的部分：${w[1]}${why || '，按可见部分补成'}` });
-    else out.push({ mark: p.rest.mark, part: p.part, en: `${p.en}${en}: not seen in the painting${why ? ', made by the rule' + why : '; ' + lower(p.rest.why)}`, zh: `${p.zh}${zh}：画中不见，${why ? '据规则补成' + why : '取最朴素的样式补成'}` });
+    if (p.seen) out.push({ mark: 'seen', part: p.part, en: `${p.en}${en}. What the painter does not show of it: ${w[0]}${why || '; ' + lower(p.rest.why)}`, zh: `${p.zh}${zh}。画中未显示的部分：${w[1]}${why || '；' + zhOf(p.rest)}` });
+    else out.push({ mark: p.rest.mark, part: p.part, en: `${p.en}${en}: not seen in the painting${why ? ', made by the rule' + why : '; ' + lower(p.rest.why)}`, zh: `${p.zh}${zh}：画中不见，${why ? '据规则补成' + why : zhOf(p.rest)}` });
   }
   if (r.kind === 'thing') return out; const guess = r.sure === 'poor'; out.push({ mark: guess ? 'uncertain' : 'reading', part: 'pose', en: `How the hidden limbs are placed is our fit to the painted figure${guess ? ', and little of this one shows' : ''}. Movement is an addition.`, zh: `被遮挡的肢体姿势是我们依画中人物拟合的${guess ? '，此人可见部分很少' : ''}。动作为后加。` });
   return out;
