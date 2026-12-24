@@ -21,7 +21,7 @@
         and stays a little longer, though not for ever, where the deck would grow thin without them; staying on, they stroll now and then to another place near by. What we aim at once time runs
         is about 36 staying on the near part, 20 over the middle and 29 on the far part, besides those who only pass; the painter has 52, 29 and 8. That is
         our reading: about one person on every 4 square metres of the far part, half the painter's own crowding on the near part.
-    13  Nobody sets out over the top toward the far end while six others are on their way: they go one by one, not in a column.
+    13  Nobody sets out over the top toward the far end while five others are on their way: they go one by one, not in a column.
     14  A chair, a rider or a string of animals waits on the bank until no other such party is crossing. (At the painted moment several are on the bridge already.)
     15  Nobody stays as a statue. Within a few seconds everyone eases from the painted pose into one they could keep up: on the seat, the rail or the ground that holds them, at their work, or on their feet; and there they go on living a little.
 
@@ -48,7 +48,7 @@ export function addLife(world, data, walk) {
   const crowd = world.figures, boat = new Passage(world), people = new People(world, data, new WalkMap(world, walk), boat); let n = 0;
   /* those who stand still take their steps a few at a time, in turn, so that one step of the clock stays short */
   const list = crowd.list.map(f => ({ f, a: people.byId.get(f.id), left: 0 }));
-  crowd.step = (dt, t, draw) => { n++; for (let i = 0; i < list.length; i++) { const q = list[i], f = q.f; if (f.exact && f.doing === 'painted' && !f.mount?.moved) { q.left = 0; continue; } q.left++; const every = q.a && Math.abs(q.a.wants - q.a.turned) > .03 && calm(f) > 1 ? 2 : f.mount ? (f.mount.stepped === n ? 1 : calm(f)) : Math.max(calm(f), f.kind === 'person' && (f.X < OUT[0] || f.X > OUT[1]) ? 2 : 1); if (every > 1 && (n + i) % every) continue; const k = every > 1 ? q.left : 1; q.left = 0; f.stepped = n; if (f.kind === 'thing' || f.exact) { f.step(dt * k, t, draw); continue; } const was = f.pose; f.step(dt * k, t, draw); if (q.a && f.kind === 'person') people.head(q.a, dt * k); gently(f, was, k); } for (const h of crowd.after || []) h(dt, t); };
+  crowd.step = (dt, t, draw) => { n++; for (let i = 0; i < list.length; i++) { const q = list[i], f = q.f; if (f.exact && f.doing === 'painted' && !f.mount?.moved) { q.left = 0; continue; } q.left++; const every = q.a?.glide ? 1 : q.a && Math.abs(q.a.wants - q.a.turned) > .03 && calm(f) > 1 ? 2 : f.mount ? (f.mount.stepped === n ? 1 : calm(f)) : Math.max(calm(f), f.kind === 'person' && (f.X < OUT[0] || f.X > OUT[1]) ? 2 : 1); if (every > 1 && (n + i) % every) continue; const k = every > 1 ? q.left : 1; q.left = 0; f.stepped = n; if (f.kind === 'thing' || f.exact) { f.step(dt * k, t, draw); continue; } const was = f.pose; f.step(dt * k, t, draw); if (q.a && f.kind === 'person') people.head(q.a, dt * k); gently(f, was, k); } for (const h of crowd.after || []) h(dt, t); };
   const life = {
     boat, people, speed: 1,
     reset(draw) { n = 0; for (const q of list) { q.left = 0; q.f.stepped = q.f.brisk = q.f.turns = q.f.spin = q.f.spinAt = q.f.moved = q.f.T = undefined; } for (const a of people.list) a.f.size = a.size0; people.reset(draw); for (const { t } of people.things) { t.reset(); t.heldBy(...t.by); } crowd.reset(); boat.reset(); },
