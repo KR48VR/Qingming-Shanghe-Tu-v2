@@ -16,8 +16,11 @@ function clusters(pen) {
   for (const c of out) { for (let i = c.faces[0] * 9; i < c.faces[1] * 9; i += 3) c.box.expandByPoint(mid.set(pen.pos[i], pen.pos[i + 1], pen.pos[i + 2])); for (let i = c.lines[0] * 3; i < c.lines[1] * 3; i += 3) { c.box.expandByPoint(mid.set(pen.a[i], pen.a[i + 1], pen.a[i + 2])); c.box.expandByPoint(mid.set(pen.b[i], pen.b[i + 1], pen.b[i + 2])); } }
   return out;
 }
-/** from: a thing inside a house says from where it shows (kinds/inside.js). What of a cluster can be seen, and how large a metre is there on the screen (0: not at all). */
-function near(c, view) { return view.sees(c.box, c.box.dots) && !(c.from && view.eye && !c.from(view.eye)) ? step(86 / view.dotsPerPixel(c.box)) : 0; }
+/** What of a cluster can be seen, and how large a metre is there on the screen (0: not at all). */
+function near(c, view) { return view.sees(c.box, c.box.dots) ? step(86 / view.dotsPerPixel(c.box)) : 0; }
+
+/** What stands in a house, or shuts it in, says which of its groups show from the eye's side (kinds/inside.js). null: all. */
+const shown = (c, view) => (c.from && view.eye ? c.from.test(view.eye) : null);
 
 export class FacePool {
   constructor(pen, material) {
@@ -27,19 +30,19 @@ export class FacePool {
     this.plane = new Float32Array(n * 4); for (let i = 0; i < n; i++) { const o = pen.out, p = pen.pos; this.plane.set([o[3 * i], o[3 * i + 1], o[3 * i + 2], o[3 * i] * p[9 * i] + o[3 * i + 1] * p[9 * i + 1] + o[3 * i + 2] * p[9 * i + 2]], 4 * i); }      // each closed thing's faces: the plane they lie in
     for (const c of this.list) {                          // each cluster's faces from the largest to the smallest
       const size = []; for (let i = c.faces[0]; i < c.faces[1]; i++) { let m = 0; for (let k = 0; k < 3; k++) { const a = i * 9 + k * 3, b = i * 9 + (k + 1) % 3 * 3; m = Math.max(m, Math.hypot(pen.pos[a] - pen.pos[b], pen.pos[a + 1] - pen.pos[b + 1], pen.pos[a + 2] - pen.pos[b + 2])); } size.push([m, i]); }
-      size.sort((a, b) => b[0] - a[0]); c.size = Float32Array.from(size, s => s[0]); c.order = Uint32Array.from(size, s => s[1]); c.dots = restOf(pen.rest, c.faces);
+      size.sort((a, b) => b[0] - a[0]); c.size = Float32Array.from(size, s => s[0]); c.order = Uint32Array.from(size, s => s[1]); if (c.from) c.of = Uint16Array.from(size, s => c.from.tri[s[1] - c.faces[0]]); c.dots = restOf(pen.rest, c.faces);
     }
     this.mesh = new THREE.Mesh(g, material); this.mesh.frustumCulled = false; this.mesh.renderOrder = -2; this.mesh.userData.pool = this; this.write(this.list.map(c => [c, c.order.length]));
   }
   /** eye: leave out the faces of closed things that turn away from it; [x, y, z, 1] a place, [x, y, z, 0] a direction. */
   write(what, eye) {
     const ix = this.mesh.geometry.index, a = ix.array, q = this.plane; let n = 0;
-    for (const [c, m] of what) for (let i = 0; i < m; i++) { const f = c.order[i], v = f * 3, k = f * 4; if (eye && (q[k] || q[k + 1] || q[k + 2]) && q[k] * eye[0] + q[k + 1] * eye[1] + q[k + 2] * eye[2] - q[k + 3] * eye[3] < (eye[3] ? -PACE : -.02)) continue; a[n++] = v; a[n++] = v + 1; a[n++] = v + 2; }
+    for (const [c, m, , w] of what) for (let i = 0; i < m; i++) { if (w && !w.on[c.of[i]]) continue; const f = c.order[i], v = f * 3, k = f * 4; if (eye && (q[k] || q[k + 1] || q[k + 2]) && q[k] * eye[0] + q[k + 1] * eye[1] + q[k + 2] * eye[2] - q[k + 3] * eye[3] < (eye[3] ? -PACE : -.02)) continue; a[n++] = v; a[n++] = v + 1; a[n++] = v + 2; }
     ix.clearUpdateRanges(); ix.addUpdateRange(0, n); ix.needsUpdate = true; this.mesh.geometry.setDrawRange(0, n); this.drawn = n / 3; this.sign = null;
   }
   update(view) {
     const what = []; let sign = 0;
-    this.list.forEach((c, i) => { const s = near(c, view); if (!s) return; let m = c.size.length; if (c.size[m - 1] * s < FACE) { let a = 0, b = m; while (a < b) { const k = (a + b) >> 1; if (c.size[k] * s >= FACE) a = k + 1; else b = k; } m = a; } if (!m) return; what.push([c, m, view.eye ? step(c.box.distanceToPoint(view.eye) + 1) : 0]); sign = (Math.imul(sign, 31) + i * 7919 + m) | 0; });
+    this.list.forEach((c, i) => { const s = near(c, view); if (!s) return; const w = shown(c, view); if (w && !w.any) return; let m = c.size.length; if (c.size[m - 1] * s < FACE) { let a = 0, b = m; while (a < b) { const k = (a + b) >> 1; if (c.size[k] * s >= FACE) a = k + 1; else b = k; } m = a; } if (!m) return; what.push([c, m, view.eye ? step(c.box.distanceToPoint(view.eye) + 1) : 0, w]); sign = (Math.imul(sign, 31) + i * 7919 + m + (w ? w.sign : 0)) | 0; });
     const moved = view.eye ? this.eye.distanceTo(view.eye) > PACE * .98 : this.eye.x < 1e8;      // the faces are chosen with half a metre to spare, so they hold until the eye has gone as far
     if (sign === this.sign && !moved) return; what.sort((a, b) => a[2] - b[2]); if (view.eye) this.eye.copy(view.eye); else this.eye.set(1e9, 0, 0); const sh = P.shares();
     this.write(what, view.eye ? [...view.eye, 1] : [0, sh.depth, sh.upright, 0]); this.sign = sign;
@@ -71,7 +74,7 @@ export class LinePool {
   sort(list) {
     for (const c of list) {
       const g = [[], [], [], []]; for (let i = c.lines[0]; i < c.lines[1]; i++) { const l = Math.hypot(this.a[3 * i] - this.b[3 * i], this.a[3 * i + 1] - this.b[3 * i + 1], this.a[3 * i + 2] - this.b[3 * i + 2]), s = Math.min(this.width[i] / LINE_W, l / (this.tree[i] ? 6 : LINE_L)); g[this.tree[i] ? 3 : this.saw[i] === 3 ? 1 : this.back[i] ? 2 : 0].push([s, i]); }
-      c.groups = g.map(q => { q.sort((a, b) => b[0] - a[0]); return { size: Float32Array.from(q, s => s[0]), order: Uint32Array.from(q, s => s[1]) }; });
+      c.groups = g.map(q => { q.sort((a, b) => b[0] - a[0]); return { size: Float32Array.from(q, s => s[0]), order: Uint32Array.from(q, s => s[1]), of: c.from ? Uint16Array.from(q, s => c.from.seg[s[1] - c.lines[0]]) : null }; });
     }
     this.sign = null;
   }
@@ -84,10 +87,10 @@ export class LinePool {
   update(view) {
     const s = this.mesh.geometry.attributes.aStroke, what = []; let sign = 0;
     this.list.forEach((c, i) => {
-      const k = near(c, view); if (!k) return; let side = 1, square = true, his = true; if (view.eye) { c.box.getCenter(mid); toEye.copy(view.eye).sub(mid); side = toEye.z / Math.max(.01, Math.hypot(toEye.x, toEye.z)); square = side > .8 && toEye.y < .42 * toEye.length() && c.box.distanceToPoint(view.eye) > 3; const l = toEye.length(), d = c.box.distanceToPoint(view.eye); his = d > 6 && (toEye.y * .4104 + toEye.z * .9119) / l > .96 && toEye.y / l < .7; if (d < 3) side = 0; }
-      c.groups.forEach((g, j) => { if (!g.size.length || (j === 1 && his) || (j === 2 && square) || (j === 3 && !view.eye)) return; let a = 0, b = g.size.length; while (a < b) { const q = (a + b) >> 1; if (g.size[q] * k >= 1) a = q + 1; else b = q; } if (a) { what.push([g.order, a]); sign = (Math.imul(sign, 31) + i * 7919 + j * 104729 + a) | 0; } });
+      const k = near(c, view); if (!k) return; const w = shown(c, view); if (w && !w.any) return; let side = 1, square = true, his = true; if (view.eye) { c.box.getCenter(mid); toEye.copy(view.eye).sub(mid); side = toEye.z / Math.max(.01, Math.hypot(toEye.x, toEye.z)); square = side > .8 && toEye.y < .42 * toEye.length() && c.box.distanceToPoint(view.eye) > 3; const l = toEye.length(), d = c.box.distanceToPoint(view.eye); his = d > 6 && (toEye.y * .4104 + toEye.z * .9119) / l > .96 && toEye.y / l < .7; if (d < 3) side = 0; }
+      c.groups.forEach((g, j) => { if (!g.size.length || (j === 1 && his) || (j === 2 && square) || (j === 3 && !view.eye)) return; let a = 0, b = g.size.length; while (a < b) { const q = (a + b) >> 1; if (g.size[q] * k >= 1) a = q + 1; else b = q; } if (a) { what.push([g.order, a, w, g.of]); sign = (Math.imul(sign, 31) + i * 7919 + j * 104729 + a + (w ? w.sign : 0)) | 0; } });
     });
-    if (sign === this.sign) return; let n = 0; for (const [o, m] of what) for (let i = 0; i < m; i++) s.array[n++] = o[i];
+    if (sign === this.sign) return; let n = 0; for (const [o, m, w, of] of what) for (let i = 0; i < m; i++) if (!w || w.on[of[i]]) s.array[n++] = o[i];
     s.clearUpdateRanges(); s.addUpdateRange(0, n); s.needsUpdate = true; this.mesh.geometry.instanceCount = this.drawn = n; this.sign = sign;
   }
 }
