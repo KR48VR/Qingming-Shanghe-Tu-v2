@@ -74,7 +74,7 @@ export class Places {
   still(id, at, size) { const g = P.toPainting(...at), k = this.sizes[id] || 1 / (size || P.localSize(g[0], P.toPainting(at[0], 0, at[2])[1])), [X, Z] = go(at[0], at[2]), m = this.move(id), up = this.parent(id), b = up ? up.point(at) : [X, at[1], Z]; return new Placing(at, k, [b[0] + m[0], at[1], b[2] + m[1]]); }
   /** Placing of a built thing, once for all its parts: anchored at the middle of its footing. */
   built(t) {
-    if (t.placed) return null; if (this.kept.has(t.id)) return this.kept.get(t.id);
+    if (t.placed) return null; if (this.kept.has(t.id)) return this.kept.get(t.id); if (t.same) { const l = this.built(t.same); this.kept.set(t.id, l); return l; }      // the other half of one house
     let lo = 1e9; for (const p of t.parts) for (const f of p.faces) for (const q of f.p) lo = Math.min(lo, q[1]); const d = { x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9 };
     for (const p of t.parts) for (const f of p.faces) for (const q of f.p) if (q[1] < lo + .35 || t.boat) { d.x0 = Math.min(d.x0, q[0]); d.x1 = Math.max(d.x1, q[0]); d.z0 = Math.min(d.z0, q[2]); d.z1 = Math.max(d.z1, q[2]); }
     const h = t.hullPlan, X = h ? h.reduce((s, q) => s + q[0] / h.length, 0) : (d.x0 + d.x1) / 2, Z = h ? h.reduce((s, q) => s + q[2] / h.length, 0) : (d.z0 + d.z1) / 2, deck = this.onDeck(X, Z); let l;

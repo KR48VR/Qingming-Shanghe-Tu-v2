@@ -12,13 +12,14 @@ const w = frame.walking_surface, half = frame.width / 2, FEET = [strip(w.starts_
 
 /* ---- who goes with what: the smallest thing over it in the layout ---- */
 const roofs = made.things.filter(t => !t.placed && !t.boat && ['house', 'shed', 'awning', 'umbrella'].includes(t.kind)).map(t => { const h = hull(pointsOf(t)); return { t, h, a: area(h) }; }).sort((p, q) => p.a - q.a), parents = {};
-for (const t of made.things) { if (t.placed || t.boat) continue; const h = hull(pointsOf(t)), a = area(h), [x, z] = middle(h), xs = h.map(q => q[0]), zs = h.map(q => q[1]), grid = []; for (let i = 0; i <= 8; i++) for (let j = 0; j <= 8; j++) { const X = Math.min(...xs) + (Math.max(...xs) - Math.min(...xs)) * i / 8, Z = Math.min(...zs) + (Math.max(...zs) - Math.min(...zs)) * j / 8; if (inside(h, X, Z)) grid.push([X, Z]); } const up = roofs.find(q => q.t !== t && q.a > a * 1.1 && (inside(q.h, x, z) || grid.filter(g => inside(q.h, ...g)).length > .35 * grid.length)); if (up) parents[t.id] = up.t.id; }
+for (const t of made.things) { if (t.placed || t.boat) continue; const h = hull(pointsOf(t)), a = area(h), [x, z] = middle(h), xs = h.map(q => q[0]), zs = h.map(q => q[1]), grid = []; for (let i = 0; i <= 8; i++) for (let j = 0; j <= 8; j++) { const X = Math.min(...xs) + (Math.max(...xs) - Math.min(...xs)) * i / 8, Z = Math.min(...zs) + (Math.max(...zs) - Math.min(...zs)) * j / 8; if (inside(h, X, Z)) grid.push([X, Z]); } const up = roofs.find(q => q.t !== t && q.a > a * 1.1 && (inside(q.h, x, z) || grid.filter(g => inside(q.h, ...g)).length > .35 * grid.length)); if (t.same) parents[t.id] = t.same.id; else if (up) parents[t.id] = up.t.id; }
 for (const f of crowd.list) if (!f.layout.on) { const up = roofs.find(q => inside(q.h, f.layout.X, f.layout.Z)); if (up) parents[f.id] = up.t.id; }
 W.parents = parents; W.kept.clear();
 
 /* ---- the things that stand by themselves ---- */
 const moves = W.moves = {}, tops = made.things.filter(t => !t.placed && !parents[t.id]).map(t => { const lay = hull(pointsOf(t)), l = W.built(t); return { t, id: t.id, lay, at: hull(pointsOf(t, l)), k: l.k, dx: 0, dz: 0, boat: !!t.boat, wet: t.boat ? 0 : wetShare(lay, (x, z) => P.groundAt(x, z).on === 'water'), bank: l.at[2] < 3 ? 'far' : 'near' }; });
 const shift = (o, x, z, s) => { o.dx += x; o.dz += z; for (const q of o.at) { q[0] += x; q[1] += z; } add(o.id, s); };
+{ const o = tops.find(o => o.id === 'bridge-b-04'); if (o) shift(o, -1, 2, 'keeps out of the way the boat in trouble takes under the bridge'); }      // looked for over its whole course, 600 s: the nearest berth that stays 0.4 m clear of its hull
 const fixed = [...FEET.map(p => ({ p, s: 'the way up to the bridge must be clear' })), ...made.things.filter(t => t.placed && ['walkway'].includes(t.kind)).map(t => ({ p: hull(pointsOf(t)), s: 'the walkway under the bridge stands there' }))];
 const quay = made.floors.filter(k => k.e.thing.id === 'bridge-s-07').flatMap(k => k.d.slice(0, -1).map((a, i) => hull([a.n, k.d[i + 1].n, k.d[i + 1].f, a.f])));
 const wet = (x, z) => Q.groundAt(x, z).on === 'water';

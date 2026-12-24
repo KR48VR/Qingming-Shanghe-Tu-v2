@@ -39,9 +39,10 @@ export function put(p, pen) {
 }
 /** What a visitor is told: which part, and what stands behind the mark of the very face that was tapped. */
 export function says(e, mark) {
-  const p = e.part, cite = r => { const q = RULES[r]; return q.src ? [` Source: ${SOURCES[q.src][0]}, ${q.where}.`, `出处：${SOURCES[q.src][1]}（${q.where}）。`] : ['', '']; }, of = r => ({ r, mark: RULES[r].mark, en: `${p.name.en}. ${RULES[r].en}${cite(r)[0]}`, zh: `${p.name.zh}。${RULES[r].zh}${cite(r)[1]}`, src: RULES[r].src, where: RULES[r].where });
+  const p = e.part, cite = r => { const q = RULES[r]; return q.src ? [` Source: ${SOURCES[q.src][0]}, ${q.where}.`, `出处：${SOURCES[q.src][1]}（${q.where}）。`] : ['', '']; }, of = (r, bare) => ({ r, mark: RULES[r].mark, en: `${bare ? '' : p.name.en + '. '}${RULES[r].en}${cite(r)[0]}`, zh: `${bare ? '' : p.name.zh + '。'}${RULES[r].zh}${cite(r)[1]}`, src: RULES[r].src, where: RULES[r].where });
   const used = [...new Set([...p.faces.map(f => f.r), ...p.inks.map(f => f.r)])], hit = mark ? used.filter(r => RULES[r].mark === mark) : []; const first = hit[0] || p.r, out = [of(first)];
   for (const r of used) if (r !== first && !out.some(o => o.r === r) && out.length < 3) { const o = of(r); out.push({ ...o, en: RULES[r].en + cite(r)[0], zh: RULES[r].zh + cite(r)[1] }); }
+  for (const r of e.thing.disputes || []) if (!out.some(o => o.r === r)) out.push(of(r, true));      // where scholars differ on the whole thing: told on every one of its cards
   if (p.move) out.push({ mark: 'reading', en: 'This part can move. ' + p.move.en, zh: '这一部分可以活动。' + p.move.zh });
   return out;
 }

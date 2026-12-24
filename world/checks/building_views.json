@@ -1,0 +1,14 @@
+{
+ "row-far-behind": "fly,184,5,-29,170,-8,0",
+ "row-far-west": "fly,172,3,-24,120,-5,0",
+ "row-near-behind": "fly,214,6,42,-20,-14,0",
+ "inside-long-eating-house": "fly,193.5,2.3,-11.6,-15,-6,0",
+ "inside-big-house": "walk,209.5,0,32.5,-20,0,0",
+ "inside-open-house": "walk,222.5,0,28.6,-20,-2,0",
+ "wineshop-behind": "fly,190.5,3,17.5,-160,-6,0",
+ "roof-ridge": "fly,208.9,6.2,34.5,-5,-22,0",
+ "boat-small": "fly,216.5,1.6,10.5,-85,-14,0",
+ "boat-small-low": "fly,205,1.6,17.5,30,-12,0",
+ "under-awning": "walk,197.3,0,17.4,-15,4,0",
+ "wings-front": "fly,221,3,43,0,-6,0"
+}
