@@ -19,6 +19,6 @@ if (process.argv[1].endsWith('try_crew.mjs')) {
     let through = 0, what = ''; for (const L of LEVELS) { let up = 0, low = 0; for (const p of pts) { const y = top(L, p[0], p[2]); if (y === null) continue; up = Math.max(up, p[1] - y); low = Math.max(low, y - p[1]); } if (Math.min(up, low) * 100 > through) { through = Math.min(up, low) * 100; what = L[0]; } }
     const worst = Math.max(...gaps.map(g => g[1])), ok = a && gaps.length && worst <= 3 && through <= 3; if (!ok) bad++; wide = Math.max(wide, worst); most = Math.max(most, through); console.log(`${ok ? 'pass' : 'FAIL'}  F4  ${f.id.slice(7)}: borne by the ${a?.by}: ${gaps.map(([w, d, id]) => `${NAMES[w]} ${d.toFixed(1)} cm from ${id}`).join(', ')}; goes through ${through < .05 ? 'nothing' : `${what} by ${through.toFixed(1)} cm`}`);
   }
-  console.log(`${bad ? 'FAIL' : 'pass'}  F4  ${crew.length} of the crew: ${crew.length - bad} within 3 cm of what bears them and through nothing by more than 3 cm; widest gap ${wide.toFixed(1)} cm, deepest ${most.toFixed(1)} cm`); void under;
+  console.log(`${bad ? 'FAIL' : 'pass'}  F4  ${crew.length} of the crew: ${crew.length - bad} within 3 cm of what bears them and through nothing by more than 3 cm; widest gap ${wide.toFixed(1)} cm, deepest ${most.toFixed(1)} cm`); if (bad) process.exitCode = 1; void under;
   void bad; void unit;
 }

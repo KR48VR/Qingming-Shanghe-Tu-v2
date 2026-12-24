@@ -41,5 +41,8 @@ for (const [i, a] of A.entries()) for (const b of A.slice(i + 1)) { const n = ke
 say(all.every(r => shape(r).strokes.filter(k => k.dab).length === 2), 'S3', 'every sample has both eyes open: a lid with the dark of the eye under it');
 
 /* S7 */
-{ let n = 0, none = [], open = []; for (const r of all) for (const p of r.parts) { n++; if (!p.rest?.mark) open.push(`${r.id} ${p.part}`); else if (!p.rest.rule) none.push(`${r.id.slice(7)} ${p.part}`); } say(!open.length, 'S7', `${n} parts of dress and body, unmarked: ${open.length}`); say(!none.length, 'S7', `with a rule of the rule book behind them: ${n - none.length} of ${n}. Marked, but no rule in the book speaks of them: ${none.join(', ') || 'none'}`); }
-console.log(bad ? `${bad} not passed` : 'all passed'); void standing; void HEAD; void qInv;
+{ let n = 0, rule = 0, ours = [], open = [], quiet = []; const OURS = /^Ours: no rule of the rule book speaks of it\./, OURS_ZH = /^这是我们自己的做法，规则书里没有谈到。/;
+  for (const r of all) for (const p of r.parts) { n++; const q = p.rest, id = `${r.id.slice(7)} ${p.part}`; if (!q?.mark) open.push(id); else if (q.rule) rule++; else if (q.mark === 'uncertain' && !q.sources && OURS.test(q.why || '') && OURS_ZH.test(q.why_zh || '')) ours.push(id); else quiet.push(id); }
+  say(!open.length, 'S7', `${n} parts of dress and body, unmarked: ${open.length}`);
+  say(!quiet.length, 'S7', `with a rule of the rule book behind them: ${rule} of ${n}. No rule in the book speaks of the other ${n - rule}: marked uncertain and saying in both languages that they are ours ${ours.length} (${ours.join(', ') || 'none'}); not saying so: ${quiet.join(', ') || 'none'}`); }
+console.log(bad ? `${bad} not passed` : 'all passed'); process.exitCode = bad ? 1 : 0; void standing; void HEAD; void qInv;

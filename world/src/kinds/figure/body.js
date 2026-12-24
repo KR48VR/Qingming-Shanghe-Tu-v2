@@ -86,7 +86,7 @@ function hatOf(s, d, k, Y, R, skull) {
     /* the soft dark cloth: low over the brow, full at the back, flat on top, tied behind */
     const c = 'hat'; hairShell([.034, .0, -.034], .97); s.as('hat', c);
     const h = s.loft([R(1.008, .026, .032, -.014), R(1.006, .046, .054, -.011), R(.994, .0555, .0655, -.009), R(.974, .0550, .0650, -.007, { wave: up(.006, .002, -.006) }), R(.956, .0495, .0595, -.004, { wave: up(.012, .006, -.022), shade: .1 })], { n: 10, caps: 't' });
-    s.loft([{ c: [0, Y(.968), -.066 * k], r: [.017, .010], b: H }, { c: [0, Y(.955), -.074 * k], r: [.020, .012], b: H }, { c: [0, Y(.940), -.068 * k], r: [.010, .007], b: H }], { n: 5, caps: 'tb' });
+    s.loft([{ c: [0, Y(.968), -.061 * k], r: [.017, .012], b: H }, { c: [0, Y(.955), -.068 * k], r: [.020, .016], b: H }, { c: [0, Y(.940), -.060 * k], r: [.012, .013], b: H }], { n: 5, caps: 'tb' });
     for (const x of [-1, 1]) s.line([[x * .006, Y(.952), -.074 * k], [x * .016, Y(.935), -.078 * k], [x * .020, Y(.915), -.070 * k]], { b: H, width: .010, dark: .85, taper: .5 });
     s.ink(h, [[-.25, Y(.965)], [-.12, Y(.972)], [0, Y(.974)], [.12, Y(.972)], [.25, Y(.965)]], { width: .006, dark: .6 });
   } else if (kind === 'tall-hat') {
@@ -154,7 +154,7 @@ export function armOf(s, d, side, B) {
   if (!skin) {
     s.as(part, 'sleeve'); const e = half ? .605 : .497, w = wide ? 1 : 0, rings = [R(.836, .014, .018, 0, { out: -.020 }), R(.818, .036, .042, 0, { out: -.006 }), R(.772, .042 + w * .004, .047 + w * .006, 0, { hang: .004 }), R(.70, .040 + w * .006, .044 + w * .010, 0, { hang: .008 })];
     if (half) rings.push(R(.645, .041, .045, 0, { hang: .008 }), R(.622, .037, .041, 0, { shade: .1 }), R(e, .039, .042, 0, { shade: .12 }));
-    else rings.push(R(.635, .038 + w * .008, .042 + w * .016, 0, { hang: .008 + w * .02 }), R(.57, .035 + w * .012, .038 + w * .026, 0, { hang: .006 + w * .05 }), R(e, .031 + w * .014, .034 + w * .034, 0, { hang: .004 + w * .085, shade: .08 }));
+    else rings.push(R(.635, .040 + w * .008, .046 + w * .016, 0, { hang: .008 + w * .02 }), R(.57, .035 + w * .012, .038 + w * .026, 0, { hang: .006 + w * .05 }), R(e, .031 + w * .014, .034 + w * .034, 0, { hang: .004 + w * .085, shade: .08 }));
     const a = s.loft(rings, s.near ? { n: wide ? 12 : 9, caps: 't' } : { n: 8 }), r = s.draw; s.sleeve = a;
     if (!s.near || !wide) s.ink(a, Array.from({ length: 8 }, (_, i) => [i / 7, 1]), { y: false, width: .0105, dark: .85, far: true });
     if (!half && !(s.near && wide)) { s.ink(a, Array.from({ length: 8 }, (_, i) => [i / 7, .955]), { y: false, width: .006, dark: .5 }); }
@@ -197,7 +197,7 @@ export function legOf(s, d, side, B, robe) {
   const cloth = kind === 'trousers' || kind === 'under-robe', short = kind === 'short-trousers', bare = kind === 'bare' || kind === 'skirt', calf = [R(.27, .0265, .029, .002), R(.215, .027, .032, -.006), R(.14, .021, .024, -.006), R(.075, .0145, .017, -.006), R(.03, .016, .019, -.004)];
   if (bare || short) { s.as(part, 'skin'); const l = s.loft(fromHem([...(bare ? [R(.53, .040, .050, 0, { out: -.010 }), R(.43, .043, .050), R(.33, .034, .037, .002)] : [R(.31, .030, .032, .002)]), ...calf], d), { n: 7 }); ink(l, [[-.10, .285], [0, .275], [.10, .285]], { width: .006, dark: .5 }); ink(l, [[.42, .24], [.40, .19], [.45, .15]], { width: .006, dark: .45, taper: .7 }); }
   if (cloth || short) {
-    s.as(part, 'legs'); const rings = [...(kind === 'under-robe' ? [] : [R(.555, .040, .054, 0, { out: -.014 }), R(.48, .049, .060, 0, { out: -.002 })]), R(.38, .049, .056, .001, { hang: .004 }), R(.29, .046, .052, .002, { hang: .004 })];
+    s.as(part, 'legs'); const rings = [...(kind === 'under-robe' ? [] : [R(.555, .040, .054, 0, { out: -.014 }), R(.48, .049, .060, 0, { out: -.002 })]), R(.38, .049, .056, .001, { hang: .004 }), R(.29, .048, .056, .002, { hang: .004 })];
     if (short) rings.push(R(.245, .047, .051, .001, { shade: .1 })); else rings.push(R(.20, .044, .049, -.002), R(.12, .043, .048, -.004), R(.062, .043, .049, -.004, { shade: .1, b: [S] }));
     const own = fromHem(rings, d), l = own && s.loft(own, { n: 8 }), r = s.draw, e = short ? .247 : .064; if (l) { s.ink(l, Array.from({ length: 8 }, (_, i) => [i / 7, e]), { width: .0105, dark: .85, far: true });
     ink(l, [[.0, .46], [.02, .38], [0, .31]], { width: .008, dark: .55, taper: .8 }); for (const c of [.35, .6]) { const j = (r() - .5) * .04; ink(l, [[c + j, .30], [c + .08, .285], [c + .13, .295]], { width: .007, dark: .6, taper: .7 }); } if (!short) { ink(l, [[.25 * x, .25], [.25 * x + .02, .16], [.25 * x, .08]], { width: .007, dark: .5, taper: .7 }); ink(l, [[.5, .10], [.6, .085], [.7, .092]], { width: .007, dark: .55 }); if (s.fine) { s.as(part, 'skin'); s.loft([R(.075, .0155, .018, -.006), R(.03, .016, .019, -.004)], { n: 6 }); } } }
