@@ -14,6 +14,8 @@ import * as Q from './place.js';
 
 const inside = (poly, x, z) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [a, b] = poly[i], [d, e] = poly[j]; if ((b > z) !== (e > z) && x < (d - a) * (z - b) / (e - b) + a) c = !c; } return c; };
 
+/** Metres: nearer than the first nothing of them is drawn, from the second on they are whole. */
+const REACH = { person: [.5, .95], beast: [.45, .9], thing: [.5, .85] }, ALOFT = { person: [.8, 1], beast: [.65, .95], thing: [.6, .95] };
 export class World {
   constructor({ painter, ground, look, tiles, onLoad, renderer, place }) {      // place: { moves, sizes, frame, deck }, see place.js
     this.onLoad = onLoad || (() => {}); this.anyCamera = new THREE.PerspectiveCamera();
@@ -143,10 +145,26 @@ export class World {
   }
   /** Whether a walker may be here: on land or a bridge, inside the painted scroll, not in a building. */
   canStand(X, Z, Y = 0) {
-    const s = this.standAt(X, Z, Y); if (s.on === 'water' || Math.abs(s.Y - Y) > .9) return false;
+    const s = this.standAt(X, Z, Y); if (s.on === 'water' || Math.abs(s.Y - Y) > .9) return false; if (s.on === 'land' && this.ground.wetAt(s.x, s.g) > .5) return false;
     if (s.x < 40 || s.x > P.PAINTING.w - 40) return false; if (s.g < 15 || s.g > P.PAINTING.h - 12) { const e = this.edgeAt && s.x > 15400 && s.x < 20300 ? this.edgeAt(X) : null; if (!e || Z < e[0] - 1.5 || Z > e[1] + 1.5) return false; }      // in the bridge stretch things of true size reach a little beyond the painting: to where the world ends
     if (s.on !== 'bridge') for (const k of this.blocks) if (X > k.x0 && X < k.x1 && Z > k.z0 && Z < k.z1 && inside(k.b, X, Z)) return false;
     return true;
+  }
+  /** Where someone may be set down on foot off the bridge: the height of the ground, of a raised floor or of the walkway there, or null. Dry for half a step all round, and with room for a head under the bridge. */
+  landing(X, Z) {
+    const f = this.onDeck(this.floors, X, Z), Y = f ? f.Y : 0, over = this.onDeck(this.decks, X, Z); if (over && over.Y < Y + 2.1) return null; if (!this.canStand(X, Z, Y)) return null;
+    for (let a = 0; a < 8; a++) { const x = X + .5 * Math.cos(a * Math.PI / 4), z = Z + .5 * Math.sin(a * Math.PI / 4); if (!this.onDeck(this.floors, x, z) && this.wet(x, z)) return null; } return Y;
+  }
+  /** Whether the river is drawn there. The banks are cut out of the ground by a map of small squares (ground.js), which rounds its corners a little otherwise than groundAt does. */
+  wet(X, Z, g = Q.groundAt(X, Z)) { return g.on === 'water' || this.ground.wetAt(g.x, g.g) > .5; }
+  /** A walker stops short of a wall, or their eyes would be filled with one brown: more so of the plain blocks of what is not built yet, which show nothing at all from close by. Only what lies ahead counts:
+      along a wall, through a door and away from it one goes as before. */
+  wallAhead(X, Z, dX, dZ, floor) {
+    const l = Math.hypot(dX, dZ); if (l < 1e-6) return false; const x = dX / l, z = dZ / l; if (this.standAt(X, Z, floor).on === 'bridge') return false;
+    for (const k of this.blocks) {
+      if (X < k.x0 - 1.3 || X > k.x1 + 1.3 || Z < k.z0 - 1.3 || Z > k.z1 + 1.3) continue; if (k.long === undefined) { const e = k.b.map((p, i) => { const q = k.b[(i + 1) % k.b.length]; return Math.hypot(q[0] - p[0], q[1] - p[1]); }); k.long = Math.max(...e); k.off = k.e.thing ? .6 : 1.2; }
+      if (k.long < 1.5) continue; for (let i = 0; i < k.b.length; i++) { const p = k.b[i], q = k.b[(i + 1) % k.b.length], ex = q[0] - p[0], ez = q[1] - p[1], n = Math.hypot(ex, ez); if (n < 1.2) continue; const det = x * ez - z * ex; if (Math.abs(det) < .35 * n) continue; const t = ((p[0] - X) * ez - (p[1] - Z) * ex) / det, u = ((p[0] - X) * z - (p[1] - Z) * x) / det; if (t >= 0 && t < k.off && u >= 0 && u <= 1) return true; }
+    } return false;
   }
   /** The entry of the ground at a level painting place: the smallest road, field or water there, else open ground. */
   groundEntry(x, y, water) {
@@ -157,6 +175,19 @@ export class World {
 
   /* ---- each picture ---- */
 
+  /** Nobody is seen from inside. Whoever the eye is all but in is not drawn, and thins out on the way there; from a metre off everyone is whole. How far off: a person, from their middle; an animal, from the
+      nearest of its joints; the chair and the barrows, from their sides. The eye of someone on foot sees from a hand's breadth on, the flying eye only from .6 m on: from there they thin out at once. */
+  giveWay() {
+    const s = this.look.shared, eye = s.uEye.value, out = [], afoot = s.uGrain.value > 0; s.uInside.value = lens.uLensOn.value > 0 ? 0 : afoot ? .5 : .8; if (!lens.uLensOn.value && this.figures?.list) for (const f of this.figures.list) { const d = this.farOff(f, eye); if (d > 1) continue; const [gone, full] = (afoot ? REACH : ALOFT)[f.kind], way = 1 - Math.min(1, Math.max(0, (d - gone) / (full - gone))); if (way > 0) out.push([f.entry.number, way]); }
+    out.sort((a, b) => b[1] - a[1]); s.uGiveN.value = Math.min(8, out.length); out.slice(0, 8).forEach((q, i) => s.uGive.value[i].set(...q)); return out;
+  }
+  farOff(f, eye) {
+    const dx = eye.x - f.X, dz = eye.z - f.Z; if (Math.abs(dx) > 5 || Math.abs(dz) > 5) return 9; const up = t => Math.max(0, eye.y - f.Y - t, f.Y - eye.y);
+    if (f.kind === 'thing') { const c = Math.cos(f.heading), n = Math.sin(f.heading), u = Math.abs(dx * c - dz * n), v = Math.abs(dx * n + dz * c), [a, b, t] = f.r.type === 'chair' ? [.34, .42, 1.95] : [.4, .75, 1.55]; return Math.hypot(Math.max(0, u - a), Math.max(0, v - b), up(t)); }
+    if (f.kind === 'person' || !f.now?.P) return Math.hypot(dx, dz, up(f.size * 1.02));
+    let d = 9; for (const p of f.now.P) d = Math.min(d, Math.hypot(dx - p[0] * f.size, eye.y - f.Y - p[1] * f.size, dz - p[2] * f.size)); return d;
+  }
+
   /** view: see Ground.update. Hides what is out of sight, then nothing more: the page draws. */
   /** The painter's view, "The world from his side": every built thing, boat and person stands where he drew it. The place itself is not touched. */
   seat(on) {
@@ -165,7 +196,7 @@ export class World {
     for (const f of list) { const l = f.layout; if (!l) continue; const [X, Z] = Q.go(l.X, l.Z); f.X = X; f.Y = l.Y || 0; f.Z = Z; f.size = l.size; } return () => list.forEach((f, i) => { [f.X, f.Y, f.Z, f.size] = was[i]; });
   }
   prepare(view) {
-    if (this.figures?.list && !this.broad) { this.broad = this.figures.list.filter(f => f.kind === 'thing').map(f => f.entry?.number ?? f.entry); this.look.shared.uBroad.value.set(...[0, 1, 2].map(i => this.broad[i] ?? -1)); }
+    this.giveWay();
     if (this.look.shared.uShow.value === 1 && !this.slimmed) { this.slimmed = true; this.scene.traverse(o => o.userData.pool?.slim?.()); }
     const back = this.seat(!view.eye); try { this.figures?.prepare(view); } finally { back?.(); }
     if (this.renderer) { this.shade ||= this.figures && new Shade(this, this.renderer); this.shade?.prepare(view, (X, Z) => Q.groundAt(X, Z).on); }

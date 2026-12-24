@@ -136,16 +136,16 @@ function setWay(m) {
   if (m === mover.mode) { state(); return; }
   const from = mover.state(), s = { X: mover.X, Z: mover.Z, yaw: mover.yaw };
   if (m === 'soar') { s.yaw = clampAngle(mover.yaw) * .3; s.Z += 34; }
-  const high = mover.mode === 'soar'; if (m === 'walk' && high) setDown(s); else { mover.put(m, s); if (m === 'walk') clearAhead(); } if (!still) glide = { from, to: mover.state(), at: 0 }; redraw(); if (!$('helpbox').hidden) showHelp(); state(); news(t('nowWay').replace('{name}', t(m)));
+  const high = mover.mode === 'soar'; if (m === 'walk' && high) setDown(s); else { if (m === 'walk') s.Y = mover.Y; mover.put(m, s); if (m === 'walk') clearAhead(); } /* what is under the eye: move.js, settle */ if (!still) glide = { from, to: mover.state(), at: 0 }; redraw(); if (!$('helpbox').hidden) showHelp(); state(); news(t('nowWay').replace('{name}', t(m)));
 }
 /** For someone just set down on their feet: the way to face, nearest to the one given, with nothing built and nobody within
     CLEAR metres ahead, a little to each side and a little up and down. If people stand all round, only what is built counts;
     if that is all round too, they are set down at the nearest place where there is such a way. */
 const CLEAR = 5.2;                                        // metres: five, and a little over
 function clearAhead() {
-  const yaw = mover.yaw, was = [mover.X, mover.Z], first = wayFrom(yaw); if (first.free) { mover.yaw = first.yaw; return; }
+  const yaw = mover.yaw, was = [mover.X, mover.Z], first = wayFrom(yaw); if (first.free || world.standAt(...was, mover.floor).on === 'bridge') { mover.yaw = first.yaw; return; }      // on the deck one stays where one came down
   for (let r = 1; r <= 12; r++) for (let a = 0; a < 8; a++) {
-    const X = was[0] + r * Math.cos(a * Math.PI / 4), Z = was[1] + r * Math.sin(a * Math.PI / 4), s = world.standAt(X, Z, mover.floor); if (Math.abs(s.Y - mover.floor) > .9 || !world.canStand(X, Z, s.Y)) continue; const f = mover.floor;
+    const X = was[0] + r * Math.cos(a * Math.PI / 4), Z = was[1] + r * Math.sin(a * Math.PI / 4), s = world.standAt(X, Z, mover.floor); if (Math.abs(s.Y - mover.floor) > .9 || world.landing(X, Z) !== s.Y) continue; const f = mover.floor;
     mover.X = X; mover.Z = Z; mover.floor = s.Y; mover.Y = s.Y + EYE; const w = wayFrom(yaw); if (w.free) { mover.yaw = w.yaw; return; } mover.floor = f; mover.Y = f + EYE;
   }
   [mover.X, mover.Z] = was; mover.yaw = first.yaw;
