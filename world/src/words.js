@@ -4,6 +4,8 @@ export const words = {
   banner: ['A reconstruction in progress, not the painting.', '这是还在搭建中的复原，不是原画。'],
   back: ['Back to the painting', '回到原画'],
   loading: ['Unrolling the silk…', '正在展开绢本……'],
+  goingBack: ['Going back to the moment you left… {n}%', '正在回到您离开时的那一刻……{n}%'],
+  dragHint: ['Drag the picture to see more of the painting.', '拖动画面，可以看到画卷的其他部分。'],
   failed: ['This device could not draw the 3D world. The painting itself is one tap away.', '这台设备无法显示立体画面。点一下即可回到原画。'],
   walk: ['Walk', '行走'], fly: ['Fly', '飞行'], soar: ['Soar', '翱翔'],
   ways: ['Ways of moving', '移动方式'],

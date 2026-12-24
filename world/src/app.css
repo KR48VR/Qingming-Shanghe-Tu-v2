@@ -24,6 +24,7 @@ main { position: relative; flex: 1; min-height: 0; }
 #stage { cursor: grab; } #stage:active { cursor: grabbing; } #stage:focus-visible, #stage:focus-visible + #over { outline: 2px solid var(--accent); outline-offset: -4px; }
 #over { pointer-events: none; background: #dccba4; }
 .wait { position: absolute; left: 0; right: 0; top: 38%; text-align: center; font-family: var(--serif); font-size: 21px; margin: 0; padding: 0 20px; pointer-events: none; transition: opacity .8s; }
+.wait.going { left: 50%; right: auto; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 10px 16px; font-size: 18px; transition: none; z-index: 4; }
 .wait a { pointer-events: auto; display: inline-flex; align-items: center; min-height: 44px; }
 .dead main > :not(.wait):not(h1) { display: none !important; }
 
@@ -63,6 +64,7 @@ main { position: relative; flex: 1; min-height: 0; }
 .mark { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 1.25; font-weight: 600; margin-right: 8px; vertical-align: bottom; }
 .shares { right: 12px; top: 12px; width: 250px; font-size: 14px; } .shares p { margin: 0 0 6px; font-weight: 600; } .shares ul { list-style: none; margin: 0; padding: 0; } .shares li { display: flex; align-items: center; gap: 8px; min-height: 25px; } .shares b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
 .cardright .shares { display: none; }
+#draghint { width: max-content; max-width: calc(100% - 24px); pointer-events: none; }
 .stillnote { position: absolute; left: 12px; right: 12px; top: 10px; margin: 0 auto; max-width: 560px; background: var(--paper); border: 1px solid var(--line); padding: 7px 12px; border-radius: 3px; font-size: 14px; text-align: center; }
 
 /* Small screens, upright or on their side: short words in the banner, and one thing at a time over the picture. */
@@ -74,8 +76,10 @@ main { position: relative; flex: 1; min-height: 0; }
 @media (max-width: 620px) {
   :lang(zh-Hans) .banner a [lang="en"], html:lang(en) .banner a [lang="zh-Hans"] { display: none; } .banner a { max-width: 88px; }
   .card { left: 8px; right: 8px; width: auto; top: 8px; } .card.right { left: 8px; right: 8px; }
-  .paint .bar { flex-flow: row wrap; justify-content: center; } .paint .row { display: contents; } .paint .clock { flex: 0 0 auto; margin: 0 calc(50% - 90px) -4px; } .paint #stretch { max-width: 112px; }
-  .help { font-size: 14px; line-height: 1.35; } .carded .bar { display: none; } #card { max-height: calc(100% - 90px); } #card.low { top: auto; bottom: max(8px, env(safe-area-inset-bottom)); }
+  .paint .bar { flex-flow: row wrap; justify-content: center; } .paint .row { display: contents; } .paint .clock { flex: 0 0 auto; margin: 0 calc(50% - 90px) -4px; } .paint #stretch { max-width: 117px; padding: 4px 2px 4px 5px; }
+  .help { font-size: 14px; line-height: 1.35; }
+  /* with a card open one control stays, to stop and start time, at the end of the screen the card leaves free */
+  .carded .bar > .clock, .carded .bar > .row:first-of-type, .carded .row > :not(#time) { display: none; } .carded .bar > .row { justify-content: flex-end; } .carded.cardlow .bar { bottom: auto; top: 0; } #card { max-height: calc(100% - 90px); } #card.low { top: auto; bottom: max(8px, env(safe-area-inset-bottom)); }
 }
 @media (max-width: 620px) and (max-height: 700px) { .helped .pad, .helped .lift { display: none !important; } .card canvas { max-height: 100px; max-width: 124px; } .card figcaption { max-width: 124px; } .card .lead { -webkit-line-clamp: 5; font-size: 14px; } .card .foot { margin-top: 2px; } }
 @media (max-height: 480px) {                              /* on its side, or at double size */

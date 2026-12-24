@@ -23,7 +23,7 @@ import { useBook, tidy, lead, cite, title, translated } from './card.js';
 
 const $ = id => document.getElementById(id), stage = $('stage'), over = $('over'), TILES = '../tiles/painting/';
 const asked = new URLSearchParams(location.search), less = matchMedia('(prefers-reduced-motion: reduce)');
-let still = less.matches, world, mover, renderer, camera, dirty = 3, evidence = false, paint = null, side = 'painting', open = false, failed = false, asking = null, glide = null, here = 'opening', spot = 0, ready = false, ratio = Math.min(devicePixelRatio || 1, 2), pace = 1;
+let still = less.matches, world, mover, renderer, camera, dirty = 3, evidence = false, paint = null, side = 'painting', open = false, failed = false, busy = null, asking = null, glide = null, here = 'opening', spot = 0, ready = false, ratio = Math.min(devicePixelRatio || 1, 2), pace = 1;
 const want = { ahead: 0, side: 0, turn: 0, climb: 0, tilt: 0, fast: false }, keys = new Set(), pad = { x: 0, y: 0 }, lift = { v: 0 };
 const MISTS = { walk: [45, 190], fly: [70, 280], soar: [190, 560] };
 const redraw = () => { dirty = Math.max(dirty, 2); };
@@ -43,9 +43,9 @@ function sayAll() {
   $('stretch').setAttribute('aria-label', t('stretch')); $('stretch').replaceChildren(...P.ORDER.map(s => new Option(t(s), s))); $('stretch').value = here;
   $('sides').setAttribute('aria-label', t('sides')); $('sides').replaceChildren(...[['painting', 'sidePainting'], ['world', 'sideWorld']].map(([k, w]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.side = k; b.textContent = t(w); b.onclick = () => setSide(k); return b; }));
   $('help').setAttribute('aria-label', t('help')); $('evidence').textContent = t('evidence'); $('shares').setAttribute('aria-label', t('evidence')); $('moment').textContent = t('moment');
-  $('up').setAttribute('aria-label', t('up')); $('down').setAttribute('aria-label', t('down')); $('prev').textContent = t('prev'); $('next').textContent = t('next'); $('stillnote').textContent = t('still');
+  $('up').setAttribute('aria-label', t('up')); $('down').setAttribute('aria-label', t('down')); $('prev').textContent = t('prev'); $('next').textContent = t('next'); $('stillnote').textContent = t('still'); $('draghint').textContent = t('dragHint');
   $('pace').setAttribute('aria-label', t('pace')); $('pace').replaceChildren(...[1, 3, 10].map(n => new Option(t('pace' + n), n))); $('pace').value = pace;
-  if (failed) sayFailed(); else if (!open) $('wait').textContent = t('loading');
+  if (failed) sayFailed(); else if (!open) sayWait();
   wake(); if (failed) return; if (!$('card').hidden && asking) showCard(); if (!$('helpbox').hidden) showHelp(); state(); if (evidence && open) showShares(); if (renderer) resize();
 }
 function sayFailed() { const a = document.createElement('a'); a.href = '../'; a.textContent = t('back'); $('wait').replaceChildren(t('failed') + ' ', a); }
@@ -59,10 +59,11 @@ function state() {
   $('ways').hidden = !!paint; $('sides').hidden = !paint; $('painter').textContent = t(paint ? 'painterOff' : 'painter'); $('over').hidden = !onlyPainting();
   $('evidence').hidden = onlyPainting(); $('evidence').setAttribute('aria-pressed', String(evidence)); $('shares').hidden = !shown;
   $('time').hidden = still || !!paint; $('time').textContent = t(on ? 'pause' : 'time'); $('pace').hidden = still || !!paint || !on; $('moment').hidden = still || !!paint || !world || (!on && !world.clock.steps);
-  $('help').setAttribute('aria-expanded', String(!$('helpbox').hidden)); document.body.classList.toggle('carded', !$('card').hidden); document.body.classList.toggle('cardright', !$('card').hidden && $('card').classList.contains('right')); document.body.classList.toggle('helped', !$('helpbox').hidden);
-  $('prevnext').hidden = !still || !!paint; $('stillnote').hidden = !still || !open || !!paint || evidence || !$('card').hidden || !$('helpbox').hidden; document.body.classList.toggle('still', still); document.body.classList.toggle('paint', !!paint); tellTime();
+  $('help').setAttribute('aria-expanded', String(!$('helpbox').hidden)); document.body.classList.toggle('carded', !$('card').hidden); document.body.classList.toggle('cardlow', $('card').classList.contains('low')); document.body.classList.toggle('cardright', !$('card').hidden && $('card').classList.contains('right')); document.body.classList.toggle('helped', !$('helpbox').hidden);
+  $('prevnext').hidden = !still || !!paint; $('stillnote').hidden = !still || !open || !!paint || evidence || !$('card').hidden || !$('helpbox').hidden; document.body.classList.toggle('still', still); document.body.classList.toggle('paint', !!paint); $('draghint').hidden = dragged || !onlyPainting() || !byTouch() || !$('card').hidden || !$('helpbox').hidden; tellTime();
 }
-let told = '';
+let told = '', dragged = false; try { dragged = !!localStorage.getItem('river-atlas-dragged'); } catch { /* fine */ }
+function noteDrag() { if (dragged || !onlyPainting()) return; dragged = true; $('draghint').hidden = true; try { localStorage.setItem('river-atlas-dragged', '1'); } catch { /* fine */ } }
 function tellTime() { const n = world ? Math.round(world.clock.t) : 0, s = !n ? t('atMoment') : n < 120 ? t('after').replace('{n}', n) : t('afterLong').replace('{m}', Math.floor(n / 60)).replace('{n}', n % 60); if (s !== told) { told = s; $('clock').textContent = s; } }
 
 /* ---------- starting ---------- */
@@ -113,11 +114,36 @@ function goTo(s, mode = mover.mode, n = 0) {
 function veil(then) { for (const c of [stage, over]) { c.style.transition = 'opacity .22s'; c.style.opacity = 0; } setTimeout(() => { try { then(); } finally { dirty = 4; setTimeout(() => { stage.style.opacity = over.style.opacity = 1; }, 120); } }, 230); }      // whatever happens in between, the picture comes back
 
 function setWay(m) {
-  if (!open) return; if (paint) leavePaint();
+  if (!open) return; if (paint) { leavePaint().then(() => setWay(m)); return; }
   if (m === mover.mode) { state(); return; }
   const from = mover.state(), s = { X: mover.X, Z: mover.Z, yaw: mover.yaw };
   if (m === 'soar') { s.yaw = clampAngle(mover.yaw) * .3; s.Z += 34; }
-  mover.put(m, s); if (!still) glide = { from, to: mover.state(), at: 0 }; redraw(); if (!$('helpbox').hidden) showHelp(); state();
+  mover.put(m, s); if (m === 'walk') clearAhead(); if (!still) glide = { from, to: mover.state(), at: 0 }; redraw(); if (!$('helpbox').hidden) showHelp(); state();
+}
+/** For someone just set down on their feet: the way to face, nearest to the one given, with nothing built and nobody within
+    CLEAR metres ahead, a little to each side and a little up and down. If people stand all round, only what is built counts;
+    if that is all round too, they are set down at the nearest place where there is such a way. */
+const CLEAR = 5.2;                                        // metres: five, and a little over
+function clearAhead() {
+  const yaw = mover.yaw, was = [mover.X, mover.Z], first = wayFrom(yaw); if (first.free) { mover.yaw = first.yaw; return; }
+  for (let r = 1; r <= 12; r++) for (let a = 0; a < 8; a++) {
+    const X = was[0] + r * Math.cos(a * Math.PI / 4), Z = was[1] + r * Math.sin(a * Math.PI / 4), s = world.standAt(X, Z, mover.floor); if (Math.abs(s.Y - mover.floor) > .9 || !world.canStand(X, Z, s.Y)) continue; const f = mover.floor;
+    mover.X = X; mover.Z = Z; mover.floor = s.Y; mover.Y = s.Y + EYE; const w = wayFrom(yaw); if (w.free) { mover.yaw = w.yaw; return; } mover.floor = f; mover.Y = f + EYE;
+  }
+  [mover.X, mover.Z] = was; mover.yaw = first.yaw;
+}
+function wayFrom(yaw) {
+  const o = [mover.X, mover.floor + EYE, mover.Z], near = [], R = CLEAR + .1;
+  for (const part of world.parts) part.traverse(m => {      // every face of anything built, or grown, that comes within reach
+    if (!m.isMesh || m.isInstancedMesh || m.geometry.isInstancedBufferGeometry || m.userData.cut) return; const a = m.geometry.attributes.position?.array, box = part.userData.box; if (!a || (box && box.distanceToPoint(eye.set(...o)) > R)) return; const ix = m.userData.pool ? null : m.geometry.index?.array, n = ix ? ix.length : a.length / 3;
+    for (let i = 0; i < n; i += 3) { const t = []; for (let k = 0; k < 3; k++) { const v = 3 * (ix ? ix[i + k] : i + k); t.push(a[v] - o[0], a[v + 1] - o[1], a[v + 2] - o[2]); } if (Math.min(t[0], t[3], t[6]) < R && Math.max(t[0], t[3], t[6]) > -R && Math.min(t[2], t[5], t[8]) < R && Math.max(t[2], t[5], t[8]) > -R && Math.min(t[1], t[4], t[7]) < 1.2 && Math.max(t[1], t[4], t[7]) > -1.2) near.push(t); }
+  });
+  const hit = (d, t) => {                                 // how far along d the face t is met
+    const e = [t[3] - t[0], t[4] - t[1], t[5] - t[2]], f = [t[6] - t[0], t[7] - t[1], t[8] - t[2]], p = [d[1] * f[2] - d[2] * f[1], d[2] * f[0] - d[0] * f[2], d[0] * f[1] - d[1] * f[0]], det = e[0] * p[0] + e[1] * p[1] + e[2] * p[2]; if (Math.abs(det) < 1e-9) return 1e9;
+    const u = -(t[0] * p[0] + t[1] * p[1] + t[2] * p[2]) / det; if (u < 0 || u > 1) return 1e9; const q = [-t[1] * e[2] + t[2] * e[1], -t[2] * e[0] + t[0] * e[2], -t[0] * e[1] + t[1] * e[0]], v = (d[0] * q[0] + d[1] * q[1] + d[2] * q[2]) / det; if (v < 0 || u + v > 1) return 1e9; const s = (f[0] * q[0] + f[1] * q[1] + f[2] * q[2]) / det; return s > 0 ? s : 1e9; };
+  const people = world.figures.list.filter(f => Math.abs(f.Y - mover.floor) < 2).map(f => [f.X - o[0], f.Z - o[2]]).filter(q => Math.hypot(...q) < CLEAR);
+  const room = y => { let least = 1e9; for (const a of [0, -.05, .05, -.1, .1, -.15, .15, -.2, .2]) for (const b of [0, -.14, .14]) { const d = [Math.sin(y + a) * Math.cos(b), Math.sin(b), -Math.cos(y + a) * Math.cos(b)]; for (const t of near) least = Math.min(least, hit(d, t)); } return least; }, crowded = y => [0, -.2, .2].some(a => { const x = Math.sin(y + a), z = -Math.cos(y + a); return people.some(q => q[0] * x + q[1] * z > 0 && Math.abs(q[0] * z - q[1] * x) < .4); });
+  const ways = Array.from({ length: 72 }, (_, i) => yaw + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * Math.PI / 36), rooms = ways.map(room), free = ways.filter((_, i) => rooms[i] >= CLEAR); return { free: free.length > 0, yaw: free.find(y => !crowded(y)) ?? free[0] ?? ways[rooms.indexOf(Math.max(...rooms))] };
 }
 const clampAngle = a => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -126,12 +152,22 @@ const clampAngle = a => Math.atan2(Math.sin(a), Math.cos(a));
    held at the painted moment. The visitor's own place in the world is not touched, so that leaving is coming back to it. */
 function enterPaint() {
   if (glide) { Object.assign(mover, { X: glide.to.X, Y: glide.to.Y, Z: glide.to.Z, yaw: glide.to.yaw, pitch: glide.to.pitch, floor: glide.to.floor }); glide = null; }
-  halt(); $('card').hidden = true;
-  const go = () => { if (world.clock.steps || world.clock.running) { world.clock.running = false; world.clock.paintedMoment(); } const x = Q.dotsOf(mover.X, mover.Z)[0], ahead = mover.mode === 'walk' ? Math.sin(mover.yaw) * 700 : 0; paint = { cx: x + ahead, cy: 878, h: 1757 }; side = 'painting'; keepPaint(); if (!$('helpbox').hidden) showHelp(); state(); redraw(); };
+  halt(); $('card').hidden = true; world.clock.running = false; const moment = world.clock.steps;
+  const go = () => { if (paint) return; if (moment) world.clock.paintedMoment(); const x = Q.dotsOf(mover.X, mover.Z)[0], ahead = mover.mode === 'walk' ? Math.sin(mover.yaw) * 700 : 0; paint = { cx: x + ahead, cy: 878, h: 1757, moment }; side = 'painting'; keepPaint(); if (!$('helpbox').hidden) showHelp(); state(); redraw(); };
   if (still) go(); else veil(go);
 }
 function halt() { mover.v = { ahead: 0, side: 0, climb: 0 }; mover.w = { turn: 0, tilt: 0 }; mover.look = { yaw: 0, pitch: 0 }; }
-function leavePaint() { paint = null; $('card').hidden = true; halt(); if (!$('helpbox').hidden) showHelp(); redraw(); state(); }
+/** Back to the place, which was never left, and to the moment: the world is run there again step by step, the same as before, and held.
+    Until it is there the view stays as it is and the controls sleep. */
+async function leavePaint() {
+  const c = world.clock, to = paint.moment, begun = performance.now(); $('card').hidden = true;
+  if (to) {
+    open = false; busy = 0; wake(); state(); while (c.steps < to) { const end = performance.now() + 60; while (c.steps < to && performance.now() < end) c.step(); busy = c.steps / to; if (performance.now() - begun > 700 && busy < 1) { $('wait').hidden = false; $('wait').style.opacity = 1; $('wait').classList.add('going'); sayWait(); } await new Promise(q => setTimeout(q, 0)); }
+    busy = null; $('wait').hidden = true; $('wait').classList.remove('going'); open = true; wake();
+  }
+  paint = null; halt(); if (!$('helpbox').hidden) showHelp(); redraw(); state();
+}
+const sayWait = () => { $('wait').textContent = busy === null ? t('loading') : t('goingBack').replace('{n}', Math.floor(busy * 100)); };
 function setSide(s) { if (!open || !paint || s === side) return; side = s; $('card').hidden = true; state(); sharesDue = 0; redraw(); if (evidence && s === 'world') showShares(); }
 const shape = () => stage.clientWidth / Math.max(1, stage.clientHeight);
 /** The box of the painting on the screen. The bottom buttons are left clear when the whole height is shown. */
@@ -195,7 +231,7 @@ function frame(now) {
   const s = paint ? here : P.stretchAt(Q.dotsOf(mover.X, mover.Z)[0]); if (s !== $('stretch').value && document.activeElement !== $('stretch')) { here = s; $('stretch').value = s; }
   if (dirty > 0 || world.waiting) {
     const moved = dirty > 0; dirty = Math.max(0, dirty - 1); if (ran && !world.waiting && !evidence && smooth.note(gap)) redraw(); draw(); drew = !world.waiting;
-    if (!open && (world.waiting === 0 || now - begun > 40000)) { begun = 0; open = true; pad.x = pad.y = lift.v = 0; keys.clear(); wake(); state(); }      // 40 s: a piece that never comes must not keep the door shut
+    if (!open && busy === null && (world.waiting === 0 || now - begun > 40000)) { begun = 0; open = true; pad.x = pad.y = lift.v = 0; keys.clear(); wake(); state(); }      // 40 s: a piece that never comes must not keep the door shut
     if (!$('wait').hidden && open) { $('wait').style.opacity = 0; setTimeout(() => { $('wait').hidden = true; }, 850); }
     if (evidence && !onlyPainting() && moved && now > sharesDue) { sharesDue = now + 700; showShares(); }
     if (dt > .045 && dt < .1 && ratio > 1.2 && !still && (smooth.done || !smooth.on)) { if (++slow > 45) { ratio = 1.2; resize(); } } else slow = Math.max(0, slow - 1);     // a slower phone draws fewer dots
@@ -231,7 +267,7 @@ stage.addEventListener('pointermove', e => {
   const p = touches.get(e.pointerId); if (!p) return; const dx = e.offsetX - p[0], dy = e.offsetY - p[1]; touches.set(e.pointerId, [e.offsetX, e.offsetY]);
   if (touches.size === 2) { if (!open) return; const g = gap(); if (paint) { paint.h *= spread / g; keepPaint(); redraw(); } else if (!still && mover.mode !== 'walk') mover.v.climb += (spread - g) * .05; spread = g; return; }
   if (pressed) pressed.far += Math.hypot(dx, dy); if (pressed && pressed.far < 6) return; if (!open) return;
-  if (paint) { const k = paint.h / stage.clientHeight; paint.cx -= dx * k; paint.cy -= dy * k; keepPaint(); redraw(); }
+  if (paint) { const k = paint.h / stage.clientHeight; noteDrag(); paint.cx -= dx * k; paint.cy -= dy * k; keepPaint(); redraw(); }
   else if (!still) mover.drag(-dx * .0042, dy * .0036);
 });
 const upAt = e => { const was = pressed; touches.delete(e.pointerId); pressed = null; if (e.type === 'pointerup' && was && was.far < 6 && e.timeStamp - was.at < 700 && open) ask(e.offsetX, e.offsetY); };
