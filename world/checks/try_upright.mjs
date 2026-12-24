@@ -15,7 +15,7 @@ const SIX = ['p-039', 'p-111', 'p-112', 'p-132', 'p-156', 'p-164'], HIS = {
   'p-155': [[[17603,633],[17604,620],[17613,610],[17621,613],[17632,620],[17641,627]],[[17603,638],[17598,653],[17595,672]],[[17625,638],[17639,645]]],
   'p-170': [[[17398,744],[17400,732],[17407,728],[17417,731],[17425,736],[17426,744]],[[17407,756],[17403,770]],[[17415,749],[17430,748],[17439,755]]],
 };
-const WAS = { 'p-039': 80, 'p-111': 23, 'p-112': 51, 'p-132': 39, 'p-156': 11, 'p-164': 47, 'p-155': 73, 'p-170': 81 };
+const WAS = { 'p-039': 80.3, 'p-111': 22.8, 'p-112': 51.5, 'p-132': 38.5, 'p-156': 10.9, 'p-164': 47.0, 'p-155': 72.7, 'p-170': 80.7 };
 const { crowd, P } = await load(), D = 180 / Math.PI, get = k => crowd.byId.get('bridge-' + k); let bad = 0; const say = (id, ok, s) => { if (!ok) bad++; console.log(`${ok ? 'pass' : 'FAIL'}  ${id}  ${s}`); };
 const lean = f => { const I = f.f.index, a = f.now.P[I.pelvis], b = f.now.P[I.neck], y = b[1] - a[1]; return { to: Math.atan2(b[2] - a[2], y) * D, across: Math.atan2(b[0] - a[0], y) * D }; }, sayLean = l => `${Math.abs(l.to).toFixed(0)} ${l.to > 0 ? 'toward' : 'away from'} him, ${Math.abs(l.across).toFixed(0)} to the ${l.across > 0 ? 'right' : 'left'}`;
 const six = SIX.map(k => [k, lean(get(k))]); say('W1', six.every(([, l]) => Math.abs(l.to) <= 10), `the six, in degrees: ${six.map(([k, l]) => `${k} ${sayLean(l)}`).join('; ')}`);
@@ -26,7 +26,7 @@ function fit(k) {
   const edge = []; for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) if (on[y * W + x] && !(on[y * W + x - 1] && on[y * W + x + 1] && on[(y - 1) * W + x] && on[(y + 1) * W + x])) edge.push([x / Z + x0, y / Z + y0]);
   let all = 0, near = 0, sum = 0; for (const l of HIS[k]) for (let i = 0; i + 1 < l.length; i++) { const [a, b] = [l[i], l[i + 1]], m = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]))); for (let j = 0; j < m; j++) { const p = [a[0] + (b[0] - a[0]) * j / m, a[1] + (b[1] - a[1]) * j / m], d = Math.min(...edge.map(e => Math.hypot(e[0] - p[0], e[1] - p[1]))); all++; sum += d; if (d <= 4) near++; } } return { share: 100 * near / all, mean: sum / all };
 }
-const out = Object.keys(HIS).map(k => [k, fit(k)]); say('W2', out.every(([k, o]) => o.share >= (WAS[k] ?? 0) - 2), `in 100 of his outline, within 4 dots of ours, now (and before), and how far off on the average: ${out.map(([k, o]) => `${k} ${o.share.toFixed(0)} (${WAS[k]}) ${o.mean.toFixed(1)}`).join('; ')}`);
+const out = Object.keys(HIS).map(k => [k, fit(k)]); say('W2', out.every(([k, o]) => o.share >= (WAS[k] ?? 0) - 2), `in 100 of his outline, within 4 dots of ours, now (and before), and how far off on the average: ${out.map(([k, o]) => `${k} ${o.share.toFixed(1)} (${WAS[k]}) ${o.mean.toFixed(1)}`).join('; ')}`);
 const up = crowd.list.filter(f => f.kind === 'person' && /^(standing|walking)$/.test(crowd.census.get(f.id).posture)).map(f => [f.id, lean(f)]), over = up.filter(([, l]) => Math.abs(l.to) > 15), bare = over.filter(([i]) => !SHOWN[i]);
 say('W5', !bare.length, `${up.length} standing or walking: over 15 degrees along his line of sight ${over.length}, of these with nothing in the painting that shows it ${bare.length} ${bare.map(([i]) => i).join(', ')}`); for (const [i, l] of over) console.log(`      ${i.slice(7)}  ${sayLean(l)}: ${SHOWN[i] || '?'}`);
 if (process.argv[2] === 'list') for (const [i, l] of up) console.log(`      ${i.slice(7)}  ${sayLean(l)}`);

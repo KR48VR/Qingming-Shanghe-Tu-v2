@@ -154,7 +154,7 @@ export function armOf(s, d, side, B) {
   if (!skin) {
     s.as(part, 'sleeve'); const e = half ? .605 : .497, w = wide ? 1 : 0, rings = [R(.836, .014, .018, 0, { out: -.020 }), R(.818, .036, .042, 0, { out: -.006 }), R(.772, .042 + w * .004, .047 + w * .006, 0, { hang: .004 }), R(.70, .040 + w * .006, .044 + w * .010, 0, { hang: .008 })];
     if (half) rings.push(R(.645, .041, .045, 0, { hang: .008 }), R(.622, .037, .041, 0, { shade: .1 }), R(e, .039, .042, 0, { shade: .12 }));
-    else rings.push(R(.635, .040 + w * .008, .046 + w * .016, 0, { hang: .008 + w * .02 }), R(.57, .035 + w * .012, .038 + w * .026, 0, { hang: .006 + w * .05 }), R(e, .031 + w * .014, .034 + w * .034, 0, { hang: .004 + w * .085, shade: .08 }));
+    else rings.push(R(.635, .042 + w * .008, .045 + w * .016, 0, { hang: .008 + w * .02 }), R(.57, .035 + w * .012, .038 + w * .026, 0, { hang: .006 + w * .05 }), R(e, .031 + w * .014, .034 + w * .034, 0, { hang: .004 + w * .085, shade: .08 }));
     const a = s.loft(rings, s.near ? { n: wide ? 12 : 9, caps: 't' } : { n: 8 }), r = s.draw; s.sleeve = a;
     if (!s.near || !wide) s.ink(a, Array.from({ length: 8 }, (_, i) => [i / 7, 1]), { y: false, width: .0105, dark: .85, far: true });
     if (!half && !(s.near && wide)) { s.ink(a, Array.from({ length: 8 }, (_, i) => [i / 7, .955]), { y: false, width: .006, dark: .5 }); }

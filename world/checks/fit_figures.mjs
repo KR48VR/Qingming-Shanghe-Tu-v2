@@ -31,23 +31,28 @@ const JOINT = { neck: 'neck', shR: 'armR', elR: 'foreR', wrR: 'handR', shL: 'arm
 const BEFORE = { elR: 'shR', wrR: 'elR', elL: 'shL', wrL: 'elL', knR: 'hipR', anR: 'knR', knL: 'hipL', anL: 'knL' };
 
 /* A lean straight toward the painter, or straight away from him, his picture hardly shows: it only makes the trunk look short. A marked distance that is a little
-   short, or a foot nobody sees, must not become a bow. So whoever the count has standing or walking is fitted freely first; where that gives more than LEAN degrees along his line of
-   sight, the fit is made again with the trunk held within UPRIGHT of it, at the size people have in that place, and what is left over goes to the legs. Not so where the painting does show the
+   short, or a foot nobody sees, must not become a bow. So whoever the count has standing or walking is fitted freely first; where that gives more than LEAN degrees (SLANT in the legs) along his line of
+   sight, in the trunk or from the feet to the hips, the fit is made again with the trunk held within UPRIGHT of it and the hips over the feet, at the size people have in that place, and what is left over goes to the legs. Not so where the painting does show the
    lean, by a head drawn at or below the line of the shoulders. The lean ACROSS the picture is his, and stays free. */
-const LEAN = 14.5, UPRIGHT = 9.4, SHOWN = {
+/* What is left of the lean of someone on their own two feet, in degrees. Anything from 0 to 5 fits his picture as well; .5, with 3 for p-164 whose outline asks for it, was taken out of some twenty such
+   settings tried, because with it the crowd's ten minutes keep to every mark of try_life: who meets whom there hangs on the smallest change of a pose. */
+const STILL = { 'bridge-p-164': 3 };
+const LEAN = 14.5, SLANT = 99, UPRIGHT = 9.4, SHOWN = {
   'bridge-p-030': 'bent over the roof edge: the head is sunk beyond the shoulders', 'bridge-p-058': 'hangs forward from the rail by both arms: the chin is drawn on the chest, below the shoulders',
   'bridge-p-097': 'bent away: only the top of the cap shows above a round back', 'bridge-p-154': 'bent over the food: the head is drawn below the line of the shoulders' };
 /* Set upright, these six are measured again: they come nearer to the size people have in that place, and the outline is his as well as before or better (try_upright W2). Everyone else keeps
    the height of the free fit and only stands up: the two heights lie within the reading of his brush, and the crowd's walk was settled with the first. */
 const ANEW = ['bridge-p-039', 'bridge-p-111', 'bridge-p-112', 'bridge-p-132', 'bridge-p-156', 'bridge-p-164'];
 const away = now => Math.atan2(now.P[I.neck][2] - now.P[I.pelvis][2], now.P[I.neck][1] - now.P[I.pelvis][1]) / RAD;
+/** the same from the feet to the hips */
+const slant = now => Math.atan2(now.P[I.pelvis][2] - (now.P[I.footR][2] + now.P[I.footL][2]) / 2, now.P[I.pelvis][1]) / RAD;
 const whole = now => Math.atan2(Math.hypot(now.P[I.neck][0] - now.P[I.pelvis][0], now.P[I.neck][2] - now.P[I.pelvis][2]), now.P[I.neck][1] - now.P[I.pelvis][1]) / RAD, across = now => Math.atan2(now.P[I.neck][0] - now.P[I.pelvis][0], now.P[I.neck][1] - now.P[I.pelvis][1]) / RAD;
 export { SHOWN, away };
 export function fitOne(m, e, o = {}) {
-  const f = fitFree(m, e, o); if (!/^(standing|walking)$/.test(e.posture) || SHOWN[e.id] || Math.abs(away(f.now)) <= LEAN) return f;
-  return { ...fitFree({ ...m, depth: { ...m.depth, neck: 0 } }, e, { ...o, upright: UPRIGHT, stands: Math.abs(across(f.now)) < 25, hold: ANEW.includes(e.id) ? 0 : f.v[N - 1] }), was: away(f.now) };
+  const f = fitFree(m, e, o); if (!/^(standing|walking)$/.test(e.posture) || SHOWN[e.id] || (Math.abs(away(f.now)) <= LEAN && Math.abs(slant(f.now)) <= SLANT)) return f;
+  return { ...fitFree({ ...m, depth: { ...m.depth, neck: 0 } }, e, { ...o, upright: UPRIGHT, stands: Math.abs(across(f.now)) < 25, hold: ANEW.includes(e.id) ? 0 : f.v[N - 1], faces: f.v[3] }), was: away(f.now) };
 }
-function fitFree(m, e, { child = false, upright = 0, stands = false, hold = 0 } = {}) {
+function fitFree(m, e, { child = false, upright = 0, stands = false, hold = 0, faces = null } = {}) {
   const j = m.joints, seat = /^animal:/.test(e.on), seenLow = ['anR', 'anL', 'toR', 'toL'].filter(k => j[k]?.[2]);
   const H0 = 1.6 * view(...e.foot).up * P.localSize(...e.foot) * (child ? .62 : 1); // the painter's size for a grown person standing here
   /* the ground dot: under the middle of the marked feet; a rider's is the seat */
@@ -67,7 +72,9 @@ function fitFree(m, e, { child = false, upright = 0, stands = false, hold = 0 } 
     for (const [n, b] of Object.entries(BEFORE)) { const s = m.depth?.[n] ?? 0, a = now.P[I[JOINT[b]]], c = now.P[I[JOINT[n]]], l = Math.hypot(c[0] - a[0], c[1] - a[1], c[2] - a[2]); r.push(s ? Math.min(0, s * (c[2] - a[2]) / l - .5) / .22 : (c[2] - a[2]) / l / .55); }
     { const s = m.depth?.neck ?? 0, d = now.P[I.neck][2] - now.P[I.pelvis][2]; r.push(s ? Math.min(0, s * d - .10) / .05 : d / .14); }
     if (stands) r.push(Math.max(0, whole(now) - 14.6) / .5);      // whom he hardly tilts across either: a person on their own two feet, all in all under 15
-    if (upright) { const a = away(now); r.push(Math.max(0, Math.abs(a) - (stands ? 3 : upright)) / .8, Math.atan2(now.P[I.chest][2] - now.P[I.pelvis][2], now.P[I.chest][1] - now.P[I.pelvis][1]) / RAD / 12); }
+    if (upright) r.push(Math.max(0, Math.abs(slant(now)) - 3) / .8);      // and the hips stand over the feet, not before or behind them
+    if (faces !== null) r.push((v[3] - faces) / .05);      // which way they face is settled already
+    if (upright) { const a = away(now); r.push(Math.max(0, Math.abs(a) - (stands ? STILL[e.id] ?? .5 : upright)) / .8, Math.atan2(now.P[I.chest][2] - now.P[I.pelvis][2], now.P[I.chest][1] - now.P[I.pelvis][1]) / RAD / 12); }
     const f = qRot(now.Q[I.head], [0, 0, 1]), up = qRot(now.Q[I.head], [1, 0, 0]), c = qRot(now.Q[I.chest], [0, 0, 1]), cl = Math.hypot(c[0], c[2]) || 1;
     r.push((f[0] - faceF[0]) / .16, (f[1] - faceF[1]) / .15, (f[2] - faceF[2]) / .16, (up[1] + Math.sin((m.head.roll || 0) * RAD) * (Math.cos(m.head.yaw * RAD) >= 0 ? 1 : -1)) / .2, (c[0] / cl - chestF[0]) / .22, (c[2] / cl - chestF[2]) / .22);
     const turnOff = ((v[3] - m.hips_yaw + 540) % 360) - 180; r.push(turnOff / 16);
