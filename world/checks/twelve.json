@@ -1,0 +1,14 @@
+[
+ {"id": "01", "says": "2 m from the house wall behind the drinks stand", "view": "fly,207,1.7,25,160,2,60", "still_wrong": "The wall is nearly bare; where the eaves of two roofs meet at the left, one runs through the other."},
+ {"id": "02", "says": "On the deck of the moored boat b-02, toward the bridge", "view": "fly,225.6,2.7,13.4,-65,-6,60", "still_wrong": "Close by, the water's lines have small steps in them, like stairs."},
+ {"id": "03", "says": "Under the bridge, on the walkway", "view": "walk,214.5,0,-0.9,-120,6,60", "still_wrong": "The boat fills the view; its men still have simple, cornered bodies."},
+ {"id": "04", "says": "1.5 m above the water, midstream, toward the near foot", "view": "fly,234,1.5,3,-80,3,60", "still_wrong": "The stone of the landing changes tone at one straight seam."},
+ {"id": "05", "says": "Behind the far houses", "view": "fly,207,1.7,-24,170,0,60", "still_wrong": "The eating shop's back is an open frame, as if unfinished: the painting does not show it."},
+ {"id": "06", "says": "Straight down from 60 m", "view": "soar,212,60,6,0,-89,60", "still_wrong": "The far street is a wide empty field: nothing is painted there."},
+ {"id": "07", "says": "By the wineshop, toward the bridge", "view": "walk,191,0,28,30,0,120", "still_wrong": "The big basket load close by is coarse, his strokes blown up."},
+ {"id": "08", "says": "Under the great willow, looking up", "view": "walk,226,0,34,60,35,30", "still_wrong": "The trunk is still made of flat facets and the branches are bent wires: the old manner, waiting for the sample to be judged."},
+ {"id": "09", "says": "Under the eaves of the far tavern by the two leaning willows", "view": "fly,172,2,-16,120,-4,90", "still_wrong": "The underside of the roof has one hard line where its strokes change direction."},
+ {"id": "10", "says": "Behind the far foot of the bridge, toward the tavern", "view": "walk,210.5,0,5,-20,-6,20", "still_wrong": "The new willow's twigs are stiff and its trunk short; the ground is one even weave."},
+ {"id": "11", "says": "Over the river from beyond the bridge, back toward it", "view": "fly,245,6,8,-85,-8,150", "still_wrong": "A far city building shows as flat grey boxes over the houses."},
+ {"id": "12", "says": "Over the water by the near landing, a boat's end below", "view": "fly,216,5,14,20,-40,45", "still_wrong": "His strokes are stretched on the boat's end, which he saw only at a slant."}
+]
