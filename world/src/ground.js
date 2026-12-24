@@ -77,6 +77,9 @@ export class Ground {
     this.mask.needsUpdate = true;
   }
 
+  /** How much of the drawn ground is river at a level place of the painting, 0 to 1: what the picture reads from the same map. */
+  wetAt(x, g) { const i = (x - BOX.x) / CELL - .5, j = (g - BOX.y) / CELL - .5, a = Math.floor(i), b = Math.floor(j), u = i - a, v = j - b, d = this.maskData; if (a < 0 || b < 0 || a >= BOX.nx - 1 || b >= BOX.ny - 1) return 0; const at = (p, q) => d[2 * (q * BOX.nx + p)] / 255; return (at(a, b) * (1 - u) + at(a + 1, b) * u) * (1 - v) + (at(a, b + 1) * (1 - u) + at(a + 1, b + 1) * u) * v; }
+
   loadSilk() {                                     // the silk's own tone, from the atlas's silk sheet at its smallest useful size
     const c = document.createElement('canvas'); c.width = 1151; c.height = 55; const g = c.getContext('2d'); let n = 0;
     for (let i = 0; i < 3; i++) { const im = new Image(); im.onload = () => { g.drawImage(im, i * 512, 0); if (++n === 3) { const t = new THREE.CanvasTexture(c); t.flipY = false; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; this.silk.value = t; this.onLoad(); } }; im.src = `${this.tiles}../silk/5/${i}_0.jpg`; }
