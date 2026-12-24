@@ -55,6 +55,10 @@ function dressOf(m, e) {
   put('feet', d.feet, S.has('footR') || S.has('footL'), w('feet', d.feet), w('feet', d.feet)[2]);
   return { parts, legs, arms };
 }
+/* Two sitters of whom he shows only the head and the back, over an awning or a stall: the free fit made their unseen legs too straight for a seat. The head, trunk and arms stay as
+   fitted; the thighs lie along the seat they have, `thigh` degrees forward of hanging, the shins hang `back` degrees behind upright: p-155's feet on the rung of the high stool, p-170's just off the ground,
+   as both sit when time runs. A reading. */
+const SAT = { 'bridge-p-155': { thigh: 76, back: 4 }, 'bridge-p-170': { thigh: 76, back: 6 } };
 const round = v => +v.toFixed(2);
 for (const e of census.entries) {
   if (e.kind !== 'person' && e.kind !== 'animal') continue; if (only.length && !only.includes(e.id.slice(7))) continue;
@@ -63,6 +67,7 @@ for (const e of census.entries) {
   if (e.kind === 'person') {
     const child = e.size === 'child' || e.id === 'bridge-p-057', f = fitOne(m, e, { child }), c = carried(m, f), { parts, legs, arms } = dressOf(m, e), rec = toRecord(F, { at: f.pose.at, q: f.pose.q });
     const home = [f.pose.at[0], f.pose.at[2]], a = -f.facing * Math.PI / 180, x = Math.cos(a) * home[0] + Math.sin(a) * home[1], z = -Math.sin(a) * home[0] + Math.cos(a) * home[1]; rec.at = [x, f.pose.at[1], z].map(v => +v.toFixed(4)); { const t = f.v, q = [t[4], 0, t[5]]; if (q.some(v => Math.abs(v) > .05)) rec.turn.pelvis = q.map(v => +v.toFixed(1)); else delete rec.turn.pelvis; }
+    if (SAT[e.id]) { const { thigh: t, back: u } = SAT[e.id], w = rec.turn.pelvis?.[0] || 0; for (const [k, x] of [['R', -1], ['L', 1]]) { rec.turn['thigh' + k] = [+(-t - w).toFixed(1), x * 5, x * 3]; rec.turn['shin' + k] = [t + u, 0, 0]; rec.turn['foot' + k] = [-u, 0, 0]; } }
     Object.assign(rec.turn, c.turn); if (Object.keys(c.carry).length) rec.carry = c.carry;
     const seat = /^animal:/.test(e.on);
     figures.push({ id: e.id, kind: 'person', on: e.on, foot: f.ground.map(round), dots: round(f.H), facing: +f.facing.toFixed(1), posture: e.posture, build: { age: child ? 'child' : 'grown', bulk: m.bulk || 1, head: +f.head.toFixed(3) }, pose: rec,

@@ -30,7 +30,29 @@ const pose = v => { const turn = {}; for (let i = 3; i < N - 1; i++) { if (NAMES
 const JOINT = { neck: 'neck', shR: 'armR', elR: 'foreR', wrR: 'handR', shL: 'armL', elL: 'foreL', wrL: 'handL', hipR: 'thighR', knR: 'shinR', anR: 'footR', hipL: 'thighL', knL: 'shinL', anL: 'footL' };
 const BEFORE = { elR: 'shR', wrR: 'elR', elL: 'shL', wrL: 'elL', knR: 'hipR', anR: 'knR', knL: 'hipL', anL: 'knL' };
 
-export function fitOne(m, e, { child = false } = {}) {
+/* A lean straight toward the painter, or straight away from him, his picture hardly shows: it only makes the trunk look short. A marked distance that is a little
+   short, or a foot nobody sees, must not become a bow. So whoever the count has standing or walking is fitted freely first; where that gives more than LEAN degrees (SLANT in the legs) along his line of
+   sight, in the trunk or from the feet to the hips, the fit is made again with the trunk held within UPRIGHT of it and the hips over the feet, at the size people have in that place, and what is left over goes to the legs. Not so where the painting does show the
+   lean, by a head drawn at or below the line of the shoulders. The lean ACROSS the picture is his, and stays free. */
+/* What is left of the lean of someone on their own two feet, in degrees. Anything from 0 to 5 fits his picture as well; .5, with 3 for p-164 whose outline asks for it, was taken out of some twenty such
+   settings tried, because with it the crowd's ten minutes keep to every mark of try_life: who meets whom there hangs on the smallest change of a pose. */
+const STILL = { 'bridge-p-164': 3 };
+const LEAN = 14.5, SLANT = 99, UPRIGHT = 9.4, SHOWN = {
+  'bridge-p-030': 'bent over the roof edge: the head is sunk beyond the shoulders', 'bridge-p-058': 'hangs forward from the rail by both arms: the chin is drawn on the chest, below the shoulders',
+  'bridge-p-097': 'bent away: only the top of the cap shows above a round back', 'bridge-p-154': 'bent over the food: the head is drawn below the line of the shoulders' };
+/* Set upright, these six are measured again: they come nearer to the size people have in that place, and the outline is his as well as before or better (try_upright W2). Everyone else keeps
+   the height of the free fit and only stands up: the two heights lie within the reading of his brush, and the crowd's walk was settled with the first. */
+const ANEW = ['bridge-p-039', 'bridge-p-111', 'bridge-p-112', 'bridge-p-132', 'bridge-p-156', 'bridge-p-164'];
+const away = now => Math.atan2(now.P[I.neck][2] - now.P[I.pelvis][2], now.P[I.neck][1] - now.P[I.pelvis][1]) / RAD;
+/** the same from the feet to the hips */
+const slant = now => Math.atan2(now.P[I.pelvis][2] - (now.P[I.footR][2] + now.P[I.footL][2]) / 2, now.P[I.pelvis][1]) / RAD;
+const whole = now => Math.atan2(Math.hypot(now.P[I.neck][0] - now.P[I.pelvis][0], now.P[I.neck][2] - now.P[I.pelvis][2]), now.P[I.neck][1] - now.P[I.pelvis][1]) / RAD, across = now => Math.atan2(now.P[I.neck][0] - now.P[I.pelvis][0], now.P[I.neck][1] - now.P[I.pelvis][1]) / RAD;
+export { SHOWN, away };
+export function fitOne(m, e, o = {}) {
+  const f = fitFree(m, e, o); if (!/^(standing|walking)$/.test(e.posture) || SHOWN[e.id] || (Math.abs(away(f.now)) <= LEAN && Math.abs(slant(f.now)) <= SLANT)) return f;
+  return { ...fitFree({ ...m, depth: { ...m.depth, neck: 0 } }, e, { ...o, upright: UPRIGHT, stands: Math.abs(across(f.now)) < 25, hold: ANEW.includes(e.id) ? 0 : f.v[N - 1], faces: f.v[3] }), was: away(f.now) };
+}
+function fitFree(m, e, { child = false, upright = 0, stands = false, hold = 0, faces = null } = {}) {
   const j = m.joints, seat = /^animal:/.test(e.on), seenLow = ['anR', 'anL', 'toR', 'toL'].filter(k => j[k]?.[2]);
   const H0 = 1.6 * view(...e.foot).up * P.localSize(...e.foot) * (child ? .62 : 1); // the painter's size for a grown person standing here
   /* the ground dot: under the middle of the marked feet; a rider's is the seat */
@@ -49,12 +71,17 @@ export function fitOne(m, e, { child = false } = {}) {
     for (const x of ['R', 'L']) if (j['to' + x]) pull(add(now.P[I['foot' + x]], qRot(now.Q[I['foot' + x]], [0, -.032, .10])), j['to' + x], j['to' + x][2] ? 3.2 : .11 * H);
     for (const [n, b] of Object.entries(BEFORE)) { const s = m.depth?.[n] ?? 0, a = now.P[I[JOINT[b]]], c = now.P[I[JOINT[n]]], l = Math.hypot(c[0] - a[0], c[1] - a[1], c[2] - a[2]); r.push(s ? Math.min(0, s * (c[2] - a[2]) / l - .5) / .22 : (c[2] - a[2]) / l / .55); }
     { const s = m.depth?.neck ?? 0, d = now.P[I.neck][2] - now.P[I.pelvis][2]; r.push(s ? Math.min(0, s * d - .10) / .05 : d / .14); }
+    if (stands) r.push(Math.max(0, whole(now) - 14.6) / .5);      // whom he hardly tilts across either: a person on their own two feet, all in all under 15
+    if (upright) r.push(Math.max(0, Math.abs(slant(now)) - 3) / .8);      // and the hips stand over the feet, not before or behind them
+    if (faces !== null) r.push((v[3] - faces) / .05);      // which way they face is settled already
+    if (upright) { const a = away(now); r.push(Math.max(0, Math.abs(a) - (stands ? STILL[e.id] ?? .5 : upright)) / .8, Math.atan2(now.P[I.chest][2] - now.P[I.pelvis][2], now.P[I.chest][1] - now.P[I.pelvis][1]) / RAD / 12); }
     const f = qRot(now.Q[I.head], [0, 0, 1]), up = qRot(now.Q[I.head], [1, 0, 0]), c = qRot(now.Q[I.chest], [0, 0, 1]), cl = Math.hypot(c[0], c[2]) || 1;
     r.push((f[0] - faceF[0]) / .16, (f[1] - faceF[1]) / .15, (f[2] - faceF[2]) / .16, (up[1] + Math.sin((m.head.roll || 0) * RAD) * (Math.cos(m.head.yaw * RAD) >= 0 ? 1 : -1)) / .2, (c[0] / cl - chestF[0]) / .22, (c[2] / cl - chestF[2]) / .22);
     const turnOff = ((v[3] - m.hips_yaw + 540) % 360) - 180; r.push(turnOff / 16);
     { const to = { leaning: .17, bending: .24, 'carrying-back': .10, pulling: .10, pushing: .13 }[e.posture]; if (to) { const h = [Math.sin(v[3] * RAD), 0, Math.cos(v[3] * RAD)], l = dot(sub(now.P[I.neck], now.P[I.pelvis]), h); r.push(Math.min(0, l - to) / .035); } }      // the count says bent: the neck goes well ahead of the hips
     if (!seat) { const y = ['R', 'L'].map(x => { const a = now.P[I['foot' + x]], t = add(a, qRot(now.Q[I['foot' + x]], [0, -.032, .10])); return Math.min(a[1] - .042, t[1] - .010); }), lo = y[0] < y[1] ? 0 : 1; r.push(y[lo] / .006, (y[1 - lo] < 0 ? y[1 - lo] / .006 : y[1 - lo] / (seenLow.length ? .06 : .02)));
       const w = ['R', 'L'].map(x => { const o = qRot(now.Q[I['foot' + x]], [0, 0, 1]); return o[1]; }); r.push(w[0] / .18, w[1] / .18); const mid = (now.P[I.footR][2] + now.P[I.footL][2]) / 2; r.push(mid / .05); if (!sit) r.push((now.P[I.pelvis][2] - mid) / .09, (now.P[I.pelvis][0] - (now.P[I.footR][0] + now.P[I.footL][0]) / 2) / .16); } else r.push((v[0]) / .05, (v[1] - .06) / .02, v[2] / .04);
+    if (upright) r.push((v[N - 1] - hold) / (hold ? .004 : .04));      // no shrinking someone to make them stand
     for (let i = 0; i < N; i++) { const [, , w, a, b] = PARAM[i], s = prior[i]; if (i === 3) continue; r.push((v[i] - (seat && i < 3 ? start[i] : s)) / w * (i < 3 ? .3 : .55)); if (a !== undefined) r.push(v[i] < a ? (v[i] - a) / (i < 3 ? .01 : 4) : v[i] > b ? (v[i] - b) / (i < 3 ? .01 : 4) : 0); }
     return detail ? { r, now, H, k, miss, show } : r;
   };
