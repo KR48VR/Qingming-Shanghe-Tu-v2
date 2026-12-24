@@ -34,7 +34,7 @@ const BEFORE = { elR: 'shR', wrR: 'elR', elL: 'shL', wrL: 'elL', knR: 'hipR', an
    short, or a foot nobody sees, must not become a bow. So whoever the count has standing or walking is fitted freely first; where that gives more than LEAN degrees (SLANT in the legs) along his line of
    sight, in the trunk or from the feet to the hips, the fit is made again with the trunk held within UPRIGHT of it (STILL, for someone he hardly tilts across either) and the hips over the feet, at the size people have in that place, and what is left over goes to the legs. Not so where the painting does show the
    lean, by a head drawn at or below the line of the shoulders. The lean ACROSS the picture is his, and stays free. */
-const LEAN = 14.5, SLANT = 16, UPRIGHT = 9.4, STILL = 2, SHOWN = {
+const LEAN = 14.5, SLANT = 16, UPRIGHT = 6, STILL = 2, SHOWN = {
   'bridge-p-030': 'bent over the roof edge: the head is sunk beyond the shoulders', 'bridge-p-058': 'hangs forward from the rail by both arms: the chin is drawn on the chest, below the shoulders',
   'bridge-p-097': 'bent away: only the top of the cap shows above a round back', 'bridge-p-154': 'bent over the food: the head is drawn below the line of the shoulders' };
 /* Who keeps the height of the free fit, and only stands up: the two heights lie within the reading of his brush, and the crowd's walk was settled with the first (p-113 made 6 cm shorter
