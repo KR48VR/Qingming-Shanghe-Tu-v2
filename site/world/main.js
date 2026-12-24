@@ -171,7 +171,7 @@ const clampAngle = a => Math.atan2(Math.sin(a), Math.cos(a));
 function enterPaint() {
   if (glide) { Object.assign(mover, { X: glide.to.X, Y: glide.to.Y, Z: glide.to.Z, yaw: glide.to.yaw, pitch: glide.to.pitch, floor: glide.to.floor }); glide = null; }
   halt(); $('card').hidden = true; world.clock.running = false; const moment = world.clock.steps;
-  const go = () => { if (paint) return; if (moment) world.clock.paintedMoment(); const x = Q.dotsOf(mover.X, mover.Z)[0], ahead = mover.mode === 'walk' ? Math.sin(mover.yaw) * 700 : 0; paint = { cx: x + ahead, cy: 878, h: 1757, moment }; side = 'painting'; keepPaint(); if (!$('helpbox').hidden) showHelp(); state(); redraw(); news(t('nowPainting')); };
+  const go = () => { if (paint) return; const kept = moment ? world.life.keep() : null; if (moment) world.clock.paintedMoment(); const x = Q.dotsOf(mover.X, mover.Z)[0], ahead = mover.mode === 'walk' ? Math.sin(mover.yaw) * 700 : 0; paint = { cx: x + ahead, cy: 878, h: 1757, moment, kept }; side = 'painting'; keepPaint(); if (!$('helpbox').hidden) showHelp(); state(); redraw(); news(t('nowPainting')); };
   if (still) go(); else veil(go);
 }
 function halt() { mover.v = { ahead: 0, side: 0, climb: 0 }; mover.w = { turn: 0, tilt: 0 }; mover.look = { yaw: 0, pitch: 0 }; }
@@ -180,7 +180,8 @@ function halt() { mover.v = { ahead: 0, side: 0, climb: 0 }; mover.w = { turn: 0
 let stay = false;
 async function leavePaint() {
   const c = world.clock, to = paint.moment, begun = performance.now(); $('card').hidden = true; stay = false;
-  if (to) {                                               // nothing is drawn meanwhile (see frame), so all of the machine goes into getting there
+  if (to && paint.kept) world.life.back(paint.kept);      // the world was put by on the way in (life/keep.js): it is set back as it was, at once
+  else if (to) {                                          // nothing is drawn meanwhile (see frame), so all of the machine goes into getting there
     open = false; busy = 0; wake(); state(); while (c.steps < to && !stay) { const end = performance.now() + 120; while (c.steps < to && performance.now() < end) c.step(); busy = c.steps / to; if (performance.now() - begun > 500 && busy < 1) { $('wait').hidden = false; $('wait').style.opacity = 1; $('wait').classList.add('going'); sayWait(); } await new Promise(q => setTimeout(q, 0)); }
     if (stay) c.paintedMoment(); busy = null; $('wait').hidden = true; $('wait').classList.remove('going'); $('wait').replaceChildren(); open = true; wake();
   }
