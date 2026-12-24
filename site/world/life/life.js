@@ -21,7 +21,7 @@
         and stays a little longer, though not for ever, where the deck would grow thin without them; staying on, they stroll now and then to another place near by. What we aim at once time runs
         is about 36 staying on the near part, 20 over the middle and 29 on the far part, besides those who only pass; the painter has 52, 29 and 8. That is
         our reading: about one person on every 4 square metres of the far part, half the painter's own crowding on the near part.
-    13  Nobody sets out over the top toward the far end while five or six others are on their way: they go one by one, not in a column.
+    13  Nobody sets out over the top toward the far end while six or seven others are on their way: they go one by one, not in a column.
     14  A chair, a rider or a string of animals waits on the bank until no other such party is crossing. (At the painted moment several are on the bridge already.)
     15  Nobody stays as a statue. Within a few seconds everyone eases from the painted pose into one they could keep up: on the seat, the rail or the ground that holds them, at their work, or on their feet; and there they go on living a little.
 
@@ -69,17 +69,34 @@ export function addLife(world, data, walk) {
     },
     /** What this person or animal is doing now, what comes next, and what each rests on; then what the painting tells of them. */
     says(e, rest) {
-      const id = e.kind === 'figure' ? (e.figure.kind === 'thing' ? e.figure.by.at(-1).id : e.id) : null, a = id && people.byId.get(id);
+      if (e.kind === 'figure' && e.figure.kind === 'thing') return [...itself(e.figure), ...rest];
+      const a = e.kind === 'figure' ? people.byId.get(e.id) : null;
       if (e.thing?.id === 'bridge-b-03' && world.clock.steps) { const [en, zh] = boat.says(), b = data.because.trouble; return [line({ en, zh, because: 'trouble' }, NOW()), ...rest]; }
       if (!a) return rest; const out = [line(people.now(a), NOW())], next = people.after(a); if (next) out.push(line(next, ['Next: ', '接着：'])); const r = a.c.role, animal = a.f.kind !== 'person', who = /^(a|an) /.test(r.en) ? r.en : (/^[aeiou]/.test(r.en) ? 'an ' : 'a ') + r.en;
       const role = animal ? { mark: r.mark, en: `${who[0].toUpperCase()}${who.slice(1)}.`, zh: `${r.zh}。` } : { mark: r.mark, en: `Perhaps ${who}. Why: ${r.why}.`, zh: `可能是${r.zh}。依据：${r.why_zh}。` };
-      if (world.clock.steps || e.figure.kind === 'thing' || !animal) out.push(role); if (animal && !world.clock.steps && e.figure.kind !== 'thing' && /^画中可见：/.test(rest[0]?.zh)) out[0] = { ...out[0], zh: rest[0].zh.replace(/^画中可见：/, NOW()[1]) };      // at the painted moment the line of what is seen says it in full in Chinese too
+      if (world.clock.steps || !animal) out.push(role); if (animal && !world.clock.steps && /^画中可见：/.test(rest[0]?.zh)) out[0] = { ...out[0], zh: rest[0].zh.replace(/^画中可见：/, NOW()[1]) };      // at the painted moment the line of what is seen says it in full in Chinese too
       for (const k of a.c.tells || []) { const q = RULES[k], s = SOURCES[q.src]; out.push({ mark: q.mark, src: q.src, where: q.where, en: `${q.en} Source: ${s[0]}, ${q.where}.`, zh: `${q.zh}出处：${s[1]}（${q.where}）。` }); }      // where scholars differ on the boat they are in: each side, as the boat's own card has it
-      rest = rest.filter(l => !/^可能是：/.test(l.zh || '')); return [...out, ...(e.figure.kind === 'thing' ? rest : rest.slice(1))];
+      rest = rest.filter(l => !/^可能是：/.test(l.zh || '')); return [...out, ...rest.slice(1)];
     },
   };
   const NOW = () => { const s = Math.round(world.clock.t); return s ? [`Now, ${s} seconds after the painted moment: `, `现在（画中一刻之后 ${s} 秒）：`] : ['At the painted moment: ', '画中的一刻：']; };
   const line = (s, [en, zh]) => { const b = data.because[s.because], cite = s.because === 'seen' ? [] : b.sources || [], ids = [...new Set(cite.map(q => q.id))].join(', '), where = cite.map(q => q.where).join('; '); return { mark: b.mark, en: `${en}${s.en}${s.because === 'seen' ? '' : ` Why: ${b.en}`}${ids ? ` [${ids}] There: ${where}.` : ''}`, zh: `${zh}${s.zh}${s.because === 'seen' ? '' : `依据：${b.zh}`}${ids ? ` [${ids}]（${where}）` : ''}` }; };
+  /** A sedan chair or a barrow speaks for itself: what it is doing now, and what comes next. Its party goes by the card of whoever is at its head; the reason is that of the chair or the barrow, or of whatever holds them up. */
+  const OWN = {
+    chair: { why: 'chair', painted: ['The chair is on the bridge, borne on the shoulders of two men.', '轿子正在桥上，由两人用肩抬着。'], to: ['is being carried to', '轿子正被抬往'], along: ['is being carried off by', '轿子正沿', '抬去'], next: ['is carried to', '被抬往'], nextAlong: ['is carried off by', '沿', '抬去'], stands: ['still on its bearers’ shoulders', '仍由轿夫扛在肩上'], name: ['The chair', '轿子'] },
+    barrow: { why: 'barrow', painted: ['The barrow is loaded and on its way, hauled in front and pushed from behind.', '独轮车满载着货正在路上，前面有拉的，后面有推的。'], to: ['is rolling to', '独轮车正推往'], along: ['is rolling off by', '独轮车正沿', '推去'], next: ['goes on to', '推往'], nextAlong: ['goes off by', '沿', '推去'], stands: ['resting', '歇着'], name: ['The barrow', '独轮车'] },
+  };
+  const itself = t => {
+    const w = OWN[t.r.type], a = people.byId.get(t.by[0].id).head, s = a.c.then[a.i], m = a.head.meet, at = q => data.places[q.by || q.to], going = (q, near, far) => { const p = at(q); return p.within || q.do === 'go' ? { en: `${w.name[0]} ${near[0]} ${p.en}.`, zh: `${near[1]}${p.zh}。` } : { en: `${w.name[0]} ${far[0]} ${p.en}.`, zh: `${far[1]}${p.zh}${far[2]}。` }; };
+    let now; if (!world.clock.steps) now = { en: w.painted[0], zh: w.painted[1], because: 'seen' };
+    else if (m && !m.done) now = m.wait === a ? { en: `${w.name[0]} waits while the other party goes by.`, zh: `${w.name[1]}停着，等对方一行先过去。`, because: 'way' } : { en: `${w.name[0]} has stopped, face to face with a rider and his men. Neither side gives way yet.`, zh: `${w.name[1]}停了下来，与骑马的一行人迎面相持，谁也没让。`, because: 'way' };
+    else if (a.trip) now = { ...going(s, w.to, w.along), because: w.why };
+    else if (!a.s.to) now = { en: `${w.name[0]} stands ${w.stands[0]}, until it is its turn to go over the bridge.`, zh: `${w.name[1]}${w.stands[1]}，等轮到它过桥。`, because: a.asked != null ? 'turn' : w.why };
+    else now = { en: `${w.name[0]} has come to ${at(s).en}, and stands there a while, ${w.stands[0]}.`, zh: `${w.name[1]}已到${at(s).zh}，停一会儿，${w.stands[1]}。`, because: w.why };
+    if (now.because === w.why && !a.trip && !a.s.to) now = { en: `${w.name[0]} stands a moment, ${w.stands[0]}.`, zh: `${w.name[1]}停一停，${w.stands[1]}。`, because: w.why };
+    const n = world.clock.steps && !(m && !m.done) && !(a.asked != null && !a.trip && !a.s.to) ? a.c.then[a.i + 1 < a.c.then.length ? a.i + 1 : a.c.again] : s, next = going(n, [w.next[0], w.name[1] + w.next[1]], [w.nextAlong[0], w.name[1] + w.nextAlong[1], w.nextAlong[2]]);
+    return [line(now, NOW()), line({ ...next, because: w.why }, ['Next: ', '接着：'])];
+  };
   const before = world.prepare; world.prepare = function (view) { boat.flush(); before.call(world, view); };
   world.clock.add('life', life); world.life = life; return life;
 }

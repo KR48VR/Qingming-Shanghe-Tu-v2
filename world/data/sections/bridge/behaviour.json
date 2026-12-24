@@ -290,6 +290,11 @@
 "en":"Sack men worked at the granaries that began by the Rainbow Bridge.",
 "zh":"虹桥一带起有粮仓，仓前有专门扛袋的人。"
 },
+"turn":{
+"mark":"uncertain",
+"en":"No source says who crossed first. In this world great parties go over the bridge one at a time. That is our own rule.",
+"zh":"没有资料说谁先过桥。在这里，大队人马一拨一拨地过桥，这是我们自己定的规则。"
+},
 "donkey":{
 "mark":"reading",
 "rule":"carts-packs",
@@ -580,12 +585,12 @@
 {
 "from":-5.56,
 "to":6.17,
-"want":36
+"want":37
 },
 {
 "from":6.17,
 "to":12.33,
-"want":20
+"want":21
 },
 {
 "from":12.33,
@@ -620,6 +625,37 @@
 "about":[
 4,
 1.4
+],
+"en":"the road along the far bank, away from the city",
+"zh":"对岸出城方向的路"
+},
+"far-square":{
+"X":216,
+"Z":-13,
+"about":[
+0.8,
+0.6
+],
+"en":"the open ground at the far end of the bridge",
+"zh":"桥对岸桥头的空地",
+"within":true
+},
+"far-open":{
+"X":245.8,
+"Z":-12.6,
+"about":[
+0.8,
+0.5
+],
+"en":"the road along the far bank, away from the city",
+"zh":"对岸出城方向的路"
+},
+"far-out":{
+"X":251,
+"Z":-15.4,
+"about":[
+1,
+0.5
 ],
 "en":"the road along the far bank, away from the city",
 "zh":"对岸出城方向的路"
@@ -891,10 +927,10 @@
 "then":[
 {
 "do":"leave",
-"by":"far-right",
+"by":"far-out",
 "away":[
-40,
-80
+60,
+100
 ],
 "en":"Walks off by the road along the far bank, away from the city.",
 "zh":"沿对岸出城方向的路走去。",
@@ -902,13 +938,13 @@
 },
 {
 "do":"leave",
-"by":"far-street",
+"by":"far-square",
 "away":[
 40,
 80
 ],
-"en":"Goes over to the street behind the shops on the far bank.",
-"zh":"往对岸店铺后的街走去。",
+"en":"Goes over to the open ground at the far end of the bridge.",
+"zh":"往桥对岸桥头的空地走去。",
 "because":"barrow"
 }
 ],
@@ -3338,7 +3374,8 @@
 ],
 "en":"Goes where there is room on the bridge, and stops there to look about.",
 "zh":"到桥上宽敞处停下来，四处看看。",
-"because":"pause"
+"because":"pause",
+"part":2
 },
 {
 "do":"leave",
@@ -3956,7 +3993,8 @@
 ],
 "en":"Goes where there is room on the bridge, and stops there to look about.",
 "zh":"到桥上宽敞处停下来，四处看看。",
-"because":"pause"
+"because":"pause",
+"part":2
 },
 {
 "do":"leave",
@@ -4186,7 +4224,8 @@
 ],
 "en":"Goes where there is room on the bridge, and stops there to look about.",
 "zh":"到桥上宽敞处停下来，四处看看。",
-"because":"pause"
+"because":"pause",
+"part":2
 },
 {
 "do":"leave",
@@ -4555,7 +4594,8 @@
 ],
 "en":"Goes where there is room on the bridge, and stops there to look about.",
 "zh":"到桥上宽敞处停下来，四处看看。",
-"because":"pause"
+"because":"pause",
+"part":2
 },
 {
 "do":"leave",
@@ -5377,7 +5417,7 @@
 "do":"watch",
 "drift":[
 3,
-95
+80
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
@@ -6265,8 +6305,8 @@
 "zh":"背着货，等人让出路来。",
 "because":"load",
 "for":[
-4,
-7
+3,
+6
 ]
 },
 {
@@ -6426,7 +6466,7 @@
 "do":"watch",
 "drift":[
 3,
-95
+80
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
@@ -6530,7 +6570,7 @@
 "do":"watch",
 "drift":[
 3,
-95
+80
 ],
 "en":"Watches the boat until it is safely through the bridge.",
 "zh":"看着那条船，直到它平安过桥。",
@@ -7764,8 +7804,8 @@
 "zh":"背着货，等人让出路来。",
 "because":"load",
 "for":[
-5,
-8
+4,
+7
 ]
 },
 {
@@ -8081,8 +8121,8 @@
 "zh":"背着货，等人让出路来。",
 "because":"load",
 "for":[
-7,
-10
+5,
+8
 ]
 },
 {
@@ -9078,13 +9118,13 @@
 "then":[
 {
 "do":"leave",
-"by":"far-street",
+"by":"far-open",
 "away":[
 6,
 30
 ],
-"en":"Goes over to the street behind the shops on the far bank.",
-"zh":"往对岸店铺后的街走去。",
+"en":"Walks off by the road along the far bank, away from the city.",
+"zh":"沿对岸出城方向的路走去。",
 "because":"chair"
 },
 {
@@ -9170,8 +9210,8 @@
 "zh":"背着货，等人让出路来。",
 "because":"load",
 "for":[
-9,
-12
+6,
+9
 ]
 },
 {
@@ -11262,25 +11302,24 @@
 "then":[
 {
 "do":"keep",
-"en":"Stays as they are.",
-"zh":"待在原处。",
-"because":"quiet",
-"hold":false,
+"en":"Looks round for a place with more room.",
+"zh":"四下看看，找个宽敞些的地方。",
+"because":"neighbour",
 "for":[
-44,
-48
+18,
+21
 ]
 },
 {
 "do":"pause",
-"mid":true,
+"part":2,
 "for":[
 90,
 160
 ],
-"en":"Goes where there is room on the bridge, and stops there to look about.",
-"zh":"到桥上宽敞处停下来，四处看看。",
-"because":"pause"
+"en":"Goes over the top to the far part of the bridge, where there is more room, and stops there.",
+"zh":"走过桥顶，到桥的远端宽敞些的地方停下来。",
+"because":"thin"
 },
 {
 "do":"leave",
@@ -12321,29 +12360,7 @@
 "do":"keep",
 "en":"Stays as they are.",
 "zh":"待在原处。",
-"because":"quiet",
-"hold":true,
-"for":[
-30,
-70
-]
-},
-{
-"do":"eat",
-"at":"s-14",
-"for":[
-70,
-130
-],
-"en":"Sits down to eat at the tiled house by the mat sheds, then pays and goes.",
-"zh":"在席棚旁的瓦屋坐下吃东西，付钱后离开。",
-"because":"eat"
-},
-{
-"do":"home",
-"en":"Comes back to the place where the painter saw them.",
-"zh":"回到画家看见他的地方。",
-"because":"back"
+"because":"quiet"
 }
 ],
 "again":0,
@@ -13247,25 +13264,24 @@
 "then":[
 {
 "do":"keep",
-"en":"Stays as they are.",
-"zh":"待在原处。",
-"because":"quiet",
-"hold":false,
+"en":"Looks round for a place with more room.",
+"zh":"四下看看，找个宽敞些的地方。",
+"because":"neighbour",
 "for":[
-28,
-32
+24,
+27
 ]
 },
 {
 "do":"pause",
-"mid":true,
+"part":2,
 "for":[
 80,
 160
 ],
-"en":"Goes where there is room on the bridge, and stops there to look about.",
-"zh":"到桥上宽敞处停下来，四处看看。",
-"because":"pause"
+"en":"Goes over the top to the far part of the bridge, where there is more room, and stops there.",
+"zh":"走过桥顶，到桥的远端宽敞些的地方停下来。",
+"because":"thin"
 },
 {
 "do":"leave",
