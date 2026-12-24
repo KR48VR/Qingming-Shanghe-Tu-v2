@@ -220,6 +220,12 @@
    "source": null,
    "where": null
   },
+  "sitter-seat": {
+   "mark": "reading",
+   "source": "yuhui-2012",
+   "where": "the part on customs and craft",
+   "rule": "buildings-furniture"
+  },
   "goods": {
    "mark": "seen",
    "source": null,
@@ -3514,7 +3520,7 @@
    },
    "fit": {
     "cover": 1,
-    "outside": 0.431
+    "outside": 0.437
    },
    "notes": "More than a quarter lies outside the count’s box, and must: the box ends at x 19566, but the painter carries the house on behind the willow, with posts and tables seen as far as x 19735.",
    "parts": [
@@ -3859,9 +3865,9 @@
      "source": null,
      "where": "painting dots 19238 0 19566 262",
      "faces": {
-      "seen": 67,
+      "hidden": 37,
       "back": 147,
-      "hidden": 24
+      "seen": 54
      }
     },
     {
@@ -4079,7 +4085,7 @@
      "source": "yuhui-2012",
      "where": "the part on customs and craft",
      "faces": {
-      "furniture": 102
+      "furniture": 80
      }
     },
     {
@@ -12177,9 +12183,9 @@
      "source": null,
      "where": "painting dots 17552 712 17646 812",
      "faces": {
-      "goods": 162,
+      "goods": 161,
       "back": 73,
-      "hidden": 3
+      "hidden": 4
      }
     }
    ],
@@ -12608,9 +12614,9 @@
      "source": null,
      "where": "painting dots 16508 1316 16634 1425",
      "faces": {
-      "goods": 80,
+      "goods": 78,
       "back": 45,
-      "hidden": 5
+      "hidden": 7
      }
     }
    ],

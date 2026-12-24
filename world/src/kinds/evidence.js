@@ -41,6 +41,7 @@ export const RULES = {
   writing: R('seen', null, null, 'The writing is on the painting and is given as the count of this stretch gives it.', '画中写有文字，此处依本段清点所录。'),
   'writing-read': R('reading', null, 'A reading of worn characters, made for the count of this stretch.', 'Worn writing. The characters are a reading, not certain.', '字迹磨损，所录文字是一种解读，不能确定。'),
   'writing-unread': R('seen', null, null, 'There is writing here that nobody on this project has been able to read. Quiet strokes stand for it. They are not characters.', '这里有字，但本项目尚未能读出。画上的几笔只是代替，并不是字。'),
+  'sitter-seat': R('reading', 'yuhui-2012', 'the part on customs and craft', 'The painter shows this person sitting, but what bears them is hidden or left out. A plain low stool is added: Yu Hui tells of stools and long benches in use then.', '画家画出此人坐着，所坐之物却被遮住或省去。这里补一只简单的矮凳：余辉谈到当时已用凳子和长条凳。', 'buildings-furniture'),
   goods: R('seen', null, null, 'The painter shows it; its shape is kept simple here.', '照画家所画，形状从简。'),
 
   'two-sets': R('reading', 'yang-2018', 'printed page 43, with figures 2-12 and 2-13', 'Two sets of straight logs are woven through each other: ten ribs of three logs and eleven of four, side by side in turn. Yang worked this out from the painting. The outermost ribs are seen; the count of the rest is a reading.', '桥拱由两组直木穿插编成：十榀各三根，十一榀各四根，依次相间。这是杨艳据画推出的。最外侧的拱肋画中可见，其余的数目是一种解读。', 'bridge-two-sets'),
