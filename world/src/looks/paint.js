@@ -131,6 +131,7 @@ export class Paint {
   }
   /** Take out of one part of the map every patch that is not the surface's own; and all of a part of which too little is left (owners.js). */
   sort(c) {
+    this.raw = Uint8Array.from(this.pixels);
     this.own.set(c, this.owners.clear(c, this.pixels)); const px = this.owners.keep(this.own, c);
     for (const [k, data] of px) { const q = new THREE.DataTexture(data, CW, CH); q.needsUpdate = true; this.renderer.copyTextureToTexture(q, this.clean, null, new THREE.Vector2((k % COLS) * CW, Math.floor(k / COLS) * CH)); q.dispose(); this.kept.set(k, data); }
     this.pixels = Uint8Array.from(this.kept.get(c));
@@ -159,7 +160,7 @@ export class Paint {
     for (let y = 0; y < CH; y++) for (let x = 0; x < CW; x++) { const i = 4 * ((CH - 1 - y) * CW + x), n = px[i + 2] * 256 + px[i + 3]; if (!n || n >= TREE_IN) continue; const slot = n * 4 + (px[i + 1] & 3), j = 4 * (Math.min(219, y >> 1) * 256 + (x >> 1)); let s = mine.get(slot); if (!s) mine.set(slot, s = [0, 0, 0, 0]); s[0] += q[j]; s[1] += q[j + 1]; s[2] += q[j + 2]; s[3]++; }
     px = this.pixels; const upright = (x, y) => { const i = 4 * ((CH - 1 - y) * CW + x); return [px[i + 2] * 256 + px[i + 3], ((px[i] * 256 + px[i + 1]) >> 2) / 16383 * 400 - 200]; };
     const drew = (x, y, d, n) => { const X = Math.floor((x - c * WIDE) / CELL - .5), Y = Math.floor(y / CELL - .5); for (let k = 0; k < 9; k++) { const u = X + (k % 3) * 3 - 3, v = Y + Math.floor(k / 3) * 3 - 3; if (u < 0 || v < 0 || u >= CW || v >= CH) continue; const [m, e] = upright(u, v); if (m === n && e - d < .5) return true; } return false; };
-    for (const p of this.world.pools) p.heed?.(c, drew);
+    const own = px; for (const p of this.world.pools) p.heed?.(c, drew, (...q) => { px = this.raw; const r = drew(...q); px = own; return r; });
     this.world.ground.stood(c * WIDE, CELL, CW, CH, (x, y) => { const i = 4 * ((CH - 1 - y) * CW + x), n = px[i + 2] * 256 + px[i + 3]; return n > 0 && n < TREE_IN; });
     this.near(c, q);
     this.sums.set(c, mine); const all = new Map();

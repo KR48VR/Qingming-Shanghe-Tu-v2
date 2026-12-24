@@ -205,7 +205,7 @@ export function inkMaterial() {
         int i = int(aStroke + .5) * 4, r = i / ${1024 * 4}; i -= r * ${1024 * 4}; vec4 A = texelFetch(uLines, ivec2(i, r), 0), B = texelFetch(uLines, ivec2(i + 1, r), 0), C = texelFetch(uLines, ivec2(i + 2, r), 0), D = texelFetch(uLines, ivec2(i + 3, r), 0);
         vec3 aA = A.xyz, aB = B.xyz; vec4 aW = vec4(A.w, B.w, C.xy);
         vec4 a = seeWorld(aA), b = seeWorld(aB);
-        const float N = .06; vAt = position.xy; vW = aW; vTag = C.zw; vec3 here = mix(aA, aB, position.x); vDist = distance(here, uEye); vDrew = mix(D.x, D.y, position.x);
+        const float N = .06; vAt = position.xy; vW = aW; vTag = C.zw; vec3 here = mix(aA, aB, position.x); vDist = distance(here, uEye); vDrew = uLensOn >= 1. ? mix(D.z, D.w, position.x) : mix(D.x, D.y, position.x);
         vSide = vDrew > 0. ? brushAt(here, uTurn) : 0.; vTurn = aW.y < 5. || uLensOn <= .5 ? 0. : 1.;      // a seed over 10: a tree's stroke, which gives way to the painted tree in the painter's view
         if (a.w < N && b.w < N) { gl_Position = vec4(2., 2., 2., 1.); return; }
         if (a.w < N) a = mix(a, b, (N - a.w) / (b.w - a.w)); else if (b.w < N) b = mix(b, a, (N - b.w) / (a.w - b.w));
