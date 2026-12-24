@@ -47,6 +47,7 @@
    As a kind of thing: figures are not in ground.json. `addFigures(world, records, census)` gives each an entry of kind
    `figure`, so that tapping, the marks and the evidence view work as for everything else. */
 import { Crowd, roleZh } from './figure/crowd.js';
+import * as P from '../painter.js';
 import { THINGS } from './figure/things.js';
 import { Figure } from './figure/mover.js';
 
@@ -65,9 +66,18 @@ export function says(e) {
     if (p.seen) out.push({ mark: 'seen', part: p.part, en: `${p.en}${en}. What the painter does not show of it: ${w[0]}${why || '; ' + lower(p.rest.why)}`, zh: `${p.zh}${zh}。画中未显示的部分：${w[1]}${why || '；' + zhOf(p.rest)}` });
     else out.push({ mark: p.rest.mark, part: p.part, en: `${p.en}${en}: not seen in the painting${why ? ', made by the rule' + why : '; ' + lower(p.rest.why)}`, zh: `${p.zh}${zh}：画中不见，${why ? '据规则补成' + why : zhOf(p.rest)}` });
   }
-  if (r.kind === 'thing') return out; const guess = r.sure === 'poor'; out.push({ mark: guess ? 'uncertain' : 'reading', part: 'pose', en: `How the hidden limbs are placed is our fit to the painted figure${guess ? ', and little of this one shows' : ''}. Movement is an addition.`, zh: `被遮挡的肢体姿势是我们依画中人物拟合的${guess ? '，此人可见部分很少' : ''}。动作为后加。` });
+  if (r.kind === 'thing') return out; const guess = r.sure === 'poor', beast = r.kind === 'animal', size = sizeSay(e); if (size) out.push(size);
+  out.push({ mark: guess ? 'uncertain' : 'reading', part: 'pose', en: `How the hidden limbs are placed is our fit to the painted ${beast ? 'animal' : 'figure'}${guess ? ', and little of this one shows' : ''}. Movement is an addition.`, zh: beast ? `看不见的腿和身体，姿势是我们依画中牲口拟合的${guess ? '，这头牲口可见部分很少' : ''}。动作为后加。` : `被遮挡的肢体姿势是我们依画中人物拟合的${guess ? '，此人可见部分很少' : ''}。动作为后加。` });
   return out;
 }
+/** This one's own painted size beside the size they are built at, to a tenth. Where the feet are hidden the count estimates them, and the line says so. */
+function sizeSay(e) {
+  const k = e.drawn; if (!k) return null; const hid = e.count.foot_hidden, n = Math.round(k * 10), far = k < .95 && P.localSize(...e.figure.r.foot) < .95, near = k > 1.05 && P.localSize(...e.figure.r.foot) > 1.05;
+  const en = n === 10 ? 'Painted at about the same size as it is built here' : n < 10 ? `Painted at about ${n} tenths of the size it is built here` : n < 20 ? `Painted about ${n - 10} ${n === 11 ? 'part' : 'parts'} in ten larger than it is built here` : `Painted at about ${k.toFixed(1)} times the size it is built here`;
+  const zh = n === 10 ? '画中的大小与这里搭建的差不多' : n < 10 ? `画中的大小约为这里搭建的十分之${ZH[n]}` : n < 20 ? `画中的比这里搭建的约大十分之${ZH[n - 10]}` : `画中的大小约为这里搭建的${k.toFixed(1)}倍`, animal = e.figure.r.kind === 'animal';
+  return { mark: hid ? 'uncertain' : 'reading', en: `${animal ? en : en.replace('it is built', 'they are built')}${far ? ': far things are drawn small in this painting' : near ? ': near things are drawn large in this painting' : ''}.${hid ? ' The feet are hidden, so this is an estimate.' : ''}`, zh: `${zh}${far ? '：这幅画里远处的东西画得小' : near ? '：这幅画里近处的东西画得大' : ''}。${hid ? '脚被遮住，所以只是估计。' : ''}` };
+}
+const ZH = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
 const lower = s => s[0].toLowerCase() + s.slice(1);
 
 export function addFigures(world, records, census) {

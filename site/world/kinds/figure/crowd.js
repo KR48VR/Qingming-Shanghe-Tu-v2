@@ -9,6 +9,7 @@ import { beast } from './beast.js';
 import { Batch, skinned, hexRgb } from './batch.js';
 import { Figure, Thing } from './mover.js';
 import { vehicle, CHAIR } from './things.js';
+import { about } from './about.js';
 
 /* colours where the painting shows none of a part: the undyed cloth, ink and wood of its neighbours */
 /* Metres at the shoulder within which each kind of animal is kept, whatever the brush made of it: plain limits of ours, a reading. */
@@ -51,6 +52,9 @@ export function markShape(r, box, shape, at) {
   return { tri, face, dots: d, homes: at, stroke: shape.strokes.map(s => { const p = parts[animal ? LEG[s.part] || s.part : PART[s.part] || s.part]; return p?.seen ? 1 : MARKS.indexOf(p?.rest.mark || 'uncertain'); }) };
 }
 
+/** How large the painter drew this very person or animal: 1 is the size they are built at here. Null where the count cannot say: a head that is
+    hidden, or an animal of which it sees no feet. (No `at` stands on these entries: the page would read from it the usual size of the place, not theirs.) */
+const drawnAt = (r, c, size) => (r.kind === 'person' ? c.head && c.foot && !c.head_hidden : c.foot && !c.foot_hidden) ? P.heightOf(r.foot[0], r.foot[1], r.dots) / size : null;
 export class Crowd {
   /** records: figures.json. census: the count, for boxes and words. */
   constructor(world, { figures, things = [], place }, census) {
@@ -58,10 +62,10 @@ export class Crowd {
     const order = [...figures].sort((a, b) => (a.kind === 'animal' ? 0 : 1) - (b.kind === 'animal' ? 0 : 1));
     for (const r of order) {
       const lay = this.layoutOf(r), f = new Figure(r, this.placeOf(r, lay), this.sizeOf(r, lay), null); f.layout = lay; f.floor = this.floorFor(f); f.reset(); f.asPainted = f.now; if (r.aboard && !this.placed) { const a = r.aboard, p = f.painted; p.X += a.move[0]; p.Y += a.move[1]; p.Z += a.move[2]; p.pose = fromRecord(f.f, a.pose); p.feet = null; f.reset(); }      /* what bears one of the crew: checks/make_crew.mjs */ this.list.push(f); this.byId.set(r.id, f);
-      const c = this.census.get(r.id), b = c.box, e = { id: r.id, kind: 'figure', figure: f, count: c, mark: 'seen', shape: [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], at: r.foot }; e.name = nameOf(r, c); world.entries.push(e); e.number = world.entries.length; world.byId.set(e.id, e); f.entry = e;
+      const c = this.census.get(r.id), b = c.box, e = { id: r.id, kind: 'figure', figure: f, count: c, mark: 'seen', shape: [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], drawn: this.placed ? null : drawnAt(r, c, f.size), about: about(r.id) }; e.name = nameOf(r, c); world.entries.push(e); e.number = world.entries.length; world.byId.set(e.id, e); f.entry = e;
     }
     for (const r of things) if (!world.byId.has(r.id)) {      // chair and barrows, unless someone has built them already
-      const lay = this.layoutOf(r), t = new Thing(r, this.placeOf(r, lay), this.sizeOf(r, lay)), c = this.census.get(r.id), b = c.box; t.layout = lay; if (r.type === 'chair' && r.by?.length === 2) this.shoulder(t, ...r.by.map(i => this.byId.get(i))); this.list.push(t); this.byId.set(r.id, t); const e = { id: r.id, kind: 'figure', figure: t, count: c, mark: 'seen', shape: [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], at: r.foot, name: { en: r.name[0], zh: r.name[1] } }; world.entries.push(e); e.number = world.entries.length; world.byId.set(e.id, e); t.entry = e; if (r.by?.length) t.heldBy(...r.by.map(i => this.byId.get(i)));
+      const lay = this.layoutOf(r), t = new Thing(r, this.placeOf(r, lay), this.sizeOf(r, lay)), c = this.census.get(r.id), b = c.box; t.layout = lay; if (r.type === 'chair' && r.by?.length === 2) this.shoulder(t, ...r.by.map(i => this.byId.get(i))); this.list.push(t); this.byId.set(r.id, t); const e = { id: r.id, kind: 'figure', figure: t, count: c, mark: 'seen', shape: [[b[0], b[1]], [b[2], b[1]], [b[2], b[3]], [b[0], b[3]]], about: about(r.id), name: { en: r.name[0], zh: r.name[1] } }; world.entries.push(e); e.number = world.entries.length; world.byId.set(e.id, e); t.entry = e; if (r.by?.length) t.heldBy(...r.by.map(i => this.byId.get(i)));
     }
     for (const f of this.list) if (f.r.rides) f.ride(this.byId.get(f.r.rides));
     this.items = this.list.map(f => this.item(f)); this.make(); if (world.rememberPlaces) this.stillCopy();
