@@ -165,7 +165,7 @@ export function washMaterial({ pars = '', pose = '', rest = '' } = {}) {
         p = modelMatrix * p; q = uRest * q; vWear = vec2(1., 1.); if (aRest.w > 1.5) { q = vec4(aRest.xyz, 1.); vWear = aRest.w < 3.99 ? vec2(1., 10. * (aRest.w - 2.)) : aRest.w < 5.99 ? vec2(0., 10. * (aRest.w - 4.)) : vec2(.7, 10. * (aRest.w - 6.)); }      // may it wear the painter's pixels; the size at which he drew it
         if (uShow == 3) p = q;
         vWorld = p.xyz; vNear = q.xyz - uEye; vDot = dotOf(q.xyz); vDist = distance(p.xyz, uEye); vTone = int(floor(aTone)); vShade = fract(aTone); vTag = vec3(aTag.xy, mod(aTag.z, 128.)); float code = floor(aTag.z / 128.) - 1.; vFace = vec3(0.); if (code >= 0.) { vec2 o = vec2(floor(code / 256.), mod(code, 256.)) / 127. - 1.; vFace = vec3(o, 1. - abs(o.x) - abs(o.y)); if (vFace.z < 0.) vFace.xy = (1. - abs(vFace.yx)) * vec2(vFace.x < 0. ? -1. : 1., vFace.y < 0. ? -1. : 1.); vFace = normalize(vFace); }      // the way the face looks (plain.js)
-        gl_Position = uLensOn > .5 && uShow != 3 && vTone == ${64 + names.indexOf('bark')} ? vec4(2., 2., 2., 1.) : seeWorld(p.xyz); }`,      // in the painter's view his own trees stand there, not ours
+        gl_Position = uLensOn > .5 && uShow != 3 && vTone == ${64 + names.indexOf('bark')} || uLensOn < 1. && uShow != 3 && vTag.z > 7.5 && vTag.z < 15.5 ? vec4(2., 2., 2., 1.) : seeWorld(p.xyz); }`,      // in the painter's view his own trees stand there, not ours; and only there a doubtful mark is a flat piece of his paint (doubt.js)
     fragmentShader: SHOW_MARKED.replace(HATCH_GLSL, 'uniform vec3 uEye;' + HATCH_GLSL) + NOISE + PAINT_GLSL + BRUSH.replace('uniform vec3 uEye;', '') + BEARS + SHADE_GLSL + DRAWN_TONES() + `
       uniform sampler2D uEdge; uniform float uTurn; flat varying vec2 vWear; flat varying vec3 vFace; uniform vec3 uTones[${names.length}]; varying float vShade; flat varying int vTone; flat varying vec3 vTag; varying vec3 vWorld, vNear; varying float vDist; varying vec2 vDot;
       ` + ADDED_TONES() + `
@@ -207,6 +207,32 @@ export function cutMaterial(silk) {
         vec3 silk = texture2D(uSilk, vDot / vec2(36824., 1757.)).rgb; float ink = smoothstep(.035, .17, dot(silk - t.rgb, vec3(.35, .5, .15))) * vTurn;
         if (uShow >= 2 && (ink < .45 || uShow > 2)) discard; if (ink < .02) discard;
         vec4 f = finish(t.rgb, 1., vTag.x, vDist); if (uShow != 2) f.a = ink * (1. - smoothstep(uMistFar.x, uMistFar.y, vDist) * (1. - uLensOn)); gl_FragColor = f;
+      }`,
+  });
+}
+
+/** The clouds of ink of doubt.js. */
+export function doubtMaterial() {
+  return new THREE.ShaderMaterial({
+    name: 'doubt', uniforms: uniforms({}), side: THREE.DoubleSide, transparent: true, depthWrite: false,
+    vertexShader: LENS_GLSL + `
+      attribute vec2 aCorner; attribute vec3 aFoot; attribute vec4 aSize, aBox; attribute vec2 aTag; uniform vec3 uEye; varying vec2 vAt; flat varying vec4 vSize, vBox; flat varying vec2 vTag; varying vec3 vWorld; varying float vDist;
+      void main(){
+        vec3 heart = aFoot + vec3(0., (aSize.z + aSize.w) * .5, 0.), to = normalize(uEye - heart), right = normalize(abs(to.y) > .999 ? vec3(1., 0., 0.) : cross(vec3(0., 1., 0.), to)), up = normalize(mix(vec3(0., 1., 0.), cross(to, right), smoothstep(.35, .8, abs(to.y))));
+        vAt = vec2(aCorner.x * aSize.x, aCorner.y * (aSize.y + .1) - .05); vec3 w = heart + right * vAt.x + up * (vAt.y - (aSize.z + aSize.w) * .5); w += to * .06;
+        vSize = aSize; vBox = aBox; vTag = aTag; vWorld = w; vDist = distance(w, uEye); gl_Position = uLensOn >= 1. ? vec4(2., 2., 2., 1.) : seeWorld(w); }`,
+    fragmentShader: SHOW_MARKED.replace(HATCH_GLSL, 'uniform vec3 uEye;' + HATCH_GLSL) + NOISE + PAINT_GLSL + BRUSH.replace('uniform vec3 uEye;', '') + BEARS + `
+      varying vec2 vAt; flat varying vec4 vSize, vBox; flat varying vec2 vTag; varying vec3 vWorld; varying float vDist;
+      void main(){
+        if (uShow > 2) discard; vec2 warp = vec2(noise(vAt * 5. + vTag.x), noise(vAt * 5. + vTag.x + 31.)) - .5, q = vAt + warp * .16; float mid = (vSize.z + vSize.w) * .5, tall = max(.17, (vSize.w - vSize.z) * .5), broad = max(.17, vTag.y);
+        float cloud = 1. - smoothstep(.35, 1.5, length((q - vec2(0., mid)) / vec2(broad * 1.15, tall * 1.15))), trail = q.y < mid ? (1. - smoothstep(.1, 1., abs(q.x) / (broad * .75))) * smoothstep(-.04, .30, q.y) * .55 : 0.;      // thick about the mark, thin down to the foot
+        float ink = max(cloud, trail * (1. - smoothstep(.75, 1., abs(vAt.x) / vSize.x))) * (.74 + .5 * (noise(vAt * 13. + vTag.x) - .5)) * .60;
+        vec2 at = vec2(mix(vBox.x, vBox.z, .5 + .5 * vAt.x / vTag.y), mix(vBox.w, vBox.y, (vAt.y - vSize.z) / max(vSize.w - vSize.z, .01))); float coarse = max(length(dFdx(at)), length(dFdy(at)));
+        float his = uPaint > .5 ? brushAt(vWorld, 0.) * bears(coarse) : 0.; his *= 1. - smoothstep(.72, 1.08, length((at - (vBox.xy + vBox.zw) * .5) / max((vBox.zw - vBox.xy) * .5, vec2(9.)))); vec4 t = vec4(0.);      // of his patch only the strokes, not the silk round them: no square
+        if (his > 0.) { t = tileColour(at, coarse); vec3 L = vec3(.35, .5, .15); float silk = 0., w = 0.; for (int i = 0; i < 4; i++) { vec4 s = tileColour(at + vec2(i < 2 ? -11. : 11., (i & 1) == 0 ? -11. : 11.), 6.); silk += dot(s.rgb, L) * s.a; w += s.a; } his *= t.a * smoothstep(-.03, .09, silk / max(w, 1.) - dot(t.rgb, L)); }
+        float a = mix(ink, 1., his); if (a < .02 || uShow == 2 && a < .14) discard; vec3 c = mix(vec3(.235, .20, .155), t.rgb, his);
+        if (uShow == 1) { a = max(a, smoothstep(.05, .2, ink) * .8); gHatch = hatch(4, vWorld, vWorld, at); }
+        vec4 f = finish(c, 4., vTag.x, vDist); if (uShow != 2) f.a = a * (1. - smoothstep(uMistFar.x, uMistFar.y, vDist)); gl_FragColor = f;
       }`,
   });
 }
