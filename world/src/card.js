@@ -91,17 +91,21 @@ export function tidy(e, lines) {
 }
 
 /* WHAT THE WHOLE THING IS. A card opens with it, whatever part was tapped. A builder can write it: `about` on a built thing (e.thing.about)
-   or on an entry of ground.json (e.about), { en, zh, mark, src, where }. Until then the name and the kind say it. */
-const WHOLE = {
-  built: ['{name}, built here part by part.', '{name}，这里是一件一件搭建起来的。'], building: ['{name}. It is not built yet: a plain block stands for it.', '{name}。房屋还没有搭建，先用简单的块体代替。'],
-  tree: ['{name}, one of the trees of the scroll.', '{name}，画卷中的一棵树。'], wall: ['{name}, one of the walls and fences of the scroll.', '{name}，画卷中的一道墙或篱笆。'], bridge: ['{name}, one of the bridges of the scroll.', '{name}，画卷中的一座桥。'],
-  water: ['{name}, one of the waters of the scroll.', '{name}，画卷中的一处水面。'], bank: ['{name}: the edge where land and water meet.', '{name}：水陆相接的边缘。'], road: ['{name}, one of the roads of the scroll.', '{name}，画卷中的一条道路。'], path: ['{name}, one of the paths of the scroll.', '{name}，画卷中的一条小路。'],
-  square: ['{name}, one of the open places of the scroll.', '{name}，画卷中的一处空场。'], field: ['{name}, one of the fields of the scroll.', '{name}，画卷中的一块田地。'], land: ['{name} between the roads, the houses and the water.', '{name}，在道路、房屋和水面之间。'],
+   or on an entry of ground.json (e.about), { en, zh, mark, src, where }. Until then the kind says it. */
+const WHOLE = {                                           // the heading has just given the name, so these do not say it again
+  built: ['Built here part by part.', '这里是一件一件搭建起来的。'], building: ['A house that is not built yet: a plain block stands for it.', '一座尚未搭建的房屋，先用简单的块体代替。'],
+  tree: ['A tree in the scroll.', '画卷中的一棵树。'], wall: ['A wall or fence in the scroll.', '画卷中的一道墙或篱笆。'], bridge: ['A bridge in the scroll.', '画卷中的一座桥。'],
+  water: ['Water in the scroll.', '画卷中的一处水面。'], bank: ['The edge where land and water meet.', '水陆相接的边缘。'], road: ['A road in the scroll.', '画卷中的一条道路。'], path: ['A path in the scroll.', '画卷中的一条小路。'],
+  square: ['An open place in the scroll.', '画卷中的一处空场。'], field: ['A field in the scroll.', '画卷中的一块田地。'], land: ['The land between the roads, the houses and the water.', '道路、房屋和水面之间的地面。'],
 };
+/** 'This is the Bian river, which carried ...' under the heading 'The Bian river' says the name twice: here it reads 'It carried ...'. Only that one form is changed. */
+function unnamed(a, n) {
+  let { en, zh } = a; const bare = (n?.en || '').replace(/^(The|A|An) /i, '').toLowerCase(), m = /^This is (?:the |an? )?(.+?), which (.+)$/.exec(en), z = `这是${n?.zh}，`; if (m && bare && m[1].toLowerCase() === bare) en = 'It ' + m[2]; if (n?.zh && zh.startsWith(z)) zh = zh.slice(z.length); return { en, zh };
+}
 /** -> { en, zh, mark?, src }, or null where the first line already speaks of the whole (a person, a shade, a doubtful mark). */
 export function whole(e, name) {
-  const a = e?.thing?.about || e?.about; if (a?.en && a?.zh) return { en: a.en, zh: a.zh, mark: a.mark || 'reading', src: a.src ? [{ id: a.src, where: a.where }] : [] };
-  const w = WHOLE[e?.kind], n = e?.name || name; return w && n ? { en: w[0].replace('{name}', n.en), zh: w[1].replace('{name}', n.zh), src: [] } : null;
+  const a = e?.thing?.about || e?.about; if (a?.en && a?.zh) return { ...unnamed(a, e.name || name), mark: a.mark || 'reading', src: a.src ? [{ id: a.src, where: a.where }] : [] };
+  const w = WHOLE[e?.kind]; void name; return w ? { en: w[0], zh: w[1], src: [] } : null;
 }
 export const partOf = e => e?.part?.name ? { en: `You tapped: ${e.part.name.en[0].toLowerCase()}${e.part.name.en.slice(1)}.`, zh: `您点的是：${e.part.name.zh}。` } : null;
 
