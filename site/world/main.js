@@ -19,7 +19,8 @@ import { Smooth } from './smooth.js';
 import { addLife } from './life/life.js';
 import { addDoubtful } from './kinds/doubtful.js';
 import { words, t, setLang, lang } from './words.js';
-import { useBook, tidy, lead, cite, title, translated } from './card.js';
+import { useBook, tidy, lead, cite, heading, translated } from './card.js';
+import { roleZh } from './kinds/figure/crowd.js';
 
 const $ = id => document.getElementById(id), stage = $('stage'), over = $('over'), TILES = '../tiles/painting/';
 const asked = new URLSearchParams(location.search), less = matchMedia('(prefers-reduced-motion: reduce)');
@@ -374,7 +375,7 @@ function detail(a) {
 /** The card: short first (its name, its mark, a sentence or two, and the painting's own detail), the rest under "More". */
 function showCard() {
   const { a, x, y, all } = asking, box = $('card'), e = a.e, bare = a.off || a.mark === 'none' || !e, lines = everything(a), top = lead(e, lines), i = lang === 'zh' ? 'zh' : 'en';
-  panel(box, bare ? t('bare') : title(e.name || kinds[e.kind].name)[i]); if (bare) delete box.dataset.entry; else box.dataset.entry = e.id; box.classList.toggle('all', all);
+  const head = bare ? null : heading(e, e.name || kinds[e.kind].name, roleZh); panel(box, bare ? t('bare') : head[i]); if (head?.mark) box.querySelector('h2').append(badge(head.mark)); if (bare) delete box.dataset.entry; else box.dataset.entry = e.id; box.classList.toggle('all', all);
   const short = make('div', 'short'), say = make('div', 'say'); say.append(badge(top.mark), make('div', 'lead', top[i]));
   if (!bare) { const f = make('figure'); f.append(detail(a), make('figcaption', '', t('fromPainting'))); short.append(f); } short.append(say); box.append(short);
   const rest = make('div', 'rest'); rest.hidden = !all; rest.id = 'card-rest';

@@ -39,6 +39,12 @@ export const translated = (l, lang) => lang === 'zh' || (l.src || []).some(q => 
 /* One set of words for the marks: these are the words of the badges (words.js). */
 const same = l => ({ ...l, en: l.en.replace(/^Doubtful: /, 'Uncertain: '), zh: l.zh.replace(/存疑/g, '尚不确定').replace(/推定/g, '一种解读').replace(/有据/g, '有文献记载') });
 export const title = name => same(name);
+/** The heading of a card. Where the count guesses what a person is, the heading says so as a guess, and carries the mark of
+    the guess: { en, zh, mark }. A person of no known role, a child, an animal or a thing keeps its plain name. */
+export function heading(e, name, roleZh) {
+  const g = e?.figure?.kind === 'person' && name.en === 'A person' && e.count?.role; if (!g) return title(name);
+  return { en: `Perhaps ${/^(a|an|the) /.test(g.guess) ? '' : /^[aeiou]/.test(g.guess) ? 'an ' : 'a '}${g.guess}`, zh: `可能是${roleZh(g.guess)}`, mark: g.mark };
+}
 
 const LIFE_EN = / \[([a-z0-9, -]+)\] There: [\s\S]*$/, LIFE_ZH = / ?\[[a-z0-9, -]+\]（[\s\S]*）$/;
 function plain(l) {                                       // one line as a builder gave it: its words, and its sources apart from them
