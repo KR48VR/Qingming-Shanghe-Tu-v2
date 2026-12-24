@@ -201,15 +201,15 @@ export function inkMaterial() {
   return new THREE.ShaderMaterial({
     name: 'ink', uniforms: uniforms({ uLines: { value: null } }), side: THREE.DoubleSide, transparent: true, depthWrite: false,
     vertexShader: `precision highp sampler2D;\n` + LENS_GLSL + `
-      attribute float aStroke; uniform sampler2D uLines, uEdge; varying float vPast; uniform vec2 uSize; uniform float uMinInk; uniform vec3 uEye;
+      attribute float aStroke; uniform sampler2D uLines, uEdge; uniform vec2 uSize; uniform float uMinInk; uniform vec3 uEye;
       varying vec2 vAt; varying float vLong; flat varying vec4 vW; flat varying vec2 vTag; varying float vDist, vThin, vTurn, vSide, vDrew; uniform float uTurn;
       ${BRUSH.replace('uniform vec3 uEye;', '')}
       void main(){
         int i = int(aStroke + .5) * 4, r = i / ${1024 * 4}; i -= r * ${1024 * 4}; vec4 A = texelFetch(uLines, ivec2(i, r), 0), B = texelFetch(uLines, ivec2(i + 1, r), 0), C = texelFetch(uLines, ivec2(i + 2, r), 0), D = texelFetch(uLines, ivec2(i + 3, r), 0);
         vec3 aA = A.xyz, aB = B.xyz; vec4 aW = vec4(A.w, B.w, C.xy);
         vec4 a = seeWorld(aA), b = seeWorld(aB);
-        const float N = .06; vAt = position.xy; vW = aW; vTag = C.zw; vec3 here = mix(aA, aB, position.x); vPast = 1.; if (here.y < .1) { vec2 e = texture2D(uEdge, vec2((here.x + 40.) / 540., .5)).rg; vPast = 1. - smoothstep(1.5, 9., max(max(e.r - here.z, here.z - e.g), max(3. - here.x, here.x - 423.))) * (1. - uLensOn); } vDist = distance(here, uEye); vDrew = uLensOn >= 1. ? mix(D.z, D.w, position.x) : mix(D.x, D.y, position.x);
-        vSide = vDrew > 0. ? brushAt(here, uTurn) : 0.; vTurn = aW.y < 5. || uLensOn <= .5 ? 0. : 1.;      // a seed over 10: a tree's stroke, which gives way to the painted tree in the painter's view
+        const float N = .06; vAt = position.xy; vW = aW; vTag = C.zw; vec3 here = mix(aA, aB, position.x); float past = 0.; if (here.y < .1) { vec2 e = texture2D(uEdge, vec2((here.x + 40.) / 540., .5)).rg; past = smoothstep(1.5, 9., max(max(e.r - here.z, here.z - e.g), max(3. - here.x, here.x - 423.))) * (1. - uLensOn); } vDist = distance(here, uEye); vDrew = uLensOn >= 1. ? mix(D.z, D.w, position.x) : mix(D.x, D.y, position.x);
+        vSide = vDrew > 0. ? brushAt(here, uTurn) : 0.; vTurn = aW.y < 5. || uLensOn <= .5 ? past : 1.;      // a seed over 10: a tree's stroke, which gives way to the painted tree in the painter's view
         if (a.w < N && b.w < N) { gl_Position = vec4(2., 2., 2., 1.); return; }
         if (a.w < N) a = mix(a, b, (N - a.w) / (b.w - a.w)); else if (b.w < N) b = mix(b, a, (N - b.w) / (a.w - b.w));
         vec4 c = position.x < .5 ? a : b;
@@ -220,12 +220,12 @@ export function inkMaterial() {
         c.xy += vec2(-d.y, d.x) * position.y * px * w / uSize * c.w; c.z -= uLensOn > 0. ? .0004 * c.w : -projectionMatrix[3][2] * .08 / c.w;      // 8 centimetres nearer the eye, however far off: lines indoors must not show through a roof from high up
         vLong = n / max(px, 1.); gl_Position = c; }`,
     fragmentShader: SHOW + NOISE + `
-      uniform float uPaint; varying float vPast; varying vec2 vAt; varying float vLong; flat varying vec4 vW; flat varying vec2 vTag; varying float vDist, vThin, vTurn, vSide, vDrew;
+      uniform float uPaint; varying vec2 vAt; varying float vLong; flat varying vec4 vW; flat varying vec2 vTag; varying float vDist, vThin, vTurn, vSide, vDrew;
       void main(){
         float his = uPaint > .5 && vW.y < 5. && vDrew > .5 ? vSide : 0.; if (uShow > 2 || his > .97) discard;                 // seen from his side, the painter's own line is there
         float dry = vThin < .8 ? .5 : noise(vec2(vAt.x * vLong * .16 + vW.y * 91., vAt.y * 1.3 + vW.y * 37.));      // thinner than a dot: no room for the brush to run dry
         float edge = 1. - smoothstep(.55, 1., abs(vAt.y) + (dry - .5) * .5);
-        float a = edge * vW.z * mix(.62, 1., dry) * vThin * vPast * (1. - vTurn) * (1. - his);
+        float a = edge * vW.z * mix(.62, 1., dry) * vThin * (1. - vTurn) * (1. - his);
         if ((uShow == 2 && a < .3) || a < .004) discard;
         vec4 f = finish(vec3(.16, .125, .085), vTag.y, vTag.x, vDist);
         if (uShow != 2) f.a = a * (1. - .92 * smoothstep(uMistFar.x, uMistFar.y, vDist) * (1. - uLensOn));
@@ -240,7 +240,7 @@ export function inkMaterial() {
 const RIVER = `
 const float PACE = 9., SPAN = 13.;                                // dots a second (at most 14 with the water's own breath); seconds a copy lives
 vec2 riverAt(vec2 d){ return texture2D(uRiver, vec2((d.x - 15400.) / 5440., 1. - d.y / 1424.)).rg; }
-float strokes(float v, float f){ float d = (1. - v * 1.0119) * 14., w = 1.05; return (1. - smoothstep(w, w + max(1.1, f * .9), d)) * clamp(2.6 / max(f, 2.6), .35, 1.); }      // d: dots to the heart of the nearest stroke; f: dots to one of the screen
+float strokes(float v, float f){ if (f > 7.) return .15; float d = (1. - v * 1.0119) * 14., w = 1.05, s = (1. - smoothstep(w, w + max(1.1, f * .9), d)) * clamp(2.6 / max(f, 2.6), .35, 1.); return mix(s, .15, smoothstep(2.4, 7., f)); }      // d: dots to the heart of the nearest stroke; f: dots to one of the screen
 vec3 riverLines(vec2 d, float t, float f){                        // how much ink, whose line, and how the ink lies round about
   if (t <= 0.) { vec2 A = riverAt(d); return vec3(strokes(A.r, f), A.g, A.r); }
   vec2 sway = min(t * .2, 1.) * vec2(2.5 * sin(d.y * .031 + t * .21), 1.8 * sin(d.x * .017 - t * .27)); float a = fract(t / SPAN + .5) - .5, b = fract(t / SPAN) - .5, k = 1. - 2. * abs(a);
@@ -278,7 +278,7 @@ export function groundMaterial({ silk, isWater, isBank }) {
         ${isWater ? 'c *= mix(vec3(.80, .90, .93), vec3(.97, .99, .99), uLensOn);' : ''}
         if (cover > 0.) {                                         // DRAWN, not painted: the water's lines and the earth's dry strokes, in our own ink
           vec2 q = vWorld.xz; float f = max(fwidth(q.x), fwidth(q.y)); if (f < ${isWater ? '9.' : '.17'}) {
-          ${isWater ? `vec3 r = riverLines(vDot, uTime, fd); his = r.y * (1. - uLensOn); c *= 1.05 - .15 * r.z; c = mix(c, vec3(.215, .205, .16), cover * r.x * .56 * uFine);`
+          ${isWater ? `vec3 r = riverLines(vDot, uTime, fd); his = r.y * (1. - uLensOn); r.xz *= 1. - uLensOn; c *= 1. + (.115 - .15 * r.z) * (1. - uLensOn); c = mix(c, vec3(.215, .205, .16), cover * r.x * .56 * uFine);`
           : `float line = smoothstep(.55, .8, noise(q * .33)); if (line > 0.) line *= smoothstep(.70, .86, noise(vec2(q.x * .55 + q.y * .2, q.y * 5.5))) * (1. - smoothstep(.05, .18, f)); if (line > 0.) c = mix(c, vec3(.30, .235, .16), cover * line * .22 * uFine);`}
         } }
         ${isBank ? 'c *= .9;' : ''}

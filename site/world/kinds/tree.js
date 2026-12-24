@@ -39,7 +39,7 @@ export function draw(e, { P, pen, draws }) {
   /* a fan of twigs along a limb and at its end: each leaves it forward and to one side, thin and a little bent */
   const fan = (a, b, len, n, wide) => {
     const d = unit(b.map((v, m) => v - a[m])), L = Math.hypot(...b.map((v, m) => v - a[m])), p = unit(Math.abs(d[1]) < .9 ? [-d[2], 0, d[0]] : [1, 0, 0]), q = [d[1] * p[2] - d[2] * p[1], d[2] * p[0] - d[0] * p[2], d[0] * p[1] - d[1] * p[0]];
-    for (let i = 0; i < n; i++) { const t = .25 + .75 * (i + 1) / n, from = V(a, d, L * t), c = (i % 2 ? 1 : -1) * wide * (1.05 - .75 * t) + pm(.12), z = pm(wide * .8), dir = unit([0, 1, 2].map(m => d[m] + p[m] * c + q[m] * z + (m === 1 ? .12 : 0))), l = len * (.65 + .5 * r()), m = V(from, dir, l * .55), end = V(V(from, dir, l), [0, 1, 0], l * (form === 'pine' ? 0 : .10)); line([from, m, end], { width: willow ? .034 : .042, dark: .68, taper: .75 }); }
+    for (let i = 0; i < n; i++) { const t = .25 + .75 * (i + 1) / n, from = V(a, d, L * t), c = (i % 2 ? 1 : -1) * wide * (1.05 - .75 * t) + pm(.12), z = pm(wide * .8), dir = unit([0, 1, 2].map(m => d[m] + p[m] * c + q[m] * z + (m === 1 ? .12 : 0))), l = len * (.65 + .5 * r()), m = V(from, dir, l * .55), end = V(V(from, dir, l), [0, 1, 0], l * (form === 'pine' ? 0 : .10)); line([from, m, end], { width: e.whole ? .042 : willow ? .034 : .042, dark: .68, taper: .75 }); }
   };
   const limbs = willow ? 9 : form === 'pine' ? 9 : 7, top = heart(rings), rise = H - fork;
   for (let i = 0; i < limbs; i++) {
@@ -47,10 +47,10 @@ export function draw(e, { P, pen, draws }) {
     const start = form === 'pine' ? V(top, [lean / H * 2, 1, 0], up * .9) : V(top, [Math.cos(a), 0, Math.sin(a)], thick * .4), over = lean * (fork + up) / H * .6;
     const knee = [start[0] + Math.cos(a + pm(.2)) * reach * .42, start[1] + (form === 'pine' ? up * .05 : up * .45), start[2] + Math.sin(a + pm(.2)) * reach * .42], tip = [top[0] + over + Math.cos(a) * reach * .8, form === 'pine' ? knee[1] + pm(H * .02) : fork + up * .85, top[2] + Math.sin(a) * reach * .8];
     line([start, knee], { width: thick * .24, dark: .82, taper: .3 }); line([knee, tip], { width: thick * .16, dark: .8, taper: .6 });
-    const len = W * (willow ? .15 : .12); fan(knee, tip, len, willow ? 9 : 6, .95);
-    for (let j = 0; j < (willow ? 3 : 2); j++) {           // it forks, and each fork ends in a fan of its own
+    const len = W * (willow ? .15 : .12); fan(knee, tip, len, e.whole ? 6 : willow ? 9 : 6, .95);
+    for (let j = 0; j < (willow && !e.whole ? 3 : 2); j++) {           // it forks, and each fork ends in a fan of its own
       const t = .2 + .3 * j, from = V(knee, tip.map((v, m) => v - knee[m]), t), b = a + (j % 2 ? 1 : -1) * (.45 + .35 * r()), l = reach * (.42 + .2 * r()), g = [from[0] + Math.cos(b) * l, from[1] + (form === 'pine' ? pm(H * .02) : Math.min(H - from[1], rise * (.12 + .22 * r()))), from[2] + Math.sin(b) * l];
-      line([from, g], { width: thick * .1, dark: .75, taper: .6 }); fan(from, g, len * .9, willow ? 8 : 5, 1);
+      line([from, g], { width: thick * .1, dark: .75, taper: .6 }); fan(from, g, len * .9, e.whole ? 4 : willow ? 8 : 5, 1);
     }
   }
 }

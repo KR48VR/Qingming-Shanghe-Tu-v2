@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import * as P from './painter.js';
 
 const WIDE = 1024 * 4;                                   // dots across the lines' table: a line takes 4
-const LINE_W = .46, LINE_L = 6, FACE = 1.8, PACE = .5;             // in dots of the screen: a line thinner or shorter, or a face smaller, is not drawn
+const LINE_W = .5, LINE_L = 7, FACE = 1.8, PACE = .5;             // in dots of the screen: a line thinner or shorter, or a face smaller, is not drawn
 const step = v => Math.pow(2, Math.floor(Math.log2(Math.max(v, 1e-3)) * 3) / 3);      // sizes are taken in steps, so that the lists are not written again at every pace
 const toEye = new THREE.Vector3(), mid = new THREE.Vector3();
 
@@ -70,7 +70,7 @@ export class LinePool {
   /** Lines in three groups, each from the most to the least visible: always wanted; hidden or drawn by the painter as seen from his side; a tree's branches. */
   sort(list) {
     for (const c of list) {
-      const g = [[], [], [], []]; for (let i = c.lines[0]; i < c.lines[1]; i++) { const l = Math.hypot(this.a[3 * i] - this.b[3 * i], this.a[3 * i + 1] - this.b[3 * i + 1], this.a[3 * i + 2] - this.b[3 * i + 2]), s = Math.min(this.width[i] / LINE_W, l / (this.tree[i] ? 4 : LINE_L)); g[this.tree[i] ? 3 : this.saw[i] === 3 ? 1 : this.back[i] ? 2 : 0].push([s, i]); }
+      const g = [[], [], [], []]; for (let i = c.lines[0]; i < c.lines[1]; i++) { const l = Math.hypot(this.a[3 * i] - this.b[3 * i], this.a[3 * i + 1] - this.b[3 * i + 1], this.a[3 * i + 2] - this.b[3 * i + 2]), s = Math.min(this.width[i] / LINE_W, l / (this.tree[i] ? 6 : LINE_L)); g[this.tree[i] ? 3 : this.saw[i] === 3 ? 1 : this.back[i] ? 2 : 0].push([s, i]); }
       c.groups = g.map(q => { q.sort((a, b) => b[0] - a[0]); return { size: Float32Array.from(q, s => s[0]), order: Uint32Array.from(q, s => s[1]) }; });
     }
     this.sign = null;
