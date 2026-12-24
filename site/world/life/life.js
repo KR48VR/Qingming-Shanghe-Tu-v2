@@ -30,6 +30,7 @@
 import { WalkMap } from './walkmap.js';
 import { Passage } from './boat.js';
 import { People } from './people.js';
+import { RULES, SOURCES } from '../kinds/evidence.js';
 
 const CALM = { rest: 6, stand: 6, sit: 6, squat: 6, lean: 6, 'stand-pole': 6, pull: 2, push: 2, bend: 2, call: 2, point: 2, lead: 2, easy: 9, 'at-rail': 9, seated: 9, 'on-ground': 9, tend: 5, crouch: 5, order: 9, waits: 5, 'back-rest': 9 };
 /** Someone who only breathes, or works slowly on the spot: nothing of theirs moves fast enough to need every step of the clock. */
@@ -61,6 +62,7 @@ export function addLife(world, data, walk) {
       if (!a) return rest; const out = [line(people.now(a), NOW())], next = people.after(a); if (next) out.push(line(next, ['Next: ', '接着：'])); const r = a.c.role, animal = a.f.kind !== 'person', who = /^(a|an) /.test(r.en) ? r.en : (/^[aeiou]/.test(r.en) ? 'an ' : 'a ') + r.en;
       const role = animal ? { mark: r.mark, en: `${who[0].toUpperCase()}${who.slice(1)}.`, zh: `${r.zh}。` } : { mark: r.mark, en: `Perhaps ${who}. Why: ${r.why}.`, zh: `可能是${r.zh}。依据：${r.why_zh}。` };
       if (world.clock.steps || e.figure.kind === 'thing' || !animal) out.push(role); if (animal && !world.clock.steps && e.figure.kind !== 'thing' && /^画中可见：/.test(rest[0]?.zh)) out[0] = { ...out[0], zh: rest[0].zh.replace(/^画中可见：/, NOW()[1]) };      // at the painted moment the line of what is seen says it in full in Chinese too
+      for (const k of a.c.tells || []) { const q = RULES[k], s = SOURCES[q.src]; out.push({ mark: q.mark, src: q.src, where: q.where, en: `${q.en} Source: ${s[0]}, ${q.where}.`, zh: `${q.zh}出处：${s[1]}（${q.where}）。` }); }      // where scholars differ on the boat they are in: each side, as the boat's own card has it
       rest = rest.filter(l => !/^可能是：/.test(l.zh || '')); return [...out, ...(e.figure.kind === 'thing' ? rest : rest.slice(1))];
     },
   };

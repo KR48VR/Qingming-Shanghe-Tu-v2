@@ -1,0 +1,10 @@
+/* V3: what kind of boat, on the cards of the four who are carried in it, at 0, 45 and 150 s: told as a dispute, both sides, each with its source, and in the very words of the boat's own card.
+     node --import ./world/checks/three_in_node.mjs world/checks/try_boat_kind.mjs */
+import { load, J } from './life_world.mjs'; import { kinds } from '../src/kinds/index.js'; import * as card from '../src/card.js';
+const { world, life } = await load({ life: true }), data = J('world/data/sections/bridge/behaviour.json'), book = J('site/world/data/sources.json'); card.useBook(book, data.because);
+const boat = world.entries.find(e => e.thing?.id === 'bridge-b-03' && e.kind !== 'figure'), WORD = /passenger boat|grain boat|kind of boat|客船|漕船/i, SIDES = [['yuhui-2012b', /passenger boat/, /客船/], ['dpm-record', /grain boat/, /漕船/]], wrong = [], said = new Set(); let n = 0;
+world.clock.paintedMoment(); for (const t of [0, 45, 150]) { while (world.clock.t < t - 1e-6) world.clock.step(); const own = card.tidy(boat, life.says(boat, kinds[boat.kind].says(boat, boat.mark))).filter(l => WORD.test(l.en + l.zh));
+  for (const k of ['022', '023', '037', '039']) { const e = world.byId.get('bridge-p-' + k), l = card.tidy(e, life.says(e, kinds.figure.says(e, e.mark))).filter(l => WORD.test(l.en + l.zh)); n++;
+    for (const q of l) { said.add(`[${q.mark}] ${q.en} (${card.cite(q.src, 'en')}) | ${q.zh}（${card.cite(q.src, 'zh')}）`); if (q.mark !== 'disagree') wrong.push(`p-${k} at ${t}: marked ${q.mark}`); if (!own.some(o => o.en === q.en && o.zh === q.zh)) wrong.push(`p-${k} at ${t}: not as on the boat`); }
+    for (const [id, en, zh] of SIDES) if (!l.some(q => q.src.some(s => s.id === id && s.where) && en.test(q.en) && zh.test(q.zh))) wrong.push(`p-${k} at ${t}: no ${id}`); } }
+console.log(`${wrong.length ? 'FAIL' : 'pass'}  V3  ${n} cards of 4 people at 0, 45 and 150 s, both languages: the kind of boat as a dispute, both sides with sources and as on the boat itself; otherwise ${wrong.length} ${wrong.slice(0, 6).join('; ')}`); for (const s of said) console.log('      ' + s); process.exit(wrong.length ? 1 : 0);
