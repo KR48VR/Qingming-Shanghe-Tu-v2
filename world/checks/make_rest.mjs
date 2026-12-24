@@ -18,7 +18,7 @@ const SEAT = {
   '079': { at: [212.62, 16.17], face: 8, table: [.52, 212.7, 16.75], b: 's-15', why: 'the bench under the mat shed' },
   '167': { at: [194.1, -13.57], face: 0, table: [.84, 194.1, -13.2], b: 's-35', why: 'the bench in the shop' },
   '168': { at: [201.99, 9.40], face: -49, b: 'o-33', why: 'the bench beside the big umbrella' },
-  '189': { at: [196.3, 15.86], face: 179, table: [.69, 196.3, 15.33], b: 'o-38', why: 'the stool at the table under the shed' },
+  '189': { at: [196.17, 15.742], over: .028, face: 179, table: [.69, 196.3, 15.33], b: 'o-38', why: 'the stool at the table under the shed' },
   '196': { at: [196.28, 14.53], face: 0, table: [.69, 196.2, 15.2], b: 's-36', why: 'the bench at the table under the shed, on the other side of it' },
   '210': { at: [178.4, -12.37], face: 0, b: 's-37', why: 'the bench of the shop next door' },
   '212': { at: [175.45, -15.04], face: 180, table: [.82, 175.4, -15.5], b: 's-41', why: 'the bench in the open house' },
@@ -40,7 +40,7 @@ if (process.argv[2] === 'places') {
   /* the seat comes under the hips: they are set over it, and raised or let down with it, their feet hanging a little where the bench is higher than the painted sitter */
   for (const [n, s] of Object.entries(SEAT)) { const f = get(n), t = touch(f), dx = t.pelvis[0] - f.X, dz = t.pelvis[2] - f.Z, under = t.hipsUnder[1] - f.Y; let X, Z, Y;
     if (s.edge) { X = s.edge[0] - dx; const u = z => H.under([s.edge[0], .3, z], .1, .6, 0); let z = f.Z; while (u(z)?.id.includes('landing')) z += .02; s.at = [s.edge[0], z - .16]; Z = s.at[1] - dz; Y = u(z - .16).Y - under; }
-    else { if (s.size && sizes[f.id] !== s.size) { sizes[f.id] = s.size; fs.writeFileSync(F, JSON.stringify(old)); console.log(n, 'is taken at', s.size, 'm: run this once more'); process.exit(); } if (s.first) s.at = s.first; const g = world.standAt(s.at[0], s.at[1], f.Y).Y, q = H.under([s.at[0], g + .62, s.at[1]], 0, .5, .03); if (!q) { console.log(n, 'no seat found at', s.at); continue; } X = s.at[0] - dx; Z = s.at[1] - dz; const gap = q.Y - (g + under); Y = g + gap; if (gap < 0) Y = g + min(0, gap + .04); if (f.layout.on === 'deck') Y = undefined; }
+    else { if (s.size && sizes[f.id] !== s.size) { sizes[f.id] = s.size; fs.writeFileSync(F, JSON.stringify(old)); console.log(n, 'is taken at', s.size, 'm: run this once more'); process.exit(); } if (s.first) s.at = s.first; const g = world.standAt(s.at[0], s.at[1], f.Y).Y, q = H.under([s.at[0], g + .62, s.at[1]], 0, .5, .03); if (!q) { console.log(n, 'no seat found at', s.at); continue; } X = s.at[0] - dx; Z = s.at[1] - dz; const gap = q.Y - (g + under); Y = g + gap; if (gap < 0) Y = g + min(0, gap + (s.over ?? .04)); if (f.layout.on === 'deck') Y = undefined; }
     put(f, X, Z, Y, `is seated on ${s.why}`); }
   /* leaning: the least shift along or across that brings a hand, an arm or the body to the rail */
   const parts = f => { const t = touch(f); return [...t.hands, ...t.arms, ...t.elbows, t.belly, t.back, t.hipsFront, t.hipsBack, t.chest]; };

@@ -173,7 +173,7 @@
 "bridge-p-186":{"move":"easy","how":{"v":1}},
 "bridge-p-187":{"move":"easy","how":{"v":0}},
 "bridge-p-188":{"move":"easy","how":{"v":1}},
-"bridge-p-189":{"move":"seated","how":{"seat":0.297,"foot":0,"table":{"h":0.422,"z":0.324},"at":"eat"},"at":[0,0.212],"face":179},
+"bridge-p-189":{"move":"seated","how":{"seat":0.297,"foot":0,"table":{"h":0.422,"z":0.264},"at":"eat"},"at":[0,0.212],"face":179},
 "bridge-p-190":{"move":"easy","how":{"v":5,"hands":{"L":[0.157,0.523,0.02]}}},
 "bridge-p-191":{"move":"easy","how":{"v":1}},
 "bridge-p-193":{"move":"crouch","how":{"low":0}},

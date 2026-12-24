@@ -60,7 +60,8 @@ export function addLife(world, data, walk) {
       if (e.thing?.id === 'bridge-b-03' && world.clock.steps) { const [en, zh] = boat.says(), b = data.because.trouble; return [line({ en, zh, because: 'trouble' }, NOW()), ...rest]; }
       if (!a) return rest; const out = [line(people.now(a), NOW())], next = people.after(a); if (next) out.push(line(next, ['Next: ', '接着：'])); const r = a.c.role, animal = a.f.kind !== 'person', who = /^(a|an) /.test(r.en) ? r.en : (/^[aeiou]/.test(r.en) ? 'an ' : 'a ') + r.en;
       const role = animal ? { mark: r.mark, en: `${who[0].toUpperCase()}${who.slice(1)}.`, zh: `${r.zh}。` } : { mark: r.mark, en: `Perhaps ${who}. Why: ${r.why}.`, zh: `可能是${r.zh}。依据：${r.why_zh}。` };
-      if (world.clock.steps || e.figure.kind === 'thing' || !animal) out.push(role); rest = rest.filter(l => !/^可能是：/.test(l.zh || '')); return [...out, ...(e.figure.kind === 'thing' ? rest : rest.slice(1))];
+      if (world.clock.steps || e.figure.kind === 'thing' || !animal) out.push(role); if (animal && !world.clock.steps && e.figure.kind !== 'thing' && /^画中可见：/.test(rest[0]?.zh)) out[0] = { ...out[0], zh: rest[0].zh.replace(/^画中可见：/, NOW()[1]) };      // at the painted moment the line of what is seen says it in full in Chinese too
+      rest = rest.filter(l => !/^可能是：/.test(l.zh || '')); return [...out, ...(e.figure.kind === 'thing' ? rest : rest.slice(1))];
     },
   };
   const NOW = () => { const s = Math.round(world.clock.t); return s ? [`Now, ${s} seconds after the painted moment: `, `现在（画中一刻之后 ${s} 秒）：`] : ['At the painted moment: ', '画中的一刻：']; };
