@@ -29,3 +29,4 @@ for a in range(-4, 5):
     for b in range(-4, 5):
         if a * a + b * b <= 16: by |= drawn[np.clip(wy[k] + a, 0, H - 1), np.clip(wx[k] + b, 0, W - 1)]
 print(f"{'pass' if hit[15] >= .8 else 'FAIL'}  V3  {len(ys)} dots of his water lines found in the open water of the stretch: {hit[15]*100:.1f} in 100 have a drawn stroke within 15 dots (wanted 80), {hit[4]*100:.1f} within 4; a dot taken anywhere on the water has one within 4 in {by.mean()*100:.1f} of 100: the strokes lie so close that 15 dots is an easy mark, and the 4 is the one to read")
+raise SystemExit(0 if hit[15] >= .8 else 1)
