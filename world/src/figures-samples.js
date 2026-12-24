@@ -54,7 +54,13 @@ function many(list) {
   const crowd = addFigures(world, { figures: list, things: [], place: r => at.get(r) }, { entries: list.map(r => ({ id: r.id, box: [0, -1e5, 1e6, 1e5] })) }), c = new THREE.PerspectiveCamera(60, 1.5, .1, 200); c.position.set(0, 2.2, 6); c.lookAt(0, .6, -6); c.updateMatrixWorld(); crowd.still = true; crowd.write(); return { scene, crowd, camera: c };
 }
 function crowdView(s, W, H, mode) { if (renderer.domElement.width !== W || renderer.domElement.height !== H) { renderer.setPixelRatio(1); renderer.setSize(W, H, false); } shared.uSize.value.set(W, H); shared.uMinInk.value = 1.1; shared.uShow.value = 0; shared.uEye.value.copy(s.camera.position); const near = s.crowd.list.map((f, i) => [Math.hypot(f.X, f.Z - 6), i]).sort((a, b) => a[0] - b[0]), want = new Int8Array(near.length); near.forEach(([, i], k) => { want[i] = mode === 'fine' ? 0 : k < 6 ? 0 : k < 18 ? 1 : 2; }); s.crowd.batch.setDetail(want); }
-window.samples = { many, crowdView, stage, of, shoot, cut, BOX, renderer, fresh, was, THREE };
+/** One person, animal or thing of the count by itself, with those who carry it: for looking at loads and the chair (checks). */
+function solo(id) {
+  const all = new Map([...old.figures, ...old.things].map(r => [r.id, r])), r0 = structuredClone(all.get(id)), list = [{ ...r0, rides: undefined }], M = r0.kind === 'animal' ? { horse: 1.36, mule: 1.2 }[r0.animal] || 1.05 : 1.65; const scene = new THREE.Scene(), world = { scene, parts: [], entries: [], byId: new Map(), clock: new Clock(), addObject(o) { this.parts.push(o); scene.add(o); return o; }, standAt: () => ({ Y: 0 }), deckHeight: () => null };
+  const by = (r0.by || []).map(i => structuredClone(all.get(i))); [...list, ...by].forEach(r => { r.dots = (r.kind === 'animal' ? M : 1.65) * P.scaleAt(r.foot[0]); }); const crowd = addFigures(world, { figures: [...list.filter(r => r.kind !== 'thing'), ...by], things: list.filter(r => r.kind === 'thing'), place: () => ({ X: 0, Y: 0, Z: 0 }) }, { entries: [...list, ...by].map(r => ({ id: r.id, box: [0, -1e5, 1e6, 1e5] })) }); crowd.still = true;
+  return { key: 'A', world, crowd, scene, list, main: crowd.byId.get(id) };
+}
+window.samples = { solo, many, crowdView, stage, of, shoot, cut, BOX, renderer, fresh, was, THREE };
 
 /* ---- the page ---- */
 const T = {
