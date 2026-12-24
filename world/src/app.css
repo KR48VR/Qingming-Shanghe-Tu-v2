@@ -42,7 +42,8 @@ main { position: relative; flex: 1; min-height: 0; }
 .touch .pad { display: block; } .touch .lift { display: flex; } .still .pad, .still .lift, .paint .pad, .paint .lift { display: none !important; }
 
 .sheet { position: absolute; background: var(--paper); border: 1px solid #8d8571; border-radius: 4px; padding: 10px 12px; z-index: 3; }
-.card { left: 12px; top: 12px; width: min(400px, calc(100% - 24px)); max-height: calc(100% - var(--bar) - 20px); overflow: auto; overscroll-behavior: contain; }
+.card { left: 12px; top: 12px; width: min(400px, calc(100% - 24px)); max-height: calc(100% - var(--bar) - 20px); overflow: auto; overscroll-behavior: contain; contain: paint;
+  background: rgba(244, 241, 234, .996); }      /* a hair short of solid: a browser may leave out the picture behind a solid sheet, and one was seen to leave it out below the sheet's edge as well, where the sheet scrolls */
 .card.right { left: auto; right: 12px; }
 .card h2 { font: 600 19px/1.25 var(--serif); margin: 0 52px 6px 0; min-height: 34px; display: flex; align-items: center; } .card h2 { flex-wrap: wrap; gap: 0 10px; } .card h2 .mark { font-family: var(--sans); } .card p { margin: 9px 0; }
 .card .close { position: absolute; right: 4px; top: 4px; width: 44px; min-height: 44px; padding: 0; border: 0; font-size: 22px; background: none; }
@@ -76,7 +77,7 @@ main { position: relative; flex: 1; min-height: 0; }
 @media (max-width: 620px), (max-height: 480px) {
   .banner { padding: 0 8px; } .banner .long { display: none; } .banner .brief { display: block; } .banner .brief span { display: inline-block; }
   button, select { padding: 4px 9px; font-size: 14px; } #stretch { max-width: 132px; } .shares { width: 226px; right: 8px; top: 8px; }
-  #stretch { flex: 0 1 auto; min-width: 72px; } .bar > div:first-of-type { flex-wrap: nowrap; }
+  .bar > div:first-of-type { flex-wrap: nowrap; } .bar > div:first-of-type > .seg { flex: none; } #stretch { flex: 0 1 auto; min-width: 72px; }
   .carded .shares, .carded .pad, .carded .lift { display: none !important; }
 }
 @media (max-width: 620px) {
@@ -100,7 +101,7 @@ main { position: relative; flex: 1; min-height: 0; }
 /* A phone at double size, upright or on its side: one button brings all the controls, and a card or the help has the whole screen. */
 @media (max-width: 300px), (max-height: 240px) {
   .banner { font-size: 13px; line-height: 13px; padding: 0 6px 2px; } .banner a { font-size: 14px; line-height: 1.2; }
-  #menu { display: block; align-self: center; } .bar { padding: 4px 6px 6px; } .bar > .clock, .bar > .row { display: none !important; } .carded .bar, .helped .bar { display: none; }
+  #menu { display: block; align-self: center; pointer-events: auto; } .bar { padding: 4px 6px 6px; } .bar > .clock, .bar > .row { display: none !important; } .carded .bar, .helped .bar { display: none; }
   .menu .bar { inset: 0; top: 0; flex-flow: row wrap; align-content: flex-start; justify-content: center; overflow-y: auto; pointer-events: auto; background: var(--paper); z-index: 4; padding: 8px; } .menu .bar > .row { display: contents !important; } .menu #menu { flex: 0 0 auto; margin: 0 20%; }
   .pad { width: 72px; height: 72px; left: 6px; bottom: 60px; } .pad span { width: 30px; height: 30px; margin: -15px; } .lift { right: 6px; bottom: 60px; } .lift button { width: 44px; height: 44px; } .menu .pad, .menu .lift { display: none !important; }
   #card, #card.low, #card.right, .sheet.help { inset: 3px; width: auto; max-height: none; margin: 0; padding: 6px 9px; } .card h2 { font-size: 17px; margin: 44px 0 4px; } .card .short, .card .foot { display: block; } .card canvas, .card.all canvas { max-width: 100%; max-height: 90px; } .card .lead { -webkit-line-clamp: none; display: block; } .card .foot button { margin: 6px 0 0; } .help ul { padding-left: 14px; }
