@@ -8,6 +8,7 @@
      deck(entry, P)    (optional)     a surface to walk on above the ground: see bridge.js
 
    and add it to the list below. An entry is one item of world/data/ground.json. */
+import * as shade from '../shade.js';
 import * as building from './building.js';
 import * as tree from './tree.js';
 import * as wall from './wall.js';
@@ -18,7 +19,7 @@ import * as figure from './figure.js';               // people and animals: not 
 import * as doubtful from './doubtful.js';           // what the count could not make out: flat cut-outs of the painting
 
 export const kinds = {
-  building, tree, wall, bridge, built, figure, doubtful,
+  building, tree, wall, bridge, built, figure, doubtful, shade,
   bank: flat.of({ en: 'The water’s edge', zh: '水边' }), water: flat.of({ en: 'Water', zh: '水面' }), land: flat.of({ en: 'Open ground', zh: '空地' }),
   road: flat.of({ en: 'Road', zh: '道路' }), path: flat.of({ en: 'Path', zh: '小路' }), square: flat.of({ en: 'Open square', zh: '空场' }), field: flat.of({ en: 'Field', zh: '田地' }),
 };

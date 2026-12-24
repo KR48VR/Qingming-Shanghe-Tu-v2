@@ -1,5 +1,6 @@
 /* The world: its entries, everything drawn, where one can stand, and the counting picture. It knows nothing of the
    page. Later builders add things with world.addObject(object3D, {x}) and movers with world.clock.add(...). */
+import { Shade } from './shade.js';
 import * as THREE from 'three';
 import * as P from './painter.js';
 import { startLens, lens } from './looks/lens.js';
@@ -22,8 +23,8 @@ export class World {
     this.ground = new Ground({ entries: this.entries, look, tiles, onLoad }); this.scene.add(this.ground.group);
     this.washes = look.washMaterial(); this.lines = look.inkMaterial(); this.cuts = look.cutMaterial(this.ground.silk); this.gone = []; this.pools = []; this.parts = []; this.decks = []; this.blocks = [];
     this.places.things = new Map(this.made.things.map(t => [t.id, t])); this.build(); this.hiders(); this.clearGround([]); this.setEdge(); this.kin = new Map(['ramp', 'far-ramp'].map(k => [this.byId.get('bridge-bridge/' + k)?.number, this.byId.get('bridge-bridge/deck')?.number]).filter(q => q[0] && q[1]));      // one painted surface under two names: they share their tone (looks/paint.js)
-    if (renderer) this.paint = new look.Paint(this, renderer, look, tiles);
-    if (renderer) { this.river = 1; const im = new Image(), t = new THREE.Texture(im); im.onload = () => { t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; t.needsUpdate = true; look.shared.uRiver.value = t; this.river = 0; onLoad?.(); }; im.onerror = () => { this.river = 0; }; im.src = 'data/river.png'; }      // the painter's water lines
+    this.renderer = renderer; if (renderer) this.paint = new look.Paint(this, renderer, look, tiles);
+    if (renderer) { this.river = 1; const im = new Image(), t = new THREE.Texture(im); im.onload = () => { t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 1; t.needsUpdate = true; look.shared.uRiver.value = t; this.river = 0; onLoad?.(); }; im.onerror = () => { this.river = 0; }; im.src = 'data/river.png'; }      // the painter's water lines
     // The water's drift: a slow breath whose strength wanders by numbered draws. At t = 0 the water lies as painted.
     const w = this.water = { phase: 0, pace: 1, reset() { this.phase = 0; this.pace = 1; }, step(dt, t, draw) { this.pace = Math.min(1.5, Math.max(.6, this.pace + (draw() - .5) * .04)); this.phase += dt * this.pace; }, state() { return [this.phase, this.pace]; } };
     this.clock.add('water', w); this.clock.add('moving parts', this.moving);
@@ -159,6 +160,7 @@ export class World {
   /** view: see Ground.update. Hides what is out of sight, then nothing more: the page draws. */
   prepare(view) {
     this.figures?.prepare(view);
+    if (this.renderer) { this.shade ||= this.figures && new Shade(this, this.renderer); this.shade?.prepare(view, (X, Z) => Q.groundAt(X, Z).on); }
     this.ground.update(view); this.look.shared.uTime.value = this.water.phase;
     for (const o of this.parts) o.visible = !o.userData.hidden && view.sees(o.userData.box, null);
     if (this.paint) {                                      // the painting, as sharp as each thing in sight needs it

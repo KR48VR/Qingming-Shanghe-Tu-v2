@@ -67,7 +67,7 @@ export class Paint {
     this.toneData = new Uint8Array(TONES * TONES * 4); this.tones = new THREE.DataTexture(this.toneData, TONES, TONES); this.tones.needsUpdate = true;
     this.besideData = new Uint8Array(BW * BH * 4); this.beside = new THREE.DataTexture(this.besideData, BW, BH); this.beside.needsUpdate = true; paint.uBeside.value = this.beside;
     paint.uTiles.value = t; paint.uTileAt.value = this.at; paint.uMap.value = this.map.texture;
-    this.clean = new THREE.DataTexture(new Uint8Array(CW * COLS * CH * ROWS * 4), CW * COLS, CH * ROWS); this.clean.needsUpdate = true; renderer.initTexture(this.clean); this.owners = new Owners(world, { CELL, CW, CH, WIDE }); this.own = new Map(); this.kept = new Map();      // the same map, with every patch taken out that is not the surface's own (owners.js) paint.uThingTone.value = this.tones;
+    this.clean = new THREE.DataTexture(new Uint8Array(CW * COLS * CH * ROWS * 4), CW * COLS, CH * ROWS); this.clean.needsUpdate = true; renderer.initTexture(this.clean); this.owners = new Owners(world, { CELL, CW, CH, WIDE }); this.own = new Map(); this.kept = new Map(); paint.uThingTone.value = this.tones;      // clean: the same map, with every patch taken out that is not the surface's own (owners.js)
     const col = new THREE.Color(), a = renderer.getClearAlpha(); renderer.getClearColor(col); renderer.setClearColor(0, 0); renderer.setRenderTarget(this.map); renderer.clear(); renderer.setRenderTarget(null); renderer.setClearColor(col, a);
   }
 

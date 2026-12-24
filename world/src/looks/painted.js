@@ -30,6 +30,7 @@
    Picture 2 is never shown. It is counted for the evidence view's shares, and read when a visitor taps. */
 import * as THREE from 'three';
 import { lens, LENS_GLSL } from './lens.js';
+import { shade, SHADE_GLSL, DARK } from '../shade.js';
 import { paint, PAINT_GLSL, DOT_GLSL, STAND_IN, TREE_IN } from './paint.js';
 export { Paint, STAND_IN, TREE_IN } from './paint.js';
 
@@ -57,7 +58,7 @@ export const shared = {
 const DRAWN_TONES = () => DRAWN.replace(/\b(PLAIN|ROOF|ROOFLIGHT|THATCH|REED|MAT|BASKET|HULL|BRICK|BRICKSHADE|STONE|CLOTH|VALANCE|CLOTHDARK|PLANK|PALE|TIMBER|WOOD|WOODSHADE|REDWOOD|WALL|WALLSHADE|BARK)\b/g, w => names.findIndex(n => n.toUpperCase() === w));
 const EARTH = [.600, .490, .341];                       // the bank as it shows from above beside the bridge, measured on the screen
 const ADDED_TONES = () => ADDED.replace(/\bTRODDEN\b/g, names.indexOf('trodden')).replace('EARTHY', `vec3(${EARTH.join(', ')})`);
-const uniforms = extra => ({ ...lens, ...paint, ...shared, ...extra });
+const uniforms = extra => ({ ...lens, ...paint, ...shared, ...shade, ...extra });
 
 const NOISE = `
 float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
@@ -104,7 +105,7 @@ float drawnInk(int t, vec3 p, vec3 n){
   else if (t == BRICK || t == BRICKSHADE) { float r = floor(b / .085); k = .34 * inkLine(b, .085, .008) + .30 * inkLine(a + mod(r, 2.) * .15, .30, .008) * step(.0, 1.); }
   else if (t == STONE) { float r = floor(b / .34); k = .40 * inkLine(b + wob, .34, .02) + .36 * inkLine(a + hash(vec2(r, 3.)) * .7, .78, .02); }
   else if (t == CLOTH || t == VALANCE || t == CLOTHDARK) k = .20 * smoothstep(.5, 1., noise(vec2(a * 6.5 + 1.6 * noise(vec2(b * 1.4, a)), b * .7)));
-  else if (t == PLANK || t == PALE || t == TIMBER || t == WOOD || t == WOODSHADE || t == REDWOOD) { float f = 1. - smoothstep(.4, 1.4, max(fwidth(a), fwidth(b)) * 64.); k = f * .20 * smoothstep(.60, .84, max(grainy(vec2(a * 2.1, b * 64.)), grainy(vec2(a * 64. + 5., b * 2.1)) * step(.5, float(t == TIMBER)))); }
+  else if (t == PLANK || t == PALE || t == TIMBER || t == WOOD || t == WOODSHADE || t == REDWOOD) { float f = 1. - smoothstep(.4, 1.4, max(fwidth(a), fwidth(b)) * 64.); if (f > 0.) k = f * .20 * smoothstep(.60, .84, max(grainy(vec2(a * 2.1, b * 64.)), t == TIMBER ? grainy(vec2(a * 64. + 5., b * 2.1)) : 0.)); }
   else if (t == BARK) k = .62 * smoothstep(.46, .66, noise(vec2(a * 7. + 1.5 * noise(vec2(a * 3., b * 3.)), b * 3.2))) + .3 * smoothstep(.6, .8, noise(vec2(a * 23., b * 9.)));
   else if (t == WALL || t == WALLSHADE) k = .12 * smoothstep(.58, .85, noise(vec2(a * 1.1, b * .7))) + .10 * smoothstep(.7, .9, noise(vec2(a * 9., b * 2.)));
   return k > 0. ? clamp(k * (.55 + .6 * noise(vec2(a * 5.3, b * 5.1))), 0., .62) : 0.;
@@ -129,13 +130,13 @@ vec3 addedColour(float entry, float part, int tone, float shade, vec3 where, vec
   }
   bool fixedTone = tone >= 64; vec4 t = vec4(0.); if (!fixedTone) { t = thingTone(entry, part); if (t.a < .5) t = thingTone(entry, 0.); }
   vec3 c = fixedTone || t.a < .5 ? uTones[fixedTone ? tone - 64 : tone] : mix(t.rgb, vec3(.86, .77, .60), .15);
-  vec2 q = where.xz + where.y * vec2(.7, .9);
+  vec2 q = where.xz + where.y * vec2(.7, .9); float slow = noise(q * .9), quick = noise(q * 7.);
   if (cone > 0. && beside.a < .5) beside = t;                        // a scrap too small to have a tone round about it: the thing's own
   if (!fixedTone && beside.a > .5) {                          // an added patch in the middle of a painted surface: the tone round about it, a little paler, and the silk's threads
     float fine = 1. - smoothstep(.6, 2.4, max(fwidth(dot.x), fwidth(dot.y)));
-    vec3 plain = c * (1.05 - .42 * shade) * (.955 + .09 * noise(q * .9) + .05 * (noise(q * 7.) - .5)); c = mix(beside.rgb, vec3(.86, .79, .64), .10) * (1.04 - .3 * shade); return mix(plain, c, cone) * (1. + .05 * (noise(q * .9) - .5) + fine * .11 * (noise(dot * vec2(.09, .55)) + noise(dot * vec2(.55, .09)) - 1.));
+    vec3 plain = c * (1.05 - .42 * shade) * (.955 + .09 * slow + .05 * (quick - .5)); c = mix(beside.rgb, vec3(.86, .79, .64), .10) * (1.04 - .3 * shade); return mix(plain, c, cone) * (1. + .05 * (slow - .5) + fine * .11 * (noise(dot * vec2(.09, .55)) + noise(dot * vec2(.55, .09)) - 1.));
   }
-  return c * (1.05 - .42 * shade) * (.955 + .09 * noise(q * .9) + .05 * (noise(q * 7.) - .5));
+  return c * (1.05 - .42 * shade) * (.955 + .09 * slow + .05 * (quick - .5));
 }
 `;
 /** Faces: painted where the painter saw them, else a wash. See the top of this file. */
@@ -153,8 +154,8 @@ export function washMaterial({ pars = '', pose = '', rest = '' } = {}) {
         p = modelMatrix * p; q = uRest * q; vWear = vec2(1., 1.); if (aRest.w > 1.5) { q = vec4(aRest.xyz, 1.); vWear = aRest.w < 3.99 ? vec2(1., 10. * (aRest.w - 2.)) : aRest.w < 5.99 ? vec2(0., 10. * (aRest.w - 4.)) : vec2(.7, 10. * (aRest.w - 6.)); }      // may it wear the painter's pixels; the size at which he drew it
         if (uShow == 3) p = q;
         vWorld = p.xyz; vRest = q.xyz; vDot = dotOf(q.xyz); vDist = distance(p.xyz, uEye); vTone = int(floor(aTone)); vShade = fract(aTone); vTag = aTag; gl_Position = uLensOn > .5 && uShow != 3 && vTone == ${64 + names.indexOf('bark')} ? vec4(2., 2., 2., 1.) : seeWorld(p.xyz); }`,      // in the painter's view his own trees stand there, not ours
-    fragmentShader: SHOW + NOISE + PAINT_GLSL + BRUSH + DRAWN_TONES() + `
-      uniform float uTurn; flat varying vec2 vWear; uniform vec3 uTones[${names.length}]; varying float vShade; flat varying int vTone; flat varying vec3 vTag; varying vec3 vWorld, vRest; varying float vDist; varying vec2 vDot;
+    fragmentShader: SHOW + NOISE + PAINT_GLSL + BRUSH + SHADE_GLSL + DRAWN_TONES() + `
+      uniform sampler2D uEdge; uniform float uTurn; flat varying vec2 vWear; uniform vec3 uTones[${names.length}]; varying float vShade; flat varying int vTone; flat varying vec3 vTag; varying vec3 vWorld, vRest; varying float vDist; varying vec2 vDot;
       ` + ADDED_TONES() + `
       void main(){
         float entry = floor(vTag.x + .5), part = floor(vTag.z + .5); int mark = int(vTag.y + .5); bool wears = mark == 1, always = part > 7.5; if (always) { part -= 8.; wears = true; } if (vWear.x < .5 || vWear.x < .9 && uLensOn < 1.) wears = false;
@@ -165,10 +166,12 @@ export function washMaterial({ pars = '', pose = '', rest = '' } = {}) {
         vec4 t = vec4(0.); float his = wears && open > .07 ? brushAt(vWorld, uTurn) : 0., much = wears && uPaint > .5 && open > .07 && (his > 0. || uShow > 0) ? always ? 1. : painterSaw(vDot, vRest, entry, .22) : 0.; bool seen = much > .5; much *= his; bool saw = much > .5; if (much > 0.) t = tileColour(vDot, max(length(dx), length(dy)));
         if (uShow == 4) { vec2 g = floor(clamp(vDot, 0., 65535.) + .5); float x = mod(g.x, 4096.); gl_FragColor = vec4(floor(x / 16.), mod(x, 16.) * 16. + floor(g.y / 256.), mod(g.y, 256.), saw ? 255. : 0.) / 255.; return; }
         vec3 c = t.rgb; if (much < 1. || t.a < .5) {
-          bool front = vTone < 64 && vWear.x > .9 && open > .07 && uPaint > .5 && vDot.y > 9. && vDot.y < 1748.; if (front && mark != 1) { vec4 m = mapAt(vDot, ivec2(0)); front = abs(m.x - nearness(vRest)) < .6; }      // on the side the painter faced, and nothing much before it
-          vec3 face = normalize(cross(rx, ry)); float cone = front ? uLensOn >= 1. ? 1. : brushAt(vWorld, uTurn) : 0.; vec3 w = vTone == ${64 + names.indexOf('bark')} && vShade < .001 ? barkColour(vWorld, normalize(cross(dFdx(vWorld), dFdy(vWorld))), normalize(uEye - vWorld)) : addedColour(entry, part, vTone, vShade, vWorld, cone > 0. ? besideTone(vDot, entry) : vec4(0.), vDot, cone);
+          bool front = vTone < 64 && vWear.x > .9 && open > .07 && uPaint > .5 && vDot.y > 9. && vDot.y < 1748.; float cone = front ? uLensOn >= 1. ? 1. : wears ? his : brushAt(vWorld, uTurn) : 0.; if (cone <= 0.) front = false; if (front && mark != 1) { vec4 m = mapAt(vDot, ivec2(0)); front = abs(m.x - nearness(vRest)) < .6; }      // on the side the painter faced, and nothing much before it
+          vec3 face = normalize(cross(rx, ry)); if (!front) cone = 0.; vec3 w = vTone == ${64 + names.indexOf('bark')} && vShade < .001 ? barkColour(vWorld, normalize(cross(dFdx(vWorld), dFdy(vWorld))), normalize(uEye - vWorld)) : addedColour(entry, part, vTone, vShade, vWorld, cone > 0. ? besideTone(vDot, entry) : vec4(0.), vDot, cone);
           w = mix(w, vec3(.17, .135, .095), vTone == ${64 + names.indexOf('bark')} && vShade < .001 ? 0. : drawnInk(vTone >= 64 ? vTone - 64 : vTone, vRest / max(vWear.y, .1), face)); c = mix(w, t.rgb, much * t.a); }
-        gl_FragColor = finish(c, mark == 1 && !seen ? 3. : vTag.y, entry, vDist);
+        if (vWorld.y < .02 && uLensOn < 1.) { vec2 e = texture2D(uEdge, vec2((vWorld.x + 40.) / 540., .5)).rg; c = mix(c, uMist, smoothstep(1.5, 9., max(max(e.r - vWorld.z, vWorld.z - e.g), max(3. - vWorld.x, vWorld.x - 423.)))); }      // the banks' sides thin into the silk with the ground
+        vec3 up = cross(dFdx(vWorld), dFdy(vWorld)); float under = up.y * up.y > .36 * dot(up, up) ? shadeAt(vWorld, false) : 0.; if (under > 0.) c *= 1. - ${DARK} * under * vec3(1., 1., .86);
+        gl_FragColor = finish(c, under > .3 ? 3. : mark == 1 && !seen ? 3. : vTag.y, under > .3 ? uShadeNo : entry, vDist);
       }`,
   });
 }
@@ -198,14 +201,14 @@ export function inkMaterial() {
   return new THREE.ShaderMaterial({
     name: 'ink', uniforms: uniforms({ uLines: { value: null } }), side: THREE.DoubleSide, transparent: true, depthWrite: false,
     vertexShader: `precision highp sampler2D;\n` + LENS_GLSL + `
-      attribute float aStroke; uniform sampler2D uLines; uniform vec2 uSize; uniform float uMinInk; uniform vec3 uEye;
+      attribute float aStroke; uniform sampler2D uLines, uEdge; varying float vPast; uniform vec2 uSize; uniform float uMinInk; uniform vec3 uEye;
       varying vec2 vAt; varying float vLong; flat varying vec4 vW; flat varying vec2 vTag; varying float vDist, vThin, vTurn, vSide, vDrew; uniform float uTurn;
       ${BRUSH.replace('uniform vec3 uEye;', '')}
       void main(){
         int i = int(aStroke + .5) * 4, r = i / ${1024 * 4}; i -= r * ${1024 * 4}; vec4 A = texelFetch(uLines, ivec2(i, r), 0), B = texelFetch(uLines, ivec2(i + 1, r), 0), C = texelFetch(uLines, ivec2(i + 2, r), 0), D = texelFetch(uLines, ivec2(i + 3, r), 0);
         vec3 aA = A.xyz, aB = B.xyz; vec4 aW = vec4(A.w, B.w, C.xy);
         vec4 a = seeWorld(aA), b = seeWorld(aB);
-        const float N = .06; vAt = position.xy; vW = aW; vTag = C.zw; vec3 here = mix(aA, aB, position.x); vDist = distance(here, uEye); vDrew = uLensOn >= 1. ? mix(D.z, D.w, position.x) : mix(D.x, D.y, position.x);
+        const float N = .06; vAt = position.xy; vW = aW; vTag = C.zw; vec3 here = mix(aA, aB, position.x); vPast = 1.; if (here.y < .1) { vec2 e = texture2D(uEdge, vec2((here.x + 40.) / 540., .5)).rg; vPast = 1. - smoothstep(1.5, 9., max(max(e.r - here.z, here.z - e.g), max(3. - here.x, here.x - 423.))) * (1. - uLensOn); } vDist = distance(here, uEye); vDrew = uLensOn >= 1. ? mix(D.z, D.w, position.x) : mix(D.x, D.y, position.x);
         vSide = vDrew > 0. ? brushAt(here, uTurn) : 0.; vTurn = aW.y < 5. || uLensOn <= .5 ? 0. : 1.;      // a seed over 10: a tree's stroke, which gives way to the painted tree in the painter's view
         if (a.w < N && b.w < N) { gl_Position = vec4(2., 2., 2., 1.); return; }
         if (a.w < N) a = mix(a, b, (N - a.w) / (b.w - a.w)); else if (b.w < N) b = mix(b, a, (N - b.w) / (a.w - b.w));
@@ -217,12 +220,12 @@ export function inkMaterial() {
         c.xy += vec2(-d.y, d.x) * position.y * px * w / uSize * c.w; c.z -= uLensOn > 0. ? .0004 * c.w : -projectionMatrix[3][2] * .08 / c.w;      // 8 centimetres nearer the eye, however far off: lines indoors must not show through a roof from high up
         vLong = n / max(px, 1.); gl_Position = c; }`,
     fragmentShader: SHOW + NOISE + `
-      uniform float uPaint; varying vec2 vAt; varying float vLong; flat varying vec4 vW; flat varying vec2 vTag; varying float vDist, vThin, vTurn, vSide, vDrew;
+      uniform float uPaint; varying float vPast; varying vec2 vAt; varying float vLong; flat varying vec4 vW; flat varying vec2 vTag; varying float vDist, vThin, vTurn, vSide, vDrew;
       void main(){
         float his = uPaint > .5 && vW.y < 5. && vDrew > .5 ? vSide : 0.; if (uShow > 2 || his > .97) discard;                 // seen from his side, the painter's own line is there
         float dry = vThin < .8 ? .5 : noise(vec2(vAt.x * vLong * .16 + vW.y * 91., vAt.y * 1.3 + vW.y * 37.));      // thinner than a dot: no room for the brush to run dry
         float edge = 1. - smoothstep(.55, 1., abs(vAt.y) + (dry - .5) * .5);
-        float a = edge * vW.z * mix(.62, 1., dry) * vThin * (1. - vTurn) * (1. - his);
+        float a = edge * vW.z * mix(.62, 1., dry) * vThin * vPast * (1. - vTurn) * (1. - his);
         if ((uShow == 2 && a < .3) || a < .004) discard;
         vec4 f = finish(vec3(.16, .125, .085), vTag.y, vTag.x, vDist);
         if (uShow != 2) f.a = a * (1. - .92 * smoothstep(uMistFar.x, uMistFar.y, vDist) * (1. - uLensOn));
@@ -236,12 +239,12 @@ export function inkMaterial() {
    far, so that no whirl is ever torn. That they move is ours. Red: nearness to a stroke; green: his own (1), or filled in where the river is hidden (0). */
 const RIVER = `
 const float PACE = 9., SPAN = 13.;                                // dots a second (at most 14 with the water's own breath); seconds a copy lives
-vec2 riverAt(vec2 d){ return texture2D(uRiver, vec2((d.x - 15400.) / 5500., 1. - d.y / 1424.)).rg; }
+vec2 riverAt(vec2 d){ return texture2D(uRiver, vec2((d.x - 15400.) / 5440., 1. - d.y / 1424.)).rg; }
 float strokes(float v, float f){ float d = (1. - v * 1.0119) * 14., w = 1.05; return (1. - smoothstep(w, w + max(1.1, f * .9), d)) * clamp(2.6 / max(f, 2.6), .35, 1.); }      // d: dots to the heart of the nearest stroke; f: dots to one of the screen
 vec3 riverLines(vec2 d, float t, float f){                        // how much ink, whose line, and how the ink lies round about
+  if (t <= 0.) { vec2 A = riverAt(d); return vec3(strokes(A.r, f), A.g, A.r); }
   vec2 sway = min(t * .2, 1.) * vec2(2.5 * sin(d.y * .031 + t * .21), 1.8 * sin(d.x * .017 - t * .27)); float a = fract(t / SPAN + .5) - .5, b = fract(t / SPAN) - .5, k = 1. - 2. * abs(a);
-  vec2 A = riverAt(d + sway - vec2(PACE * SPAN * a, 0.)), B = t > 0. ? riverAt(d + sway - vec2(PACE * SPAN * b, 0.)) : A; vec2 wide = texture2D(uRiver, vec2((d.x - 15400. - PACE * t * .5) / 5500., 1. - d.y / 1424.), 4.).rg;
-  return vec3(mix(strokes(B.r, f), strokes(A.r, f), k), t > 0. ? 0. : A.g, wide.r);
+  float A = riverAt(d + sway - vec2(PACE * SPAN * a, 0.)).r, B = riverAt(d + sway - vec2(PACE * SPAN * b, 0.)).r; return vec3(mix(strokes(B, f), strokes(A, f), k), 0., mix(B, A, k));
 }
 `;
 /** The ground and the water: the painting's own brushwork, seen through the painter's view.
@@ -253,28 +256,29 @@ export function groundMaterial({ silk, isWater, isBank }) {
     vertexShader: LENS_GLSL + `
       attribute vec2 aDot, aLevel; varying vec2 vDot, vLevel; varying vec3 vWorld; varying float vDist; uniform vec3 uEye;
       void main(){ vDot = aDot; vLevel = aLevel; vWorld = position; vDist = distance(position, uEye); gl_Position = seeWorld(position); }`,
-    fragmentShader: SHOW + NOISE + PAINT_GLSL + BRUSH + `
+    fragmentShader: SHOW + NOISE + PAINT_GLSL + BRUSH + (isWater || isBank ? '' : SHADE_GLSL) + `
       uniform sampler2D uEdge; varying vec2 vDot, vLevel; varying vec3 vWorld; varying float vDist; uniform float uTime, uFine, uGrain;
       uniform sampler2D uTile, uMask, uSilk${isWater ? ', uRiver' : ''}; uniform vec4 uBox, uMaskBox; uniform float uHas;
       ${isWater ? RIVER : ''}
       void main(){
         ${isWater || isBank ? '' : 'if (texture2D(uMask, (vLevel - uMaskBox.xy) / uMaskBox.zw).r > .5) discard;'}
         vec2 dot0 = vDot;
-        ${isWater ? `float stir = min(uTime * .25, 1.);
-        dot0 += stir * vec2(3.2 * sin(vDot.y * .045 + uTime * .9 + 2. * noise(vDot * .01)), 1.6 * sin(vDot.x * .03 - uTime * .7 + 3. * noise(vDot * .013)));` : ''}
+        ${isWater ? `if (uLensOn > 0.) { float stir = min(uTime * .25, 1.);
+        dot0 += stir * vec2(3.2 * sin(vDot.y * .045 + uTime * .9 + 2. * noise(vDot * .01)), 1.6 * sin(vDot.x * .03 - uTime * .7 + 3. * noise(vDot * .013))); }` : ''}
         float off = max(max(-vDot.y, vDot.y - ${1757}.), max(-vDot.x, vDot.x - ${36824}.));      // dots beyond the painting's edge
-        float cover = off > 0. || vDot.x < 14. || vDot.x > 36798. || vDot.y < 9. || vDot.y > 1748. ? 1. : texture2D(uMask, (vDot - uMaskBox.xy) / uMaskBox.zw).g;
-        cover = smoothstep(.2, .7, cover); float his = 0.; if (uShow >= 3) discard; ${isWater ? 'if (uLensOn < 1.) cover = 1.;' : 'if (cover < 1.) cover = max(cover, 1. - brushAt(vWorld, 0.));'}                 // the mask holds the hand-drawn outlines and, round every built thing, a margin
+        bool ours = uLensOn < 1. && ${isWater ? 'true' : 'vDot.x > 15400. && vDot.x < 20900.'};      // the river is drawn by us, from his lines; so is the ground of the bridge stretch, where hardly a hand's breadth is left between those who stand on it
+        float cover = ours || off > 0. || vDot.x < 14. || vDot.x > 36798. || vDot.y < 9. || vDot.y > 1748. ? 1. : texture2D(uMask, (vDot - uMaskBox.xy) / uMaskBox.zw).g, his = 0.;
+        if (uShow >= 3) discard; if (!ours) { cover = smoothstep(.2, .7, cover); if (cover < 1.) cover = max(cover, 1. - brushAt(vWorld, 0.)); }                 // the mask holds the hand-drawn outlines and, round every built thing, a margin
         vec3 silk = texture2D(uSilk, clamp(vDot / vec2(36824., 1757.), vec2(.0008, .02), vec2(.9992, .98))).rgb;
         float near = 1. - smoothstep(6., 45., vDist * (1. - uLensOn));
-        float weave = ((noise(vDot * vec2(.05, .55)) + noise(vDot * vec2(.55, .05)) - 1.) * .13 + (noise(vDot * vec2(.3, 1.1)) - .5) * .10 * near) * uFine;   // threads of the silk
-        silk = silk * (1. + weave + .05 * (noise(vDot * .02) - .5));
+        float fd = max(length(dFdx(vDot)), length(dFdy(vDot))), weave = fd < ${isWater ? '1.2' : '2.6'} || uLensOn > 0. ? (1. - smoothstep(${isWater ? '.6, 1.2' : '1.3, 2.6'}, fd) * (1. - uLensOn)) * ((noise(vDot * vec2(.05, .55)) + noise(vDot * vec2(.55, .05)) - 1.) * .13 + (near > 0. ? (noise(vDot * vec2(.3, 1.1)) - .5) * .10 * near : 0.)) * uFine : 0.;   // threads of the silk, where the screen can show them
+        silk = silk * (1. + weave${isWater ? '' : ' + .05 * (noise(vDot * .02) - .5)'});
         vec3 c = silk;
         if (uHas > .5 && cover < 1.) c = mix(texture2D(uTile, (dot0 - uBox.xy) / uBox.zw).rgb, silk, cover);
         ${isWater ? 'c *= mix(vec3(.80, .90, .93), vec3(.97, .99, .99), uLensOn);' : ''}
         if (cover > 0.) {                                         // DRAWN, not painted: the water's lines and the earth's dry strokes, in our own ink
           vec2 q = vWorld.xz; float f = max(fwidth(q.x), fwidth(q.y)); if (f < ${isWater ? '9.' : '.17'}) {
-          ${isWater ? `vec3 r = riverLines(vDot, uTime, max(length(dFdx(vDot)), length(dFdy(vDot)))); his = r.y * (1. - uLensOn); c *= 1.06 - .22 * r.z; c = mix(c, vec3(.215, .205, .16), cover * r.x * .56 * uFine);`
+          ${isWater ? `vec3 r = riverLines(vDot, uTime, fd); his = r.y * (1. - uLensOn); c *= 1.05 - .15 * r.z; c = mix(c, vec3(.215, .205, .16), cover * r.x * .56 * uFine);`
           : `float line = smoothstep(.55, .8, noise(q * .33)); if (line > 0.) line *= smoothstep(.70, .86, noise(vec2(q.x * .55 + q.y * .2, q.y * 5.5))) * (1. - smoothstep(.05, .18, f)); if (line > 0.) c = mix(c, vec3(.30, .235, .16), cover * line * .22 * uFine);`}
         } }
         ${isBank ? 'c *= .9;' : ''}
@@ -292,9 +296,10 @@ export function groundMaterial({ silk, isWater, isBank }) {
           c = mix(c, vec3(.27, .2, .13), close * (.42 * speck + .13 * dry)); grain = abs(weave2) + close * (.42 * speck + .13 * dry);
         }
         // THE EDGE OF THE WORLD: past the last painted thing the ground thins into bare silk
-        vec2 edge = texture2D(uEdge, vec2((vWorld.x + 40.) / 540., .5)).rg; float past = max(edge.r - vWorld.z, vWorld.z - edge.g); c = mix(c, uMist, max(smoothstep(1.5, 12., past) * (1. - uLensOn), smoothstep(0., 620., max(-vDot.x, vDot.x - 36824.))));
+        vec2 edge = texture2D(uEdge, vec2((vWorld.x + 40.) / 540., .5)).rg; float past = max(max(edge.r - vWorld.z, vWorld.z - edge.g), max(3. - vWorld.x, vWorld.x - 423.)); c = mix(c, uMist, max(smoothstep(1.5, 12., past) * (1. - uLensOn), smoothstep(0., 620., max(-vDot.x, vDot.x - 36824.))));
         ${isWater ? 'if (his > .5) cover = 0.;' : ''} float mark = off > 0. ? 4. : cover > .5 || grain > .05 ? 3. : 1.;             // where the added grain shows, it counts as added
-        gl_FragColor = finish(c, mark, 0., vDist);
+        ${isWater || isBank ? 'const float under = 0., no = 0.;' : `float under = shadeAt(vWorld, true), no = 0.; if (under > 0.) { under *= .9 + .1 * noise(vWorld.xz * 9.); if (under > .3) { no = uShadeNo; mark = 3.; } c *= 1. - ${DARK} * under * vec3(1., 1., .86); }`}
+        gl_FragColor = finish(c, mark, no, vDist);
       }`,
   });
 }

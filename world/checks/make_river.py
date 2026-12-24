@@ -56,6 +56,7 @@ for a in range(-6,7):
         b=np.roll(np.roll(heart,a,0),c,1); dist[b]=np.minimum(dist[b],d)
 h2,w2=H,W//2; ink=1-dist[:,:w2*2].reshape(H,w2,2).mean(2)/FAR; valid=C[:,::2][:h2,:w2]; wat=big(dil(water,2))[:,::2][:h2,:w2]
 rows=np.where(wat.any(1))[0]; print('rows',rows[0],rows[-1],'his share',float(valid.sum()/wat.sum()))
+wet=wat; wat=np.zeros_like(wet); wat[rows[0]:rows[-1]+1]=True      # where he painted land the world may still have river: lines go everywhere, and show only where there is water
 valid[:, (19900-X0)//2:]=False
 valid&=conv(valid.astype(np.float32),np.ones((80,80),np.float32)/6400)>.42      # islands of open water among other things: too small to be sure of
 his=valid.copy(); hole=wat&~valid; out=np.where(valid,ink,0)
@@ -70,6 +71,7 @@ for k,y in enumerate(range(0,h2-bh+1,bh-f)):
         P=ink[ys[q]:ys[q]+bh,xs[q]:xs[q]+bw]; num[y:y+bh,x:x+bw]=np.where(w_>.99,np.maximum(num[y:y+bh,x:x+bw],P),np.maximum(num[y:y+bh,x:x+bw],np.where(w_>.5,P,0))); den[y:y+bh,x:x+bw]=np.maximum(den[y:y+bh,x:x+bw],w_)
 fill=np.clip(num,0,1); soft=conv(his.astype(np.float32),gauss(3)); out=np.where(his,ink,np.where(wat,fill,0))
 top,bot=rows[0],rows[-1]+1; r=out[top:bot]; q=(np.round(np.clip(r,0,1)*21)*12).astype(np.uint8); g=(his[top:bot]*255).astype(np.uint8); a_=(wat[top:bot]*255).astype(np.uint8)
+q,g=q[:,:-30],g[:,:-30]      # the last columns lie beyond the windows
 Image.fromarray(np.dstack([q,g,np.zeros_like(q)])).save(os.path.join(ROOT,'world/data/river.png'),optimize=True)
-json.dump({'about':"The painter's water lines, traced from the painting by checks/make_river.py. river.png holds one dot for 2 along and 1 down of the painting, from dot x0, y0 on. Red: how near the heart of a stroke lies, 252 on it, 0 at `reach` dots or more, on the river laid flat (a dot of depth counts `deep` dots). Green says whose line it is: his own where open water shows (seen), and where a boat, a tree or a person hides the river, or beyond the traced part, windows cut from his open water near by (reading). At the painted moment the lines lie as he painted them; that they drift once time runs is a reading.",'x0':X0,'y0':int(top),'dots_to_one':[2,1],'reach':FAR,'deep':DEEP,'size':[int(q.shape[1]),int(q.shape[0])],'his_share':round(float(his.sum()/wat.sum()),3)},open(os.path.join(ROOT,'world/data/river.json'),'w'),indent=1)
+json.dump({'about':"The painter's water lines, traced from the painting by checks/make_river.py. river.png holds one dot for 2 along and 1 down of the painting, from dot x0, y0 on. Red: how near the heart of a stroke lies, 252 on it, 0 at `reach` dots or more, on the river laid flat (a dot of depth counts `deep` dots). Green says whose line it is: his own where open water shows (seen), and where a boat, a tree or a person hides the river, or beyond the traced part, windows cut from his open water near by (reading). At the painted moment the lines lie as he painted them; that they drift once time runs is a reading.",'x0':X0,'y0':int(top),'dots_to_one':[2,1],'reach':FAR,'deep':DEEP,'size':[int(q.shape[1]),int(q.shape[0])],'his_share':round(float(his.sum()/wet.sum()),3)},open(os.path.join(ROOT,'world/data/river.json'),'w'),indent=1)
 print(open(os.path.join(ROOT,'world/data/river.json')).read(), os.path.getsize(os.path.join(ROOT,'world/data/river.png')))
