@@ -12,12 +12,12 @@ const toEye = new THREE.Vector3(), mid = new THREE.Vector3();
 
 /** Clusters of a pen: [{ box, faces: [from, to], lines: [from, to] }], from the marks the pen kept at every begin(). */
 function clusters(pen) {
-  const out = []; pen.starts.forEach((s, i) => { const e = pen.starts[i + 1] || [pen.pos.length / 9, pen.a.length / 3]; if (e[0] > s[0] || e[1] > s[1]) out.push({ faces: [s[0], e[0]], lines: [s[1], e[1]], box: new THREE.Box3() }); });
+  const out = []; pen.starts.forEach((s, i) => { const e = pen.starts[i + 1] || [pen.pos.length / 9, pen.a.length / 3]; if (e[0] > s[0] || e[1] > s[1]) out.push({ faces: [s[0], e[0]], lines: [s[1], e[1]], from: s.from, box: new THREE.Box3() }); });
   for (const c of out) { for (let i = c.faces[0] * 9; i < c.faces[1] * 9; i += 3) c.box.expandByPoint(mid.set(pen.pos[i], pen.pos[i + 1], pen.pos[i + 2])); for (let i = c.lines[0] * 3; i < c.lines[1] * 3; i += 3) { c.box.expandByPoint(mid.set(pen.a[i], pen.a[i + 1], pen.a[i + 2])); c.box.expandByPoint(mid.set(pen.b[i], pen.b[i + 1], pen.b[i + 2])); } }
   return out;
 }
-/** What of a cluster can be seen, and how large a metre is there on the screen (0: not at all). */
-function near(c, view) { return view.sees(c.box, c.box.dots) ? step(86 / view.dotsPerPixel(c.box)) : 0; }
+/** from: a thing inside a house says from where it shows (kinds/inside.js). What of a cluster can be seen, and how large a metre is there on the screen (0: not at all). */
+function near(c, view) { return view.sees(c.box, c.box.dots) && !(c.from && view.eye && !c.from(view.eye)) ? step(86 / view.dotsPerPixel(c.box)) : 0; }
 
 export class FacePool {
   constructor(pen, material) {

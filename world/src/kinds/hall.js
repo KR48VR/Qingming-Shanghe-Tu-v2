@@ -24,6 +24,12 @@ export function roofOf(R, E, B, { sag = .1, thick = .09, strips = 5, s }) {
   const bends = (a, b) => { const key = t => { const p = mix(a, b, t), q = find(p[0], p[2]); return q.side * 100 + Math.floor(Math.min(.9999, Math.max(0, q.t)) * n); }, out = [], N = 48; let k = key(0); for (let i = 1; i <= N; i++) { const m = key(i / N); if (m !== k) { let lo = (i - 1) / N, hi = i / N; for (let j = 0; j < 22; j++) { const h = (lo + hi) / 2; if (key(h) === k) lo = h; else hi = h; } out.push(hi); } k = m; } return out; };
   return { R, E, B, s, n, top, under, at, find, bends, thick: thick * s };
 }
+/** One of two roofs that meet, for the walls and posts under it: where the other hangs higher, they go up to that one. */
+export function joined(roof, other) {
+  const over = p => { const q = other.find(p[0], p[2]); return q.u > 0 && q.u < 1 && q.t < 1 ? other.under(p) : -1e9; }, higher = p => over(p) > roof.under(p) + 1e-4;
+  const turns = (a, b) => { const key = t => higher(mix(a, b, t)), out = [], N = 96; let k = key(0); for (let i = 1; i <= N; i++) { const m = key(i / N); if (m !== k) { let lo = (i - 1) / N, hi = i / N; for (let j = 0; j < 22; j++) { const h = (lo + hi) / 2; if (key(h) === k) lo = h; else hi = h; } out.push(lo, hi); } k = m; } return out; };
+  return { ...roof, under: p => Math.max(roof.under(p), over(p)), bends: (a, b) => [...roof.bends(a, b), ...other.bends(a, b), ...turns(a, b)] };
+}
 /** A flat ceiling in place of a roof. */
 export const flat = (Y, s) => ({ s, under: () => Y, bends: () => [] });
 
