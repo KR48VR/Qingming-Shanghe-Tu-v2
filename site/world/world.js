@@ -165,6 +165,7 @@ export class World {
     for (const f of list) { const l = f.layout; if (!l) continue; const [X, Z] = Q.go(l.X, l.Z); f.X = X; f.Y = l.Y || 0; f.Z = Z; f.size = l.size; } return () => list.forEach((f, i) => { [f.X, f.Y, f.Z, f.size] = was[i]; });
   }
   prepare(view) {
+    if (this.figures?.list && !this.broad) { this.broad = this.figures.list.filter(f => f.kind === 'thing').map(f => f.entry?.number ?? f.entry); this.look.shared.uBroad.value.set(...[0, 1, 2].map(i => this.broad[i] ?? -1)); }
     if (this.look.shared.uShow.value === 1 && !this.slimmed) { this.slimmed = true; this.scene.traverse(o => o.userData.pool?.slim?.()); }
     const back = this.seat(!view.eye); try { this.figures?.prepare(view); } finally { back?.(); }
     if (this.renderer) { this.shade ||= this.figures && new Shade(this, this.renderer); this.shade?.prepare(view, (X, Z) => Q.groundAt(X, Z).on); }
