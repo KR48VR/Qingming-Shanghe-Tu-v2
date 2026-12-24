@@ -68,7 +68,7 @@ function parts(r) {
   for (const g of by.values()) {
     const q = g[0].rest, [en, zh] = listed(g), ids = q.sources || [], from = (book.rules[q.rule] || []).filter(s => ids.includes(s.id)), src = [...from, ...ids.filter(i => !from.some(s => s.id === i)).map(id => ({ id }))];
     out.push(ids.length ? { mark: q.mark, en: `Where the painter does not show these, they are made after the sources named here: ${en}.`, zh: `画家没有画出的地方，依这里所列的出处补成：${zh}。`, src }
-      : { mark: q.mark, en: `Where the painter does not show these, we added them: ${en}. Why: ${[...new Set(g.map(p => p.rest.why))].join(' ')}`, zh: `画家没有画出的地方，由我们补上：${zh}。按看得见的部分，取最朴素的样式补成。`, src });
+      : { mark: q.mark, en: `Where the painter does not show these, we added them: ${en}. Why: ${[...new Set(g.map(p => p.rest.why))].join(' ')}`, zh: `画家没有画出的地方，由我们补上：${zh}。依据：${[...new Set(g.map(p => p.rest.why_zh || '按看得见的部分，取最朴素的样式补成。'))].join('')}`, src });
   }
   return out;
 }

@@ -49,7 +49,8 @@ function sayAll() {
   wake(); if (failed) return; if (!$('card').hidden && asking) showCard(); if (!$('helpbox').hidden) showHelp(); state(); if (evidence && open) showShares(); if (renderer) resize();
 }
 function sayFailed() { const a = document.createElement('a'); a.href = '../'; a.textContent = t('back'); $('wait').replaceChildren(t('failed') + ' ', a); }
-$('lang').onclick = () => { setLang(lang === 'zh' ? 'en' : 'zh'); try { localStorage.setItem('river-atlas-lang', lang); } catch { /* fine */ } sayAll(); };
+$('lang').onclick = () => { $('news').textContent = '';      // what was last said aloud was said in the other language
+  setLang(lang === 'zh' ? 'en' : 'zh'); try { localStorage.setItem('river-atlas-lang', lang); } catch { /* fine */ } sayAll(); };
 
 /** Buttons and labels follow what is so. */
 function state() {
