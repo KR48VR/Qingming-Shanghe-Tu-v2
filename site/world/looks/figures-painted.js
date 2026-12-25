@@ -29,7 +29,7 @@ mat4 joint(float b, float fig){ int x = int(b + .5) * 3, y = int(fig + .5);
   return transpose(mat4(r, s, t, vec4(0., 0., 0., 1.))); }
 mat4 posed(vec3 b, float fig){ mat4 m = joint(b.x, fig); return b.z > .001 ? m * (1. - b.z) + joint(b.y, fig) * b.z : m; }
 float size(mat4 m){ return length(m[1].xyz); }
-/* Whoever the eye is all but inside of gives way (world.js, giveWay: who they are, and how far gone). 1: gone. */
+/* Whoever the eye is all but inside of gives way (world.js, giveWay). 1: gone. Each is there whole or not at all: a dot half solid would leave a hole in the page's canvas, and where no finer picture lies between (smooth.js switched off) the page itself shines through it, a glare. */
 uniform vec2 uGive[8]; uniform int uGiveN;
 float givesWay(float entry){ for (int i = 0; i < uGiveN; i++) if (abs(uGive[i].x - entry) < .5) return uGive[i].y; return 0.; }
 /* the steady line: dots wide on the screen (times uMinInk), by how many dots tall the figure stands there */
@@ -41,8 +41,7 @@ float dotAt(vec3 w){ if (uLensOn >= 1.) { vec4 p = lensClip(w), q = lensClip(w +
 const YIELD = `
 flat varying float vWay;
 uniform float uInside;      // how near a thing's inside could be seen, cut open by the eye: there it is not drawn (world.js, giveWay)
-void yield_(){ if (vWay >= 1. || uShow >= 2 && vWay > .5) discard; }
-#define STAY (1. - vWay)      // given as how solid the dot is: the finer picture (smooth.js) turns it into so many of its samples, a clean seeing-through; on a device too slow for that a person goes at once
+void yield_(){ if (vWay > .5) discard; }
 `;
 const SHOW = `
 precision highp float; precision highp int;
@@ -62,7 +61,7 @@ export function figureMaterials({ bones, strokes, strokesWide, steady = false })
   const STEADY = steady ? '#define STEADY\n' : '';      // the second kit (figure/near.js): a line of one weight on the screen, near or far
   const u = extra => ({ ...lens, ...paint, ...shared, uClothed: clothed, uBones: { value: bones }, ...extra });
   const wash = new THREE.ShaderMaterial({
-    name: 'figure wash', alphaToCoverage: true, uniforms: u(), side: THREE.DoubleSide,
+    name: 'figure wash', uniforms: u(), side: THREE.DoubleSide,
     vertexShader: LENS_GLSL + DOT_GLSL + POSE + `
       attribute vec4 aBone; attribute vec4 aColour; attribute vec2 aTag; attribute float aHang; attribute vec3 aHome;
       varying vec3 vColour, vHome, vWorld; varying float vShade, vDist; varying vec3 vRest; flat varying vec2 vTag; varying vec2 vDot; flat varying float vWay;
@@ -87,12 +86,12 @@ export function figureMaterials({ bones, strokes, strokesWide, steady = false })
         }
         if (uShow == 4) { vec2 g = floor(clamp(vDot, 0., 65535.) + .5); float x = mod(g.x, 4096.); gl_FragColor = vec4(floor(x / 16.), mod(x, 16.) * 16. + floor(g.y / 256.), mod(g.y, 256.), saw ? 255. : 0.) / 255.; return; }
         if (uShow == 1) gHatch = hatch(int(mark + .5), vHome, vWorld, vDot);      // the marks' patterns (patterns.js)
-        gl_FragColor = finish(c, mark, vTag.x, vDist, false); if (uShow < 2) gl_FragColor.a = STAY; else if (uShow == 2 && !gl_FrontFacing) gl_FragColor.a = .5;      // told apart for the checks: a side one should not see
+        gl_FragColor = finish(c, mark, vTag.x, vDist, false); if (uShow == 2 && !gl_FrontFacing) gl_FragColor.a = .5;      // told apart for the checks: a side one should not see
       }`,
   });
   /* the outline: the same skin a little fatter, only its far side drawn, in ink */
   const outline = new THREE.ShaderMaterial({
-    name: 'figure outline', alphaToCoverage: true, uniforms: u(), side: THREE.BackSide,
+    name: 'figure outline', uniforms: u(), side: THREE.BackSide,
     vertexShader: STEADY + LENS_GLSL + POSE + NOISE + BRUSH.replace('uniform vec3 uEye;', '') + `
       uniform float uClothed;
       attribute vec4 aBone; attribute vec4 aColour; attribute vec2 aTag; attribute float aHang;
@@ -108,7 +107,7 @@ export function figureMaterials({ bones, strokes, strokesWide, steady = false })
         vTag = aTag; vColour = aColour.rgb; vDist = distance(w, uEye); vWay = givesWay(aTag.x); gl_Position = vWay >= 1. ? vec4(2., 2., 2., 1.) : seeWorld(w); }`,
     fragmentShader: SHOW + YIELD + `
       varying float vDist, vThin; flat varying vec2 vTag; varying vec3 vColour;
-      void main(){ yield_(); if (vDist < uInside && uShow < 3) discard; if (uShow > 2) { gl_FragColor = vec4(0.); return; } gl_FragColor = finish(mix(vColour * .8, vec3(${INK}), .25 + .75 * vThin), vTag.y, vTag.x, vDist, true); if (uShow < 2) gl_FragColor.a = STAY; }`,
+      void main(){ yield_(); if (vDist < uInside * .5 && uShow < 3) discard; if (uShow > 2) { gl_FragColor = vec4(0.); return; } gl_FragColor = finish(mix(vColour * .8, vec3(${INK}), .25 + .75 * vThin), vTag.y, vTag.x, vDist, true); }`,
   });
   const stroke = new THREE.ShaderMaterial({
     name: 'figure strokes', uniforms: u({ uStrokes: { value: strokes } }), side: THREE.DoubleSide, transparent: true, depthWrite: false,
@@ -146,7 +145,7 @@ export function figureMaterials({ bones, strokes, strokesWide, steady = false })
       void main(){
         float dry = noise(vec2(vAt.x * vLong * .16 + vW.y * 91., vAt.y * 1.3 + vW.y * 37.)), edge = 1. - smoothstep(EDGE, 1., abs(vAt.y) + (dry - .5) * .4), a = edge * vW.z * (vW.z > .99 ? 1. : mix(.7, 1., dry)) * vThin;
         yield_(); if (uShow >= 2) discard;
-        vec4 f = finish(vec3(${INK}), vTag.y, vTag.x, vDist, true); f.a = a * STAY * (1. - .92 * smoothstep(uMistFar.x, uMistFar.y, vDist) * (1. - uLensOn)); gl_FragColor = f;
+        vec4 f = finish(vec3(${INK}), vTag.y, vTag.x, vDist, true); f.a = a * (1. - .92 * smoothstep(uMistFar.x, uMistFar.y, vDist) * (1. - uLensOn)); gl_FragColor = f;
       }`,
   });
   return { wash, outline, stroke };

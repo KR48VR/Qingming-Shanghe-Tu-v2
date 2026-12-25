@@ -26,7 +26,9 @@ export class Mover {
   settle(eye, exactly) {
     if (eye < 1) eye = undefined;      // lower than the eye of anyone on their feet, even on the walkway: a link that tells no height
     const w = this.world, { X, Z } = this; if (exactly && eye !== undefined) { const s = w.standAt(X, Z, eye - EYE); if (Math.abs(s.Y - eye + EYE) < .5 && w.canStand(X, Z, eye - EYE)) { this.floor = s.Y; return; } }
-    const deck = w.deckHeight(X, Z); if (deck && (eye === undefined || deck.Y <= eye) && w.canStand(X, Z, deck.Y)) { this.floor = deck.Y; return; }
+    const deck = w.deckHeight(X, Z); if (deck && (eye === undefined || deck.Y <= eye) && w.canStand(X, Z, deck.Y)) {
+      const near = w.reach?.(X, Z, deck.Y) || []; for (let r = 0; r < 1.6; r += .2) for (let a = 0; a < (r ? 12 : 1); a++) { const x = X + r * Math.cos(a * Math.PI / 6), z = Z + r * Math.sin(a * Math.PI / 6), h = w.deckHeight(x, z); if (h && w.canStand(x, z, h.Y) && near.every(p => p(x, z) <= 0)) { this.X = x; this.Z = z; this.floor = h.Y; return; } }      // not inside anybody
+      this.floor = deck.Y; return; }
     for (let r = 0; r < 80; r += .5) for (let a = 0; a < (r ? 6.28 : .1); a += r < 6 ? .35 : 2.2 / r) { const x = X + Math.cos(a) * r, z = Z + Math.sin(a) * r, floor = w.landing(x, z); if (floor !== null) { this.X = x; this.Z = z; this.floor = floor; return; } }
   }
   /** Turn the head by hand (a drag): eased, not snapped. */
@@ -43,15 +45,27 @@ export class Mover {
     const s = Math.sin(this.yaw), c = Math.cos(this.yaw), dX = (s * this.v.ahead + c * this.v.side) * dt, dZ = (-c * this.v.ahead + s * this.v.side) * dt;
     if (this.mode === 'walk') this.walk(dX, dZ, dt); else this.glide(dX, dZ, dt);
   }
+  /** One step on foot: on dry ground, short of walls, half a metre from everybody. Where somebody stands in the way one goes round them, on the side one has begun with. */
   walk(dX, dZ, dt) {
-    dX *= this.size; dZ *= this.size;
-    const steps = Math.max(1, Math.ceil(Math.hypot(dX, dZ) / .12));
-    for (let i = 0; i < steps; i++) {
-      const x = dX / steps, z = dZ / steps, ok = (X, Z) => this.world.canStand(X, Z, this.floor) && !this.world.wallAhead(X, Z, X - this.X, Z - this.Z, this.floor);
-      if (ok(this.X + x, this.Z + z)) { this.X += x; this.Z += z; } else if (ok(this.X + x, this.Z)) this.X += x; else if (ok(this.X, this.Z + z)) this.Z += z; else { this.v.ahead *= .5; this.v.side *= .5; break; }
-      this.floor = this.world.standAt(this.X, this.Z, this.floor).Y;
+    dX *= this.size; dZ *= this.size; const w = this.world, far = Math.hypot(dX, dZ), near = w.reach ? w.reach(this.X, this.Z, this.floor) : [];
+    if (far > 1e-5 || w.clock?.running) this.makeWay(near, dt);
+    const steps = Math.max(1, Math.ceil(far / .12)), out = w.outward ? w.outward(this.X, this.Z, dX, dZ) : 1, x = dX / steps, z = dZ / steps, side = Math.sign(this.side) || 1; 
+    const ok = (X, Z) => w.canStand(X, Z, this.floor) && !w.wallAhead?.(X, Z, X - this.X, Z - this.Z, this.floor) && !w.low?.(X, Z, X - this.X, Z - this.Z, this.floor), free = (X, Z, room = 0) => near.every(p => { const q = p(X, Z) - room * p.room; return q <= 0 || q <= p(this.X, this.Z) - room * p.room - 1e-5; });
+    for (let i = 0; i < steps && far > 1e-5; i++) {
+      let to = null; const at = (a, k = 1) => [this.X + (x * Math.cos(a) - z * Math.sin(a)) * k * out, this.Z + (x * Math.sin(a) + z * Math.cos(a)) * k * out], room = this.held > .9 ? 1 : 0;      // held up for a second in a crowd: one squeezes by, a hand nearer; and if that will not do, steps back out and tries the other side
+      const met = this.back > 0 || !free(...at(0), room); if (!met) { if (ok(...at(0))) to = at(0); else if (ok(this.X + x * out, this.Z) && free(this.X + x * out, this.Z, room)) to = [this.X + x * out, this.Z]; else if (ok(this.X, this.Z + z * out) && free(this.X, this.Z + z * out, room)) to = [this.X, this.Z + z * out]; }
+      else for (const s of [side, -side]) { for (const a of this.back > 0 ? [2.5, 2.1, 1.7, 2.9] : [.35, .7, 1.05, 1.4, 1.75, 2.1]) { const q = at(a * s, .8); if (free(...q, room) && ok(...q)) { to = q; this.side = s; break; } } if (to) break; }
+      if (!to) { this.v.ahead *= .5; this.v.side *= .5; break; } [this.X, this.Z] = to; this.floor = w.standAt(this.X, this.Z, this.floor).Y;
     }
+    this.since = (this.since || 0) + dt; if (!this.from || far < 1e-5) { this.from = [this.X, this.Z]; this.since = 0; } else if (this.since > .5) { this.held = Math.hypot(this.X - this.from[0], this.Z - this.from[1]) < .15 ? (this.held || 0) + this.since : 0; this.from = [this.X, this.Z]; this.since = 0; if (this.held > 1.4 && near.some(p => p(this.X, this.Z) > -.5)) { this.back = .9; this.side = -side; this.held = 0; } } if (this.back > 0) this.back -= dt;
     const eye = EYE * this.size; this.Y += (this.floor + eye - this.Y) * (1 - Math.exp(-dt / .12)); this.Y = Math.max(this.Y, this.floor + eye * .6);
+  }
+  /** Somebody comes too near on their own way: one steps aside for them. */
+  makeWay(near, dt) {
+    const w = this.world, most = (X, Z) => Math.max(-9, ...near.map(p => p(X, Z))); let now = most(this.X, this.Z); for (let i = 0; i < 4 && now > 0; i++) {
+      const r = Math.min(now + .01, 2.4 * dt / 4 + .004); let best = null; for (let a = 0; a < 12; a++) { const X = this.X + r * Math.cos(a * Math.PI / 6), Z = this.Z + r * Math.sin(a * Math.PI / 6), q = most(X, Z); if (q < now - 1e-4 && (!best || q < best[2]) && w.canStand(X, Z, this.floor)) best = [X, Z, q]; }
+      if (!best) return; [this.X, this.Z, now] = best; this.floor = w.standAt(this.X, this.Z, this.floor).Y;
+    }
   }
   glide(dX, dZ, dt) {
     const [lo, hi] = HEIGHT[this.mode], r = P.reach(), X = this.X + dX, Z = this.Z + dZ;
@@ -61,6 +75,6 @@ export class Mover {
     if (this.Y < floor - .01) this.Y += (floor + .02 - this.Y) * (1 - Math.exp(-dt / .4)) + Math.max(0, this.v.climb) * dt;      // eased up to where it flies, never snatched
     else this.Y = clamp(this.Y + this.v.climb * dt, floor, hi);
   }
-  aim(camera, fov) { camera.position.set(this.X, this.Y, this.Z); camera.rotation.set(this.pitch, -this.yaw, 0, 'YXZ'); camera.near = this.mode === 'walk' ? .12 * this.size : .6; camera.far = this.mode === 'soar' ? 900 : 420; if (fov) camera.fov = fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); }
+  aim(camera, fov) { camera.position.set(this.X, this.Y, this.Z); camera.rotation.set(this.pitch, -this.yaw, 0, 'YXZ'); camera.near = this.mode === 'walk' ? .12 * this.size : this.mode === 'fly' ? .15 : .6;      /* a flying eye passes close under eaves and umbrellas: they are not to be cut open */ camera.far = this.mode === 'soar' ? 900 : 420; if (fov) camera.fov = fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); }
   state() { return { mode: this.mode, X: this.X, Y: this.Y, Z: this.Z, yaw: this.yaw, pitch: this.pitch, floor: this.floor, size: this.size }; }
 }

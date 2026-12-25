@@ -14,8 +14,10 @@ import * as Q from './place.js';
 
 const inside = (poly, x, z) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [a, b] = poly[i], [d, e] = poly[j]; if ((b > z) !== (e > z) && x < (d - a) * (z - b) / (e - b) + a) c = !c; } return c; };
 
-/** Metres: nearer than the first nothing of them is drawn, from the second on they are whole. */
-const REACH = { person: [.5, .95], beast: [.45, .9], thing: [.5, .85] }, ALOFT = { person: [.8, 1], beast: [.65, .95], thing: [.6, .95] };
+/** Metres. GONE: nearer than this nothing of them is drawn, farther they are whole. KEEP: how near a walker comes: never so near that anyone goes. */
+const A3 = new THREE.Vector3(), B3 = new THREE.Vector3(), C3 = new THREE.Vector3(), D3 = new THREE.Vector3(), O3 = new THREE.Vector3(), T3 = new THREE.Triangle();
+const RIM = 3.5;                                           // metres before the edge of the drawn world
+const GONE = { person: .42, beast: .42, thing: .36 }, KEEP = { person: .5, beast: .62, thing: .55 };
 export class World {
   constructor({ painter, ground, look, tiles, onLoad, renderer, place }) {      // place: { moves, sizes, frame, deck }, see place.js
     this.onLoad = onLoad || (() => {}); this.anyCamera = new THREE.PerspectiveCamera();
@@ -152,13 +154,15 @@ export class World {
   }
   /** Where someone may be set down on foot off the bridge: the height of the ground, of a raised floor or of the walkway there, or null. Dry for half a step all round, and with room for a head under the bridge. */
   landing(X, Z) {
-    const f = this.onDeck(this.floors, X, Z), Y = f ? f.Y : 0, over = this.onDeck(this.decks, X, Z); if (over && over.Y < Y + 2.1) return null; if (!this.canStand(X, Z, Y)) return null;
+    const f = this.onDeck(this.floors, X, Z), Y = f ? f.Y : 0, over = this.onDeck(this.decks, X, Z); if (over && over.Y < Y + 2.1) return null; if (!this.canStand(X, Z, Y)) return null; if (this.reach(X, Z, Y, 0).some(p => p(X, Z) > 0)) return null;
     for (let a = 0; a < 8; a++) { const x = X + .5 * Math.cos(a * Math.PI / 4), z = Z + .5 * Math.sin(a * Math.PI / 4); if (!this.onDeck(this.floors, x, z) && this.wet(x, z)) return null; } return Y;
   }
   /** Whether the river is drawn there. The banks are cut out of the ground by a map of small squares (ground.js), which rounds its corners a little otherwise than groundAt does. */
   wet(X, Z, g = Q.groundAt(X, Z)) { return g.on === 'water' || this.ground.wetAt(g.x, g.g) > .5; }
   /** A walker stops short of a wall, or their eyes would be filled with one brown: more so of the plain blocks of what is not built yet, which show nothing at all from close by. Only what lies ahead counts:
       along a wall, through a door and away from it one goes as before. */
+  /** Room for a head: whoever goes under the bridge does not push on in among its beams, where the way up comes down to the ground. Out again is always free. */
+  low(X, Z, dX, dZ, floor) { const h = this.onDeck(this.decks, X, Z); if (!h || h.Y < floor + .9 || h.Y > floor + 2.7) return false; const b = this.onDeck(this.decks, X - dX, Z - dZ); return !b || h.Y < b.Y - 1e-4 || b.Y > floor + 2.7; }
   wallAhead(X, Z, dX, dZ, floor) {
     const l = Math.hypot(dX, dZ); if (l < 1e-6) return false; const x = dX / l, z = dZ / l; if (this.standAt(X, Z, floor).on === 'bridge') return false;
     for (const k of this.blocks) {
@@ -175,11 +179,28 @@ export class World {
 
   /* ---- each picture ---- */
 
-  /** Nobody is seen from inside. Whoever the eye is all but in is not drawn, and thins out on the way there; from a metre off everyone is whole. How far off: a person, from their middle; an animal, from the
-      nearest of its joints; the chair and the barrows, from their sides. The eye of someone on foot sees from a hand's breadth on, the flying eye only from .6 m on: from there they thin out at once. */
+  /** Nobody is seen from inside: whoever the eye is all but in is not drawn at all, everyone else is whole. How far off: a person, from their middle; an animal, from the nearest of its joints; the chair and
+      the barrows, from their sides. On foot one never comes so near (reach); flying, one may pass through. Nor is anybody drawn whose skin, or load, lies so close before the eye that it would be cut open: a leaning head is far from its own middle. */
   giveWay() {
-    const s = this.look.shared, eye = s.uEye.value, out = [], afoot = s.uGrain.value > 0; s.uInside.value = lens.uLensOn.value > 0 ? 0 : afoot ? .5 : .8; if (!lens.uLensOn.value && this.figures?.list) for (const f of this.figures.list) { const d = this.farOff(f, eye); if (d > 1) continue; const [gone, full] = (afoot ? REACH : ALOFT)[f.kind], way = 1 - Math.min(1, Math.max(0, (d - gone) / (full - gone))); if (way > 0) out.push([f.entry.number, way]); }
-    out.sort((a, b) => b[1] - a[1]); s.uGiveN.value = Math.min(8, out.length); out.slice(0, 8).forEach((q, i) => s.uGive.value[i].set(...q)); return out;
+    const s = this.look.shared, eye = s.uEye.value, out = []; s.uInside.value = lens.uLensOn.value > 0 ? 0 : .5; if (!lens.uLensOn.value && this.figures?.list) { const afoot = s.uGrain.value > 0; this.figures.list.forEach((f, i) => { const d = this.farOff(f, eye); if (d < GONE[f.kind] || d < (afoot ? .98 : 2.6) && this.touches(i, eye, afoot ? .155 : .195)) out.push([f.entry.number, 1]); }); }
+    s.uGiveN.value = Math.min(8, out.length); out.slice(0, 8).forEach((q, i) => s.uGive.value[i].set(...q)); return out;
+  }
+  /** Whether somebody's skin, as it is bent now, comes within r of the eye. Asked only of the few who are close. */
+  touches(i, eye, r) {
+    const b = this.figures.batch, F = b.faces[i]?.[0]; if (!F) return false; const g = b.skin.attributes, pos = g.position.array, bone = g.aBone.array, J = b.joints, row = J.length / b.n * i, at = this.bent ||= new Map(); at.clear();
+    const put = v => { let q = at.get(v); if (q) return q; const x = pos[3 * v], y = pos[3 * v + 1], z = pos[3 * v + 2], k = bone[4 * v + 2], A = row + bone[4 * v] * 12, B = row + bone[4 * v + 1] * 12; q = [0, 0, 0]; for (let a = 0; a < 3; a++) { const o = 4 * a, m = J[A + o] * x + J[A + o + 1] * y + J[A + o + 2] * z + J[A + o + 3]; q[a] = (k > .001 ? m * (1 - k) + (J[B + o] * x + J[B + o + 1] * y + J[B + o + 2] * z + J[B + o + 3]) * k : m) - (a ? a === 1 ? eye.y : eye.z : eye.x); } at.set(v, q); return q; };
+    for (let t = 0; t < F.length; t += 3) { const p = put(F[t]), q = put(F[t + 1]), s = put(F[t + 2]); let far = false; for (let a = 0; a < 3 && !far; a++) far = Math.min(p[a], q[a], s[a]) > r || Math.max(p[a], q[a], s[a]) < -r; if (far) continue; T3.set(A3.set(...p), B3.set(...q), C3.set(...s)).closestPointToPoint(O3, D3); if (D3.lengthSq() < r * r) return true; } return false;
+  }
+  /** On foot: everyone within reach of a place, each as a measure of how much nearer than KEEP a place is to them (over 0: too near). */
+  reach(X, Z, floor, far = 2.2) { const out = []; for (const f of this.figures?.list || []) if (Math.abs(f.X - X) < far + 2 && Math.abs(f.Z - Z) < far + 2 && Math.abs(f.Y - floor) < 1.1) { const p = (x, z) => KEEP[f.kind] - this.beside(f, x, z); p.room = f.kind === 'person' ? .045 : .16; if (p(X, Z) > -far) out.push(p); } return out; }
+  /** How far a place on the ground is from somebody, looked at from above. */
+  beside(f, X, Z) {
+    const dx = X - f.X, dz = Z - f.Z; if (f.kind === 'thing') { const c = Math.cos(f.heading), n = Math.sin(f.heading), [a, b] = f.r.type === 'chair' ? [.34, .42] : [.4, .75]; return Math.hypot(Math.max(0, Math.abs(dx * c - dz * n) - a), Math.max(0, Math.abs(dx * n + dz * c) - b)); }
+    if (f.kind === 'person' || !f.now?.P) return Math.hypot(dx, dz); let d = 9; for (const p of f.now.P) d = Math.min(d, Math.hypot(dx - p[0] * f.size, dz - p[2] * f.size)); return d;
+  }
+  /** Whether the way on leads out of the world, where only bare silk is left to see: a walker is stopped while there is still ground before the eyes. 1: go on; 0: no farther; between: slower and slower. Only outward; back is always free. */
+  outward(X, Z, dX, dZ) {
+    if (!this.edgeAt) return 1; const [far, near] = this.edgeAt(X), soft = m => Math.min(1, Math.max(0, m / 1.5)); let k = 1; if (dZ < 0) k = Math.min(k, soft(Z - far - RIM)); if (dZ > 0) k = Math.min(k, soft(near - RIM - Z)); if (dX < 0) k = Math.min(k, soft(X - 3 - RIM)); if (dX > 0) k = Math.min(k, soft(423 - RIM - X)); return k;
   }
   farOff(f, eye) {
     const dx = eye.x - f.X, dz = eye.z - f.Z; if (Math.abs(dx) > 5 || Math.abs(dz) > 5) return 9; const up = t => Math.max(0, eye.y - f.Y - t, f.Y - eye.y);
