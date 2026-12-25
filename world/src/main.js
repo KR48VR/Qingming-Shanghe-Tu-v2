@@ -345,14 +345,16 @@ $('stretch').onchange = () => { if (open) goTo($('stretch').value); };
 $('time').onclick = () => { if (!open || paint || still) return; world.clock.running = !world.clock.running; news(t(world.clock.running ? 'nowRuns' : 'nowHeld')); state(); };
 $('pace').onchange = () => { pace = +$('pace').value; };
 $('moment').onclick = () => { if (!open) return; world.clock.running = false; world.clock.paintedMoment(); redraw(); const had = document.activeElement === $('moment') || document.activeElement === document.body; state(); if (had) $('time').focus({ preventScroll: true }); news(t('nowMoment')); };
-$('evidence').onclick = () => { if (!open || onlyPainting()) return; evidence = !evidence; dirty = 3; sharesDue = 0; if (evidence) { folded ??= innerWidth < 600 || innerHeight < 500; showShares(); news(`${t('evidence')}. ${t('evidenceNote')}: ${[...$('shares').querySelectorAll('li')].map(q => q.textContent.trim()).join('; ')}. ${edgeLine()}`); } state(); };
+$('evidence').onclick = () => { if (!open || onlyPainting()) return; evidence = !evidence; dirty = 3; sharesDue = 0; if (evidence) { folded ??= innerWidth < 600 || innerHeight < 500; showShares(); news(`${t('evidence')}. ${t('evidenceNote')}: ${sharesTold}. ${edgeLine()}`); } state(); };
 function small(most = 480) { const w = stage.clientWidth, h = stage.clientHeight, k = Math.min(1, most / Math.max(w, h)); return [Math.round(w * k), Math.round(h * k)]; }
 /** What the edge of a part too thin for a pattern says (looks/patterns.js). The marks' names are taken from words.js, so they cannot drift. */
 const edgeLine = () => ['documented', 'reading', 'uncertain', 'disagree'].reduce((s, m) => s.replace(`{${m}}`, t(m)), t('edge'));
 let folded = null;                                        // the list of marks: folded from the start on a small screen, and after that as the visitor left it
+let sharesTold = '';                                       // the shares in words, to be read out also when the list is folded
 function showShares() {
   world.prepare(look()); const s = world.shares(renderer, camera, ...small()); redraw(); if (!s) return;
   const ul = document.createElement('ul'); for (const m of painted.MARKS.slice(1)) { const li = document.createElement('li'), i = document.createElement('i'), n = document.createElement('span'), b = document.createElement('b'); i.className = 'sw ' + m; i.style.backgroundColor = painted.MARK_COLOURS[m]; n.textContent = t(m); b.textContent = ' ' + s[m] + '% '; b.dataset.mark = m; li.append(i, n, b); ul.append(li); }
+  sharesTold = [...ul.children].map(q => q.textContent.trim()).join('; ');
   const p = document.createElement('p'); p.textContent = t('evidenceNote'); const e = document.createElement('p'); e.className = 'edge'; e.textContent = edgeLine(); const k = document.createElement('button'); k.type = 'button'; k.className = folded ? 'key' : 'key close'; k.id = 'key'; k.textContent = folded ? t('key') : '×'; k.setAttribute('aria-expanded', String(!folded)); k.setAttribute('aria-label', t(folded ? 'key' : 'keyOff')); k.onclick = () => { folded = !folded; showShares(); state(); $('key').focus({ preventScroll: true }); };      // folded, it leaves the whole picture to look at, still in its marks
   const had = document.activeElement?.id === 'key'; $('shares').replaceChildren(...(folded ? [k] : [p, ul, e, marksButton(), k])); $('shares').classList.toggle('folded', folded); if (had) k.focus({ preventScroll: true }); legendHeight();
 }
