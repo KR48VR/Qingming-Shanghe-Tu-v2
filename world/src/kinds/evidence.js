@@ -73,8 +73,8 @@ export const RULES = {
   mast: R('seen', 'green-1997', 'printed page 11', 'The mast has two legs like a tall narrow A, and carried the tow line. It is painted at the moment when it is being laid down.', '桅杆有两条腿，像又高又窄的人字，用来系纤绳。画家画下的正是放倒它的一刻。', 'boats-mast-legs'),
   'rudder-ours': R('reading', 'chang-2010', 'printed page 76, quoting Xi Longfei on rudders', 'The painting shows no rudder on this boat, nor which end is its stern. We hang one at this end: a wide low blade, about a third of it in front of its post, made as on the other boats.', '画中看不到这条船的舵，也看不出哪一端是船尾。我们把舵装在这一端，照其他船做成宽而低的舵叶，约三分之一在舵杆之前。', 'boats-rudder'),
   /* which end of a boat is which: said on every card of the boat */
-  'ends-roller': R('reading', null, null, 'We take the left end for the bow: a roller wound with rope is there, and a blade like a rudder stands behind the right end.', '我们把左端看作船头：那里有缠着绳的绞辊，而右端后面有一块像舵的板。'),
-  'ends-rudder': R('reading', null, null, 'We take the right end for the stern: a flat board like a rudder shows under it.', '我们把右端看作船尾：它下面露出一块像舵的平板。'),
+  'ends-roller': R('reading', null, null, 'The left end is read as the bow: a roller wound with rope is there, and a blade like a rudder stands behind the right end.', '左端应是船头：那里有缠着绳的绞辊，而右端后面有一块像舵的板。'),
+  'ends-rudder': R('reading', null, null, 'The right end is read as the stern: a flat board like a rudder shows under it.', '右端应是船尾：它下面露出一块像舵的平板。'),
   'ends-unknown': R('uncertain', null, null, 'Which end of this boat is the bow and which is the stern cannot be told from the painting.', '从画中看不出这条船哪一端是船头、哪一端是船尾。'),
   'mast-down': R('seen', 'chang-2010', 'printed page 75', 'The mast is laid along the roof, as it was to pass under a bridge or at a mooring.', '桅杆放倒，顺着船篷平放：过桥或停泊时便是如此。', 'boats-mast-lowers'),
   'mast-pin': R('reading', 'chang-2010', 'printed page 75', 'The foot of the mast turns on a pin between two posts just above the deck. It is hidden here by the ropes and the crew.', '桅脚用销子夹在两根短柱之间，略高于甲板，可以转动。画中此处被绳索和船工挡住。', 'boats-mast-lowers'),

@@ -694,8 +694,8 @@
     "en": "Stool at the back of the food stall",
     "zh": "食摊后面的凳子"
    },
-   "on_true_place": [203.11, 8.46],
-   "top_metres": 2.9,
+   "on_true_place": [203.21, 8.45],
+   "top_metres": 2.92,
    "rule": "seat-155",
    "faces_by_mark": {
     "reading": 30
@@ -736,7 +736,7 @@
     "en": "Stool behind the mat awning",
     "zh": "席棚后的凳子"
    },
-   "on_true_place": [201.24, 7.9],
+   "on_true_place": [201.13, 7.76],
    "top_metres": 2.28,
    "rule": "seat-170",
    "faces_by_mark": {
@@ -794,7 +794,7 @@
     "zh": "脚店桌边的凳子"
    },
    "on_true_place": [190.01, 22.11],
-   "top_metres": 0.51,
+   "top_metres": 0.48,
    "rule": "seat-213",
    "faces_by_mark": {
     "reading": 30
