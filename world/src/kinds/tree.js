@@ -8,6 +8,11 @@ export const name = { en: 'Tree', zh: '树' };
 const HIS_WAY = ['river-tree-139'];                       // drawn as the painter draws his willows (willow.js): one sample, to be judged before the rest
 export const drawn = new Map();
 
+/** The trunk is solid: eight corners round its foot, as thick as it is drawn below. */
+export function walls(e, P) {
+  if (e.part_of) return null; const full = e.whole || e, [x, y] = e.at, f = P.toLevel(x, y), H = Math.min(24, Math.max(1.6 * P.localSize(x, y), P.raised(x, y, full.top[1]))), willow = ['willow', 'old-stump'].includes(full.form || 'bare'), r = Math.min(1.1, H * (willow ? .085 : .042)) * .5; return Array.from({ length: 8 }, (_, k) => [f.X + r * Math.cos(k * Math.PI / 4), f.Z + r * Math.sin(k * Math.PI / 4)]);
+}
+
 export function draw(e, { P, pen, draws }) {
   const full = e.whole || e, [x, y] = e.at, f = P.toLevel(x, y), s = P.scaleAt(x), H = Math.min(24, Math.max(1.6 * P.localSize(x, y), P.raised(x, y, full.top[1]))), W = Math.min(H * 1.7, Math.max(1.5, (full.crown || 200) / s));      // whole: where the painting's edge cuts it off, the tree as we complete it
   const lean = Math.max(-H * .35, Math.min(H * .35, (full.top[0] - x) / s * .5)), form = full.form || 'bare', r = () => draws(), pm = v => (r() * 2 - 1) * v;
