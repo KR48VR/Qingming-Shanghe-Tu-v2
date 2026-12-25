@@ -65,6 +65,6 @@ export class Moving {
     for (const o of b.drawn || []) { o.userData.yaw = yaw * Math.PI / 180; const box = o.userData.box, a = o.userData.pool ? ['aA', 'aB'] : ['position']; box.makeEmpty(); delete box.dots; const v = new THREE.Vector3(); for (const k of a) { const t = b.live[k].array; for (let i = 0; i < t.length; i += 3) box.expandByPoint(v.set(t[i], t[i + 1], t[i + 2])); } if (o.userData.pool) for (const c of o.userData.pool.list) c.box = box; }      // once it moves, the boat counts as one
   }
   turned(q, p) { const o = [0, 0, 0]; rotate(q, o, 0, p.move.at, p.move.axis, Math.sin(p.by * Math.PI / 180), Math.cos(p.by * Math.PI / 180)); return o; }
-  /* as a mover on the world's clock: nothing moves by itself yet; the builder of behaviour gives it its orders */
+  /* as a mover on the world's clock: nothing moves by itself; its orders come from life/ */
   reset() { this.rest(); } step() {} state() { return [...this.parts.values()].filter(p => p.by).map(p => [p.id, p.by]).concat([...this.bodies.values()].filter(b => b.pose.x || b.pose.z || b.pose.up || b.pose.yaw).map(b => [b.id, b.pose])); }
 }

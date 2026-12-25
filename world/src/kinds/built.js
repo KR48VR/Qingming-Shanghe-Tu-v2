@@ -2,7 +2,7 @@
    things. Each PART of a thing is an entry of the world by itself, so that a tap can say which part it is, what mark it
    has and what it rests on. The shapes are made in rainbow.js, boats.js, houses.js, shades.js and goods.js. */
 import { Craft } from './craft.js';
-import { RULES, SOURCES } from './evidence.js';
+import { RULES, SOURCES, BESIDE } from './evidence.js';
 import * as rainbow from './rainbow.js';
 import * as boats from './boats.js';
 import * as houses from './houses.js';
@@ -69,7 +69,7 @@ export function says(e, mark) {
   const p = e.part, cite = r => { const q = RULES[r]; return q.src ? [` Source: ${SOURCES[q.src][0]}, ${q.where}.`, `出处：${SOURCES[q.src][1]}（${q.where}）。`] : ['', '']; }, of = (r, bare) => ({ r, mark: RULES[r].mark, en: `${bare ? '' : p.name.en + '. '}${RULES[r].en}${cite(r)[0]}`, zh: `${bare ? '' : p.name.zh + '。'}${RULES[r].zh}${cite(r)[1]}`, src: RULES[r].src, where: RULES[r].where });
   const used = [...new Set([...p.faces.map(f => f.r), ...p.inks.map(f => f.r)])], hit = mark ? used.filter(r => RULES[r].mark === mark) : []; const first = hit[0] || p.r, out = [of(first)];
   for (const r of used) if (r !== first && !out.some(o => o.r === r) && out.length < 3) { const o = of(r); out.push({ ...o, en: RULES[r].en + cite(r)[0], zh: RULES[r].zh + cite(r)[1] }); }
-  for (const r of [...p.also || [], ...e.thing.disputes || []]) if (!out.some(o => o.r === r)) out.push(of(r, true));      // where scholars differ on the whole thing: told on every one of its cards
+  for (const r of [...used.map(r => BESIDE[r]).filter(Boolean), ...p.also || [], ...e.thing.disputes || []]) if (!out.some(o => o.r === r)) out.push(of(r, true));      // where scholars differ on the whole thing: told on every one of its cards
   if (p.move) out.push({ mark: 'reading', en: 'This part can move. ' + p.move.en, zh: '这一部分可以活动。' + p.move.zh });
   return out;
 }

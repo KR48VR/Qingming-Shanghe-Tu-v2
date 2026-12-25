@@ -13,6 +13,12 @@
    "where": null,
    "rule": "bridge-underside-seen"
   },
+  "one-size": {
+   "mark": "reading",
+   "source": "yang-2018",
+   "where": "printed page 43, and the sizes written on figure 2-12",
+   "rule": "bridge-size"
+  },
   "seen-plates": {
    "mark": "seen",
    "source": null,
@@ -182,6 +188,11 @@
   },
   "welcome": {
    "mark": "seen",
+   "source": null,
+   "where": null
+  },
+  "welcome-gate": {
+   "mark": "documented",
    "source": "dongjing-meng-hua-lu",
    "where": "chapter 2, on wine towers (酒樓): image 22, right page",
    "rule": "buildings-decorated-frame"
@@ -281,16 +292,28 @@
    "rule": "bridge-bound"
   },
   "red-paint": {
-   "mark": "disagree",
+   "mark": "reading",
    "source": "dongjing-meng-hua-lu",
    "where": "chapter 1, 河道 (rivers), leaf 3; picture 10 of 95",
    "rule": "bridge-red"
   },
   "red-paint-yuhui": {
-   "mark": "disagree",
+   "mark": "reading",
    "source": "yuhui-2012b",
    "where": "printed page 123, from one reading of the page; not yet checked by a second reading",
    "rule": "bridge-red"
+  },
+  "load-three": {
+   "mark": "disagree",
+   "source": "yang-2018",
+   "where": "printed pages 11 to 15, read as the file's own text",
+   "rule": "bridge-arch-or-beam"
+  },
+  "load-1999": {
+   "mark": "disagree",
+   "source": "nova-2000",
+   "where": "transcript, Bashar Altabba; others on the team answer that some of the logs still bend like beams",
+   "rule": "bridge-arch-or-beam"
   },
   "bare-deck": {
    "mark": "reading",
@@ -356,6 +379,11 @@
    "where": "printed pages 36 and 37",
    "rule": "boats-roofs-cabin"
   },
+  "boat-deck": {
+   "mark": "reading",
+   "source": null,
+   "where": "The deck is mostly covered in the painting, by roofs, gear and people."
+  },
   "boat-inside": {
    "mark": "reading",
    "source": "hansen-1996",
@@ -364,9 +392,8 @@
   },
   "rudder": {
    "mark": "seen",
-   "source": "chang-2010",
-   "where": "printed page 76, quoting Xi Longfei on rudders",
-   "rule": "boats-rudder"
+   "source": null,
+   "where": null
   },
   "rudder-guess": {
    "mark": "reading",
@@ -421,6 +448,11 @@
   },
   "poles": {
    "mark": "seen",
+   "source": null,
+   "where": null
+  },
+  "poles-use": {
+   "mark": "documented",
    "source": "hansen-1996",
    "where": "section 13, PDF page 35 of the booklet on the journal’s site",
    "rule": "boats-poles"
@@ -482,6 +514,11 @@
   },
   "side-bundle": {
    "mark": "seen",
+   "source": null,
+   "where": null
+  },
+  "side-bundle-use": {
+   "mark": "reading",
    "source": "chang-2010",
    "where": "printed page 76",
    "rule": "boats-side-boards"
@@ -826,11 +863,11 @@
     "zh": "大木桥（虹桥）"
    },
    "about": {
-    "en": "A great wooden bridge that crosses the river in one arch, with no post in the water.",
-    "zh": "一座大木桥，单拱跨河，水中不立柱。",
+    "en": "A great wooden bridge in one span, curved like a rainbow, with no post in the water.",
+    "zh": "一座大木桥，一跨过河，形如飞虹，水中不立柱。",
     "mark": "documented",
-    "src": "yang-2018",
-    "where": "printed page 35: the first such bridge spanned the river without piers"
+    "src": "dongjing-meng-hua-lu",
+    "where": "chapter 1, 河道 (rivers), leaf 3; picture 10 of 95"
    },
    "ground": [
     "bridge-bridge-1"
@@ -6876,10 +6913,10 @@
      "source": null,
      "where": "painting dots 19366 1424 19638 1522",
      "faces": {
-      "seen": 53,
-      "hidden": 15,
-      "under-umbrella": 36,
-      "back": 8
+      "seen": 43,
+      "under-umbrella": 48,
+      "back": 8,
+      "hidden": 13
      }
     },
     {
@@ -6925,9 +6962,9 @@
      "source": null,
      "where": "painting dots 19366 1424 19638 1522",
      "faces": {
-      "seen": 44,
-      "hidden": 24,
-      "under-umbrella": 36,
+      "seen": 38,
+      "under-umbrella": 50,
+      "hidden": 16,
       "back": 8
      }
     },
@@ -7000,9 +7037,9 @@
      "source": null,
      "where": "painting dots 18874 1148 19012 1236",
      "faces": {
-      "hidden": 36,
-      "under-umbrella": 36,
-      "seen": 32,
+      "hidden": 29,
+      "under-umbrella": 48,
+      "seen": 27,
       "back": 8
      }
     },
@@ -7075,10 +7112,10 @@
      "source": null,
      "where": "painting dots 18570 1054 18828 1116",
      "faces": {
-      "seen": 58,
-      "hidden": 10,
-      "under-umbrella": 36,
-      "back": 8
+      "seen": 46,
+      "under-umbrella": 50,
+      "back": 8,
+      "hidden": 8
      }
     },
     {
@@ -7150,10 +7187,10 @@
      "source": null,
      "where": "painting dots 18606 0 18706 48",
      "faces": {
-      "seen": 42,
-      "under-umbrella": 26,
-      "hidden": 2,
+      "seen": 30,
+      "under-umbrella": 34,
       "back": 6,
+      "hidden": 6,
       "off-picture": 4
      }
     },
@@ -7225,10 +7262,10 @@
      "source": null,
      "where": "painting dots 18250 54 18446 130",
      "faces": {
-      "seen": 44,
-      "under-umbrella": 24,
-      "hidden": 8,
-      "back": 4
+      "seen": 32,
+      "under-umbrella": 36,
+      "back": 4,
+      "hidden": 8
      }
     },
     {
@@ -7274,9 +7311,9 @@
      "source": null,
      "where": "painting dots 18250 54 18446 130",
      "faces": {
-      "hidden": 40,
-      "seen": 12,
-      "under-umbrella": 24,
+      "hidden": 29,
+      "seen": 11,
+      "under-umbrella": 36,
       "back": 4
      }
     },
@@ -7350,10 +7387,10 @@
      "source": null,
      "where": "painting dots 17844 858 18106 986",
      "faces": {
-      "seen": 70,
-      "hidden": 14,
-      "under-umbrella": 43,
-      "back": 9
+      "seen": 59,
+      "under-umbrella": 61,
+      "back": 9,
+      "hidden": 7
      }
     },
     {
@@ -7425,10 +7462,10 @@
      "source": null,
      "where": "painting dots 17656 1338 17966 1392",
      "faces": {
-      "seen": 58,
-      "hidden": 10,
-      "under-umbrella": 36,
-      "back": 8
+      "seen": 46,
+      "under-umbrella": 50,
+      "back": 8,
+      "hidden": 8
      }
     },
     {
@@ -7502,10 +7539,10 @@
      "source": null,
      "where": "painting dots 17574 1390 17906 1446",
      "faces": {
-      "seen": 60,
-      "hidden": 8,
-      "under-umbrella": 36,
-      "back": 8
+      "seen": 48,
+      "under-umbrella": 50,
+      "back": 8,
+      "hidden": 6
      }
     },
     {
@@ -7612,10 +7649,10 @@
      "source": null,
      "where": "painting dots 17620 424 17784 502",
      "faces": {
-      "seen": 60,
-      "hidden": 12,
-      "under-umbrella": 34,
-      "back": 6
+      "seen": 50,
+      "under-umbrella": 52,
+      "back": 6,
+      "hidden": 4
      }
     },
     {
@@ -7687,9 +7724,9 @@
      "source": null,
      "where": "painting dots 17620 8 17722 36",
      "faces": {
-      "hidden": 13,
-      "seen": 35,
-      "under-umbrella": 26,
+      "hidden": 10,
+      "seen": 28,
+      "under-umbrella": 36,
       "back": 6
      }
     },
@@ -7762,10 +7799,10 @@
      "source": null,
      "where": "painting dots 17544 20 17650 56",
      "faces": {
-      "seen": 47,
-      "under-umbrella": 26,
-      "hidden": 1,
-      "back": 6
+      "seen": 34,
+      "under-umbrella": 36,
+      "back": 6,
+      "hidden": 4
      }
     },
     {
@@ -7837,10 +7874,10 @@
      "source": null,
      "where": "painting dots 17232 856 17504 978",
      "faces": {
-      "seen": 72,
-      "hidden": 12,
-      "under-umbrella": 43,
-      "back": 9
+      "seen": 59,
+      "under-umbrella": 61,
+      "back": 9,
+      "hidden": 7
      }
     },
     {
@@ -7912,10 +7949,10 @@
      "source": null,
      "where": "painting dots 16500 1122 16682 1298",
      "faces": {
-      "seen": 66,
-      "hidden": 16,
-      "under-umbrella": 46,
-      "back": 32
+      "seen": 48,
+      "under-umbrella": 52,
+      "back": 32,
+      "hidden": 28
      }
     },
     {
@@ -8893,8 +8930,8 @@
      "shown": "welcome",
      "not_shown": "welcome-back",
      "mark": "seen",
-     "source": "dongjing-meng-hua-lu",
-     "where": "chapter 2, on wine towers (酒樓): image 22, right page",
+     "source": null,
+     "where": "painting dots 16005 508 16540 1255",
      "faces": {
       "welcome-back": 8,
       "welcome": 12
@@ -8924,8 +8961,8 @@
      "shown": "welcome",
      "not_shown": "welcome-back",
      "mark": "seen",
-     "source": "dongjing-meng-hua-lu",
-     "where": "chapter 2, on wine towers (酒樓): image 22, right page",
+     "source": null,
+     "where": "painting dots 16005 508 16540 1255",
      "faces": {
       "welcome-back": 63,
       "welcome": 42,
@@ -8941,8 +8978,8 @@
      "shown": "welcome",
      "not_shown": "welcome-back",
      "mark": "seen",
-     "source": "dongjing-meng-hua-lu",
-     "where": "chapter 2, on wine towers (酒樓): image 22, right page",
+     "source": null,
+     "where": "painting dots 16005 508 16540 1255",
      "faces": {
       "welcome-back": 140,
       "welcome": 138,
@@ -8958,8 +8995,8 @@
      "shown": "welcome",
      "not_shown": "welcome-back",
      "mark": "seen",
-     "source": "dongjing-meng-hua-lu",
-     "where": "chapter 2, on wine towers (酒樓): image 22, right page",
+     "source": null,
+     "where": "painting dots 16005 508 16540 1255",
      "faces": {
       "welcome-back": 28,
       "welcome": 28
@@ -9230,13 +9267,13 @@
       "en": "Deck",
       "zh": "甲板"
      },
-     "shown": "boat-roof-back",
-     "not_shown": "boat-roof-back",
+     "shown": "boat-deck",
+     "not_shown": "boat-deck",
      "mark": "reading",
-     "source": "chang-2010",
-     "where": "printed pages 36 and 37",
+     "source": null,
+     "where": "The deck is mostly covered in the painting, by roofs, gear and people.",
      "faces": {
-      "boat-roof-back": 20
+      "boat-deck": 20
      }
     },
     {
@@ -9472,8 +9509,8 @@
      "shown": "rudder",
      "not_shown": "rudder-guess",
      "mark": "seen",
-     "source": "chang-2010",
-     "where": "printed page 76, quoting Xi Longfei on rudders",
+     "source": null,
+     "where": "painting dots 18700 180 19690 810",
      "faces": {
       "rudder": 4,
       "rudder-guess": 14
@@ -9737,8 +9774,8 @@
      "shown": "poles",
      "not_shown": "back",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 13, PDF page 35 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 18700 180 19690 810",
      "faces": {
       "back": 4,
       "poles": 3
@@ -9753,8 +9790,8 @@
      "shown": "poles",
      "not_shown": "back",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 13, PDF page 35 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 18700 180 19690 810",
      "faces": {
       "back": 4,
       "poles": 3
@@ -9769,8 +9806,8 @@
      "shown": "poles",
      "not_shown": "back",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 13, PDF page 35 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 18700 180 19690 810",
      "faces": {
       "back": 4,
       "poles": 3
@@ -9785,8 +9822,8 @@
      "shown": "poles",
      "not_shown": "back",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 13, PDF page 35 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 18700 180 19690 810",
      "faces": {
       "back": 3,
       "poles": 4
@@ -9801,8 +9838,8 @@
      "shown": "poles",
      "not_shown": "back",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 13, PDF page 35 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 18700 180 19690 810",
      "faces": {
       "poles": 4,
       "back": 3
@@ -10134,13 +10171,13 @@
       "en": "Deck",
       "zh": "甲板"
      },
-     "shown": "boat-roof-back",
-     "not_shown": "boat-roof-back",
+     "shown": "boat-deck",
+     "not_shown": "boat-deck",
      "mark": "reading",
-     "source": "chang-2010",
-     "where": "printed pages 36 and 37",
+     "source": null,
+     "where": "The deck is mostly covered in the painting, by roofs, gear and people.",
      "faces": {
-      "boat-roof-back": 18
+      "boat-deck": 18
      }
     },
     {
@@ -10426,8 +10463,8 @@
      "shown": "side-bundle",
      "not_shown": "back",
      "mark": "seen",
-     "source": "chang-2010",
-     "where": "printed page 76",
+     "source": null,
+     "where": "painting dots 16562 182 17545 366",
      "faces": {
       "side-bundle": 27,
       "back": 27
@@ -10442,8 +10479,8 @@
      "shown": "side-bundle",
      "not_shown": "back",
      "mark": "seen",
-     "source": "chang-2010",
-     "where": "printed page 76",
+     "source": null,
+     "where": "painting dots 16562 182 17545 366",
      "faces": {
       "back": 16,
       "side-bundle": 8
@@ -10505,8 +10542,8 @@
      "shown": "rudder",
      "not_shown": "rudder-guess",
      "mark": "seen",
-     "source": "chang-2010",
-     "where": "printed page 76, quoting Xi Longfei on rudders",
+     "source": null,
+     "where": "painting dots 16562 182 17545 366",
      "faces": {
       "rudder": 4,
       "rudder-guess": 14
@@ -10652,13 +10689,13 @@
       "en": "Deck",
       "zh": "甲板"
      },
-     "shown": "boat-roof-back",
-     "not_shown": "boat-roof-back",
+     "shown": "boat-deck",
+     "not_shown": "boat-deck",
      "mark": "reading",
-     "source": "chang-2010",
-     "where": "printed pages 36 and 37",
+     "source": null,
+     "where": "The deck is mostly covered in the painting, by roofs, gear and people.",
      "faces": {
-      "boat-roof-back": 18
+      "boat-deck": 18
      }
     },
     {
@@ -10933,8 +10970,8 @@
      "shown": "rudder",
      "not_shown": "rudder-guess",
      "mark": "seen",
-     "source": "chang-2010",
-     "where": "printed page 76, quoting Xi Longfei on rudders",
+     "source": null,
+     "where": "painting dots 15926 205 16548 388",
      "faces": {
       "rudder": 4,
       "rudder-guess": 14
@@ -10964,8 +11001,8 @@
      "shown": "poles",
      "not_shown": "back",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 13, PDF page 35 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 15926 205 16548 388",
      "faces": {
       "back": 3,
       "poles": 4
@@ -10980,8 +11017,8 @@
      "shown": "poles",
      "not_shown": "back",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 13, PDF page 35 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 15926 205 16548 388",
      "faces": {
       "back": 3,
       "poles": 4
@@ -11103,13 +11140,13 @@
       "en": "Deck",
       "zh": "甲板"
      },
-     "shown": "boat-roof-back",
-     "not_shown": "boat-roof-back",
+     "shown": "boat-deck",
+     "not_shown": "boat-deck",
      "mark": "reading",
-     "source": "chang-2010",
-     "where": "printed pages 36 and 37",
+     "source": null,
+     "where": "The deck is mostly covered in the painting, by roofs, gear and people.",
      "faces": {
-      "boat-roof-back": 18
+      "boat-deck": 18
      }
     },
     {
@@ -11302,13 +11339,13 @@
       "en": "Deck",
       "zh": "甲板"
      },
-     "shown": "boat-roof-back",
-     "not_shown": "boat-roof-back",
+     "shown": "boat-deck",
+     "not_shown": "boat-deck",
      "mark": "reading",
-     "source": "chang-2010",
-     "where": "printed pages 36 and 37",
+     "source": null,
+     "where": "The deck is mostly covered in the painting, by roofs, gear and people.",
      "faces": {
-      "boat-roof-back": 18
+      "boat-deck": 18
      }
     },
     {
@@ -11609,7 +11646,7 @@
       "zh": "甲板"
      },
      "shown": "seen",
-     "not_shown": "boat-roof-back",
+     "not_shown": "boat-deck",
      "mark": "seen",
      "source": null,
      "where": "painting dots 16712 652 17240 922",
@@ -11866,7 +11903,7 @@
       "zh": "甲板"
      },
      "shown": "small-boat",
-     "not_shown": "boat-roof-back",
+     "not_shown": "boat-deck",
      "mark": "reading",
      "source": "green-1997",
      "where": "printed pages 9 and 11, on the hull types and on flush planks and nails",

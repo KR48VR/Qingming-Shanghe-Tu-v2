@@ -41,6 +41,6 @@ export function draw(e, { P, pen }) {
 export function says(e) {
   return [
     e.mark === 'seen' ? { mark: 'seen', en: 'The edges of its deck and where it meets the banks are traced from the painting.', zh: '桥面边缘和两岸桥脚依画面描出。' } : { mark: 'reading', en: e.why, zh: e.why_zh },
-    { mark: 'reading', en: 'Its height is worked out: seen from above, the deck is taken to run straight from bank to bank. The plain shape is a stand-in until the bridge itself is built.', zh: '高度是推算的：假定从上往下看，桥面在两岸之间成一直线。这个简单的形状只是暂时代替，日后会造出真正的桥。' },
+    { mark: 'reading', en: 'Its height is worked out: seen from above, the deck is taken to run straight from bank to bank. This plain shape only marks where the bridge stands. It has not been studied closely yet.', zh: '高度是推算的：假定从上往下看，桥面在两岸之间成一直线。这个简单的形状只标出桥的位置，还没有仔细研究过。' },
   ];
 }

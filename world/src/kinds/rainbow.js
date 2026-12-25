@@ -32,7 +32,7 @@ export function plan(c) {
   return { at, tOf, seen };
 }
 
-let kept = null;                                         // the walking surface, shared by drawing, walking and other builders' people
+let kept = null;                                         // the walking surface, shared by what is drawn, by walking and by the people
 export function surface(c) {
   if (kept && kept.P === c.P) return kept; const { at, tOf, seen } = plan(c), pts = BEAM_TOP.map(([x, y]) => { const p = seen(x, y, 0); return [tOf(x, 0), p[1]]; });
   const top = t => t <= pts[0][0] ? pts[0][1] : t >= 1 ? 0 : Math.max(0, along(pts, t));
@@ -60,7 +60,7 @@ export function between(c) {
 
 export function build(c) {
   const T = c.begin('bridge-bridge', 'bridge', { name: ['The great wooden bridge', '大木桥（虹桥）'], box: [17480, 150, 19420, 1230], ground: ['bridge-bridge-1'], notes: 'Built at true size on world/data/sections/bridge/bridge-frame.json. It no longer lies on its painted places; each face keeps the place where the painter saw it.' });
-  T.placed = true; T.disputes = ['red-paint', 'red-paint-yuhui', 'bindings']; const { F, S, rest } = between(c), L = F.length, W = F.width / 2, at = F.place, walk = F.walk; c.metres = true; const on = by => { c.restOf = by === 'arch' ? woven : rest(); };
+  T.placed = true; T.disputes = ['red-paint', 'red-paint-yuhui', 'bindings', 'load-three', 'load-1999']; const { F, S, rest } = between(c), L = F.length, W = F.width / 2, at = F.place, walk = F.walk; c.metres = true; const on = by => { c.restOf = by === 'arch' ? woven : rest(); };
   T.deck = Array.from({ length: 53 }, (_, i) => { const s = F.start + (F.stop - F.start) * i / 52, n = at(s, -W + .42), f = at(s, W - .42); return { n: [n[0], n[2]], f: [f[0], f[2]], Y: Math.max(.01, walk(s)) }; });
 
   /* the woven logs. Every log is LOG square; planks lie on them. The two sets touch the five cross logs from above and below:
@@ -87,7 +87,7 @@ export function build(c) {
   }
   c.as('log-ends', ['Squared log ends under the arch', '拱下的方形木端'], 'seen-bridge', 'underside'); for (const e of [0, 1]) for (let i = 2; i < 21; i += 2) { if (e) { const o = woven(at(L - j1 - .17, -W + LOG / 2 + .04 + (2 * W - LOG - .08) * i / 20, y1 + .1)), n = i / 2 - 1, [x, y] = ENDS[n] || [18660 - 62 * (n - 6), 383], d = sub(c.at(x, y, c.dots([o[0], 0, o[2]])[1]), o); c.restOf = p => add(woven(p), d); } const u = -W + LOG / 2 + .04 + (2 * W - LOG - .08) * i / 20, s = e ? L - j1 : j1, k = e ? -1 : 1; box([s, y1 - .02], [s + k * .34, y1 - .02 + (y1 / j1) * .34], u, LOG - .04, LOG - .04, { shade: .06 }); } on('arch');
   c.as('cross-logs', ['Five cross logs', '五根横木'], 'cross-logs', 'cross-logs'); joints.forEach((s, k) => c.log(at(s, -W + .02, cy[k]), at(s, W - .02, cy[k]), CROSS / 2, { n: 8, tone: 'timber' }));
-  /* The plates. Looked at eight times enlarged (23 December 2026, by the builder of the bridge): a border of two fine lines, its upright sides plumb and its long sides running with the beam; inside,
+  /* The plates. Seen eight times enlarged: a border of two fine lines, its upright sides plumb and its long sides running with the beam; inside,
      a whorl in the middle and short wavy strokes curling round it out to both ends, like clouds or water. No plate is clear enough to copy stroke by stroke. */
   c.as('plates', ['Patterned plates at the cross logs’ ends', '横木端头的饰板'], 'seen-plates', 'cross-logs'); for (const e of [-1, 1]) joints.forEach((s, k) => { const w = .29, h = .2, u = e * (W + .03), run = (walk(s + .1) - walk(s - .1)) / .2, spot = (a, b, v) => at(s + a, v, cy[k] + b + a * run), ring = [[-w, -h], [w, -h], [w, h], [-w, h]], q = ring.map(([a, b]) => spot(a, b, u)), back = ring.map(([a, b]) => spot(a, b, e * (W - .05))), m = mix(q[0], back[2], .5);
     c.face(q, { tone: 'pale', shade: .1, out: m }); for (let i = 0; i < 4; i++) { const n = (i + 1) % 4; c.face([q[i], q[n], back[n], back[i]], { tone: 'timber', shade: .2, out: m }); } const p2 = (x, y) => spot(w * x, h * y, e * (W + .042)), o = { back: e > 0 }, line = (l, width, dark, taper) => c.ink(l.map(v => p2(...v)), { width, dark, taper, ...o });

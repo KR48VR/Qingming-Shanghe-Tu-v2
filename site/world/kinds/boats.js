@@ -35,7 +35,7 @@ class Boat {
     // plank lines with nail heads along them, on both sides
     const N = o.planks || 4; for (const far of [false, true]) { const F = (p, q) => far ? off(p, q, .01) : add(p, mul(this.perp, -.01 * s)); for (let k = 0; k <= N; k++) { c.ink(st.map(q => F(mix(q.t, q.l, k / N), q)), { width: (k === 0 || k === N ? .045 : .022) * s, dark: k === 0 || k === N ? .85 : .55, back: far }); if (k && !o.plain) for (let i = 0; i + 1 < st.length; i++) for (const u of [.25, .75]) { const p = F(mix(mix(st[i].t, st[i].l, (k - .18) / N), mix(st[i + 1].t, st[i + 1].l, (k - .18) / N), u), st[i]); c.ink([p, add(p, mul(this.dir, .035 * s))], { width: .02 * s, dark: .6, back: far }); } } }
     // the deck
-    c.as('deck', ['Deck', '甲板'], o.deck || 'boat-roof-back', 'boat-roof-back'); const drop = (o.drop ?? .06) * s, D = q => [q.t[0], q.t[1] - drop, q.t[2]]; for (let i = 0; i + 1 < st.length; i++) { const a = st[i], b = st[i + 1]; c.face([D(a), D(b), off(D(b), b), off(D(a), a)], { tone: 'plank', shade: .05, out: add(D(a), [0, -5, 0]) }); c.ink([D(a), off(D(a), a)], { width: .02 * s, dark: .45 }); }
+    c.as('deck', ['Deck', '甲板'], o.deck || 'boat-deck', 'boat-deck'); const drop = (o.drop ?? .06) * s, D = q => [q.t[0], q.t[1] - drop, q.t[2]]; for (let i = 0; i + 1 < st.length; i++) { const a = st[i], b = st[i + 1]; c.face([D(a), D(b), off(D(b), b), off(D(a), a)], { tone: 'plank', shade: .05, out: add(D(a), [0, -5, 0]) }); c.ink([D(a), off(D(a), a)], { width: .02 * s, dark: .45 }); }
     this.st = st; const P2 = [st[0].l, st.at(-1).l, off(st.at(-1).l, st.at(-1)), off(st[0].l, st[0])]; this.T.walls.push(P2.map(p => [p[0], p[2]])); this.T.hullPlan = P2; return this;
   }
   deckY(x) { return this.at(x, along(this.o.top, x))[1] - .06 * this.s; }
