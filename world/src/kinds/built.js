@@ -14,7 +14,7 @@ import { isCarried } from './figure/carried.js';
 import { unseen } from './unseen.js';
 import { groups, showsFrom } from './inside.js';
 import { about } from './about.js';
-import { shares, toPainting, toLevel, raised } from '../painter.js';
+import { shares, toPainting, waterLevel } from '../painter.js';
 
 export const name = { en: 'Part of a building', zh: '建筑的一部分' };
 let made = null;
@@ -43,22 +43,26 @@ const hidden = p => { const [n, l] = (unseen[p.id] || '').split(':'); return +n 
     those behind them, as he shows it. Where exactly people stand behind the rail and the boat's side is hidden, so the count had to guess their feet. */
 const NEARER = { 'bridge-bridge': [/^(near-fence|edge-beam|outer-logs|plates|end-posts)$/, 2.2], 'bridge-b-03': [/^(hull|bow-beam|side-roofs?|side|stern-board|bow)/, 2.2] };
 const homes = p => { const id = p.id.split('/')[0], n = NEARER[id]; if (!n || !n[0].test(p.key)) return q => q; const { depth, upright } = shares(), by = v => n[1] * (id === 'bridge-bridge' ? Math.min(1, Math.max(0, (640 - toPainting(...v)[1]) / 120)) : 1); return q => q && q.map(v => { const k = by(v); return [v[0], v[1] + depth * k, v[2] + upright * k]; }); };      // not at the near foot: there an umbrella and an awning stand before the rail
-/** Five seats lie wholly behind a roof, an umbrella or a shop front in the painter's view, so no finger could reach them. There, and only there, a flat piece of HIS OWN paint, as large as the seat,
-    lies before what hides it and answers for the seat: nothing of the picture changes by it (doubtful.js does the same). In metres along his line of sight: how far before the seat it lies. For his map
-    it lies behind everything (BACK), so that no roof loses a dot of his brush to it. */
-const COVERED = { 'bridge-p-024-seat/it': 14, 'bridge-p-100-seat/it': 14, 'bridge-p-129-seat/it': 7, 'bridge-p-144-seat/it': 9, 'bridge-p-183-seat/it': 5 }, BACK = -8;
-function touch(p, pen) {
-  const k = COVERED[p.id]; if (!k) return; const { depth, upright } = shares(), pts = p.faces.flatMap(f => f.rest || []), dots = pts.map(q => toPainting(...q)), xs = dots.map(q => q[0]), ys = dots.map(q => q[1]), Z = pts.reduce((m, q) => m + q[2] / pts.length, 0), X = pts.reduce((m, q) => m + q[0] / pts.length, 0), g = toPainting(X, 0, Z)[1];
-  const at = n => [[Math.min(...xs), Math.min(...ys)], [Math.max(...xs), Math.min(...ys)], [Math.max(...xs), Math.max(...ys)], [Math.min(...xs), Math.max(...ys)]].map(([x, y]) => [toLevel(x, g).X, raised(x, g, y) + depth * n, Z + upright * n]), top = p.faces.find(f => f.p.length === 4 && f.n[1] > .9);
-  pen.face(top.p, { painted: true, mark: RULES[p.r].mark, rest: at(BACK), home: at(k) });
-}
 export function put(p, pen) {
   if (isCarried(p.id)) return;                           // in the hands of one of the figures, and drawn with them
   const test = pen.starts.length ? showsFrom(p) : null, from = test && { test, tri: [], seg: [] }, g = from && groups(p), mark = (list, n, v) => { while (list.length < n) list.push(v); }, t0 = pen.pos.length / 9, s0 = pen.a.length / 3; if (from) pen.starts.at(-1).from = from;      // from where it shows (inside.js), and to which group each triangle and each stroke belongs
   const none = hidden(p), home = homes(p); p.faces.forEach((f, k) => { if (none?.has(k)) return; pen.face(f.p, { home: home(f.rest), cut: f.cut, tone: f.tone, fixed: !!f.shades, shades: f.shades, shade: f.shade, mark: RULES[f.r].mark, out: f.n, rest: RULES[f.r].mark === 'seen' && !f.bare || !pen.placed || p.kept ? f.rest : undefined }); if (from) mark(from.tri, pen.pos.length / 9 - t0, g.face(k)); });      // a raised roof's under side too says where it would lie in the painting: left at its raised place it stood before the painted tiles in the painter's map, and they lost his brush
   const key = q => q.map(v => v.toFixed(3)).join(), on = new Map(); for (const f of p.faces) for (const q of f.p) on.set(key(q), (on.get(key(q)) || 0) | (RULES[f.r].mark === 'seen' ? 2 : 1));      // a line none of whose faces is seen has no painted line under it
-  touch(p, pen);
   p.inks.forEach((l, k) => { pen.ink(l.p, { home: home(l.rest), rest: pen.placed ? undefined : l.rest, over: !l.back && RULES[l.r].mark !== 'seen' && l.p.every(q => on.get(key(q)) === 1), width: l.width, dark: l.dark, taper: l.taper, back: l.back, mark: RULES[l.r].mark }); if (from) mark(from.seg, pen.a.length / 3 - s0, g.line(k)); });
+}
+let his = null;
+/** Where his own lower edge runs higher than ours, traced in dots of the painting: below it he has open water. The bank wall goes down to our water there, and the outermost log is a little thicker than his. */
+const EDGE = { 'bridge-s-07/stone-face': [[18240, 552], [18485, 553], [18487, 565], [18700, 565], [18810, 560]], 'bridge-bridge/outer-logs': [[18205, 744], [18255, 694], [18330, 607], [18385, 547]] };
+const below = (p, x, y) => { const l = EDGE[p.id], i = l ? l.findIndex((q, k) => k && x >= l[k - 1][0] && x < q[0]) : -1; return i > 0 && y > l[i - 1][1] + (l[i][1] - l[i - 1][1]) * (x - l[i - 1][0]) / (l[i][0] - l[i - 1][0]); };
+/** What of all this the painter drew at a dot of the painting: the nearest face marked `seen` that lies there above the water, or a line of his within three dots; its part, or null. The bridge's walking surface is his too, though its planks are ours. of: only this thing.
+    What we added (a far landing, a wall going on under water, the back of a fence) is not his, and does not answer. */
+export function paintedAt([x, y], of) {
+  const wet = waterLevel() - .01, sh = shares(); his ||= made.things.map(t => ({ t, list: t.parts.flatMap(p => [...p.faces.map(o => [o, false]), ...p.inks.map(o => [o, true])].filter(([o]) => RULES[o.r].mark === 'seen' || /^(bare-)?deck$/.test(o.r)).map(([o, line]) => { const at = o.rest || o.p, d = at.map(q => toPainting(...q)); return { p, line, at, d, x0: Math.min(...d.map(q => q[0])) - 3, x1: Math.max(...d.map(q => q[0])) + 3, y0: Math.min(...d.map(q => q[1])) - 3, y1: Math.max(...d.map(q => q[1])) + 3 }; })) }));
+  let best = null; const take = (p, q) => { if (q[1] < wet) return; const n = q[1] * sh.depth + q[2] * sh.upright; if (!best || n > best.n) best = { p, n }; }, mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+  for (const { t, list } of his) { if (of && t !== of) continue; for (const { p, line, at, d, x0, x1, y0, y1 } of list) { if (x < x0 || x > x1 || y < y0 || y > y1 || below(p, x, y)) continue;
+    if (line) { for (let i = 0; i + 1 < d.length; i++) { const [a, b] = [d[i], d[i + 1]], u = b[0] - a[0], v = b[1] - a[1], k = Math.max(0, Math.min(1, ((x - a[0]) * u + (y - a[1]) * v) / (u * u + v * v || 1))); if (Math.hypot(a[0] + u * k - x, a[1] + v * k - y) < 3) take(p, mix(at[i], at[i + 1], k)); } continue; }
+    for (let i = 1; i + 1 < d.length; i++) { const [a, b, c] = [d[0], d[i], d[i + 1]], whole = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); if (Math.abs(whole) < 1e-9) continue; const v = ((x - a[0]) * (c[1] - a[1]) - (y - a[1]) * (c[0] - a[0])) / whole, w = ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])) / whole; if (v < 0 || w < 0 || v + w > 1) continue; take(p, at[0].map((q, k) => q * (1 - v - w) + at[i][k] * v + at[i + 1][k] * w)); break; } } }
+  return best && best.p;
 }
 /** What a visitor is told: which part, and what stands behind the mark of the very face that was tapped. */
 export function says(e, mark) {
