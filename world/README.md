@@ -4,7 +4,7 @@ A 3D world made from the whole scroll, where a visitor can walk, fly or soar, wh
 figure, and where every part says how sure it is. It is a reconstruction and is always labelled as one.
 The flat atlas (`src/`, `content/`, `site/`) stays as it is and remains the place where the evidence is kept.
 
-Several builders work on this at once, each in its own session, each on one job. These rules are what makes
+Several builders work on this at once, each on one job. These rules are what makes
 their work fit together as one world. If a rule here stops you doing your job well, say so in your report
 and do not quietly break it.
 
