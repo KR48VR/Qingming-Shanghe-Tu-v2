@@ -251,17 +251,17 @@ export class World {
   get waiting() { return (this.river || 0) + this.ground.wanted + (this.paint ? this.paint.missing + this.paint.unmapped : 0); }
 
   /** Draw the counting picture, small, and give it back: for each dot the mark (red) and the entry (green, blue). */
-  count(renderer, camera, w, h, show = 2) {
+  count(renderer, camera, w, h, show = 2, asked = true) {
     if (!this.target || this.target.width !== w || this.target.height !== h) { this.target?.dispose(); this.target = new THREE.WebGLRenderTarget(w, h, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); this.pixels = new Uint8Array(w * h * 4); }
     const s = this.look.shared, was = s.uShow.value, size = s.uSize.value.clone(), colour = renderer.getClearColor(new THREE.Color()), alpha = renderer.getClearAlpha();
-    s.uShow.value = show; s.uSize.value.set(w, h); renderer.setClearColor(0x000000, 0); renderer.setRenderTarget(this.target); renderer.clear(); renderer.render(this.scene, camera);
+    s.uShow.value = show; s.uAsked.value = asked ? 1 : 0; s.uSize.value.set(w, h); renderer.setClearColor(0x000000, 0); renderer.setRenderTarget(this.target); renderer.clear(); renderer.render(this.scene, camera);
     renderer.readRenderTargetPixels(this.target, 0, 0, w, h, this.pixels);
     renderer.setRenderTarget(null); renderer.setClearColor(colour, alpha); s.uShow.value = was; s.uSize.value.copy(size);
     return this.pixels;
   }
   /** The share of what is on screen under each mark, in whole parts of a hundred, adding up to 100. */
   shares(renderer, camera, w, h) {
-    const px = this.count(renderer, camera, w, h), n = [0, 0, 0, 0, 0, 0]; let all = 0;
+    const px = this.count(renderer, camera, w, h, 2, false), n = [0, 0, 0, 0, 0, 0]; let all = 0;
     for (let i = 0; i < px.length; i += 4) if (px[i]) { n[px[i]]++; all++; }
     if (!all) return null;
     const raw = n.map(v => v * 100 / all), out = raw.map(Math.floor); let left = 100 - out.reduce((a, b) => a + b, 0);
