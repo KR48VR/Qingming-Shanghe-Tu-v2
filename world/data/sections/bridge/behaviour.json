@@ -916,7 +916,7 @@
 "why_zh":"画中可见。"
 },
 "now":{
-"en":"Painted here: harnessed ahead of the big wheelbarrow, a line back toward it.",
+"en":"Painted here: ahead of the big wheelbarrow; whether it is harnessed to it cannot be told.",
 "zh":"画中的驴。",
 "because":"seen",
 "at":[
@@ -1474,7 +1474,7 @@
 "why_zh":"画中可见。"
 },
 "now":{
-"en":"Painted here: saddled, no rider, tied close to the fence.",
+"en":"Painted here: saddled, no rider, standing close to the fence.",
 "zh":"画中的马。",
 "because":"seen",
 "at":[
@@ -1504,8 +1504,8 @@
 "why_zh":"在船的甲板上，同旁边的人一样穿短衣"
 },
 "now":{
-"en":"Squats at the rail of the far boat with their back mostly turned, arms drawn in.",
-"zh":"蹲在远处那条船的船栏边，背大半朝我们，双臂收拢。",
+"en":"Squats on the far boat facing us, knees apart, both arms folded in front.",
+"zh":"面向我们蹲在远处那条船上，两膝分开，双臂交在身前。",
 "because":"seen",
 "at":[
 19826,
@@ -1540,8 +1540,8 @@
 "why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
-"en":"Only the lower garment, two legs and feet show below the edge of a tiled roof.",
-"zh":"瓦檐下只露出衣摆、两腿和双脚。",
+"en":"Only the hem of a light garment, a leg and a foot show below the edge of a tiled roof.",
+"zh":"瓦檐下只露出浅色衣摆、一条腿和一只脚。",
 "because":"seen",
 "at":[
 19818,
@@ -1675,8 +1675,8 @@
 "why_zh":"一根杆子挂着装满的口袋，杆子的另一端就在此人身上"
 },
 "now":{
-"en":"Shows behind the thick tree trunk: only an arm in brown, part of the body and one lower leg.",
-"zh":"粗树干后只露出褐色的手臂、一部分身子和一条小腿。",
+"en":"Shows behind the thick tree trunk: an arm in brown, part of the body and one lower leg. A long full bag hangs from a pole that ends at the body.",
+"zh":"粗树干后露出褐色的手臂、一部分身子和一条小腿；一只长长的满口袋挂在杆子上，杆子的一端就在此人身上。",
 "because":"seen",
 "at":[
 19653,
@@ -1731,8 +1731,8 @@
 "why_zh":"在船顶上干活"
 },
 "now":{
-"en":"Bends far over on the boat's roof, rounded back up, arms down among the gear.",
-"zh":"在船顶深深弯腰，背拱起，双臂伸进船具里。",
+"en":"Bends far over on the boat's roof with back to the viewer, arms down among the gear.",
+"zh":"背朝我们，在船顶深深弯腰，双臂伸进船具里。",
 "because":"seen",
 "at":[
 19610,
@@ -2316,8 +2316,8 @@
 "why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
-"en":"Sits at a table beside a tall post on the bank, only the head and a light collar clear.",
-"zh":"坐在岸上高杆旁的桌边，只有头和浅色衣领清楚。",
+"en":"A dark cap or hair, a pale patch where the face would be and a dark garment show at a table beside a tall post on the bank; which way this person faces cannot be told.",
+"zh":"岸上高杆旁的桌边露出深色的帽子或头发、脸部位置的一块浅色和深色的衣服；看不清朝向哪边。",
 "because":"seen",
 "at":[
 19275,
@@ -2470,8 +2470,8 @@
 "why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
-"en":"Stoops under the edge of the side roof on the boat's deck, one arm forward and knees bent.",
-"zh":"在船舷甲板上、边檐下弯腰屈膝，一只手臂前伸。",
+"en":"Stoops under the edge of the side roof on the boat's deck, stepping to the right with knees bent.",
+"zh":"在船舷甲板上、边檐下弯腰屈膝，向右迈步。",
 "because":"seen",
 "at":[
 19230,
@@ -2620,8 +2620,8 @@
 "why_zh":"脸比旁边的人小"
 },
 "now":{
-"en":"A small face just behind the figure in red, under the side roof.",
-"zh":"红衣人身后、檐下露出的一张小脸。",
+"en":"A small face just behind the figure in red, under the side roof, turned toward the viewer.",
+"zh":"红衣人身后、檐下露出一张小脸，朝着我们。",
 "because":"seen",
 "at":[
 19176,
@@ -2758,8 +2758,8 @@
 "why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
-"en":"Head and shoulders show just above the roof below, beside a tilted board.",
-"zh":"下方屋顶上露出头和肩，旁边斜立一块板。",
+"en":"A dark rounded shape with a pale oval at its left, perhaps a bowed head, shows just above the roof below, beside a tilted board.",
+"zh":"下方屋顶上露出一团深色圆形，左边有一块浅色椭圆，也许是低着的头；旁边斜立一块板。",
 "because":"seen",
 "at":[
 19150,
@@ -2918,12 +2918,12 @@
 "en":"barrow man",
 "zh":"推车人",
 "mark":"reading",
-"why":"legs braced beside the barrow",
-"why_zh":"在独轮车旁，两腿撑稳"
+"why":"leans over the barrow's shafts",
+"why_zh":"俯在独轮车的车把上"
 },
 "now":{
-"en":"Bends over the barrow's shafts behind the first person; feet show below the barrow.",
-"zh":"在前一人身后俯在车把上，车下露出双脚。",
+"en":"Head and rounded shoulders show over the barrow's shafts, the face turned to the right. Two shapes under the barrow may be this person's feet or the barrow's props.",
+"zh":"车把上方露出头和弓起的肩，脸转向右。车下两个形状，也许是此人的脚，也许是车的撑脚。",
 "because":"seen",
 "at":[
 19123,
@@ -3531,8 +3531,8 @@
 "why_zh":"梳着发髻，穿打褶的长裙，裙边有个小孩；船工都穿短衣"
 },
 "now":{
-"en":"On the roof, leans out to the left with both arms spread wide, looking down.",
-"zh":"在船顶向左探身，双臂大张，向下看。",
+"en":"On the roof, bends to the left over a small child, one arm hanging down toward the child.",
+"zh":"在船顶向左俯身，一只手臂垂向身下的小孩。",
 "because":"seen",
 "at":[
 19037,
@@ -3734,8 +3734,8 @@
 "why_zh":"在撑篙"
 },
 "now":{
-"en":"Stoops at the boat's side with knees bent, both hands on a pole that slants into the water.",
-"zh":"在船边屈膝弯腰，双手握着斜插入水的篙。",
+"en":"Squats at the boat's side facing us, knees apart, both hands on a pole that slants into the water.",
+"zh":"面向我们蹲在船边，两膝分开，双手握着斜插入水的篙。",
 "because":"seen",
 "at":[
 18978,
@@ -3926,8 +3926,8 @@
 "why_zh":"挑着担子"
 },
 "now":{
-"en":"Walks left with a basket hanging at each end of a shoulder pole; an awning hides the head.",
-"zh":"挑着两端挂篮的担子向左走，头被棚檐挡住。",
+"en":"Walks right with a basket hanging at each end of a shoulder pole; an awning hides the head.",
+"zh":"挑着两端挂篮的担子向右走，头被棚檐挡住。",
 "because":"seen",
 "at":[
 18932,
@@ -4085,8 +4085,8 @@
 "why_zh":"在船顶，和船工在一起"
 },
 "now":{
-"en":"Stoops at the front of the roof, one arm flung out to the left, the other out behind.",
-"zh":"在船顶前端弯腰，一只手臂甩向左边，另一只向后张开。",
+"en":"Stoops at one end of the roof, one arm flung out to the left, the other out behind.",
+"zh":"在船顶的一端弯腰，一只手臂甩向左边，另一只向后张开。",
 "because":"seen",
 "at":[
 18893,
@@ -4348,12 +4348,12 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"at the bow with the crew",
-"why_zh":"在船头，和船工在一起"
+"why":"at one end of the boat with the crew",
+"why_zh":"在船的一端，和船工在一起"
 },
 "now":{
-"en":"Leans far out to the left at the front of the boat, one arm stretched ahead and one hand raised behind.",
-"zh":"在船头向左深深探身，一臂前伸，一手在后举起。",
+"en":"Leans far out to the left at one end of the boat, one arm stretched ahead and one hand raised behind.",
+"zh":"在船的一端向左深深探身，一臂前伸，一手在后举起。",
 "because":"seen",
 "at":[
 18858,
@@ -4413,12 +4413,12 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"at the bow with a pole",
-"why_zh":"在船头，手里有篙"
+"why":"at one end of the boat with a pole",
+"why_zh":"在船的一端，手里有篙"
 },
 "now":{
-"en":"Strides at the bow, one arm flung out to the left with open fingers, the other hand on a pole behind.",
-"zh":"在船头迈步，一臂甩向左边、手指张开，另一手握着身后的篙。",
+"en":"Strides at one end of the boat, one arm flung out to the left with open fingers, the other hand on a pole behind.",
+"zh":"在船的一端迈步，一臂甩向左边、手指张开，另一手握着身后的篙。",
 "because":"seen",
 "at":[
 18842,
@@ -4771,12 +4771,12 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"at the bow with the crew",
-"why_zh":"在船头，和船工在一起"
+"why":"at one end of the boat with the crew",
+"why_zh":"在船的一端，和船工在一起"
 },
 "now":{
-"en":"Leans out over the bow, one arm stretched left.",
-"zh":"从船头向外探身，一只手臂伸向左边。",
+"en":"Leans out over one end of the boat, one arm stretched left.",
+"zh":"从船的一端向外探身，一只手臂伸向左边。",
 "because":"seen",
 "at":[
 18765,
@@ -5573,8 +5573,8 @@
 "why_zh":"肩后有一件大货"
 },
 "now":{
-"en":"In the crowd behind the rail, body turned left, with a tall brown load behind the shoulders.",
-"zh":"在栏杆后的人群中，身子向左，肩后有一件高高的褐色重物。",
+"en":"In the crowd behind the rail, face low and mostly toward the viewer; a tall brown thing stands up behind the shoulders, perhaps a load.",
+"zh":"在栏杆后的人群中，低着脸，大致朝着我们；肩后竖着一件高高的褐色东西，也许是货物。",
 "because":"seen",
 "at":[
 18530,
@@ -6308,12 +6308,12 @@
 "en":"porter",
 "zh":"脚夫",
 "mark":"reading",
-"why":"a load at the back",
-"why_zh":"背上有货"
+"why":"a slatted load lies across this person as painted",
+"why_zh":"画面上有一件条状货物横在此人前面"
 },
 "now":{
-"en":"Behind the ridden animal, back partly to the viewer, with a striped load at the back.",
-"zh":"在有人骑的牲口后面，背半朝我们，背后有一件条纹重物。",
+"en":"Behind the ridden animal, back partly to the viewer. A slatted or striped thing slopes down to the right in front of this person as we see it; how it is carried cannot be told.",
+"zh":"在有人骑的牲口后面，背半朝我们。画面上，此人前面有一件条状或带条纹的东西向右下斜着；看不出怎样携带。",
 "because":"seen",
 "at":[
 18385,
@@ -6412,8 +6412,8 @@
 "why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
-"en":"Leans over the table under the mat shed toward the seated person.",
-"zh":"在席棚下俯身桌上，朝向坐着的人。",
+"en":"Under the mat shed, holds a long dish or tray before the chest, face turned down to the left.",
+"zh":"在席棚下，胸前端着一只长盘，脸转向左下方。",
 "because":"seen",
 "at":[
 18378,
@@ -7248,8 +7248,8 @@
 "why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
-"en":"Stands right at the ridden animal's head, face toward it.",
-"zh":"紧挨着有人骑的牲口的头站着，脸朝它。",
+"en":"Stands right at the ridden animal's head, back mostly to the viewer, turned to the right.",
+"zh":"紧挨着有人骑的牲口的头站着，背大半朝我们，身子向右。",
 "because":"seen",
 "at":[
 18212,
@@ -7593,8 +7593,8 @@
 "why_zh":"倚着栏杆"
 },
 "now":{
-"en":"Leans on the bridge rail with folded arms, head turned to the water.",
-"zh":"双臂交叠倚在桥栏上，头转向水面。",
+"en":"Leans on the bridge rail with one bent arm laid on it, head turned to the water.",
+"zh":"弯着一只手臂搭在桥栏上，头转向水面。",
 "because":"seen",
 "at":[
 18175,
@@ -7882,8 +7882,8 @@
 "why_zh":"倚着栏杆"
 },
 "now":{
-"en":"Leans on the bridge rail, chin low, looking down.",
-"zh":"倚着桥栏，低着下巴向下看。",
+"en":"Leans on the bridge rail, chin low, looking down, one brown sleeve stretched out to the left.",
+"zh":"倚着桥栏，低着下巴向下看，一只褐色袖子伸向左边。",
 "because":"seen",
 "at":[
 18145,
@@ -8128,8 +8128,8 @@
 "why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
-"en":"At the back of the crowd, body turned left, a dark bundle at the back.",
-"zh":"在人群后面，身子向左，背后有一个深色包裹。",
+"en":"At the back of the crowd, broad brown back to the viewer, face turned to the left.",
+"zh":"在人群后面，宽宽的褐色背朝着我们，脸转向左。",
 "because":"seen",
 "at":[
 18140,
@@ -8338,8 +8338,8 @@
 "why_zh":"货物挂在杆子上"
 },
 "now":{
-"en":"Walks left with loads hanging in front, arms raised to them.",
-"zh":"向左走，身前挂着货物，双臂抬起扶着。",
+"en":"Turned to the left with loads hanging in front, arms raised to them.",
+"zh":"身子向左，身前挂着货物，双臂抬起扶着。",
 "because":"seen",
 "at":[
 18106,
@@ -8602,8 +8602,8 @@
 "why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
-"en":"Stands under a wide pointed hat with one sleeve reaching out to the left.",
-"zh":"戴着宽大的尖顶帽站着，一只袖子伸向左边。",
+"en":"Stands under a wide pointed hat, just behind a person who leans on the rail.",
+"zh":"戴着宽大的尖顶帽，站在一个倚栏的人身后。",
 "because":"seen",
 "at":[
 18090,
@@ -9039,8 +9039,8 @@
 "why_zh":"面朝着河"
 },
 "now":{
-"en":"Stands upright with back to the viewer in a long light robe.",
-"zh":"穿浅色长袍，背朝我们直直站着。",
+"en":"Stands upright with back to the viewer in a long light robe, one arm laid across a neighbour's shoulders.",
+"zh":"穿浅色长袍，背朝我们直直站着，一只手臂搭在旁边人的肩上。",
 "because":"seen",
 "at":[
 18045,
@@ -9212,13 +9212,13 @@
 "role":{
 "en":"porter",
 "zh":"脚夫",
-"mark":"reading",
-"why":"carries a pole",
-"why_zh":"扛着杆子"
+"mark":"uncertain",
+"why":"judged only by where they are and what they do; the painting does not say",
+"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
-"en":"Back mostly to the viewer, a pole on the shoulder.",
-"zh":"背大半朝我们，肩上扛着一根杆子。",
+"en":"Back mostly to the viewer, head bent down to the left; hidden from the chest down.",
+"zh":"背大半朝我们，头低向左边；胸部以下被挡住。",
 "because":"seen",
 "at":[
 18020,
@@ -9418,12 +9418,12 @@
 "en":"peddler",
 "zh":"小贩",
 "mark":"reading",
-"why":"the goods rise straight from the hands or shoulder",
-"why_zh":"货架从此人手上或肩上直直立起"
+"why":"the goods rise right above this figure",
+"why_zh":"货架就在此人正上方立着"
 },
 "now":{
-"en":"Back of a dark head with an ear, and shoulders, show above the tiled roof right under the tall hung goods.",
-"zh":"瓦顶上方、高高挂着的货物正下方，露出深色后脑、耳朵和肩膀。",
+"en":"What looks like the back of a dark head, perhaps with an ear, and pale shoulders show above the tiled roof right under the tall hung goods. It may not be a person.",
+"zh":"瓦顶上方、高高挂着的货物正下方，有像深色后脑、也许带一只耳朵的形状，还有像肩膀的浅色；也可能不是人。",
 "because":"seen",
 "at":[
 18000,
@@ -9692,8 +9692,8 @@
 "why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
-"en":"A dark-haired head shows under the umbrella where the silk is worn.",
-"zh":"伞下绢面磨损处露出一个深色的头。",
+"en":"A dark patch, perhaps the hair of a head, shows under the umbrella where the silk is worn.",
+"zh":"伞下绢面磨损处有一块深色，也许是头发。",
 "because":"seen",
 "at":[
 17945,
@@ -9734,8 +9734,8 @@
 "why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
-"en":"Only the back of a head and shoulders show just above the edge of the umbrella.",
-"zh":"伞沿上方只露出后脑和肩。",
+"en":"Dark hair and a bit of pale collar show just above the edge of the umbrella. Whether a face is turned to the right beside the hair cannot be told.",
+"zh":"伞沿上方露出深色的头发和一点浅色衣领。头发右边是不是一张转向右的脸，看不清。",
 "because":"seen",
 "at":[
 17940,
@@ -10579,8 +10579,8 @@
 "why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
-"en":"Sits on a donkey on the slope of the bridge, back to the viewer.",
-"zh":"背朝我们，骑坐在桥坡上的驴背上。",
+"en":"Sits on a donkey on the slope of the bridge, back to the viewer, a thin rod held out in the left hand.",
+"zh":"背朝我们，骑坐在桥坡上的驴背上，左手伸出一根细棍。",
 "because":"seen",
 "at":[
 17838,
@@ -10971,8 +10971,8 @@
 "why_zh":"走在驮货的驴旁边"
 },
 "now":{
-"en":"Strides beside the loaded donkeys with back to the viewer, a short stick in one hand.",
-"zh":"背朝我们在驮货的驴旁大步走，手里拿着短棍。",
+"en":"Strides beside the loaded donkeys with back to the viewer, one arm lifted out at the side; a short dark stroke at the hand may be a stick.",
+"zh":"背朝我们在驮货的驴旁大步走，一只手臂向旁边抬起；手边有一道短短的深色笔画，也许是棍子。",
 "because":"seen",
 "at":[
 17718,
@@ -11702,8 +11702,8 @@
 "why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
-"en":"Back of a head and a light garment show just in front of the bearded person.",
-"zh":"有胡须的人身前露出后脑和浅色衣服。",
+"en":"Back of a head and a light garment show just in front of the bearded person; a short rod slants at the back of the belt.",
+"zh":"有胡须的人身前露出后脑和浅色衣服；腰带背后斜插着一根短棍。",
 "because":"seen",
 "at":[
 17540,
@@ -11925,8 +11925,8 @@
 "why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
-"en":"Sits hunched on a bench beside the big umbrella.",
-"zh":"弓着背坐在大伞旁的长凳上。",
+"en":"Sits hunched on a bench beside the big umbrella, bent to the left with the head low.",
+"zh":"弓着背坐在大伞旁的长凳上，身子向左弯，头垂得很低。",
 "because":"seen",
 "at":[
 17505,
@@ -12052,8 +12052,8 @@
 "why_zh":"挑着担子"
 },
 "now":{
-"en":"Bends under a pole with a big basket at each end, one hand on the pole.",
-"zh":"弯腰挑着担子，两端各有一只大篮，一手扶杆。",
+"en":"Bends over a pole held across the chest with one hand on it, a big basket on cords at each end.",
+"zh":"弯着腰，一手扶着横在胸前的杆子，两端各用绳系着一只大篮。",
 "because":"seen",
 "at":[
 17350,
@@ -12224,8 +12224,8 @@
 "why_zh":"身上套着拉车的带子"
 },
 "now":{
-"en":"Strides in front of the barrow wheel, straps over the shoulders, legs wide.",
-"zh":"在车轮前大步走，肩上套着带子，两腿跨开。",
+"en":"Strides in front of the barrow wheel, straps over the shoulders, legs wide, a short stick in one hand.",
+"zh":"在车轮前大步走，肩上套着带子，两腿跨开，一手拿着短棍。",
 "because":"seen",
 "at":[
 17256,
@@ -12327,8 +12327,8 @@
 "why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
-"en":"Stands at the end of the counter on the far bank, body dark.",
-"zh":"站在对岸柜台的一端，身上颜色深。",
+"en":"A small dark figure at the end of the counter on the far bank; whether standing or sitting cannot be told.",
+"zh":"对岸柜台的一端有一个深色的小人影；看不出是站着还是坐着。",
 "because":"seen",
 "at":[
 17212,
@@ -12405,8 +12405,8 @@
 "why_zh":"戴高帽，穿深色长袍，骑着牲口，牲口头旁有人"
 },
 "now":{
-"en":"Sits high on an animal in a long dark robe, one booted foot hanging below the hem.",
-"zh":"穿深色长袍高坐在牲口上，袍下垂着一只穿靴的脚。",
+"en":"Sits high on an animal in a long dark robe that hangs down over the legs.",
+"zh":"穿深色长袍高坐在牲口上，袍子垂下盖住双腿。",
 "because":"seen",
 "at":[
 17145,
@@ -12479,8 +12479,8 @@
 "why_zh":"在船的甲板上"
 },
 "now":{
-"en":"Stands with feet apart, face to the right, one arm bent at the hip.",
-"zh":"两脚分开站着，脸朝右，一臂弯在腰边。",
+"en":"Stands with feet apart, face to the right, one arm bent.",
+"zh":"两脚分开站着，脸朝右，一只手臂弯起。",
 "because":"seen",
 "at":[
 17118,
@@ -12515,8 +12515,8 @@
 "why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
-"en":"Stands under the shed looking right, arms folded in front.",
-"zh":"站在棚下向右看，双臂抱在身前。",
+"en":"Stands under the shed looking right, one arm bent in front.",
+"zh":"站在棚下向右看，一只手臂弯在身前。",
 "because":"seen",
 "at":[
 17095,
@@ -13166,15 +13166,15 @@
 "id":"bridge-p-204",
 "group":"the peddler",
 "role":{
-"en":"passer-by",
-"zh":"过路人",
-"mark":"uncertain",
-"why":"judged only by where they are and what they do; the painting does not say",
-"why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
+"en":"child",
+"zh":"孩童",
+"mark":"reading",
+"why":"small size beside the figure in the long robe",
+"why_zh":"站在穿长袍的人身边，个子很小"
 },
 "now":{
-"en":"A small child stands holding on to the side of the long robe.",
-"zh":"一个小孩站着，拉着长袍的一边。",
+"en":"A small child stands with back to the viewer, holding on to the side of the long robe.",
+"zh":"一个小孩背朝我们站着，拉着长袍的一边。",
 "because":"seen",
 "at":[
 16718,
@@ -13366,8 +13366,8 @@
 "why_zh":"系着围裙，端着碗，就在脚店旁"
 },
 "now":{
-"en":"Walks with two stacked bowls in one hand, the other arm held away from the body, face toward the viewer.",
-"zh":"一手端着两只碗行走，另一臂离身张开，脸朝我们。",
+"en":"Steps to the right with two bowls side by side in one hand, the other arm held away from the body, face toward the viewer.",
+"zh":"向右迈步，一手端着并排的两只碗，另一臂离身张开，脸朝我们。",
 "because":"seen",
 "at":[
 16624,
@@ -13440,8 +13440,8 @@
 "why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
-"en":"Strides beside the table with back to the viewer, a round ribbed thing with a tassel in one hand.",
-"zh":"背朝我们在桌旁迈着大步，一手拿着带穗的圆形有棱之物。",
+"en":"Strides to the right beside the table with back to the viewer, a round ribbed thing with a tassel in one hand.",
+"zh":"背朝我们在桌旁向右迈着大步，一手拿着带穗的圆形有棱之物。",
 "because":"seen",
 "at":[
 16611,
