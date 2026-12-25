@@ -354,10 +354,9 @@ export function groundMaterial({ silk, isWater, isBank }) {
         }
         // THE EDGE OF THE WORLD: past the last painted thing the ground thins into bare silk
         vec2 edge = texture2D(uEdge, vec2((vWorld.x + 40.) / 540., .5)).rg; float past = max(max(edge.r - vWorld.z, vWorld.z - edge.g), max(3. - vWorld.x, vWorld.x - 423.)); c = mix(c, uMist, max(smoothstep(1.5, 12., past) * (1. - uLensOn), smoothstep(0., 620., max(-vDot.x, vDot.x - 36824.))));
-        float before = step(.66, texture2D(uMask, (vDot - uMaskBox.xy) / uMaskBox.zw).g);      // whether something stands before this spot in the painting, whoever drew the surface that lies here: inside an outline, not in the rim spread round it (ground.js)
         ${isWater ? 'if (his > .5) cover = 0.;' : ''} float mark = off > 0. ? 4. : cover > .5 || grain > .05 ? 3. : 1.;             // where the added grain shows, it counts as added
         ${isWater || isBank ? 'const float under = 0., no = 0.;' : `float under = shadeAt(vWorld, true), no = 0.; if (under > 0.) { if (uShow != 1) under *= .9 + .1 * noise(vWorld.xz * 9.); if (under > .3) { no = uShadeNo; mark = 3.; } c *= 1. - ${DARK} * under * vec3(1., 1., .86); }`}
-        if (uShow == 2 && uAsked > .5 && no < .5) mark = off > 0. ? 4. : before > .5 ? 3. : 1.;      // a tap asks that; the shares of the marks ask who drew it
+        if (uShow == 2 && uAsked > .5 && no < .5) mark = off > 0. ? 4. : texture2D(uMask, (vDot - uMaskBox.xy) / uMaskBox.zw).g > .66 ? 3. : 1.;      // a tap asks whether something stands before this spot in the painting, whoever drew the surface that lies here: inside an outline, not in the rim spread round it (ground.js). The shares of the marks ask who drew it
         if (uShow == 1) gHatch = hatch(int(mark + .5), vDot);
         gl_FragColor = finish(c, mark, no, vDist);
       }`,
