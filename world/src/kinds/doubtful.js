@@ -1,6 +1,6 @@
 /* WHAT THE COUNT COULD NOT MAKE OUT. Twenty-one marks that may be people, and one that may be an animal, are in the count
    as `doubtful`. We do not make a body for them: that would claim more than anyone can see. In the painter's view each is
-   a flat piece of his paint, upright over its foot point, square to him. To whoever goes about, it is a soft cloud of ink
+   a flat piece of his paint, upright over its foot point, square to him. To whoever goes about, it is a faint standing cloud of ink
    in the same place (looks/doubt.js), and from his side, at a fair distance, his own marks come up through it. It is marked
    `uncertain`, it is not on the clock, and it never moves. */
 import * as P from '../painter.js';
@@ -33,7 +33,7 @@ export function addDoubtful(world, list) {
     const up = (x, y) => { const q = P.toLevel(x, g); return [q.X, P.raised(x, g, y), p.Z]; };
     const round = [[x0 + c, y0], [x1 - c, y0], [x1, y0 + c], [x1, y1 - c], [x1 - c, y1], [x0 + c, y1], [x0, y1 - c], [x0, y0 + c]].map(q => up(...q)), m = up(cx, (y0 + y1) / 2);
     pen.at(new Placing([p.X, p.Y, p.Z], world.places.sizes[r.id] || 1 / P.localSize(...P.toPainting(p.X, p.on === 'deck' ? p.Y : 0, p.Z)), [to.X, to.Y, to.Z])); pen.face(round, { mark: 'uncertain', painted: true, out: [0, 0, 1] }); e.place = { X: to.X, Y: to.Y, Z: to.Z }; e.layout = { X: p.X, Y: p.Y, Z: p.Z };
-    const l = pen.placing, k = l.k, low = up(cx, y1); cloud.push({ number: e.number, box: r.box, foot: [l.point(m)[0], to.Y, l.point(m)[2]], low: (low[1] - p.Y) * k, high: (up(cx, y0)[1] - p.Y) * k, wide: (up(x1, y1)[0] - up(x0, y1)[0]) * k });
+    const l = pen.placing, k = l.k, low = up(cx, y1); cloud.push({ number: e.number, beast: r.kind === 'animal', box: r.box, foot: [l.point(m)[0], to.Y, l.point(m)[2]], low: (low[1] - p.Y) * k, high: (up(cx, y0)[1] - p.Y) * k, wide: (up(x1, y1)[0] - up(x0, y1)[0]) * k });
   }
   world.doubtful = pen.done(world.washes, world.lines).map(o => world.addObject(o)); if (world.renderer) world.addObject(clouds(cloud)); return world.doubtful;
 }

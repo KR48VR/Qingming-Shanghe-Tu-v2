@@ -212,27 +212,29 @@ export function cutMaterial(silk) {
 }
 
 /** The clouds of ink of doubt.js. */
-export function doubtMaterial() {
+export function doubtMaterial(n) {
   return new THREE.ShaderMaterial({
-    name: 'doubt', uniforms: uniforms({}), side: THREE.DoubleSide, transparent: true, depthWrite: false,
+    name: 'doubt', uniforms: uniforms({ uGives: { value: new Array(n).fill(1) } }), side: THREE.DoubleSide, transparent: true, depthWrite: false,
     vertexShader: LENS_GLSL + `
-      attribute vec2 aCorner; attribute vec3 aFoot; attribute vec4 aSize, aBox; attribute vec2 aTag; uniform vec3 uEye; varying vec2 vAt; flat varying vec4 vSize, vBox; flat varying vec2 vTag; varying vec3 vWorld; varying float vDist;
+      attribute vec2 aCorner; attribute vec3 aFoot; attribute vec4 aSize, aBox; attribute vec2 aTag; attribute float aNth; uniform float uGives[${n}]; uniform vec3 uEye; flat varying float vGives; varying vec2 vAt; flat varying vec4 vSize, vBox; flat varying vec2 vTag; varying vec3 vWorld; varying float vDist;
       void main(){
-        vec3 heart = aFoot + vec3(0., (aSize.z + aSize.w) * .5, 0.), to = normalize(uEye - heart), right = normalize(abs(to.y) > .999 ? vec3(1., 0., 0.) : cross(vec3(0., 1., 0.), to)), up = normalize(mix(vec3(0., 1., 0.), cross(to, right), smoothstep(.35, .8, abs(to.y))));
-        vAt = vec2(aCorner.x * aSize.x, aCorner.y * (aSize.y + .1) - .05); vec3 w = heart + right * vAt.x + up * (vAt.y - (aSize.z + aSize.w) * .5); w += to * .06;
-        vSize = aSize; vBox = aBox; vTag = aTag; vWorld = w; vDist = distance(w, uEye); gl_Position = uLensOn >= 1. ? vec4(2., 2., 2., 1.) : seeWorld(w); }`,
+        vec3 heart = aFoot + vec3(0., aSize.y * .5, 0.), to = normalize(uEye - heart), right = normalize(abs(to.y) > .999 ? vec3(1., 0., 0.) : cross(vec3(0., 1., 0.), to)), up = normalize(mix(vec3(0., 1., 0.), cross(to, right), smoothstep(.35, .8, abs(to.y))));
+        vAt = vec2(aCorner.x * (aSize.x + .1), aCorner.y * (aSize.y + .1)); vec3 w = heart + right * vAt.x + up * (vAt.y - aSize.y * .5); w += to * .06;
+        vGives = uGives[int(aNth + .5)]; vSize = aSize; vBox = aBox; vTag = aTag; vWorld = w; vDist = distance(w, uEye); gl_Position = uLensOn >= 1. ? vec4(2., 2., 2., 1.) : seeWorld(w); }`,
     fragmentShader: SHOW_MARKED.replace(HATCH_GLSL, 'uniform vec3 uEye;' + HATCH_GLSL) + NOISE + PAINT_GLSL + BRUSH.replace('uniform vec3 uEye;', '') + BEARS + `
-      varying vec2 vAt; flat varying vec4 vSize, vBox; flat varying vec2 vTag; varying vec3 vWorld; varying float vDist;
+      varying vec2 vAt; flat varying float vGives; flat varying vec4 vSize, vBox; flat varying vec2 vTag; varying vec3 vWorld; varying float vDist;
       void main(){
-        if (uShow > 2) discard; vec2 warp = vec2(noise(vAt * 5. + vTag.x), noise(vAt * 5. + vTag.x + 31.)) - .5, q = vAt + warp * .16; float mid = (vSize.z + vSize.w) * .5, tall = max(.17, (vSize.w - vSize.z) * .5), broad = max(.17, vTag.y);
-        float cloud = 1. - smoothstep(.35, 1.5, length((q - vec2(0., mid)) / vec2(broad * 1.15, tall * 1.15))), trail = q.y < mid ? (1. - smoothstep(.1, 1., abs(q.x) / (broad * .75))) * smoothstep(-.04, .30, q.y) * .55 : 0.;      // thick about the mark, thin down to the foot
-        float ink = max(cloud, trail * (1. - smoothstep(.75, 1., abs(vAt.x) / vSize.x))) * (.74 + .5 * (noise(vAt * 13. + vTag.x) - .5)) * .60;
+        if (uShow > 2) discard; vec2 warp = vec2(noise(vAt * 4. + vTag.x), noise(vAt * 4. + vTag.x + 31.)) - .5, q = vAt + warp * .14; float mid = (vSize.y + .06) * .5, d = length(vec2(q.x / vSize.x, pow(abs(q.y - mid) / (vSize.y - mid), 1.7)));
+        float cloud = (1. - smoothstep(.2, 1., d)) * smoothstep(.1, .75, q.y), trail = q.y < mid ? (1. - smoothstep(.1, .6, abs(q.x) / vSize.x)) * smoothstep(-.02, .4, q.y) * .3 : 0.;      // thickest half way up, thin down to the foot
+        float ink = max(cloud, trail) * (.86 + .28 * (noise(vAt * 9. + vTag.x) - .5)) * .7;
         vec2 at = vec2(mix(vBox.x, vBox.z, .5 + .5 * vAt.x / vTag.y), mix(vBox.w, vBox.y, (vAt.y - vSize.z) / max(vSize.w - vSize.z, .01))); float coarse = max(length(dFdx(at)), length(dFdy(at)));
         float his = uPaint > .5 ? brushAt(vWorld, 0.) * bears(coarse) : 0.; his *= 1. - smoothstep(.72, 1.08, length((at - (vBox.xy + vBox.zw) * .5) / max((vBox.zw - vBox.xy) * .5, vec2(9.)))); vec4 t = vec4(0.);      // of his patch only the strokes, not the silk round them: no square
         if (his > 0.) { t = tileColour(at, coarse); vec3 L = vec3(.35, .5, .15); float silk = 0., w = 0.; for (int i = 0; i < 4; i++) { vec4 s = tileColour(at + vec2(i < 2 ? -11. : 11., (i & 1) == 0 ? -11. : 11.), 6.); silk += dot(s.rgb, L) * s.a; w += s.a; } his *= t.a * smoothstep(-.03, .09, silk / max(w, 1.) - dot(t.rgb, L)); }
-        float a = mix(ink, 1., his); if (a < .02 || uShow == 2 && a < .14) discard; vec3 c = mix(vec3(.235, .20, .155), t.rgb, his);
+        float a = mix(ink, .9, his) * vGives; if (a < .02 || uShow == 2 && a < .07) discard;      // even his own strokes come up faintly: nothing here is certain enough to be dark
+        vec3 c = vec3(.235, .20, .155);
         if (uShow == 1) { a = max(a, smoothstep(.05, .2, ink) * .8); gHatch = hatch(4, at); }
-        vec4 f = finish(c, 4., vTag.x, vDist); if (uShow != 2) f.a = a * (1. - smoothstep(uMistFar.x, uMistFar.y, vDist)); gl_FragColor = f;
+        float there = a * (1. - smoothstep(uMistFar.x, uMistFar.y, vDist)); if (uShow == 0) { gl_FragColor = vec4(vec3(.36, .33, .27) * there, 1.); return; }      // a glaze: it takes this much of what lies behind away, and so can darken but never lighten (doubt.js)
+        vec4 f = finish(c, 4., vTag.x, vDist); if (uShow != 2) f.a = there; gl_FragColor = f;
       }`,
   });
 }
