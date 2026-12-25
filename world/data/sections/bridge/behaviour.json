@@ -292,8 +292,8 @@
 },
 "turn":{
 "mark":"uncertain",
-"en":"No source says who crossed first. In this world great parties go over the bridge one at a time. That is our own rule.",
-"zh":"没有资料说谁先过桥。在这里，大队人马一拨一拨地过桥，这是我们自己定的规则。"
+"en":"No source says who crossed first. In this world a great party waits while another comes the other way over the bridge. That is our own rule.",
+"zh":"没有资料说谁先过桥。在这里，对面有大队人马过来时，这一队就先等着，这是我们自己定的规则。"
 },
 "donkey":{
 "mark":"reading",
@@ -585,26 +585,26 @@
 {
 "from":-5.56,
 "to":6.17,
-"want":37
+"want":38
 },
 {
 "from":6.17,
 "to":12.33,
-"want":21
+"want":23
 },
 {
 "from":12.33,
 "to":24.07,
-"want":29
+"want":27
 }
 ],
 "places":{
 "near-left":{
 "X":141,
-"Z":17,
+"Z":15.4,
 "about":[
 9,
-3.5
+2.4
 ],
 "en":"the road into the city, along the near bank",
 "zh":"近岸往城里去的路"
@@ -1102,6 +1102,17 @@
 },
 {
 "do":"leave",
+"by":"near-right",
+"away":[
+6,
+30
+],
+"en":"Walks off by the road along the near bank, away from the city.",
+"zh":"沿近岸出城方向的路走去。",
+"because":"groom"
+},
+{
+"do":"leave",
 "by":"far-street",
 "away":[
 6,
@@ -1261,6 +1272,17 @@
 ],
 "en":"Walks off by the road along the far bank, away from the city.",
 "zh":"沿对岸出城方向的路走去。",
+"because":"ridden"
+},
+{
+"do":"leave",
+"by":"far-street",
+"away":[
+6,
+30
+],
+"en":"Goes over to the street behind the shops on the far bank.",
+"zh":"往对岸店铺后的街走去。",
 "because":"ridden"
 },
 {
@@ -1483,7 +1505,7 @@
 },
 "now":{
 "en":"Squats at the rail of the far boat with their back mostly turned, arms drawn in.",
-"zh":"蹲在对岸那条船的船边，背大半朝外，双臂收拢。",
+"zh":"蹲在远处那条船的船栏边，背大半朝我们，双臂收拢。",
 "because":"seen",
 "at":[
 19826,
@@ -1571,7 +1593,7 @@
 },
 "now":{
 "en":"Crouches low at the edge of the far boat, face showing, arms down toward the hull.",
-"zh":"低身伏在船边，露出脸，双臂垂向船身。",
+"zh":"低低蹲伏在远处那条船的船边，露出脸，双臂垂向船身。",
 "because":"seen",
 "at":[
 19785,
@@ -1602,12 +1624,12 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"at the end of a boat, reaching toward the next",
-"why_zh":"在船头，向旁边的船伸手"
+"why":"at one end of a boat, reaching toward the next",
+"why_zh":"在船的一端，向旁边的船伸手"
 },
 "now":{
-"en":"Leans out over the end of the far boat toward the boat in trouble, arms forward.",
-"zh":"从船头探身向外，朝着遇险的船，双臂前伸。",
+"en":"Leans out over one end of the far boat toward the boat in trouble, arms forward.",
+"zh":"从远处那条船的一端探身向外，朝着遇险的船，双臂前伸。",
 "because":"seen",
 "at":[
 19705,
@@ -1839,8 +1861,8 @@
 "why_zh":"在船工走动的船舷走道上"
 },
 "now":{
-"en":"On the walkway along the boat's side, bends left and reaches both arms along the hull.",
-"zh":"在船舷走道上向左弯身，双臂顺着船身伸出。",
+"en":"On the walkway along the boat's side, bends low to the left, one arm reaching ahead; a long pole runs in at the waist.",
+"zh":"在船舷走道上向左低低弯身，一臂前伸；一根长篙横在腰间。",
 "because":"seen",
 "at":[
 19546,
@@ -2017,7 +2039,7 @@
 },
 "now":{
 "en":"Bends over a low frame on the boat's roof, face toward the viewer, one arm out to the left.",
-"zh":"在船顶的矮架前俯身，脸朝我们，一只手臂伸向左边。",
+"zh":"俯在船顶的矮架上方，脸朝我们，一只手臂伸向左边。",
 "because":"seen",
 "at":[
 19472,
@@ -2449,7 +2471,7 @@
 },
 "now":{
 "en":"Stoops under the edge of the side roof on the boat's deck, one arm forward and knees bent.",
-"zh":"在船舷檐下弯腰屈膝，一只手臂前伸。",
+"zh":"在船舷甲板上、边檐下弯腰屈膝，一只手臂前伸。",
 "because":"seen",
 "at":[
 19230,
@@ -2635,9 +2657,9 @@
 "because":"on"
 },
 {
-"move":"stand",
-"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
-"zh":"船已在岸边系好，站着喘口气。",
+"move":"keep",
+"en":"Stays in their place aboard now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，待在船上原处。",
 "because":"on"
 }
 ]
@@ -2668,7 +2690,7 @@
 },
 "now":{
 "en":"Low on the deck under the side roof, face toward the viewer.",
-"zh":"低低待在船舷檐下，脸朝我们。",
+"zh":"低低待在甲板上、边檐下，脸朝我们。",
 "because":"seen",
 "at":[
 19160,
@@ -2704,9 +2726,9 @@
 "because":"on"
 },
 {
-"move":"stand",
-"en":"Stands and gets their breath back now that the boat has made fast at the bank.",
-"zh":"船已在岸边系好，站着喘口气。",
+"move":"keep",
+"en":"Stays in their place aboard now that the boat has made fast at the bank.",
+"zh":"船已在岸边系好，待在船上原处。",
 "because":"on"
 }
 ]
@@ -2947,12 +2969,12 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"hands on the mast",
-"why_zh":"双手扶着桅杆"
+"why":"one arm out to the mast",
+"why_zh":"一臂伸向桅杆"
 },
 "now":{
-"en":"Stands on the roof with their back to the viewer, legs apart, both arms up to the lowered mast.",
-"zh":"背朝我们站在船顶，两腿分开，双臂抬向放倒的桅杆。",
+"en":"Stands on the roof with their back to the viewer, legs apart, one arm out to the lowered mast at the right, the other hanging at the side.",
+"zh":"背朝我们站在船顶，两腿分开，一臂伸向右边放倒的桅杆，另一臂垂在身侧。",
 "because":"seen",
 "at":[
 19101,
@@ -3070,7 +3092,7 @@
 },
 "now":{
 "en":"Stands on the side of the boat with their back to the viewer, bent forward at the roof edge.",
-"zh":"背朝我们站在船边，靠着船顶边沿俯身向前。",
+"zh":"背朝我们站在船边，在船顶边沿处俯身向前。",
 "because":"seen",
 "at":[
 19097,
@@ -3509,8 +3531,8 @@
 "why_zh":"梳着发髻，穿打褶的长裙，裙边有个小孩；船工都穿短衣"
 },
 "now":{
-"en":"Stands on the roof, both arms spread wide, looking down to the left.",
-"zh":"站在船顶，双臂大张，向左下方看。",
+"en":"On the roof, leans out to the left with both arms spread wide, looking down.",
+"zh":"在船顶向左探身，双臂大张，向下看。",
 "because":"seen",
 "at":[
 19037,
@@ -3643,8 +3665,8 @@
 "why_zh":"站在穿长裙的人身边，个子很小"
 },
 "now":{
-"en":"A small child stands against the long pleated skirt, one arm out to the left.",
-"zh":"一个小孩贴着打褶的长裙站着，一只手臂伸向左边。",
+"en":"A small child stands against the long pleated skirt, one arm out to the left; the feet are hidden by the ropes on the roof.",
+"zh":"一个小孩贴着打褶的长裙站着，一只手臂伸向左边；双脚被船顶的绳索遮住。",
 "because":"seen",
 "at":[
 18985,
@@ -4460,7 +4482,7 @@
 "why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
-"en":"Bends low over a table at the edge of the silk.",
+"en":"Bends low over a table at the top edge of the silk.",
 "zh":"在画面上沿低低伏在桌上。",
 "because":"seen",
 "at":[
@@ -4754,7 +4776,7 @@
 },
 "now":{
 "en":"Leans out over the bow, one arm stretched left.",
-"zh":"在船头探身，一只手臂伸向左边。",
+"zh":"从船头向外探身，一只手臂伸向左边。",
 "because":"seen",
 "at":[
 18765,
@@ -5722,7 +5744,7 @@
 },
 "now":{
 "en":"On the outer side of the bridge rail with back to the viewer, bent over it, one leg stepping along the deck edge.",
-"zh":"在桥栏外侧背朝我们俯身，一腿踩在桥边。",
+"zh":"在桥栏外侧背朝我们俯身，一腿踩在桥面边沿。",
 "because":"seen",
 "at":[
 18520,
@@ -6194,7 +6216,7 @@
 },
 "now":{
 "en":"Sits or leans low against the inside of the rail, wrapped in a brown garment.",
-"zh":"低低靠在桥栏内侧，裹着褐色衣服。",
+"zh":"在桥栏内侧低低坐着或靠着，裹着褐色衣服。",
 "because":"seen",
 "at":[
 18385,
@@ -6647,11 +6669,11 @@
 "id":"bridge-p-086",
 "group":"the rider at the top of the bridge",
 "role":{
-"en":"a mounted traveller",
-"zh":"骑马的行人",
+"en":"traveller of some standing",
+"zh":"有身份的行人",
 "mark":"reading",
-"why":"rides at the place the note describes",
-"why_zh":"骑在牲口上，位置与图注所说的相合"
+"why":"tall hat, loose robe, mounted, someone walking at the animal's neck",
+"why_zh":"戴高帽，穿宽松长袍，骑着牲口，有人在牲口脖子旁跟着走"
 },
 "now":{
 "en":"Sits upright on a brown animal, face toward the viewer; the sedan chair is farther left.",
@@ -6761,13 +6783,13 @@
 "rest":{
 "move":"at-rail",
 "how":{
-"rail":0.571,
-"reach":0.246,
+"rail":0.613,
+"reach":0.247,
 "tilt":0.366
 },
 "at":[
-0.032,
-0.031
+-0.035,
+-0.033
 ],
 "face":46.5
 }
@@ -6824,7 +6846,7 @@
 },
 "now":{
 "en":"Stands under the end of the mat shed with back to the viewer.",
-"zh":"背朝我们站在席棚边。",
+"zh":"背朝我们站在席棚一端的棚下。",
 "because":"seen",
 "at":[
 18285,
@@ -7470,8 +7492,8 @@
 "why_zh":"只凭所在的位置和所做的事来看，画中没有说明"
 },
 "now":{
-"en":"Stands with back to the viewer at the back of the crowd.",
-"zh":"在人群后面背朝我们站着。",
+"en":"Stands with back to the viewer at the back of the crowd, shoulders rounded and head low.",
+"zh":"在人群后面背朝我们站着，弓着肩，低着头。",
 "because":"seen",
 "at":[
 18190,
@@ -8376,8 +8398,8 @@
 "why_zh":"面朝着河"
 },
 "now":{
-"en":"Stands with back to the viewer, one arm bent forward.",
-"zh":"背朝我们站着，一臂弯在身前。",
+"en":"Stands upright with back to the viewer, arms down, the sleeve of the slightly bent left arm pushed up.",
+"zh":"背朝我们站直，双臂垂下，左臂微弯，袖子推高。",
 "because":"seen",
 "at":[
 18100,
@@ -8454,8 +8476,8 @@
 "v":5,
 "hands":{
 "L":[
-0.168,
-0.503,
+0.165,
+0.51,
 0.02
 ]
 }
@@ -8465,8 +8487,8 @@
 "v":5,
 "hands":{
 "L":[
-0.168,
-0.503,
+0.165,
+0.51,
 0.02
 ]
 }
@@ -8484,7 +8506,7 @@
 },
 "now":{
 "en":"Sits or leans at the rail beside the mat awning, face toward the water.",
-"zh":"在席棚旁靠着桥栏，脸朝水面。",
+"zh":"在席棚旁的桥栏边坐着或靠着，脸朝水面。",
 "because":"seen",
 "at":[
 18095,
@@ -9017,8 +9039,8 @@
 "why_zh":"面朝着河"
 },
 "now":{
-"en":"Stands with back to the viewer in a long light robe.",
-"zh":"穿浅色长袍，背朝我们站着。",
+"en":"Stands upright with back to the viewer in a long light robe.",
+"zh":"穿浅色长袍，背朝我们直直站着。",
 "because":"seen",
 "at":[
 18045,
@@ -9401,7 +9423,7 @@
 },
 "now":{
 "en":"Back of a dark head with an ear, and shoulders, show above the tiled roof right under the tall hung goods.",
-"zh":"瓦檐上方、高高挂着的货物正下方，露出深色后脑、耳朵和肩膀。",
+"zh":"瓦顶上方、高高挂着的货物正下方，露出深色后脑、耳朵和肩膀。",
 "because":"seen",
 "at":[
 18000,
@@ -9437,7 +9459,7 @@
 },
 "now":{
 "en":"Leans on the bridge rail beside the big umbrella, both arms on it.",
-"zh":"在大伞旁双臂搭着桥栏。",
+"zh":"在大伞旁倚着桥栏，双臂搭在上面。",
 "because":"seen",
 "at":[
 17985,
@@ -9691,14 +9713,14 @@
 "rest":{
 "move":"tend",
 "how":{
-"low":0.452,
+"low":0.492,
 "reach":0.25
 },
 "at":[
--0.2,
+-0.4,
 -0.5
 ],
-"face":180
+"face":150
 }
 },
 {
@@ -10512,11 +10534,11 @@
 "zh":"摊主",
 "mark":"reading",
 "why":"placed right behind the stacked trays",
-"why_zh":"就站在叠起的托盘后面"
+"why_zh":"就在叠起的托盘后面"
 },
 "now":{
 "en":"Stands or sits beside the big umbrella over a stack of trays, face to the left.",
-"zh":"在大伞旁、一叠托盘后，脸朝左。",
+"zh":"在大伞旁站着或坐着，身前是一叠托盘，脸朝左。",
 "because":"seen",
 "at":[
 17840,
@@ -10536,14 +10558,14 @@
 "rest":{
 "move":"tend",
 "how":{
-"low":0.236,
+"low":0.338,
 "reach":0.25
 },
 "at":[
-0.1,
--0.3
+0,
+0
 ],
-"face":-90
+"face":-135
 }
 },
 {
@@ -10600,7 +10622,7 @@
 },
 "now":{
 "en":"A face turned left shows under the umbrellas above the tiled roof.",
-"zh":"伞下、瓦檐上方露出一张朝左的脸。",
+"zh":"伞下、瓦顶上方露出一张朝左的脸。",
 "because":"seen",
 "at":[
 17812,
@@ -10949,8 +10971,8 @@
 "why_zh":"走在驮货的驴旁边"
 },
 "now":{
-"en":"Strides behind the loaded donkeys with back to the viewer, a short stick in one hand.",
-"zh":"背朝我们跟在驮货的驴旁大步走，手里拿着短棍。",
+"en":"Strides beside the loaded donkeys with back to the viewer, a short stick in one hand.",
+"zh":"背朝我们在驮货的驴旁大步走，手里拿着短棍。",
 "because":"seen",
 "at":[
 17718,
@@ -10976,9 +10998,9 @@
 "v":5,
 "hands":{
 "L":[
-0.176,
-0.608,
-0.06
+0.177,
+0.627,
+0.056
 ]
 }
 }
@@ -10987,9 +11009,9 @@
 "v":5,
 "hands":{
 "L":[
-0.176,
-0.608,
-0.06
+0.177,
+0.627,
+0.056
 ]
 }
 }
@@ -11108,7 +11130,7 @@
 },
 "now":{
 "en":"Stands with one arm held straight out to the right, face turned left.",
-"zh":"一只手臂直直伸向右边，脸转向左。",
+"zh":"站着，一只手臂直直伸向右边，脸转向左。",
 "because":"seen",
 "at":[
 17657,
@@ -11271,12 +11293,12 @@
 "move":"seated",
 "how":{
 "at":"talk",
-"seat":0.373,
+"seat":0.367,
 "foot":0.125
 },
 "at":[
--0.101,
-0.009
+-0.004,
+0.002
 ]
 }
 },
@@ -11659,7 +11681,7 @@
 "rest":{
 "move":"tend",
 "how":{
-"low":0.629,
+"low":0.648,
 "reach":0.25
 },
 "at":[
@@ -12010,12 +12032,12 @@
 "move":"seated",
 "how":{
 "at":"talk",
-"seat":0.302,
+"seat":0.296,
 "hang":true
 },
 "at":[
-0.295,
-0.32
+0.181,
+0.183
 ]
 }
 },
@@ -12348,7 +12370,7 @@
 },
 "now":{
 "en":"Stands under the edge of the mat awning, beside the post, looking right.",
-"zh":"站在席棚边、柱子旁，向右看。",
+"zh":"站在席棚边沿下、柱子旁，向右看。",
 "because":"seen",
 "at":[
 17185,
@@ -12468,8 +12490,8 @@
 "then":[
 {
 "do":"keep",
-"en":"Stands talking with the others at the bow.",
-"zh":"和同伴在船头说话。",
+"en":"Stands talking with the others at one end of the boat.",
+"zh":"和同伴在船的一端说话。",
 "because":"moored"
 }
 ],
@@ -12540,8 +12562,8 @@
 "then":[
 {
 "do":"keep",
-"en":"Stands talking with the others at the bow.",
-"zh":"和同伴在船头说话。",
+"en":"Stands talking with the others at one end of the boat.",
+"zh":"和同伴在船的一端说话。",
 "because":"moored"
 }
 ],
@@ -12576,8 +12598,8 @@
 "then":[
 {
 "do":"keep",
-"en":"Stands talking with the others at the bow.",
-"zh":"和同伴在船头说话。",
+"en":"Stands talking with the others at one end of the boat.",
+"zh":"和同伴在船的一端说话。",
 "because":"moored"
 }
 ],
@@ -12612,8 +12634,8 @@
 "then":[
 {
 "do":"keep",
-"en":"Stands talking with the others at the bow.",
-"zh":"和同伴在船头说话。",
+"en":"Stands talking with the others at one end of the boat.",
+"zh":"和同伴在船的一端说话。",
 "because":"moored"
 }
 ],
@@ -12712,9 +12734,9 @@
 "v":5,
 "hands":{
 "L":[
-0.157,
-0.523,
-0.02
+0.217,
+0.548,
+0.054
 ]
 }
 }
@@ -12723,9 +12745,9 @@
 "v":5,
 "hands":{
 "L":[
-0.157,
-0.523,
-0.02
+0.217,
+0.548,
+0.054
 ]
 }
 }
@@ -12752,8 +12774,8 @@
 "then":[
 {
 "do":"keep",
-"en":"Stands talking with the others at the bow.",
-"zh":"和同伴在船头说话。",
+"en":"Stands talking with the others at one end of the boat.",
+"zh":"和同伴在船的一端说话。",
 "because":"moored"
 }
 ],
@@ -12773,12 +12795,12 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"works at the boat's bow",
-"why_zh":"在船头干活"
+"why":"works at one end of the boat",
+"why_zh":"在船的一端干活"
 },
 "now":{
-"en":"Bends forward just behind the first person at the bow.",
-"zh":"在船头第一个人身后向前弯腰。",
+"en":"Bends forward just behind the first person at one end of the boat.",
+"zh":"在船的一端第一个人身后向前弯腰。",
 "because":"seen",
 "at":[
 17010,
@@ -12788,8 +12810,8 @@
 "then":[
 {
 "do":"keep",
-"en":"Works at the gear on the bow.",
-"zh":"收拾船头的用具。",
+"en":"Works at the gear at one end of the boat.",
+"zh":"在船的一端收拾用具。",
 "because":"moored"
 }
 ],
@@ -12810,11 +12832,11 @@
 "zh":"小贩",
 "mark":"reading",
 "why":"holds out goods on a rod",
-"why_zh":"用杆子挑着货给人看"
+"why_zh":"用杆子举着货"
 },
 "now":{
 "en":"Stands in a very wide hat, one arm holding out a curved rod hung with strips, a bag in the other hand.",
-"zh":"戴着很宽的帽子，一臂举着挂满长条的弯杆，另一手提着袋子。",
+"zh":"戴着很宽的帽子站着，一臂举着挂满长条的弯杆，另一手提着袋子。",
 "because":"seen",
 "at":[
 16985,
@@ -12858,14 +12880,14 @@
 "v":5,
 "hands":{
 "R":[
--0.073,
-0.795,
-0.334
+-0.124,
+0.786,
+0.302
 ],
 "L":[
-0.252,
-0.691,
-0.219
+0.132,
+0.557,
+0.02
 ]
 }
 }
@@ -12874,14 +12896,14 @@
 "v":5,
 "hands":{
 "R":[
--0.073,
-0.795,
-0.334
+-0.124,
+0.786,
+0.302
 ],
 "L":[
-0.252,
-0.691,
-0.219
+0.132,
+0.557,
+0.02
 ]
 }
 }
@@ -12893,12 +12915,12 @@
 "en":"boatman",
 "zh":"船工",
 "mark":"reading",
-"why":"works at the boat's bow",
-"why_zh":"在船头干活"
+"why":"works at one end of the boat",
+"why_zh":"在船的一端干活"
 },
 "now":{
-"en":"Bends over at the end of the boat with both arms down to the gear.",
-"zh":"在船头弯腰，双臂伸向船具。",
+"en":"Bends over at one end of the boat with both arms down to the gear.",
+"zh":"在船的一端弯腰，双臂伸向船具。",
 "because":"seen",
 "at":[
 16975,
@@ -12908,8 +12930,8 @@
 "then":[
 {
 "do":"keep",
-"en":"Works at the gear on the bow.",
-"zh":"收拾船头的用具。",
+"en":"Works at the gear at one end of the boat.",
+"zh":"在船的一端收拾用具。",
 "because":"moored"
 }
 ],
@@ -13090,8 +13112,8 @@
 "en":"woman",
 "zh":"妇女",
 "mark":"reading",
-"why":"the atlas note and the long robe",
-"why_zh":"依据是图注和所穿的长袍"
+"why":"long robe, hair dressed low, and a small child holding on to the robe",
+"why_zh":"穿长袍，头发低低挽着，还有一个小孩拉着袍子"
 },
 "now":{
 "en":"Stands with back to the viewer in a long robe, one sleeved hand raised toward the hanging strips.",
@@ -13191,7 +13213,7 @@
 },
 "now":{
 "en":"Stands at the front of the big cart, a thick dark rope or rolled cloth held out toward it.",
-"zh":"站在大车前，把一卷粗黑的绳或布递向车子。",
+"zh":"站在大车前端，把一卷粗黑的绳或布递向车子。",
 "because":"seen",
 "at":[
 16686,
@@ -13214,14 +13236,14 @@
 "v":5,
 "hands":{
 "R":[
--0.018,
-0.691,
-0.165
+-0.009,
+0.705,
+0.167
 ],
 "L":[
-0.245,
-0.49,
-0.031
+0.271,
+0.491,
+0.028
 ]
 }
 }
@@ -13230,14 +13252,14 @@
 "v":5,
 "hands":{
 "R":[
--0.018,
-0.691,
-0.165
+-0.009,
+0.705,
+0.167
 ],
 "L":[
-0.245,
-0.49,
-0.031
+0.271,
+0.491,
+0.028
 ]
 }
 }
@@ -13264,24 +13286,25 @@
 "then":[
 {
 "do":"keep",
-"en":"Looks round for a place with more room.",
-"zh":"四下看看，找个宽敞些的地方。",
-"because":"neighbour",
+"en":"Stays as they are.",
+"zh":"待在原处。",
+"because":"quiet",
+"hold":false,
 "for":[
-24,
-27
+28,
+32
 ]
 },
 {
 "do":"pause",
-"part":2,
+"mid":true,
 "for":[
 80,
 160
 ],
-"en":"Goes over the top to the far part of the bridge, where there is more room, and stops there.",
-"zh":"走过桥顶，到桥的远端宽敞些的地方停下来。",
-"because":"thin"
+"en":"Goes where there is room on the bridge, and stops there to look about.",
+"zh":"到桥上宽敞处停下来，四处看看。",
+"because":"pause"
 },
 {
 "do":"leave",
@@ -13388,9 +13411,9 @@
 "v":5,
 "hands":{
 "L":[
-0.161,
-0.708,
-0.15
+0.204,
+0.716,
+0.168
 ]
 }
 }
@@ -13399,9 +13422,9 @@
 "v":5,
 "hands":{
 "L":[
-0.161,
-0.708,
-0.15
+0.204,
+0.716,
+0.168
 ]
 }
 }
@@ -13626,7 +13649,7 @@
 "move":"seated",
 "how":{
 "at":"talk",
-"seat":0.343,
+"seat":0.325,
 "hang":true
 },
 "at":[
