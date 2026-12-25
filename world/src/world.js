@@ -1,5 +1,5 @@
 /* The world: its entries, everything drawn, where one can stand, and the counting picture. It knows nothing of the
-   page. Later builders add things with world.addObject(object3D, {x}) and movers with world.clock.add(...). */
+   page. Things are added with world.addObject(object3D, {x}) and movers with world.clock.add(...). */
 import { Shade } from './shade.js';
 import * as THREE from 'three';
 import * as P from './painter.js';
@@ -32,7 +32,7 @@ export class World {
     // The water's drift: a slow breath whose strength wanders by numbered draws. At t = 0 the water lies as painted.
     const w = this.water = { phase: 0, pace: 1, reset() { this.phase = 0; this.pace = 1; }, step(dt, t, draw) { this.pace = Math.min(1.5, Math.max(.6, this.pace + (draw() - .5) * .04)); this.phase += dt * this.pace; }, state() { return [this.phase, this.pace]; } };
     this.clock.add('water', w); this.clock.add('moving parts', this.moving);
-    this.built('bridge', ['boat', 'stall', 'umbrella', 'goods', 'other', 'cart']);      // the bridge stretch's builder has real shapes for these
+    this.built('bridge', ['boat', 'stall', 'umbrella', 'goods', 'other', 'cart']);      // the bridge stretch has real shapes for these
   }
 
   build() {
@@ -47,7 +47,7 @@ export class World {
       if (k.deck && e.deck_near) this.decks.push({ e, d: k.deck(e, P).map(q => (l ? { n: l.flat(q.n), f: l.flat(q.f), Y: q.Y * l.k } : q)) });
     }); all.at(null);
     for (const w0 of this.made.walls) { const l = this.places.built(w0.e.thing), w = l ? { e: w0.e, b: w0.b.map(q => l.flat(q)) } : w0, xs = w.b.map(q => q[0]), zs = w.b.map(q => q[1]); this.blocks.push({ e: w.e, b: w.b, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) }); }
-    /* Whatever looks like a wall is one: an upright face from the floor to at least a head's height and a foot broad, as a door's open leaf or a screen between rooms, where the builder has set down nothing solid. */
+    /* Whatever looks like a wall is one: an upright face from the floor to at least a head's height and a foot broad, as a door's open leaf or a screen between rooms, where nothing solid is set down. */
     const had = [...this.blocks], solid = (X, Z) => had.some(k => X > k.x0 - .1 && X < k.x1 + .1 && Z > k.z0 - .1 && Z < k.z1 + .1 && (inside(k.b, X, Z) || k.b.some((p, i) => { const q = k.b[(i + 1) % k.b.length], x = q[0] - p[0], z = q[1] - p[1], t = Math.min(1, Math.max(0, ((X - p[0]) * x + (Z - p[1]) * z) / (x * x + z * z || 1))); return Math.hypot(X - p[0] - t * x, Z - p[1] - t * z) < .1; }))); this.leaves = 0;
     for (const e of this.entries) if (e.part && !e.thing?.boat && !e.part.move && !/^bridge-bridge$/.test(e.thing?.id)) { const l = this.places.built(e.thing); for (const f of e.part.faces) {
       if (f.p.length !== 4) continue; const q = l ? f.p.map(p => l.point(p)) : f.p, low = Math.min(...q.map(p => p[1])), high = Math.max(...q.map(p => p[1])); if (low > .95 || high - low < 1.45) continue; const foot = q.filter(p => p[1] < low + .12), head = q.filter(p => p[1] >= low + .12); if (foot.length !== 2) continue;

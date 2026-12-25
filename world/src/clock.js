@@ -1,6 +1,6 @@
 /* One clock. t = 0 is the painted moment. Time goes in fixed steps, and every chance event draws from a numbered,
    seeded list, so the same start always gives the same events. Nothing in the world may use Math.random or the
-   time of day. Later builders' people, boats and animals are `movers` on this clock:
+   time of day. People, boats and animals are `movers` on this clock:
 
      clock.add('walkers', { reset(draw) {}, step(dt, t, draw) {}, state() { return {...}; } });
 

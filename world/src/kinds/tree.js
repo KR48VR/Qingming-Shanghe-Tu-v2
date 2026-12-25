@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { willow as pollard } from './willow.js';
 export const name = { en: 'Tree', zh: '树' };
-const HIS_WAY = ['river-tree-139'];                       // drawn as the painter draws his willows (willow.js): one sample, to be judged before the rest
+const HIS_WAY = ['river-tree-139'];                       // drawn as the painter draws his willows (willow.js): so far only this one
 export const drawn = new Map();
 
 /** The trunk is solid: eight corners round its foot, as thick as it is drawn below. */
