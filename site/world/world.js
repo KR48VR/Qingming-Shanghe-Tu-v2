@@ -185,14 +185,24 @@ export class World {
     const s = this.look.shared, eye = s.uEye.value, out = []; s.uInside.value = lens.uLensOn.value > 0 ? 0 : .5; if (!lens.uLensOn.value && this.figures?.list) { const afoot = s.uGrain.value > 0; this.figures.list.forEach((f, i) => { const d = this.farOff(f, eye); if (d < GONE[f.kind] || d < (afoot ? .98 : 2.6) && this.touches(i, eye, afoot ? .155 : .195)) out.push([f.entry.number, 1]); }); }
     s.uGiveN.value = Math.min(8, out.length); out.slice(0, 8).forEach((q, i) => s.uGive.value[i].set(...q)); return out;
   }
+  /** For one body: a corner of its skin -> where it is now, measured from the eye. */
+  bentPoint(i, eye) {
+    const b = this.figures.batch; const g = b.skin.attributes, pos = g.position.array, bone = g.aBone.array, J = b.joints, row = J.length / b.n * i, at = new Map();
+    return v => { let q = at.get(v); if (q) return q; const x = pos[3 * v], y = pos[3 * v + 1], z = pos[3 * v + 2], k = bone[4 * v + 2], A = row + bone[4 * v] * 12, B = row + bone[4 * v + 1] * 12; q = [0, 0, 0]; for (let a = 0; a < 3; a++) { const o = 4 * a, m = J[A + o] * x + J[A + o + 1] * y + J[A + o + 2] * z + J[A + o + 3]; q[a] = (k > .001 ? m * (1 - k) + (J[B + o] * x + J[B + o + 1] * y + J[B + o + 2] * z + J[B + o + 3]) * k : m) - (a ? a === 1 ? eye.y : eye.z : eye.x); } at.set(v, q); return q; };
+  }
   /** Whether somebody's skin, as it is bent now, comes within r of the eye. Asked only of the few who are close. */
   touches(i, eye, r) {
-    const b = this.figures.batch, F = b.faces[i]?.[0]; if (!F) return false; const g = b.skin.attributes, pos = g.position.array, bone = g.aBone.array, J = b.joints, row = J.length / b.n * i, at = this.bent ||= new Map(); at.clear();
-    const put = v => { let q = at.get(v); if (q) return q; const x = pos[3 * v], y = pos[3 * v + 1], z = pos[3 * v + 2], k = bone[4 * v + 2], A = row + bone[4 * v] * 12, B = row + bone[4 * v + 1] * 12; q = [0, 0, 0]; for (let a = 0; a < 3; a++) { const o = 4 * a, m = J[A + o] * x + J[A + o + 1] * y + J[A + o + 2] * z + J[A + o + 3]; q[a] = (k > .001 ? m * (1 - k) + (J[B + o] * x + J[B + o + 1] * y + J[B + o + 2] * z + J[B + o + 3]) * k : m) - (a ? a === 1 ? eye.y : eye.z : eye.x); } at.set(v, q); return q; };
+    const F = this.figures.batch.faces[i]?.[0]; if (!F) return false; const put = this.bentPoint(i, eye);
     for (let t = 0; t < F.length; t += 3) { const p = put(F[t]), q = put(F[t + 1]), s = put(F[t + 2]); let far = false; for (let a = 0; a < 3 && !far; a++) far = Math.min(p[a], q[a], s[a]) > r || Math.max(p[a], q[a], s[a]) < -r; if (far) continue; T3.set(A3.set(...p), B3.set(...q), C3.set(...s)).closestPointToPoint(O3, D3); if (D3.lengthSq() < r * r) return true; } return false;
   }
   /** On foot: everyone within reach of a place, each as a measure of how much nearer than KEEP a place is to them (over 0: too near). */
-  reach(X, Z, floor, far = 2.2) { const out = []; for (const f of this.figures?.list || []) if (Math.abs(f.X - X) < far + 2 && Math.abs(f.Z - Z) < far + 2 && Math.abs(f.Y - floor) < 1.1) { const p = (x, z) => KEEP[f.kind] - this.beside(f, x, z); p.room = f.kind === 'person' ? .045 : .16; if (p(X, Z) > -far) out.push(p); } return out; }
+  reach(X, Z, floor, far = 2.2) { const out = []; for (const f of this.figures?.list || []) if (Math.abs(f.X - X) < far + 2 && Math.abs(f.Z - Z) < far + 2 && Math.abs(f.Y - floor) < 1.1) { const p = (x, z) => KEEP[f.kind] - this.beside(f, x, z); p.room = f.kind === 'person' ? .045 : .16; if (p(X, Z) > -far) out.push(p); const l = this.loads(f, X, Z, floor); if (l) out.push(l); } return out; }
+  /** What somebody holds out before the eyes of whoever stands there: a basket on a pole, a tray on the head. One keeps a hand's breadth and a half off that too. */
+  loads(f, X, Z, floor) {
+    if (Math.hypot(f.X - X, f.Z - Z) > 2.4) return null; const b = this.figures.batch, i = this.figures.list.indexOf(f), F = b?.faces[i]?.[0]; if (!F) return null; const P = [], y = floor + 1.6, seen = new Set(), eye = { x: 0, y: 0, z: 0 }, put = this.bentPoint(i, eye);
+    for (const v of F) { if (seen.has(v)) continue; seen.add(v); const q = put(v); if (Math.abs(q[1] - y) < .3 && Math.hypot(q[0] - f.X, q[2] - f.Z) > .3) P.push(q); } if (!P.length) return null;
+    const p = (x, z) => { let d = 9; for (const q of P) d = Math.min(d, Math.hypot(q[0] - x, q[2] - z)); return .22 - d; }; p.room = .3; return p;
+  }
   /** How far a place on the ground is from somebody, looked at from above. */
   beside(f, X, Z) {
     const dx = X - f.X, dz = Z - f.Z; if (f.kind === 'thing') { const c = Math.cos(f.heading), n = Math.sin(f.heading), [a, b] = f.r.type === 'chair' ? [.34, .42] : [.4, .75]; return Math.hypot(Math.max(0, Math.abs(dx * c - dz * n) - a), Math.max(0, Math.abs(dx * n + dz * c) - b)); }
@@ -200,7 +210,7 @@ export class World {
   }
   /** Whether the way on leads out of the world, where only bare silk is left to see: a walker is stopped while there is still ground before the eyes. 1: go on; 0: no farther; between: slower and slower. Only outward; back is always free. */
   outward(X, Z, dX, dZ) {
-    if (!this.edgeAt) return 1; const [far, near] = this.edgeAt(X), soft = m => Math.min(1, Math.max(0, m / 1.5)); let k = 1; if (dZ < 0) k = Math.min(k, soft(Z - far - RIM)); if (dZ > 0) k = Math.min(k, soft(near - RIM - Z)); if (dX < 0) k = Math.min(k, soft(X - 3 - RIM)); if (dX > 0) k = Math.min(k, soft(423 - RIM - X)); return k;
+    if (!this.edgeAt) return 1; const [far, near] = this.edgeAt(X), soft = m => Math.min(1, Math.max(0, m / 1.5)); let k = 1; if (dZ < 0) k = Math.min(k, soft(Z - far - RIM)); if (dZ > 0) k = Math.min(k, soft(near - RIM - Z)); return k;
   }
   farOff(f, eye) {
     const dx = eye.x - f.X, dz = eye.z - f.Z; if (Math.abs(dx) > 5 || Math.abs(dz) > 5) return 9; const up = t => Math.max(0, eye.y - f.Y - t, f.Y - eye.y);
