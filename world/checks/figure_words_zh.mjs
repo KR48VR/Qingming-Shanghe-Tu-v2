@@ -4,7 +4,10 @@ const NEAR = '画在此人近旁，但并没有谁拿着：', NEAR_EN = 'painted
 export const WHY = {
   'Nothing read so far tells it; the plainest form that joins what is seen.': '目前读过的资料都没有说明；取能与可见部分相接的最朴素的样式。',
   'A hidden hand is made like a seen one.': '看不见的手，照看得见的手来做。',
-  'The far cheek is the near one turned over.': '另一侧的脸颊，是把近的这一侧翻转过去做成的。',
+  'What the painter does not show of the face is made to match what he shows.': '脸上画家没有画出的部分，照着画出的部分补成。',
+  'A pale patch shows where the face would be, and nothing of a face can be told in it; this one is a plain one, made in his manner.': '脸的位置只有一块浅色，看不出五官；这张脸是照画家的手法做的一张普通的脸。',
+  'Whether a face shows beside the hair cannot be told; this one is a plain one, made in his manner.': '头发旁边是不是一张脸，看不清；这张脸是照画家的手法做的一张普通的脸。',
+  'Only a short dark stroke shows at the hand; whether it is a stick cannot be told.': '手边只有一道短短的深色笔画，看不清是不是棍子。',
   'The painter shows this person from behind or hidden; the face is a plain one, made in his manner.': '画家画的是此人的背面，或者此人被遮住了；这张脸是照画家的手法做的一张普通的脸。',
   'Carried over from the side the painter shows, on the ordinary build of the animal.': '依照这种牲畜平常的体形，从画家画出的一侧推到另一侧。',
   'Marked doubtful in the count: not built until someone decides.': '清点时标为拿不准：有人作出决定之前不做。',
@@ -20,27 +23,14 @@ export const WHY = {
   [NEAR_EN + 'second trace to the same donkey, from the barrow']: NEAR + '第二条拉车的绳套，从独轮车连到同一头驴',
   [NEAR_EN + 'wide shallow tray on the ground in front']: NEAR + '前面地上放着一只又宽又浅的托盘',
 };
-/* what the count says is seen of each animal and vehicle: the English is census.json's */
+/* what the count says is seen of each vehicle: the English is census.json's. (Of the animals the count itself has the Chinese.) */
 export const SEEN = {
-  'small dark animal; could be a mule': '一头深色的小牲口；也可能是骡子',
-  'back, sacks and hanging tail show behind the bridge rail; head and legs hidden': '桥栏后面露出背、驮袋和垂下的尾巴；头和腿被遮住',
-  'slim legs and long face; faint': '细腿、长脸；画迹很淡',
-  'mane and bridle seen; the body is hidden by the crowd': '看得见鬃毛和笼头；身体被人群遮住',
-  'large brown body, dark mane and tail; could be a mule': '褐色的身体很大，鬃毛和尾巴颜色深；也可能是骡子',
-  'small dark body, thin legs, head lowered': '深色的小身体，细腿，低着头',
-  'dark head held low; most of the body is behind the load': '深色的头低垂着；身体大半在驮的货物后面',
-  'long ears just above the sack; brown body with a breeching strap': '长耳朵刚好露在袋子上面；身体褐色，臀后有一条后鞧带',
-  'long ears, short legs': '长耳朵，短腿',
-  'long ears, dark mane': '长耳朵，深色鬃毛',
-  'dark mane and lowered head left, brown body, dark thin legs; mostly behind the rider and groom; could be a mule': '左边是深色鬃毛和低下的头，身体褐色，腿细而深色；大半在骑者和牵马人后面；也可能是骡子',
-  'brown body, collar, thin legs; the head is worn; could be a mule': '身体褐色，戴着套具，腿细；头部的画面已经磨损；也可能是骡子',
-  'pale body, dark mane and tail, saddle cloth': '身体浅色，鬃毛和尾巴深色，有鞍褥',
   'dark curved roof, closed sides; nobody is seen inside': '深色的弧形顶，四周封闭；里面看不到人',
   'one large spoked wheel seen; covered or slatted load': '看得见一只有辐条的大轮子；货物盖着，或用条板围着',
   'one large spoked wheel in the middle; large basketwork and rope-bound load on both sides of the wheel': '中间一只有辐条的大轮子；轮子两侧都是大件货物，有编筐，用绳子捆着',
 };
 export function putChinese(out, census) {
   const missing = new Set(), why = o => { if (Array.isArray(o)) return o.forEach(why); if (!o || typeof o !== 'object') return; if (typeof o.why === 'string') { if (WHY[o.why]) o.why_zh = WHY[o.why]; else missing.add(o.why); } Object.values(o).forEach(why); }; why(out);
-  const byId = new Map(census.entries.map(e => [e.id, e])); for (const r of [...out.figures, ...out.things]) { if (r.kind === 'person') continue; const c = byId.get(r.id), en = r.kind === 'thing' ? (c.wheels === 'none' ? '' : c.wheels + '; ') + c.load : c.seen; if (SEEN[en]) r.seen_zh = SEEN[en]; else missing.add(en); }
+  const byId = new Map(census.entries.map(e => [e.id, e])); for (const r of [...out.figures, ...out.things]) { const c = byId.get(r.id); if (r.kind === 'animal') { if (!c.use_zh || !c.seen_zh) missing.add(r.id + ': ' + c.use + '; ' + c.seen); continue; } if (r.kind !== 'thing') continue; const en = (c.wheels === 'none' ? '' : c.wheels + '; ') + c.load; if (SEEN[en]) r.seen_zh = SEEN[en]; else missing.add(en); }
   if (missing.size) throw new Error('no Chinese for: ' + [...missing].join(' | ')); return out;
 }

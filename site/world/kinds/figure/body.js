@@ -18,7 +18,7 @@ const I = F.index, { pelvis, spine, chest, neck, head } = I;
 export const WORDS = {
   head: {
     hair: ['Dark hair, no cap to be told', '深色头发，看不出是否戴巾', 'dress-hats-stiff'], 'hair-knot': ['Hair tied in a knot', '束发成髻', 'dress-hats-stiff'], tufts: ['Hair in tufts', '头发留成小撮', 'dress-children'], cap: ['Dark cap or head cloth', '深色头巾', 'dress-qing-kerchief'],
-    'headcloth-pale': ['Pale head cloth', '浅色头巾', 'dress-labourers'], 'tall-hat': ['Tall dark hat', '高筒深色头巾', 'dress-scholars'], 'round-hat': ['Round hat with a wide brim', '宽檐圆笠', 'dress-rain'], 'pointed-hat': ['Wide pointed hat', '尖顶宽笠', 'dress-rain'], 'wide-hat': ['Hat with a very wide brim', '特宽檐帽', 'dress-rain'], bald: ['Bald or bald in front', '秃顶或前额光秃', null],
+    'headcloth-pale': ['Pale head cloth', '浅色头巾', 'dress-labourers'], 'tall-hat': ['Tall dark hat', '深色高帽', 'dress-scholars'], 'round-hat': ['Round hat with a wide brim', '宽檐圆笠', 'dress-rain'], 'pointed-hat': ['Wide pointed hat', '尖顶宽笠', 'dress-rain'], 'wide-hat': ['Hat with a very wide brim', '特宽檐帽', 'dress-rain'], bald: ['Bald or bald in front', '秃顶或前额光秃', null],
   },
   top: {
     short: ['Short jacket', '短上衣', 'dress-labourers'], 'open-short': ['Short jacket, open down the front', '敞怀短上衣', 'dress-labourers'], sleeveless: ['Sleeveless jacket', '无袖短衣', 'dress-porters'], robe: ['Long robe', '长袍', 'dress-scholars'],

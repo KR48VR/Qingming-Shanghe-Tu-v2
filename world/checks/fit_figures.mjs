@@ -34,9 +34,14 @@ const BEFORE = { elR: 'shR', wrR: 'elR', elL: 'shL', wrL: 'elL', knR: 'hipR', an
    short, or a foot nobody sees, must not become a bow. So whoever the count has standing or walking is fitted freely first; where that gives more than LEAN degrees (SLANT in the legs) along his line of
    sight, in the trunk or from the feet to the hips, the fit is made again with the trunk held within UPRIGHT of it (STILL, for someone he hardly tilts across either) and the hips over the feet, at the size people have in that place, and what is left over goes to the legs. Not so where the painting does show the
    lean, by a head drawn at or below the line of the shoulders. The lean ACROSS the picture is his, and stays free. */
-const LEAN = 14.5, SLANT = 16, UPRIGHT = 6, STILL = 2, SHOWN = {
+const LEAN = 14.5, SLANT = 11.5, UPRIGHT = 6, STILL = 2, SHOWN = {
   'bridge-p-030': 'bent over the roof edge: the head is sunk beyond the shoulders', 'bridge-p-058': 'hangs forward from the rail by both arms: the chin is drawn on the chest, below the shoulders',
-  'bridge-p-097': 'bent away: only the top of the cap shows above a round back', 'bridge-p-154': 'bent over the food: the head is drawn below the line of the shoulders' };
+  'bridge-p-097': 'bent away: only the top of the cap shows above a round back',
+  'bridge-p-204': 'a small child who holds on to the robe of the grown-up beside: the hand bears part of the weight' };
+/* Seen slanting in the world, with nothing to lean on: these stand plumb, trunk and legs, whichever way the lean went. */
+const PLUMB = ['bridge-p-055', 'bridge-p-119', 'bridge-p-145', 'bridge-p-154'];
+/* Whose posture the count now gives otherwise, but who are on their own two feet all the same. */
+const ON_FEET = ['bridge-p-022', 'bridge-p-037'];
 /* Who keeps the height of the free fit, and only stands up: the two heights lie within the reading of his brush, and the crowd's walk was settled with the first (p-113 made 6 cm shorter
    walks slower, and 24 instead of the 25 asked are then on the far part of the bridge after a minute: try_life D2). */
 const KEEPS = ['bridge-p-113'];
@@ -46,10 +51,11 @@ const slant = now => Math.atan2(now.P[I.pelvis][2] - (now.P[I.footR][2] + now.P[
 const whole = now => Math.atan2(Math.hypot(now.P[I.neck][0] - now.P[I.pelvis][0], now.P[I.neck][2] - now.P[I.pelvis][2]), now.P[I.neck][1] - now.P[I.pelvis][1]) / RAD, across = now => Math.atan2(now.P[I.neck][0] - now.P[I.pelvis][0], now.P[I.neck][1] - now.P[I.pelvis][1]) / RAD;
 export { SHOWN, away };
 export function fitOne(m, e, o = {}) {
-  const f = fitFree(m, e, o); if (!/^(standing|walking)$/.test(e.posture) || SHOWN[e.id] || (Math.abs(away(f.now)) <= LEAN && Math.abs(slant(f.now)) <= SLANT)) return f;
-  return { ...fitFree({ ...m, depth: { ...m.depth, neck: 0 } }, e, { ...o, upright: UPRIGHT, stands: Math.abs(across(f.now)) < 25, faces: f.v[3], tall: KEEPS.includes(e.id) ? f.v[N - 1] : null }), was: away(f.now) };
+  if (e.id === 'bridge-p-129') e = { ...e, posture: 'sitting' };      // the count cannot tell whether this person sits or stands; there is a seat behind the umbrella, and here the person sits on it: a guess
+  const f = fitFree(m, e, o); const plumb = PLUMB.includes(e.id); if (!/^(standing|walking)$/.test(e.posture) && !ON_FEET.includes(e.id) || SHOWN[e.id] || !plumb && Math.abs(away(f.now)) <= LEAN && Math.abs(slant(f.now)) <= SLANT) return f;
+  return { ...fitFree({ ...m, depth: { ...m.depth, neck: 0 } }, e, { ...o, upright: UPRIGHT, stands: Math.abs(across(f.now)) < 25, faces: f.v[3], plumb, tall: KEEPS.includes(e.id) ? f.v[N - 1] : null }), was: away(f.now) };
 }
-function fitFree(m, e, { child = false, upright = 0, stands = false, faces = null, tall = null } = {}) {
+function fitFree(m, e, { child = false, upright = 0, stands = false, faces = null, plumb = false, tall = null } = {}) {
   const j = m.joints, seat = /^animal:/.test(e.on), seenLow = ['anR', 'anL', 'toR', 'toL'].filter(k => j[k]?.[2]);
   const H0 = 1.6 * view(...e.foot).up * P.localSize(...e.foot) * (child ? .62 : 1); // the painter's size for a grown person standing here
   /* the ground dot: under the middle of the marked feet; a rider's is the seat */
@@ -71,6 +77,7 @@ function fitFree(m, e, { child = false, upright = 0, stands = false, faces = nul
     if (stands) r.push(Math.max(0, whole(now) - 14.6) / .5);      // whom he hardly tilts across either: a person on their own two feet, all in all under 15
     if (upright) r.push(Math.max(0, Math.abs(slant(now)) - 3) / .8);      // and the hips stand over the feet, not before or behind them
     if (faces !== null) r.push((v[3] - faces) / .05);      // which way they face is settled already
+    if (plumb) { const m = mul(add(now.P[I.footR], now.P[I.footL]), .5), p = now.P[I.pelvis]; r.push(Math.max(0, whole(now) - 2) / .3, Math.max(0, Math.hypot(p[0] - m[0], p[2] - m[2]) - .018) / .004, Math.min(0, p[1] - .505) / .006); }
     if (upright) r.push(Math.min(0, now.P[I.pelvis][1] - .47) / .008);      // on legs nearly straight: nobody squats to fit
     if (upright) { const a = away(now); r.push(Math.max(0, Math.abs(a) - (stands ? STILL : upright)) / .8, Math.atan2(now.P[I.chest][2] - now.P[I.pelvis][2], now.P[I.chest][1] - now.P[I.pelvis][1]) / RAD / 12); }
     const f = qRot(now.Q[I.head], [0, 0, 1]), up = qRot(now.Q[I.head], [1, 0, 0]), c = qRot(now.Q[I.chest], [0, 0, 1]), cl = Math.hypot(c[0], c[2]) || 1;
