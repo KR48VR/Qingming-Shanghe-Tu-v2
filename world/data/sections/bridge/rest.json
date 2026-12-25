@@ -191,7 +191,7 @@
 "bridge-p-208":{"move":"easy","how":{"v":5,"hands":{"R":[-0.11,0.581,0.185]}}},
 "bridge-p-210":{"move":"seated","how":{"seat":0.201,"foot":0,"at":"talk"},"at":[-0.006,-0.327],"face":0},
 "bridge-p-212":{"move":"seated","how":{"seat":0.312,"foot":0,"table":{"h":0.566,"z":0.319},"at":"talk"},"at":[-0.161,-0.273],"face":180},
-"bridge-p-213":{"move":"seated","how":{"at":"talk","seat":0.325,"foot":0},"at":[-0.249,0.077]},
+"bridge-p-213":{"move":"seated","how":{"at":"talk","seat":0.325,"hang":true},"at":[-0.249,0.077]},
 "bridge-p-214":{"move":"seated","how":{"seat":0.172,"foot":0,"table":{"h":0.393,"z":0.33},"at":"eat"},"at":[0.346,0.131],"face":200},
 "bridge-p-216":{"move":"easy","how":{"v":1}},
 "bridge-p-217":{"move":"easy","how":{"v":2}}
