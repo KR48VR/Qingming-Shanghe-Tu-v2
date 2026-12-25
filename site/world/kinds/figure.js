@@ -4,7 +4,7 @@
      figure/moves.js   the movements                      figure/mover.js                       one figure, its feet and its doings
      figure/batch.js   many figures in three draws        figure/crowd.js                       the figures of a stretch in the world
 
-   HOW TO DRIVE A FIGURE (for the builder of behaviour)
+   HOW TO DRIVE A FIGURE
 
      const f = world.figures.byId.get('bridge-p-160');      // the ids are the count's; world.figures.list has them all
 
@@ -55,10 +55,12 @@ export const name = { en: 'A person', zh: '人物' };
 export function draw() { /* drawn by the crowd */ }
 
 const zhOf = q => (q.why_zh || '按可见部分，取最朴素的样式补成。').replace(/。$/, '');
+/** An animal at the painted moment: its use and what is seen of it, both from the count and with the count's mark. Whether the kind is certain is a line of its own. */
+const beastSay = (q, mark) => ({ mark: mark || 'seen', en: `Painted here: ${q.use}. ${q.seen[0].toUpperCase()}${q.seen.slice(1)}.`, zh: `画中可见：${q.use_zh}。${q.seen_zh}。` });
 /** What a visitor is told on tapping a figure: what the count says is seen, the guessed role as a reading, then each part. */
 export function says(e) {
   const r = e.figure.r, c = e.count, out = []; const src = l => l.length ? ` [${l.join(', ')}]` : '';
-  if (r.kind === 'person') out.push({ mark: 'seen', en: c.doing.en, zh: c.doing.zh }); else if (r.kind === 'thing') out.push({ mark: 'seen', en: `Painted here: ${c.wheels === 'none' ? '' : c.wheels + '; '}${c.load}.`, zh: `画中可见：${r.name[1]}。${r.seen_zh ? r.seen_zh + '。' : ''}` }); else out.push({ mark: 'seen', en: `Painted here: ${c.seen}.`, zh: `画中可见：${r.name[1]}${r.loads.length ? '，带有驮具或鞍具' : ''}。${r.seen_zh ? r.seen_zh + '。' : ''}` });
+  if (r.kind === 'person') out.push({ mark: c.doing_mark || 'seen', en: c.doing.en, zh: c.doing.zh }); else if (r.kind === 'thing') out.push({ mark: 'seen', en: `Painted here: ${c.wheels === 'none' ? '' : c.wheels + '; '}${c.load}.`, zh: `画中可见：${r.name[1]}。${r.seen_zh ? r.seen_zh + '。' : ''}` }); else out.push(beastSay(r.told, c.use_mark)), r.told.doubt && out.push({ ...r.told.doubt });
   if (c.role) out.push({ mark: 'reading', en: `Perhaps: ${c.role.guess}. Why: ${c.role.why}.`, zh: `可能是：${roleZh(c.role.guess)}（据画面推测）。` });
   const word = { reading: ['a reading', '推定'], uncertain: ['uncertain', '存疑'], documented: ['documented', '有据'] };
   for (const p of r.parts) {
