@@ -53,7 +53,8 @@ function sayAll() {
   if (failed) sayFailed(); else if (!open) sayWait();
   wake(); if (failed) return; if (!$('card').hidden && asking) showCard(); if (!$('helpbox').hidden) showHelp(); state(); if (evidence && open) showShares(); if (renderer) resize();
 }
-function sayFailed() { const a = document.createElement('a'); a.href = '../#at-' + here; a.textContent = t('back'); $('wait').replaceChildren(t('failed') + ' ', a); }
+function sayFailed() { if (window.first) first.done = true;      // the counter of loading falls silent, whatever still comes in
+  const a = document.createElement('a'); a.href = '../#at-' + here; a.textContent = t('back'); $('wait').replaceChildren(t('failed') + ' ', a); }
 $('lang').onclick = () => { $('news').textContent = '';      // what was last said aloud was said in the other language
   setLang(lang === 'zh' ? 'en' : 'zh'); try { localStorage.setItem('river-atlas-lang', lang); } catch { /* fine */ } sayAll(); if (open) news(t('nowLang')); };
 
@@ -77,7 +78,7 @@ function tellTime() { const n = world ? Math.round(world.clock.t) : 0, s = !n ? 
 
 /* ---------- starting ---------- */
 async function start() {
-  if (window.first) first.words = () => t('loading'); sayAll(); const step = async part => { window.first?.build(part); await new Promise(q => setTimeout(q, 0)); };
+  if (window.first?.no3d) throw new Error('no 3D on this device'); if (window.first) first.words = () => t('loading'); sayAll(); const step = async part => { window.first?.build(part); await new Promise(q => setTimeout(q, 0)); };
   const [painter, ground, place] = await Promise.all(['painter', 'ground', 'place-bridge'].map(n => file(n + '.json')));
   renderer = new THREE.WebGLRenderer({ canvas: stage, antialias: false, powerPreference: 'high-performance' });
   renderer.info.autoReset = false; renderer.setClearColor(mist, 1);

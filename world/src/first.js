@@ -12,6 +12,12 @@
     build: function (part) { built = Math.max(built, part); first.say(); },
     say: function () { first.part = Math.max(first.part, .8 * files + .2 * built); var n = Math.floor(first.part * 100); if (n === last || !waiting || first.done) return; last = n; waiting.textContent = (first.words ? first.words() : zh ? '正在展开绢本……' : 'Unrolling the silk…') + ' ' + n + '%'; } };
   function count(name, bytes) { if (!(name in PARTS)) return; got[name] = Math.min(PARTS[name], Math.max(got[name] || 0, bytes)); var s = 0; for (var k in got) s += got[k]; files = s / all; first.say(); }
+  /* No 3D here? Then nothing large is fetched, and the plain message stands at once. `done` shuts the counter off for good: it must never write
+     over the message, whatever still comes in. main.js finds `no3d` and leaves it so. */
+  try { var c = document.createElement('canvas').getContext('webgl2'); first.no3d = !c; if (c) { var x = c.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } } catch (e) { first.no3d = true; }
+  if (first.no3d) {
+    first.done = true; document.body.className += ' dead'; if (waiting) { waiting.textContent = zh ? '这台设备无法显示立体画面。点一下即可回到原画。 ' : 'This device could not draw the 3D world. The painting itself is one tap away. '; var a = document.createElement('a'); a.href = '../#at-bridge'; a.textContent = zh ? '回到原画' : 'Back to the painting'; waiting.appendChild(a); } return;
+  }
   first.say();
   if (window.PerformanceObserver) try { new PerformanceObserver(function (l) { l.getEntries().forEach(function (e) { var n = e.name.split('/world/').pop().split('?')[0]; if (!/^data\//.test(n)) count(n, 1e12); }); }).observe({ type: 'resource', buffered: true }); } catch (e) { /* an older browser: the data alone are counted */ }
   if (!window.fetch || !window.TextDecoder) return;
