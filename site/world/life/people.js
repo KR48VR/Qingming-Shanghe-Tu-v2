@@ -11,7 +11,7 @@ const UPRIGHT = ['waits', 'rest', 'stand', 'stand-pole', 'easy', 'tend', 'at-rai
 export class People {
   constructor(world, data, map, boat) {
     this.world = world; this.map = map; this.boat = boat; this.data = data; this.places = data.places; this.crowd = world.figures; this.byId = new Map(); this.list = [];
-    for (const c of data.cards) { const f = this.crowd.byId.get(c.id); if (!f) throw new Error('a card for nobody: ' + c.id); const a = { id: c.id, c, f, size0: f.size, aboard: /^(boat|roof)/.test(f.r.on), wide: WIDE[f.kind], firm: FIRM.test(f.r.posture || '') || ['seated', 'on-ground', 'crouch'].includes(c.rest?.move) || /outside|stall|tied|driverless|eat/.test(c.then[0].because) && !c.then[0].for }; this.byId.set(c.id, a); this.list.push(a); }
+    for (const c of data.cards) { const f = this.crowd.byId.get(c.id); if (!f) throw new Error('a card for nobody: ' + c.id); const a = { id: c.id, c, f, size0: f.size, aboard: /^(boat|roof)/.test(f.r.on), wide: WIDE[f.kind], firm: FIRM.test(f.r.posture || '') || ['seated', 'on-ground', 'crouch'].includes(c.rest?.move) || !!c.firm }; this.byId.set(c.id, a); this.list.push(a); }
     const order = new Map(this.crowd.list.map((f, i) => [f.id, i])); this.list.sort((a, b) => (a.c.order ? 0 : 1) - (b.c.order ? 0 : 1) || order.get(a.id) - order.get(b.id));
     /* the ground under a walker: the world's own, eased into the painted footing near the painted place (the figures' own rule
        holds the painted height for a whole body length and then lets go, which on the bridge's slope is a drop) */
@@ -295,18 +295,21 @@ export class People {
   /* ---- saying what is so ---- */
   /** { en, zh, because } for this moment, and for the step after it */
   now(a) {
-    if (this.t === 0) return { en: a.c.now.en, zh: a.c.now.zh, because: 'seen' }; const s = a.c.then[a.i], m = a.head.meet || a.speak?.m;
+    if (this.t === 0) return { en: a.c.now.en, zh: a.c.now.zh, because: 'seen', mark: a.c.now.mark }; const s = a.c.then[a.i], m = a.head.meet || a.speak?.m;
     if (a.over) return { en: 'Steps aside to let someone through.', zh: '往旁边让一让，好让人过去。', because: 'aside' };
     if (m && !m.done) return m.wait ? { en: 'Waits while the other party goes by.', zh: '等对方一行先过去。', because: 'way' } : { en: a.speak ? 'Waves and calls to the other party to make way.' : 'Has stopped, face to face with the other party. Neither gives way yet.', zh: a.speak ? '挥手喊话，要对方让路。' : '停了下来，与对方迎面相持，谁也没让。', because: 'way' };
     if (a.note === 'pay') return { en: 'Counts out the coins to pay.', zh: '点数铜钱付账。', because: 'pay' };
-    if (s.do === 'crew') return s.parts[a.s.k ?? this.boat.phase]; if (a.trip && a.stuck > 2) return { en: `${s.en} Waits for a gap in the crowd.`, zh: `${s.zh}在等人群让出空来。`, because: 'pressed' };
+    if (s.do === 'crew') return s.parts[a.s.k ?? this.boat.phase]; if (this.stands(a)) return a.c.then[a.i].still; if (a.trip && a.stuck > 2 || a.f.mount && a.head.trip && a.head.stuck > 2) return { en: `${s.en} Waits for a gap in the crowd.`, zh: `${s.zh}在等人群让出空来。`, because: 'pressed' };
+    if (s.do === 'leave' && !a.trip && !a.s.to && a.asked != null) return { en: 'Stands and waits for a turn to go over the bridge.', zh: '停着，等轮到过桥。', because: 'turn' };
     if (s.do === 'leave' && !a.trip && a.s.to && this.places[s.by].within) return { en: `Has come to ${this.places[s.by].en}, and stays there a little before going on.`, zh: `已到${this.places[s.by].zh}，停一会儿再走。`, because: s.because };
     if (s.do === 'leave' && !a.trip && a.s.to) return { en: 'Has gone on along the road into the next stretch, and will soon turn back.', zh: '已沿路走进下一段，过一会儿就往回走。', because: s.because };
     if (['keep', 'watch', 'pause'].includes(s.do) && a.say) return { en: 'Says a word to a neighbour.', zh: '和身旁的人说句话。', because: 'neighbour' };
-    if (s.do === 'keep' && a.eye === 'boat') return { en: `Looks round at the boat in trouble. ${s.en}`, zh: `转头看那条遇险的船。${s.zh}`, because: 'help' }; if (s.do === 'keep' && a.eye === 'meet') return { en: `Looks round at the two parties who have stopped. ${s.en}`, zh: `转头看那两拨停下来相持的人。${s.zh}`, because: 'help' };
+    if (s.do === 'keep' && a.eye === 'boat') return { en: `Looks round at the boat in trouble. ${s.en}`, zh: `转头看那条遇险的船。${s.zh}`, because: 'help' }; if (s.do === 'keep' && a.eye === 'meet') return { en: `Looks round at the two parties who have stopped. ${s.en}`, zh: `转头看那两拨停下来相持的人。${s.zh}`, because: 'two-parties' };
     if (s.do === 'keep' && s.because === 'quiet') return { en: `${s.en} (As painted: ${a.c.now.en})`, zh: `${s.zh}（如画中所见：${a.c.now.zh}）`, because: 'quiet' }; return s;
   }
-  after(a) { const s = a.c.then[a.i]; if (this.t === 0) return s.do === 'crew' ? s.parts[0] : s; if (s.do === 'crew') return (a.s.k ?? 0) < 4 ? s.parts[(a.s.k ?? 0) + 1] : null; const n = a.c.then[a.i + 1 < a.c.then.length ? a.i + 1 : a.c.again]; return n === s ? null : n; }
+  /** whoever goes along with someone who is not on the way just now stands too, and the card says so. At t = 0 nobody has set out yet, and what comes first is what the one in front does first */
+  stands(a) { const s = a.c.then[a.i], h = a.head; return !!s.still && !a.trip && (this.t === 0 ? h.c.then[0].do === 'keep' : !h.trip); }
+  after(a) { const s = a.c.then[a.i]; if (this.t === 0) return s.do === 'crew' ? s.parts[0] : this.stands(a) ? a.c.then[a.i].still : s; if (this.stands(a)) return s; if (s.do === 'crew') return (a.s.k ?? 0) < 4 ? s.parts[(a.s.k ?? 0) + 1] : null; const n = a.c.then[a.i + 1 < a.c.then.length ? a.i + 1 : a.c.again]; return n === s ? null : n; }
   state() { return this.list.map(a => [a.i, a.f.X, a.f.Z, a.f.size, a.stuck, a.s.till || 0, a.s.k || 0]); }
 }
 /** what each word of a card does; each gives true when that step is over */

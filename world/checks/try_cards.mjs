@@ -1,6 +1,6 @@
 /* The words on the cards of everything built in the bridge stretch, as the page shows them (src/card.js), in both languages.
      node world/checks/try_cards.mjs [show]
-   H7  the disputes: the bridge's cards tell the red paint and the binding, each marked `disagree` and naming both sides; the underside is a `reading`
+   H7  the disputes: the bridge's cards tell the red paint, a `reading`, and the binding, marked `disagree` and naming both sides; the underside is a `reading`
    H8  in Chinese: no sentence that only repeats the badge above it, no run of three or more English words, no painting dots */
 import { built, RULES, read } from './raster.mjs'; import { says } from '../src/kinds/built.js'; import { useBook, tidy, lead, cite } from '../src/card.js';
 useBook(read('site/world/data/sources.json'), {}); let bad = 0; const say = (id, ok, s) => { if (!ok) bad++; console.log(`${ok ? 'pass' : 'FAIL'}  ${id}  ${s}`); };
@@ -11,7 +11,7 @@ for (const c of cards) for (const l of [...c.lines, c.lead]) { for (const s of l
 const show = m => [...m].map(([k, v]) => `“${k}” (${v.size})`).slice(0, 14).join('; ');
 say('H8', !repeat.size && !latin.size && !dots.size, `${cards.length} cards, ${cards.reduce((n, c) => n + c.lines.length, 0)} lines: Chinese sentences that repeat their badge ${repeat.size}${repeat.size ? ': ' + show(repeat) : ''}; runs of English words in the Chinese ${latin.size}${latin.size ? ': ' + show(latin) : ''}; painting dots shown ${dots.size}${dots.size ? ': ' + show(dots) : ''}`);
 if (empty.size) console.log('      a place in a source without its Chinese: ' + show(empty));
-const bridge = cards.filter(c => c.e.thing.id === 'bridge-bridge'), told = (c, l) => /red paint/.test(l.en) && /memoir/.test(l.en) && /bare wood/.test(l.en) && /《东京梦华录》/.test(l.zh) && /本色/.test(l.zh) && l.mark === 'disagree', bound = l => /Yang/.test(l.en) && /Hansen/.test(l.en) && /杨艳/.test(l.zh) && /韩森/.test(l.zh) && l.mark === 'disagree', noRed = bridge.filter(c => !c.lines.some(l => told(c, l))), noBind = bridge.filter(c => !c.lines.some(bound));
+const bridge = cards.filter(c => c.e.thing.id === 'bridge-bridge'), told = (c, l) => /red paint/.test(l.en) && /memoir/.test(l.en) && /bare wood/.test(l.en) && /《东京梦华录》/.test(l.zh) && /本色/.test(l.zh) && l.mark === 'reading', bound = l => /Yang/.test(l.en) && /Hansen/.test(l.en) && /杨艳/.test(l.zh) && /韩森/.test(l.zh) && l.mark === 'disagree', noRed = bridge.filter(c => !c.lines.some(l => told(c, l))), noBind = bridge.filter(c => !c.lines.some(bound));
 const n = {}; let all = 0; for (const e of built.entries) for (const f of e.part.faces) { n[RULES[f.r].mark] = (n[RULES[f.r].mark] || 0) + 1; all++; }
 say('H7', !noRed.length && !noBind.length && RULES.underside.mark === 'reading' && RULES.bindings.mark === 'disagree', `${bridge.length} cards of the bridge: without the red paint ${noRed.length}, without both views of the binding ${noBind.length}; the underside is marked ${RULES.underside.mark}, the binding ${RULES.bindings.mark}. By faces, in parts of 100: ${Object.entries(n).map(([k, v]) => `${k} ${(v / all * 100).toFixed(1)}`).join(', ')}`);
 if (process.argv[2] === 'show') for (const id of process.argv.slice(3)) { const c = cards.find(c => c.e.id === id); console.log(id, JSON.stringify(c && { lead: c.lead, lines: c.lines.map(l => [l.mark, l.zh, l.en, cite(l.src, 'zh')]) }, null, 1)); }
