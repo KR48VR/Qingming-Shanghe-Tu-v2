@@ -1,11 +1,9 @@
-/* THE FIRST SECOND. This small file runs before anything large has come: it puts the reader's own language on every control,
-   and says how far loading has got. It fetches the data itself, piece by piece, so that there is something to count, and hands
+/* THE FIRST SECOND. This small file runs before anything large has come, and says how far loading has got (the reader's own
+   language is on every control already: see index.html). It fetches the data itself, piece by piece, so that there is something to count, and hands
    it on to main.js (window.first.data). The sizes stand here in place of PARTS, put in by steps/build_world.py: for each file,
    roughly how many bytes come over the line. */
 (function () {
-  var PARTS = {}, WHOLE = {}, zh = false, got = {}, all = 0, waiting = document.getElementById('wait'), last = -1;
-  try { zh = localStorage.getItem('river-atlas-lang') === 'zh'; } catch (e) { /* storage may be closed off */ }
-  if (zh) { document.documentElement.lang = 'zh-Hans'; var l = document.querySelectorAll('[data-zh]'); for (var i = 0; i < l.length; i++) l[i].textContent = l[i].getAttribute('data-zh'); }
+  var PARTS = {}, WHOLE = {}, zh = /^zh/.test(document.documentElement.lang), got = {}, all = 0, waiting = document.getElementById('wait'), last = -1;
   for (var k in PARTS) all += PARTS[k];
   var files = 0, built = 0, first = window.first = { data: {}, whole: WHOLE, part: 0, words: null,
     /** How far the world itself has been built, from 0 to 1: main.js says so. The files are 80 of 100, the building 20. */

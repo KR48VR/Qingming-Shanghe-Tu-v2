@@ -38,16 +38,16 @@ const BUILT = ['bridge'], placeName = s => (BUILT.includes(s) ? t(s) : t('notBui
 const file = n => (window.first?.data['data/' + n] || fetch('data/' + n).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }));      // first.js has begun to fetch them
 
 /* ---------- language ---------- */
-try { setLang(localStorage.getItem('river-atlas-lang') || 'en'); } catch { /* storage may be closed off */ }
+setLang(document.documentElement.lang.startsWith('zh') ? 'zh' : 'en');      // index.html has settled it, before anything was drawn
 function sayAll() {
-  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en'; document.title = t('title');
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en'; document.title = t('title'); for (const p of document.querySelectorAll('#banner p')) p.append(' ', p.querySelector(lang === 'zh' ? '[lang=en]' : '[lang=zh-Hans]'));      // the banner says it in both languages, the reader's own first
   $('h1').textContent = t('title'); $('lang').textContent = lang === 'zh' ? 'English' : '中文'; $('lang').lang = lang === 'zh' ? 'en' : 'zh-Hans';
   stage.setAttribute('aria-label', t('stage'));
   $('ways').setAttribute('aria-label', t('ways')); $('ways').replaceChildren(...['walk', 'fly', 'soar'].map(m => { const b = document.createElement('button'); b.type = 'button'; b.dataset.way = m; b.textContent = t(m); b.onclick = () => setWay(m); return b; }));
   $('stretch').setAttribute('aria-label', t('stretch')); $('stretch').replaceChildren(...BUILT.map(s => new Option(t(s), s)), (() => { const g = document.createElement('optgroup'); g.label = t('notBuiltYet'); g.append(...P.ORDER.filter(s => !BUILT.includes(s)).map(s => new Option(t(s), s))); return g; })()); $('stretch').value = here;      // the closed list has room for a name; that a place is not built yet stands over its group
  
   $('sides').setAttribute('aria-label', t('sides')); $('sides').replaceChildren(...[['painting', 'sidePainting'], ['world', 'sideWorld']].map(([k, w]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.side = k; b.textContent = t(w); b.onclick = () => setSide(k); return b; }));
-  $('help').setAttribute('aria-label', t('help')); $('evidence').textContent = t('evidence'); $('shares').setAttribute('aria-label', t('evidence')); $('moment').textContent = t('moment');
+  $('help').setAttribute('aria-label', t('help')); $('evidence').textContent = t('evidence'); $('shares').setAttribute('aria-label', t('evidence')); $('moment').textContent = t('moment'); $('marks').textContent = t('marks');
   $('up').setAttribute('aria-label', t('up')); $('down').setAttribute('aria-label', t('down')); $('prev').textContent = t('prev'); $('next').textContent = t('next'); $('stillnote').textContent = t('still'); $('draghint').textContent = t('dragHint'); $('arrive').textContent = t('arrive');
   $('pace').setAttribute('aria-label', t('pace')); $('pace').replaceChildren(...[1, 3, 10].map(n => new Option(t('pace' + n), n))); $('pace').value = pace;
   if (failed) sayFailed(); else if (!open) sayWait();
@@ -67,11 +67,19 @@ function state() {
   $('ways').hidden = !!paint; $('sides').hidden = !paint; $('painter').textContent = t(paint ? 'painterOff' : 'painter'); $('over').hidden = !onlyPainting();
   $('evidence').hidden = onlyPainting(); $('evidence').setAttribute('aria-pressed', String(evidence)); $('shares').hidden = !shown;
   $('time').hidden = still || !!paint; $('time').textContent = t(on ? 'pause' : 'time'); $('pace').hidden = still || !!paint || !on; $('moment').hidden = still || !!paint || !world || (!on && !world.clock.steps);
-  document.body.classList.toggle('marked-up', shown && !folded); $('help').setAttribute('aria-expanded', String(!$('helpbox').hidden)); document.body.classList.toggle('carded', !$('card').hidden); document.body.classList.toggle('cardlow', $('card').classList.contains('low')); document.body.classList.toggle('cardright', !$('card').hidden && $('card').classList.contains('right')); document.body.classList.toggle('helped', !$('helpbox').hidden);
+  document.body.classList.toggle('marked-up', shown && !folded); $('help').setAttribute('aria-expanded', String(!$('helpbox').hidden)); document.body.classList.toggle('carded', !$('card').hidden); document.body.classList.toggle('cardall', !$('card').hidden && $('card').classList.contains('all')); document.body.classList.toggle('cardlow', $('card').classList.contains('low')); document.body.classList.toggle('cardright', !$('card').hidden && $('card').classList.contains('right')); document.body.classList.toggle('helped', !$('helpbox').hidden);
   $('prevnext').hidden = !still || !!paint; $('stillnote').hidden = !still || !open || !!paint || evidence || !$('card').hidden || !$('helpbox').hidden; document.body.classList.toggle('still', still); document.body.classList.toggle('paint', !!paint); $('draghint').hidden = dragged || !onlyPainting() || !byTouch() || !$('card').hidden || !$('helpbox').hidden; arrived(); barHeight(); legendHeight(); tellTime();
 }
+/** The stretch the visitor is in. What is built at the bridge reaches a little over its edges in the painting: as long as one is among it, one is at the bridge. */
+let reach = null;
+function whereAt() {
+  if (!reach) { let a = 1e9, b = -1e9; for (const t of world.made.things) { const l = t.boat ? null : world.places.built(t); for (const q of t.parts) for (const f of q.faces) { const X = l ? l.point(f.p[0])[0] : f.p[0][0]; a = Math.min(a, X); b = Math.max(b, X); } } reach = [a - 3, b + 3]; }
+  return mover.X > reach[0] && mover.X < reach[1] ? 'bridge' : P.stretchAt(Q.dotsOf(mover.X, mover.Z)[0]);
+}
+/** Whether someone just outside looks back at what is built, near enough to see it. */
+function facesBuilt() { if (!reach || paint) return false; const d = mover.X < reach[0] ? reach[0] - mover.X : mover.X - reach[1]; return d < 45 && Math.sin(mover.yaw) * (mover.X < reach[0] ? 1 : -1) > .35; }
 /** Where nothing is built yet a plain line says so, for as long as one is there. The way back opens the atlas at the same stretch. */
-function arrived() { $('arrive').hidden = !open || BUILT.includes(here) || onlyPainting() || !$('card').hidden || !$('helpbox').hidden ; if (!$('arrive').hidden) $('stillnote').hidden = true; $('back').href = '../#at-' + here; }
+function arrived() { $('arrive').hidden = !open || BUILT.includes(here) || facesBuilt() || onlyPainting() || !$('card').hidden || !$('helpbox').hidden ; if (!$('arrive').hidden) $('stillnote').hidden = true; $('back').href = '../#at-' + here; }
 let told = '', dragged = false; try { dragged = !!localStorage.getItem('river-atlas-dragged'); } catch { /* fine */ }
 function noteDrag() { if (dragged || !onlyPainting()) return; dragged = true; $('draghint').hidden = true; try { localStorage.setItem('river-atlas-dragged', '1'); } catch { /* fine */ } }
 function tellTime() { const n = world ? Math.round(world.clock.t) : 0, s = !n ? t('atMoment') : n < 120 ? t('after').replace('{n}', n) : t('afterLong').replace('{m}', Math.floor(n / 60)).replace('{n}', n % 60); if (s !== told) { told = s; $('clock').textContent = s; } }
@@ -124,7 +132,7 @@ function placeOf(s, mode, n = 0) {
   let from = a, to = b; if (n) { const x = r - (r - l) * [0, .5, .85][n]; from = [x, 1300]; to = [x - 900, 1150]; }
   const p = Q.spot(...from), q = Q.spot(...to), yaw = Math.atan2(q.X - p.X, -(q.Z - p.Z));
   if (mode === 'walk') return { X: p.X, Z: p.Z, yaw };
-  if (mode === 'fly') { const X = p.X + 5, Z = Q.spot(from[0], 1757).Z + 5; return { X, Z, yaw: Math.atan2(q.X - X, Z - q.Z), Y: 12, pitch: -.36 }; }
+  if (mode === 'fly') { const X = s === 'bridge' ? p.X + 5 : Math.min(p.X + 5, Q.spot(r - 60, 1757).X), Z = Q.spot(from[0], 1757).Z + 5; return { X, Z, yaw: Math.atan2(q.X - X, Z - q.Z), Y: 12, pitch: -.36 }; }      // not over the edge into the place before
   const m = Q.spot(from[0] - 900, 1757); return { X: m.X, Z: m.Z + 20, yaw: -.12, Y: 58, pitch: -.98 };
 }
 function goTo(s, mode = mover.mode, n = 0) {
@@ -266,7 +274,7 @@ function frame(now) {
     else { const a = [mover.X, mover.Y, mover.Z, mover.yaw, mover.pitch]; mover.step(dt, want); if (Math.abs(mover.X - a[0]) + Math.abs(mover.Y - a[1]) + Math.abs(mover.Z - a[2]) > 1e-4 || Math.abs(mover.yaw - a[3]) + Math.abs(mover.pitch - a[4]) > 1e-5) redraw(); }
     if (world.clock.running) redraw(); tellTime();
   }
-  const s = paint ? here : P.stretchAt(Q.dotsOf(mover.X, mover.Z)[0]); if (s !== $('stretch').value && document.activeElement !== $('stretch')) { here = s; $('stretch').value = s; state(); }
+  const s = paint ? here : whereAt(); if (s !== $('stretch').value && document.activeElement !== $('stretch')) { here = s; $('stretch').value = s; state(); } else if (!paint && !BUILT.includes(here) && facesBuilt() === !$('arrive').hidden) state();
   if (dirty > 0 || world.waiting) {
     const moved = dirty > 0; dirty = Math.max(0, dirty - 1); if (ran && !world.waiting && !evidence && smooth.note(gap)) redraw(); draw(); drew = !world.waiting;
     if (!open) { most = Math.max(most, world.waiting); window.first?.build(.6 + .35 * (most ? 1 - world.waiting / most : 1)); }
@@ -337,19 +345,24 @@ $('stretch').onchange = () => { if (open) goTo($('stretch').value); };
 $('time').onclick = () => { if (!open || paint || still) return; world.clock.running = !world.clock.running; news(t(world.clock.running ? 'nowRuns' : 'nowHeld')); state(); };
 $('pace').onchange = () => { pace = +$('pace').value; };
 $('moment').onclick = () => { if (!open) return; world.clock.running = false; world.clock.paintedMoment(); redraw(); const had = document.activeElement === $('moment') || document.activeElement === document.body; state(); if (had) $('time').focus({ preventScroll: true }); news(t('nowMoment')); };
-$('evidence').onclick = () => { if (!open || onlyPainting()) return; evidence = !evidence; dirty = 3; sharesDue = 0; if (evidence) { folded = false; showShares(); news(`${t('evidence')}. ${t('evidenceNote')}: ${[...$('shares').querySelectorAll('li')].map(q => q.textContent.trim()).join('; ')}. ${edgeLine()}`); } state(); };
+$('evidence').onclick = () => { if (!open || onlyPainting()) return; evidence = !evidence; dirty = 3; sharesDue = 0; if (evidence) { folded ??= innerWidth < 600 || innerHeight < 500; showShares(); news(`${t('evidence')}. ${t('evidenceNote')}: ${[...$('shares').querySelectorAll('li')].map(q => q.textContent.trim()).join('; ')}. ${edgeLine()}`); } state(); };
 function small(most = 480) { const w = stage.clientWidth, h = stage.clientHeight, k = Math.min(1, most / Math.max(w, h)); return [Math.round(w * k), Math.round(h * k)]; }
 /** What the edge of a part too thin for a pattern says (looks/patterns.js). The marks' names are taken from words.js, so they cannot drift. */
 const edgeLine = () => ['documented', 'reading', 'uncertain', 'disagree'].reduce((s, m) => s.replace(`{${m}}`, t(m)), t('edge'));
-let folded = false;
+let folded = null;                                        // the list of marks: folded from the start on a small screen, and after that as the visitor left it
 function showShares() {
   world.prepare(look()); const s = world.shares(renderer, camera, ...small()); redraw(); if (!s) return;
   const ul = document.createElement('ul'); for (const m of painted.MARKS.slice(1)) { const li = document.createElement('li'), i = document.createElement('i'), n = document.createElement('span'), b = document.createElement('b'); i.className = 'sw ' + m; i.style.backgroundColor = painted.MARK_COLOURS[m]; n.textContent = t(m); b.textContent = ' ' + s[m] + '% '; b.dataset.mark = m; li.append(i, n, b); ul.append(li); }
   const p = document.createElement('p'); p.textContent = t('evidenceNote'); const e = document.createElement('p'); e.className = 'edge'; e.textContent = edgeLine(); const k = document.createElement('button'); k.type = 'button'; k.className = folded ? 'key' : 'key close'; k.id = 'key'; k.textContent = folded ? t('key') : '×'; k.setAttribute('aria-expanded', String(!folded)); k.setAttribute('aria-label', t(folded ? 'key' : 'keyOff')); k.onclick = () => { folded = !folded; showShares(); state(); $('key').focus({ preventScroll: true }); };      // folded, it leaves the whole picture to look at, still in its marks
-  const had = document.activeElement?.id === 'key'; $('shares').replaceChildren(...(folded ? [k] : [p, ul, e, k])); $('shares').classList.toggle('folded', folded); if (had) k.focus({ preventScroll: true }); legendHeight();
+  const had = document.activeElement?.id === 'key'; $('shares').replaceChildren(...(folded ? [k] : [p, ul, e, marksButton(), k])); $('shares').classList.toggle('folded', folded); if (had) k.focus({ preventScroll: true }); legendHeight();
 }
-/** A line at the top of the picture stands clear of the legend: --key is how far down that reaches. */
-function legendHeight() { const h = $('shares').checkVisibility?.() ? $('shares').offsetHeight + 10 : 0; document.documentElement.style.setProperty('--key', h + 'px'); }
+/** A line at the top of the picture stands clear of the list of marks (--key). Where the open list needs the room of the pad and the arrows, or of
+    the buttons, these step aside until it is folded: it never lies over something to press. */
+function legendHeight() {
+  const box = $('shares'), body = document.body.classList; body.remove('nopad', 'nobar'); const shown = box.checkVisibility(); document.documentElement.style.setProperty('--key', (shown ? box.offsetHeight + 10 : 0) + 'px'); if (!shown || folded) return;
+  const k = box.getBoundingClientRect(), under = l => [...document.querySelectorAll(l)].some(e => { if (!e.checkVisibility()) return false; const r = e.getBoundingClientRect(); return r.left < k.right + 4 && k.left < r.right + 4 && r.top < k.bottom + 4 && k.top < r.bottom + 4; }); body.toggle('nopad', under('#pad, #lift button')); body.toggle('nobar', under('#bar button, #bar select, #clock'));
+}
+addEventListener('resize', () => { if (open) legendHeight(); });
 function closeAll() { $('card').hidden = $('helpbox').hidden = true; state(); }
 function panel(box, title) { box.replaceChildren(); const h = document.createElement('h2'); h.textContent = title; h.id = box.id + '-title'; box.setAttribute('aria-labelledby', h.id); const c = document.createElement('button'); c.className = 'close'; c.type = 'button'; c.textContent = '×'; c.setAttribute('aria-label', t('close')); c.onclick = () => { box.hidden = true; state(); stage.focus(); }; box.append(h, c); }
 /** The help for this screen, this way of moving and this moment: a few lines, and only what works now. */
@@ -363,14 +376,21 @@ function helpLines() {
   if (still) return ['kStep', 'kAskStill', 'kOtherStill', 'hEvidence', 'hPainter', 'hStill'];
   return [...{ walk: ['kWalk', 'kWalkUp'], fly: ['kFly', 'kUp'], soar: ['kSoar', 'kUp'] }[m], 'kAsk', 'kOther', 'hEvidence', 'hTime'];
 }
+let helpKind = 'help';
+/** What each of the five marks means: one tap from the help and from an opened card. */
+function showMarks() { helpKind = 'marks'; showHelp(); $('helpbox').focus(); $('helpbox').scrollTop = 0; news(`${t('marksTitle')}. ${painted.MARKS.slice(1).map(m => `${t(m)}: ${t(m + 'Means')}`).join(' ')}`); }
+function marksButton() { const b = document.createElement('button'); b.type = 'button'; b.className = 'marksopen'; b.textContent = t('marks'); b.setAttribute('aria-label', t('marksTitle')); b.onclick = showMarks; return b; }
+$('marks').onclick = () => { if (open) showMarks(); };
 function showHelp() {
-  const box = $('helpbox'); panel(box, t('help')); const ul = document.createElement('ul'); for (const k of helpLines()) { const li = document.createElement('li'); li.textContent = t(k); ul.append(li); }
+  const box = $('helpbox'), marks = helpKind === 'marks'; panel(box, t(marks ? 'marksTitle' : 'help')); const ul = document.createElement('ul'); ul.className = marks ? 'means' : '';
+  if (marks) for (const m of painted.MARKS.slice(1)) { const li = document.createElement('li'); li.append(badge(m), t(m + 'Means')); ul.append(li); } else for (const k of helpLines()) { const li = document.createElement('li'); li.textContent = t(k); ul.append(li); }
+  if (!marks) { const b = marksButton(); b.classList.add('beside'); box.append(b); }
   const who = document.createElement('p'); who.className = 'who'; who.textContent = t('whoHelp'); box.append(ul, who); box.hidden = false; $('card').hidden = true; state();
 }
 $('menu').onclick = () => { if (!open) return; document.body.classList.toggle('menu'); $('bar').scrollTop = 0; state(); };
 /* On the smallest screens the controls lie under one button. Whoever chooses one of them wants to see what it did. */
 const menuDone = e => { if (e.target.closest('.row') && document.body.classList.contains('menu')) { document.body.classList.remove('menu'); state(); $('menu').focus({ preventScroll: true }); } }; $('bar').addEventListener('click', e => { if (e.target.closest('button')) menuDone(e); }); $('bar').addEventListener('change', menuDone);
-$('help').onclick = () => { if (!open) return; if ($('helpbox').hidden) { showHelp(); $('helpbox').focus(); } else closeAll(); };
+$('help').onclick = () => { if (!open) return; if ($('helpbox').hidden) { helpKind = 'help'; showHelp(); $('helpbox').focus(); } else closeAll(); };
 
 /* ---------- asking what a thing is ---------- */
 const area = o => { let s = 0; for (let i = 0; i < o.length; i++) { const p = o[i], q = o[(i + 1) % o.length]; s += p[0] * q[1] - q[0] * p[1]; } return Math.abs(s); };
@@ -427,8 +447,8 @@ function showCard() {
   if (!bare) { const f = make('figure'); f.append(detail(a), make('figcaption', '', t('fromPainting'))); short.append(f); } short.append(say); box.append(short); if (top.part) box.append(make('div', 'lead tapped', top.part[i]));
   const rest = make('div', 'rest'); rest.hidden = !all; rest.id = 'card-rest';
   const told = new Set(), about = top.first?.mark ? [{ ...top.first }, ...lines] : lines; for (const l of about) { const p = make('p', l.note ? 'note' : ''); if (!l.note) p.append(badge(l.mark)); p.append(l[i] || l.en); const c = cite(l.src, i); if (c) p.append(make('span', 'src', t('source') + (told.has(c) ? t('asAbove').replace('{name}', cite(l.src.map(q => ({ id: q.id })), i)) : c))); told.add(c); rest.append(p); } rest.append(make('p', 'who', t('who')));
-  const foot = make('div', 'foot'), more = make('button', '', t(all ? 'lessOf' : 'more')); more.type = 'button'; more.setAttribute('aria-expanded', String(all)); more.setAttribute('aria-controls', rest.id); more.onclick = () => { asking.all = !asking.all; showCard(); box.querySelector('.foot button').focus({ preventScroll: true }); };
-  if (translated(top, i)) foot.append(make('div', 'who', t('whoShort'))); foot.append(more); box.append(rest, foot);
+  const foot = make('div', 'foot'), more = make('button', '', t(all ? 'lessOf' : 'more')); more.type = 'button'; more.setAttribute('aria-expanded', String(all)); more.setAttribute('aria-controls', rest.id); more.onclick = () => { asking.all = !asking.all; showCard(); box.querySelector('.foot > button:last-of-type').focus({ preventScroll: true }); };
+  if (translated(top, i)) foot.append(make('div', 'who', t('whoShort'))); if (all) { foot.append(marksButton()); if (!still && !paint) { const b = make('button', 'cardtime', t(world.clock.running ? 'pause' : 'time')); b.type = 'button'; b.onclick = () => { $('time').click(); b.textContent = t(world.clock.running ? 'pause' : 'time'); }; foot.append(b); } } foot.append(more); box.append(rest, foot);
   box.classList.toggle('low', y < stage.clientHeight / 2); box.classList.toggle('right', x < 430);      // away from what was tapped
   box.hidden = false; box.scrollTop = 0; state();
 }

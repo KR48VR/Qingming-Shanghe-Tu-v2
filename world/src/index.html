@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="app.css">
 <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
 <!-- the program files -->
+<script>/* The language, before anything is drawn: as the link asks (?lang=zh), as chosen here before, or as the browser is set. */
+(function () { var l = (/[?&]lang=(zh|en)/.exec(location.search) || [])[1]; try { l = l || localStorage.getItem('river-atlas-lang'); } catch (e) { /* storage may be closed off */ } if (!l) l = /^zh/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'zh' : 'en'; if (l === 'zh') { document.documentElement.lang = 'zh-Hans'; document.title = '清明上河图 · 立体长卷'; } })();</script>
 </head>
 <body>
 <header class="banner" id="banner">
@@ -47,10 +49,12 @@
       <button id="time" type="button" data-zh="让时间流动" disabled>Let time run</button>
       <select id="pace" disabled hidden></select>
       <button id="moment" type="button" disabled hidden></button>
+      <button id="marks" type="button" data-zh="标记含义" disabled>The marks</button>
       <span id="prevnext" class="seg" hidden><button id="prev" type="button" disabled></button><button id="next" type="button" disabled></button></span>
     </div>
   </div>
 </main>
+<script>if (/^zh/.test(document.documentElement.lang)) { Array.prototype.forEach.call(document.querySelectorAll('[data-zh]'), function (e) { e.textContent = e.getAttribute('data-zh'); }); Array.prototype.forEach.call(document.querySelectorAll('#banner p'), function (p) { p.appendChild(document.createTextNode(' ')); p.appendChild(p.querySelector('[lang=en]')); }); }</script>
 <script src="first.js"></script>
 <script type="module" src="main.js"></script>
 </body>
