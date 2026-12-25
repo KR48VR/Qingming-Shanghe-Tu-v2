@@ -6,6 +6,7 @@ export const words = {
   loading: ['Unrolling the silk…', '正在展开绢本……'],
   notBuiltYet: ['Not built yet', '尚未搭建'], notBuilt: ['{name} (not built yet)', '{name}（尚未搭建）'],
   arrive: ['This part is not built yet. Plain shapes stand in for its houses and walls, and its people are still to come.', '这一段尚未搭建。房屋和墙先用简单的形体代替，人物也还没有。'],
+  worldEnd: ['The world ends here. Turn back to go on.', '画卷的世界到这里为止，请转身往回走。'],
   menu: ['Controls', '控制按钮'], menuOff: ['Hide the controls', '收起按钮'],
   sky: ['Sky', '天空'], skySay: ['The painter leaves the sky as bare silk, and so does this world.', '画家让天空留白，露出素绢；这里也照样留白。'],
   nowRuns: ['Time is running.', '时间开始流动。'], nowHeld: ['Time is held still.', '时间已停住。'], nowMoment: ['Back at the painted moment.', '已回到画中的一刻。'],
@@ -74,15 +75,14 @@ export const words = {
   stage: ['The world of the scroll in 3D. Use the keys to move; press Enter to ask what is in the middle of the view.', '画卷的立体世界。用键盘移动，按回车键询问画面正中的东西。'],
   detail: ['The painting’s own detail of this place', '原画中的这一处'],
   bare: ['Bare silk', '空白的绢'], bareSay: ['Beyond the edge of the painting. Nothing is known here, so nothing is shown but silk.', '已在画外。这里没有依据，所以只留一片素绢。'],
-  hidden: ['In the painting something stands in front of this ground. It is shown as plain silk, carried on by the plainest line.', '原画中这块地面被别的东西挡住了，这里只用素绢补上。'],
+  hidden: ['In the painting {thing} stands in front of this spot, so the ground here is filled in with plain silk.', '原画中，{thing}挡在这一处前面，所以这里的地面只用素绢补上。'],
   brush: ['This surface is the painting’s own brushwork, laid on the ground.', '这里的表面是原画的笔墨，铺在地面上。'],
   grain: ['The fine silk threads and ink specks close to your feet are added, to keep the ground silk and ink where the painting has too few dots.', '脚边细密的绢丝和墨点是我们加上的，因为走近时原画的细节不够。'],
-  smaller: ['Painted at about {n} tenths of its true size: far things are drawn small in this painting. Here it is built at its true size.', '画中约按真实大小的十分之{n}画成：这幅画里远处的东西画得小。这里按真实大小搭建。'],
+  smaller: ['Painted at about {n} tenths of its true size: far things are drawn small in this painting. Here it has its true size.', '画中约按真实大小的十分之{n}画成：这幅画里远处的东西画得小。这里用的是真实大小。'],
   shifted: ['It stands {n} m from where the painter’s layout would put it: things of true size need more room, and the bridge has the length that studies give it.', '它离画家布局中的位置有{n}米：按真实大小搭建需要更多空间，而且桥长依研究者的数据。'],
-  larger: ['Painted about {n} parts in ten larger than its true size: near things are drawn large in this painting. Here it is built at its true size.', '画中约比真实大小大十分之{n}：这幅画里近处的东西画得大。这里按真实大小搭建。'],
+  larger: ['Painted about {n} parts in ten larger than its true size: near things are drawn large in this painting. Here it has its true size.', '画中约比真实大小大十分之{n}：这幅画里近处的东西画得大。这里用的是真实大小。'],
   seen: ['Seen in the painting', '画中可见'], documented: ['Documented', '有文献记载'], reading: ['A reading', '一种解读'], uncertain: ['Uncertain', '尚不确定'], disagree: ['Scholars disagree', '学者看法不一'],
-  stood: ['In the painting {thing} stands in front of this place.', '原画中，{thing}挡在这里。'],
-  boat: ['a boat', '一条船'], people: ['a figure or a group of people', '人物'], person: ['a figure', '一个人'], animal: ['an animal', '牲口'], cart: ['a cart', '一辆车'], stall: ['a stall or awning', '摊棚'], umbrella: ['a big umbrella', '一把大伞'], goods: ['a load of goods', '货物'], plant: ['a shrub or reeds', '灌木或芦苇'], seal: ['a collector’s seal, printed on the silk,', '钤在绢上的收藏印'], other: ['something else', '别的东西'],
+  boat: ['a boat', '一条船'], people: ['a figure or a group of people', '人物'], person: ['a figure', '一个人'], animal: ['an animal', '牲口'], cart: ['a cart', '一辆车'], stall: ['a stall or awning', '摊棚'], umbrella: ['a big umbrella', '一把大伞'], goods: ['a load of goods', '货物'], plant: ['a shrub or reeds', '灌木或芦苇'], seal: ['a collector’s seal, printed on the silk,', '钤在绢上的收藏印'], other: ['something', '别的东西'],
 };
 export let lang = 'en';
 export const setLang = l => { lang = l === 'zh' ? 'zh' : 'en'; };

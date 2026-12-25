@@ -79,7 +79,7 @@ main { position: relative; flex: 1; min-height: 0; }
 /* Small screens, upright or on their side: short words in the banner, and one thing at a time over the picture. */
 @media (max-width: 620px), (max-height: 480px) {
   .banner { padding: 0 8px; } .banner .long { display: none; } .banner .brief { display: block; } .banner .brief span { display: inline-block; }
-  button, select { padding: 4px 9px; font-size: 14px; } #stretch { max-width: 132px; } .shares { width: 226px; right: 8px; top: 8px; } #arrive { top: calc(var(--key, 0px) + 10px); }
+  button, select { padding: 4px 9px; font-size: 14px; } #stretch { max-width: 132px; } .shares { width: 226px; right: 8px; top: 8px; } #arrive, #ended { top: calc(var(--key, 0px) + 10px); }
   .bar > div:first-of-type { flex-wrap: nowrap; } .bar > div:first-of-type > .seg { flex: none; } #stretch { flex: 0 1 auto; min-width: 72px; }
   .carded .shares, .carded .pad, .carded .lift { display: none !important; }
 }
@@ -115,3 +115,5 @@ main { position: relative; flex: 1; min-height: 0; }
 }
 @media (max-width: 300px) { .banner { flex-wrap: wrap; gap: 0; } .banner p.brief { order: 3; flex: 0 0 100%; } .banner .brief span { display: inline; } .banner a { max-width: none; } #lang { margin-left: auto; } }
 @media (max-height: 240px) { .nobar .shares .marksopen { position: absolute; right: 2px; bottom: 2px; width: 50px; padding: 2px; font-size: 13px; line-height: 1.2; white-space: normal; } .shares { display: flow-root; padding-right: 54px; max-height: calc(100% - 6px); } .shares ul { margin: 0; } .shares li { display: inline-flex; margin-right: 10px; gap: 5px; vertical-align: top; } .shares b { margin: 0; } .card h2 { margin: 0 52px 4px 0; } .pad, .lift { bottom: 6px; } .lift { flex-direction: row; } .banner a { max-width: 84px; white-space: normal; } }
+/* On a low screen the five sentences need the room of the buttons, which come back when the panel is closed. */
+@media (max-height: 480px) { .meaning .bar { display: none; } .meaning .help { top: 6px; bottom: auto; max-height: calc(100% - 12px); padding-top: 4px; padding-bottom: 4px; } .meaning .help li { margin: 0 0 3px; line-height: 1.25; } .meaning .help h2 { margin-bottom: 2px; } }
