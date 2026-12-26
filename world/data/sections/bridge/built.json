@@ -237,6 +237,12 @@
    "source": null,
    "where": "A reading of worn characters."
   },
+  "drinks-read": {
+   "mark": "reading",
+   "source": "hansen-1996",
+   "where": "section 14, PDF page 37 of the booklet on the journal’s site",
+   "rule": "buildings-box-signs"
+  },
   "writing-unread": {
    "mark": "seen",
    "source": null,
@@ -7627,8 +7633,8 @@
     {
      "id": "sign",
      "name": {
-      "en": "Small hanging box sign: 飲子",
-      "zh": "小挂牌：飲子"
+      "en": "Small hanging box sign",
+      "zh": "小挂牌"
      },
      "shown": "seen",
      "not_shown": "box-sign",

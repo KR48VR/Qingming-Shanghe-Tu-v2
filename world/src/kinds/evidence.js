@@ -44,6 +44,7 @@ export const RULES = {
   'box-sign': R('reading', 'yuhui-2012', 'the part on shop names', 'Such a sign was a wooden frame covered with white paper, with the shop’s words on it. At night a candle inside lit the name.', '这种招牌是一个木框，外面蒙白纸，写上店名。夜间在里面点蜡烛照亮店名。', 'buildings-box-signs'),
   writing: R('seen', null, null, 'The writing is in the painting. It is given here as far as it can be read.', '画中写有文字，这里照能辨认的录出。'),
   'writing-read': R('reading', null, 'A reading of worn characters.', 'Worn writing. The characters are a reading, not certain.', '字迹磨损，所录文字是一种解读，不能确定。'),
+  'drinks-read': R('reading', 'hansen-1996', 'section 14, PDF page 37 of the booklet on the journal’s site', 'Hansen reads the two characters on it as “飲子”, “Drinks”. They are too small in our picture to check.', '韩森把上面的两个字读作“飲子”。在我们的图上字太小，无法核对。', 'buildings-box-signs'),
   'writing-unread': R('seen', null, null, 'There is writing here that has not been read. A few quiet strokes mark its place. They are not characters.', '这里有字，尚未能读出。这里只画几笔标出位置，并不是字。'),
   'work-board': R('seen', null, null, 'Someone sits low at a board, face down toward it, with both arms resting on it. The board is seen; its exact place on the ground is hidden.', '有人低低坐在一块板前，脸向下，双臂搭在上面。画中可见这块板；它在地上的确切位置被挡住了。'),
   'work-board-blocks': R('reading', null, 'What the board lies on is hidden; two blocks are the plainest way.', 'What the board lies on is hidden in the painting. Two plain blocks are added.', '这块板下面垫着什么，画中看不到。这里补了两块简单的垫木。'),
