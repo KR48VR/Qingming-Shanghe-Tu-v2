@@ -50,6 +50,9 @@ const LIFE_EN = / \[([a-z0-9, -]+)\] There: [\s\S]*$/, LIFE_ZH = / ?\[[a-z0-9, -
 /** What the count saw of an animal or a thing comes with a lead-in of its own ("Painted here:", 画中可见：). One lead-in is enough, the same as for a person; and the badge says already that it is seen. */
 const up = s => s && s[0].toUpperCase() + s.slice(1);
 const painted = l => { const en = /^((?:At the painted moment|Now, \d+ seconds after the painted moment): )?Painted here: ([\s\S]+)$/.exec(l.en), zh = l.zh.replace(/^((?:画中的一刻|现在（画中一刻之后 \d+ 秒）)：)?画中可见：/, '$1'); return en ? { ...l, en: (en[1] || '') + up(en[2]), zh, painted: true } : l; };
+/** A working reason of the ground (`work`, from ground.json) says in the terms of drawing how a place was arrived at. It stands under "More", whole, and says there what it is; the short card has one plain sentence for it (WORKED). */
+const worked = l => l.work ? { ...l, en: `How we worked this out: ${l.en[0].toLowerCase() + l.en.slice(1)}`, zh: `我们这样推断：${l.zh}` } : l;
+const WORKED = ['The painting does not show all of it, so where it lies is partly our reading.', '画中没有把它全部画出，所以它的位置有一部分是我们的解读。'];
 function plain(l) {                                       // one line of says(): its words, and its sources apart from them
   const zh = l.zh || '', out = { mark: l.mark, en: l.en, zh, src: [] };
   if (l.src) {                                            // a part of a building or boat
@@ -61,7 +64,7 @@ function plain(l) {                                       // one line of says():
     }
   }
   const named = s => s.replace(/\[([a-z0-9, -]+)\]/g, (all, ids) => { const l = ids.split(', '); return l.every(i => book.names[i]) ? (out.src.push(...l.filter(i => !out.src.some(q => q.id === i)).map(id => ({ id }))), '') : all; }).replace(/ +([.。]|$)/g, '$1');
-  out.en = named(out.en); out.zh = named(out.zh); return same(painted(out));
+  out.en = named(out.en); out.zh = named(out.zh); return same(worked({ ...painted(out), ...(l.work ? { work: true } : {}) }));
 }
 
 const SIDE = { armR: ['right', '右'], armL: ['left', '左'] };
@@ -89,10 +92,18 @@ function parts(r) {
 function once(lines) {
   const why = new Set(); return lines.map(l => { const a = l.en.indexOf(' Why: '), b = l.zh.indexOf('依据：'); if (a < 0 || b < 0) return l; const k = l.en.slice(a + 6); if (why.has(k)) return { ...l, en: l.en.slice(0, a), zh: l.zh.slice(0, b), src: [] }; why.add(k); return l; });
 }
+/** No name twice running. A line that is the heading and nothing else ('A donkey.' under 'Donkey') is left out; a line that begins with the name of the part goes on without it where the heading has just given
+    that name, or where its own next words are the name again ('Box sign. A box sign: ..'). */
+const bare = s => s.replace(/^(a|an|the) /i, '').replace(/[.。]$/, '').trim().toLowerCase();
+function nameless(l, e) {
+  const h = e?.name; if (!h || l.note) return l; if (bare(l.en) === bare(h.en) || bare(l.zh) === bare(h.zh)) return null;
+  const p = e.part?.name, a = p && p.en + '. ', b = p && p.zh + '。'; if (!p || !l.en.startsWith(a) || !l.zh.startsWith(b)) return l;
+  const en = l.en.slice(a.length), zh = l.zh.slice(b.length); return !tellsMore(p, h) || bare(en).startsWith(bare(p.en)) || zh.startsWith(p.zh) ? { ...l, en, zh } : l;
+}
 export function tidy(e, lines) {
   const r = e?.figure?.r, out = []; let told = !r?.parts;
   for (const l of lines) { if (!told && l.part && l.part !== 'pose') { out.push(...parts(r)); told = true; } if (l.part && l.part !== 'pose' && r?.parts) continue; const q = plain(l), n = e?.name?.zh; if (q.painted && n && q.zh.startsWith(n + '。') && q.zh.length > n.length + 1) q.zh = q.zh.slice(n.length + 1); out.push(q); }      // the heading has given the name
-  return once(out);
+  return once(out.map(l => nameless(l, e)).filter(Boolean));
 }
 
 /* WHAT THE WHOLE THING IS. A card opens with it, whatever part was tapped. It stands as `about` on a built thing (e.thing.about)
@@ -123,13 +134,23 @@ export function tellsMore(part, head) {
 }
 export const partOf = (e, name) => e?.part?.name && tellsMore(e.part.name, name || e.name) ? { en: `You tapped: ${e.part.name.en[0].toLowerCase()}${e.part.name.en.slice(1)}.`, zh: `您点的是：${e.part.name.zh}。` } : null;
 
-const short = (s, cut, most, few) => { const out = []; let n = 0; for (const q of s.split(cut).filter(Boolean)) { if (out.length && (n + q.length > most || (out.length > 1 && out[0].length > few))) break; out.push(q); n += q.length; if (out.length > 2 || (out.length === 2 && out[0].length > few)) break; } return out; };
+/** How many of these sentences a short card has room for: always whole sentences, and at least one. */
+const room = (l, most, few) => { let n = 1, sum = l[0]?.length || 0; while (n < l.length && n < 3 && sum + l[n].length <= most && !(n === 1 ? false : l[0].length > few)) sum += l[n++].length; return n; };
+/** The first sentences in both languages: as many in the one as in the other, so that neither card tells what the other leaves out. */
+function short(en, zh, tight, less = 0) {
+  const a = en.split(/(?<=[.!?])\s+/).filter(Boolean), b = zh.split(/(?<=[。！？]）?)(?!）)/).filter(Boolean), n = room(a, (tight ? 90 : 142) - less, 32), m = room(b, (tight ? 36 : 60) - less / 3, 12), k = a.length === b.length ? Math.min(n, m) : 0; return [a.slice(0, k || n).join(' '), b.slice(0, k || m).join('')];
+}
+/** A person of whom the count has not even a guess is headed 'A person': the short card says why no more is told. Under "More" the same stands as a line of its own, with its mark. */
+const UNKNOWN = ['The painting does not say who this is.', '画中没有说明此人是谁。'], unknown = e => e?.figure?.kind === 'person' && !e.count?.role;
 /** The first words of a card: what the whole thing is, then the part that was tapped or the first thing told of it, without the
-    reasons, which stand under "More". `first` is the whole (null for a person), `part` the part, `then` the line after it with its mark. */
+    reasons, which stand under "More". `first` is the whole where it has a mark of its own, `part` the part, `then` the line after it with its mark.
+    Where only the kind can say what the whole is ('A tree in the scroll.'), that and the line after it are one piece under one mark. */
 export function lead(e, lines, name) {
-  const first = whole(e, name), part = partOf(e, name), p0 = e?.part?.name, l = (e?.figure?.kind === 'thing' && lines.find(q => q.painted)) || lines[0]; let en = l.en.replace(/^(At the painted moment|Now, \d+ seconds after the painted moment): /, '').split(' Why: ')[0], zh = l.zh.replace(/^(画中的一刻|现在（画中一刻之后 \d+ 秒）)：/, '').split('依据：')[0];
+  const is = whole(e, name), first = is?.mark ? is : null, part = partOf(e, name), p0 = e?.part?.name, l = (e?.figure?.kind === 'thing' && lines.find(q => q.painted)) || lines[0]; let en = l.en.replace(/^(At the painted moment|Now, \d+ seconds after the painted moment): /, '').split(' Why: ')[0], zh = l.zh.replace(/^(画中的一刻|现在（画中一刻之后 \d+ 秒）)：/, '').split('依据：')[0];
   if (p0) { if (en.startsWith(p0.en + '. ')) en = en.slice(p0.en.length + 2); if (zh.startsWith(p0.zh + '。')) zh = zh.slice(p0.zh.length + 1); }
-  const tight = !!first, then = { mark: l.mark, src: l.src, en: up(short(en, /(?<=[.!?])\s+/, tight ? 90 : 130, 32).join(' ')), zh: short(zh, /(?<=[。！？])/, tight ? 36 : 52, 12).join('') };
-  if (!first) return { ...then, first, part, then }; const all = [first, part, first.mark ? null : then].filter(Boolean);      // where the whole has its own words and mark, the part is only named
-  return { mark: first.mark || l.mark, src: [...first.src, ...(first.mark ? [] : l.src || [])], en: all.map(q => q.en).join(' '), zh: all.map(q => q.zh).join(''), first, part, then: first.mark ? null : then };
+  if (l.work) [en, zh] = WORKED; if (/ stands in front of this spot, so /.test(en)) { en = en.replace(/, so .*$/, '.'); zh = zh.replace(/，所以.*$/, '。'); }      // what the ground there is filled in with is told under "More"
+  [en, zh] = short(en, zh, !!is, unknown(e) ? UNKNOWN[0].length : 0); en = up(en); if (unknown(e)) { en += ' ' + UNKNOWN[0]; zh += UNKNOWN[1]; } if (is && !first) { en = is.en + ' ' + en; zh = is.zh + zh; }
+  const then = { mark: l.mark, src: l.src, en, zh }; if (!first) return { ...then, first, part, then };
+  const all = [first, part].filter(Boolean);      // where the whole has its own words and mark, the part is only named
+  return { mark: first.mark, src: first.src, en: all.map(q => q.en).join(' '), zh: all.map(q => q.zh).join(''), first, part, then: null };
 }

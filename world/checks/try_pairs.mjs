@@ -1,0 +1,20 @@
+/* Do the two languages of a card say the same?   node --import ./world/checks/three_in_node.mjs world/checks/try_pairs.mjs [all]
+   Every pair of lines of every card (every_card.mjs), and every heading, is searched for a clause that one language carries and the other lacks:
+     hedge    perhaps, may, probably, seems      ours     our reading, ours, we        unclear   cannot be told, not shown, hidden       number   a figure or a number word up to twelve
+     name     a scholar, a book, a place          side     left and right               count     another number of sentences on the short card
+   It finds words, not sense: a pair may carry the same words and still differ, and a pair it names may be sound. So nothing here is a pass mark but the short cards; the list is for reading. */
+import { cards } from './every_card.mjs';
+const N = [['one', '一'], ['two', '二|两|双'], ['three', '三'], ['four', '四'], ['five', '五'], ['six', '六'], ['seven', '七'], ['eight', '八'], ['nine', '九'], ['ten', '十'], ['eleven', '十一'], ['twelve', '十二']];
+const NAMES = [['Hansen', '韩森'], ['Yu Hui', '余辉'], ['Yang', '杨艳'], ['Tang Huancheng', '唐寰澄'], ['Needham', '李约瑟'], ['Palace Museum', '故宫'], ['Rainbow Bridge', '虹桥'], ['memoir', '东京梦华录|书中'], ['building manual', '营造法式'], ['wine ?shop|tavern|wine[- ]house|restaurant', '脚店|酒店|酒楼|酒家'], ['edict', '诏令']];
+const RULES = {
+  hedge: [/\b(perhaps|may|might|could be|could also|could lie|probably|seems?|looks? like|likely|taken for|read as|reading|carried over)\b/i, /也许|可能|或许|大概|似乎|像是|看着像|看作|或为|应是|解读|读作|据此/], ours: [/\b(ours?|we|us)\b|added|addition|the viewer/i, /我们|补|后加/], unclear: [/cannot be (told|made out|seen)|unclear|not (shown|seen|painted|clear|known|told|certain)|does not (show|say)|not told|no source|hidden|hides?\b|covers|nothing (says|tells)|nobody|stands in front|behind|only|bare|have not|could not|\bno\b/i, /看不|未|没有|没画|不明|不清|遮|挡|藏|盖|不见|无法|不能|只露|只见|不知|后面|露不/],
+  side: [/\bleft\b(?! (bare|over|behind|out|it|to))/i, /左/],
+};
+const seen = new Map(), all = cards(), clean = s => s.replace(/^(At the painted moment|Now, \d+ seconds after the painted moment|Next|How we worked this out): /, '').replace(/^(画中的一刻|现在（画中一刻之后 \d+ 秒）|接着|我们这样推断)：/, ''); let uneven = new Set();
+const put = (id, en, zh) => { en = clean(en); zh = clean(zh); const k = en + '|' + zh; if (!seen.has(k)) seen.set(k, { id, en, zh, n: 0 }); seen.get(k).n++; };
+for (const c of all) { put(c.id, c.en.head, c.zh.head); c.en.rest.forEach((l, i) => { if (!/\((partly|not|perhaps) shown\)|\((left|right), /.test(l[1])) put(c.id, l[1], c.zh.rest[i][1]); }); c.en.short.forEach((l, i) => { const a = l[1].split(/(?<=[.!?]\)?)\s+/).length, b = c.zh.short[i][1].split(/(?<=[。！？]）?)(?!）)/).filter(Boolean).length; if (a !== b) uneven.add(c.id + ' at ' + c.t + ': ' + l[1] + ' | ' + c.zh.short[i][1]); }); }
+const found = {}; for (const p of seen.values()) { for (const [k, [a, b]] of Object.entries(RULES)) if (a.test(p.en) !== b.test(p.zh)) (found[k] ||= []).push(p); for (const [a, b] of NAMES) if (new RegExp(a, 'i').test(p.en) !== new RegExp(b).test(p.zh)) (found.name ||= []).push(p); const digits = s => (s.match(/\d+/g) || []).sort().join(); if (digits(p.en).length && digits(p.en) !== digits(p.zh) && !N.some(([, z]) => new RegExp(z).test(p.zh))) (found.number ||= []).push(p); for (const [a, b] of N.slice(1)) if (new RegExp(`\\b${a}\\b`, 'i').test(p.en) && !new RegExp(b).test(p.zh)) { (found.number ||= []).push(p); break; } }
+console.log(`${seen.size} different pairs of lines and headings on ${all.length} cards. A word in one language only: ${Object.entries(found).map(([k, v]) => `${k} ${v.length}`).join(', ')}; together ${new Set(Object.values(found).flat()).size} pairs`);
+console.log(`${uneven.size ? 'FAIL' : 'pass'}  E1  short cards on which one language has more sentences than the other: ${uneven.size}${uneven.size ? '\n      ' + [...uneven].join('\n      ') : ''}`);
+if (process.argv[2] === 'all') for (const [k, v] of Object.entries(found)) { console.log(`\n== ${k}`); for (const p of v) console.log(`${p.id} (${p.n})  ${p.en}  |  ${p.zh}`); }
+process.exit(uneven.size ? 1 : 0);

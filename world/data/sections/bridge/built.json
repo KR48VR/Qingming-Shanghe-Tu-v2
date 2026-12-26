@@ -235,7 +235,7 @@
   "writing-read": {
    "mark": "reading",
    "source": null,
-   "where": "A reading of worn characters, made for the count of this stretch."
+   "where": "A reading of worn characters."
   },
   "writing-unread": {
    "mark": "seen",
@@ -317,7 +317,7 @@
   "red-paint": {
    "mark": "reading",
    "source": "dongjing-meng-hua-lu",
-   "where": "chapter 1, 河道 (rivers), leaf 3; picture 10 of 95",
+   "where": "chapter 1, on rivers (河道): image 10",
    "rule": "bridge-red"
   },
   "red-paint-yuhui": {
@@ -521,7 +521,7 @@
   "bow-or-oar": {
    "mark": "reading",
    "source": null,
-   "where": "The count of this stretch could not tell the end of a boat from a long oar."
+   "where": "The painting does not show whether it is the end of a boat or a long oar."
   },
   "small-boat": {
    "mark": "reading",
@@ -889,7 +889,7 @@
    "for": "bridge-p-017",
    "name": {
     "en": "Table and bench by the tall post",
-    "zh": "高杆旁的桌子和长凳"
+    "zh": "高柱旁的桌子和长凳"
    },
    "on_true_place": [221.65, -8.88],
    "top_metres": 0.53,
@@ -907,14 +907,14 @@
    "kind": "bridge",
    "name": {
     "en": "The great wooden bridge",
-    "zh": "大木桥（虹桥）"
+    "zh": "大木桥"
    },
    "about": {
     "en": "A great wooden bridge in one span, curved like a rainbow, with no post in the water.",
     "zh": "一座大木桥，一跨过河，形如飞虹，水中不立柱。",
     "mark": "documented",
     "src": "dongjing-meng-hua-lu",
-    "where": "chapter 1, 河道 (rivers), leaf 3; picture 10 of 95"
+    "where": "chapter 1, on rivers (河道): image 10"
    },
    "ground": [
     "bridge-bridge-1"
@@ -955,8 +955,8 @@
     {
      "id": "ribs-of-four",
      "name": {
-      "en": "Ribs of four logs (eleven)",
-      "zh": "四根一榀的拱肋（十一榀）"
+      "en": "Long timbers that carry the bridge: eleven ribs, each of four logs",
+      "zh": "托住桥身的长木：十一榀拱肋，每榀四根"
      },
      "shown": "underside",
      "not_shown": "underside",
@@ -970,8 +970,8 @@
     {
      "id": "ribs-of-three",
      "name": {
-      "en": "Ribs of three logs (ten)",
-      "zh": "三根一榀的拱肋（十榀）"
+      "en": "Long timbers that carry the bridge: ten ribs, each of three logs",
+      "zh": "托住桥身的长木：十榀拱肋，每榀三根"
      },
      "shown": "underside",
      "not_shown": "underside",
@@ -1002,8 +1002,8 @@
     {
      "id": "cross-logs",
      "name": {
-      "en": "Five cross logs",
-      "zh": "五根横木"
+      "en": "Five logs that run across under the bridge",
+      "zh": "桥下横贯的五根木头"
      },
      "shown": "cross-logs",
      "not_shown": "cross-logs",
@@ -1264,7 +1264,7 @@
      "id": "hanging-rope",
      "name": {
       "en": "Thin rope hanging to the walkway",
-      "zh": "垂到走道的细绳"
+      "zh": "垂到栈道的细绳"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -1303,11 +1303,11 @@
    "kind": "walkway",
    "name": {
     "en": "Walkway and bank wall under the bridge",
-    "zh": "桥下的走道与岸墙"
+    "zh": "桥下的栈道与岸墙"
    },
    "about": {
     "en": "A stone bank wall under the bridge, with a narrow railed walkway just above the water.",
-    "zh": "桥下的方石岸墙，紧贴水面有一条带栏杆的窄走道。",
+    "zh": "桥下的方石岸墙，紧贴水面有一条带栏杆的窄栈道。",
     "mark": "seen",
     "src": "hansen-1996",
     "where": "section 13, read as a page picture"
@@ -1350,7 +1350,7 @@
      "id": "walkway",
      "name": {
       "en": "Walkway under the bridge",
-      "zh": "桥下走道"
+      "zh": "桥下栈道"
      },
      "shown": "seen-far-foot",
      "not_shown": "walkway-end",
@@ -1381,7 +1381,7 @@
      "id": "wall-beam",
      "name": {
       "en": "Heavy beam behind the walkway, at the foot of the arch",
-      "zh": "走道后、拱脚处的大木"
+      "zh": "栈道后、拱脚处的大木"
      },
      "shown": "seen-far-foot",
      "not_shown": "far-foot",
@@ -1398,7 +1398,7 @@
      "id": "walkway-fence",
      "name": {
       "en": "Fence along the walkway",
-      "zh": "走道边的栏杆"
+      "zh": "栈道边的栏杆"
      },
      "shown": "seen-far-foot",
      "not_shown": "back",
@@ -1415,7 +1415,7 @@
      "id": "bridge-posts",
      "name": {
       "en": "Posts on the walkway that hold the bridge",
-      "zh": "走道上支撑桥身的立柱"
+      "zh": "栈道上支撑桥身的立柱"
      },
      "shown": "seen-far-foot",
      "not_shown": "back",
@@ -4397,7 +4397,7 @@
    "kind": "fence",
    "name": {
     "en": "Reed fence",
-    "zh": "芦席篱"
+    "zh": "芦苇篱笆"
    },
    "about": {
     "en": "A fence of upright reeds or straw on the far bank.",
@@ -4797,8 +4797,8 @@
     "zh": "桥头大瓦房"
    },
    "about": {
-    "en": "A big tiled house by the bridge: a high roof, and a gable wall with posts and a beam.",
-    "zh": "桥边的一座大瓦房，可见高高的屋顶，和有柱有梁的山墙。",
+    "en": "Its high roof shows, and an end wall with posts and a beam, close beside the bridge.",
+    "zh": "露出高高的屋顶，和有柱有梁的山墙，就在桥边。",
     "mark": "seen"
    },
    "ground": [
@@ -5809,7 +5809,7 @@
      "id": "stores",
      "name": {
       "en": "Sacks and baskets of stores",
-      "zh": "成袋成篮的存货"
+      "zh": "成袋成筐的存货"
      },
      "shown": "shop-inside",
      "not_shown": "shop-inside",
@@ -7894,8 +7894,8 @@
     "zh": "货摊上的特大伞"
    },
    "about": {
-    "en": "A very large umbrella over a stall with folded or bundled goods.",
-    "zh": "一把特大伞，遮着摆有成叠成捆货物的摊子。",
+    "en": "It shades a low table; long tied bundles lie on the table and beside it.",
+    "zh": "伞下有一张矮桌，桌上和桌旁放着长长的捆束。",
     "mark": "seen"
    },
    "ground": [],
@@ -8334,7 +8334,7 @@
    "kind": "awning",
    "name": {
     "en": "Mat awning over a stall on the bridge",
-    "zh": "桥上食摊的席棚"
+    "zh": "桥上摊子的席棚"
    },
    "about": {
     "en": "A mat awning over a stall on the bridge, with round trays on its table.",
@@ -9256,7 +9256,7 @@
    "kind": "boat",
    "name": {
     "en": "The boat in trouble at the bridge",
-    "zh": "桥下遇险的船"
+    "zh": "桥边遇险的船"
    },
    "about": {
     "en": "A big boat at the bridge, its mast tilted low, with many people on board.",
@@ -12085,8 +12085,8 @@
     "zh": "杆上挂的扎口袋"
    },
    "about": {
-    "en": "A tied bag that hangs from a pole.",
-    "zh": "挂在杆上的一只扎口袋。",
+    "en": "A long full bag, tied at the neck, beside a thick tree trunk; an arm shows behind it.",
+    "zh": "粗树干旁一只长长的满口袋，袋口扎着，树后露出一只手臂。",
     "mark": "seen"
    },
    "ground": [],
@@ -12127,8 +12127,8 @@
     "zh": "伞下的桌凳"
    },
    "about": {
-    "en": "A table with benches under two big umbrellas.",
-    "zh": "两把大伞下的桌子和长凳。",
+    "en": "Two big umbrellas shade it, and people sit at it.",
+    "zh": "上面遮着两把大伞，有人坐在桌边。",
     "mark": "seen"
    },
    "ground": [],
@@ -12170,8 +12170,8 @@
     "zh": "斜立的带圈木板"
    },
    "about": {
-    "en": "A tilted board with rows of small rings, beside the open eating shop.",
-    "zh": "敞开的食店旁斜立的木板，上有一排排小圈。",
+    "en": "It leans at the front of the open eating shop; what the rings are cannot be told.",
+    "zh": "斜靠在敞开的食店前；上面一排排小圈是什么，看不出。",
     "mark": "seen"
    },
    "ground": [],
@@ -12212,8 +12212,8 @@
     "zh": "店中桌上的碗"
    },
    "about": {
-    "en": "Bowls left on the tables of the open eating shop.",
-    "zh": "敞开的食店里桌上的碗。",
+    "en": "They stand on the tables of an open eating shop, where people sit on benches.",
+    "zh": "摆在敞开的食店里的桌上，有人坐在长凳上。",
     "mark": "seen"
    },
    "ground": [],
@@ -12252,11 +12252,11 @@
    "kind": "object",
    "name": {
     "en": "Shoulder pole with two baskets",
-    "zh": "担子两头挂篮"
+    "zh": "两头挂筐的担子"
    },
    "about": {
-    "en": "A shoulder pole with a basket at each end.",
-    "zh": "两头各挂一只篮的担子。",
+    "en": "Someone walks with it across the shoulder; an awning hides the head.",
+    "zh": "有人挑着它走，头被棚子遮住。",
     "mark": "seen"
    },
    "ground": [],
@@ -12274,7 +12274,7 @@
      "id": "it",
      "name": {
       "en": "Shoulder pole with two baskets",
-      "zh": "担子两头挂篮"
+      "zh": "两头挂筐的担子"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -12294,7 +12294,7 @@
    "kind": "object",
    "name": {
     "en": "Tall brown shape above the crowd",
-    "zh": "人群上方的高高的褐色东西"
+    "zh": "人群上方高高的褐色东西"
    },
    "about": {
     "en": "A tall brown shape above the crowd on the bridge, perhaps a load.",
@@ -12321,7 +12321,7 @@
      "id": "it",
      "name": {
       "en": "Tall brown shape above the crowd",
-      "zh": "人群上方的高高的褐色东西"
+      "zh": "人群上方高高的褐色东西"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -12530,8 +12530,8 @@
     "zh": "高束细枝"
    },
    "about": {
-    "en": "A tall bundle of twigs, stood on the bridge.",
-    "zh": "立在桥上的一捆高高的细枝。",
+    "en": "It stands upright on the bridge, among the people who walk there.",
+    "zh": "竖着立在桥上，周围是来往的人。",
     "mark": "seen"
    },
    "ground": [],
@@ -12619,8 +12619,8 @@
     "zh": "两边满是叶形小片的杆子"
    },
    "about": {
-    "en": "A stem with leaf-shaped pieces on both sides, perhaps goods.",
-    "zh": "一根杆子，两边满是叶形的小片，也许是货品。",
+    "en": "It rises above someone’s head and shoulders; perhaps goods held up for sale.",
+    "zh": "高过一个人的头和肩，也许是举着叫卖的货品。",
     "mark": "uncertain"
    },
    "ground": [],
@@ -12661,8 +12661,8 @@
     "zh": "伞旁小凳"
    },
    "about": {
-    "en": "A small bench beside an umbrella on the bridge.",
-    "zh": "桥上大伞旁的一只小凳。",
+    "en": "It stands on the bridge; someone holding a thin stick stands beside it.",
+    "zh": "放在桥上，旁边站着一个拿细棍的人。",
     "mark": "seen"
    },
    "ground": [],
@@ -12862,8 +12862,8 @@
     "zh": "摆着圆盘的摊桌"
    },
    "about": {
-    "en": "A stall table on the bridge, set with round trays.",
-    "zh": "桥上的摊桌，摆着一只只圆盘。",
+    "en": "It stands on the bridge under a mat awning, and someone reaches down over it.",
+    "zh": "摆在桥上的席棚下，有人俯身伸手到桌上。",
     "mark": "seen"
    },
    "ground": [],
@@ -12907,11 +12907,11 @@
    "kind": "object",
    "name": {
     "en": "Dark woven box or basket at the stall",
-    "zh": "摊边的深色编箱或篮子"
+    "zh": "摊边的深色编箱或编筐"
    },
    "about": {
-    "en": "A dark woven box or basket beside the stall.",
-    "zh": "摊旁的一只深色编箱或篮子。",
+    "en": "It stands on the bridge near a food stall; what it holds is not shown.",
+    "zh": "放在桥上的食摊附近，里面装着什么没有画出。",
     "mark": "seen"
    },
    "ground": [],
@@ -12934,7 +12934,7 @@
      "id": "it",
      "name": {
       "en": "Dark woven box or basket at the stall",
-      "zh": "摊边的深色编箱或篮子"
+      "zh": "摊边的深色编箱或编筐"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -12954,11 +12954,11 @@
    "kind": "object",
    "name": {
     "en": "Shoulder pole with a covered tub",
-    "zh": "担子一头的带盖木桶"
+    "zh": "挂带盖木桶的担子"
    },
    "about": {
-    "en": "A shoulder pole with a covered tub.",
-    "zh": "挂着带盖木桶的担子。",
+    "en": "Someone carries it on the slope of the bridge; the tub hangs at the right end.",
+    "zh": "有人挑着它走在桥坡上，木桶挂在右端。",
     "mark": "seen"
    },
    "ground": [],
@@ -12981,7 +12981,7 @@
      "id": "it",
      "name": {
       "en": "Shoulder pole with a covered tub",
-      "zh": "担子一头的带盖木桶"
+      "zh": "挂带盖木桶的担子"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -13004,8 +13004,8 @@
     "zh": "折叠架上的大圆盘"
    },
    "about": {
-    "en": "A large round tray on a folding stand.",
-    "zh": "架在折叠架上的一只大圆盘。",
+    "en": "Small things lie on it, perhaps food, and someone sits behind it.",
+    "zh": "上面摆着小东西，也许是吃食，有人坐在后面。",
     "mark": "seen"
    },
    "ground": [],
@@ -13049,11 +13049,11 @@
    "kind": "object",
    "name": {
     "en": "Shoulder pole with two woven baskets",
-    "zh": "担子两头的编篮"
+    "zh": "两头挂编筐的担子"
    },
    "about": {
-    "en": "A shoulder pole with two woven baskets.",
-    "zh": "挂着两只编篮的担子。",
+    "en": "Someone with bare shoulders walks with it, a basket hanging at each end.",
+    "zh": "有人光着肩膀挑着它走，两端各挂一只筐。",
     "mark": "seen"
    },
    "ground": [],
@@ -13071,7 +13071,7 @@
      "id": "it",
      "name": {
       "en": "Shoulder pole with two woven baskets",
-      "zh": "担子两头的编篮"
+      "zh": "两头挂编筐的担子"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -13090,12 +13090,12 @@
    "census": "bridge-o-32",
    "kind": "object",
    "name": {
-    "en": "Shoulder pole with a hanging tray of goods",
-    "zh": "担子挂着的货盘"
+    "en": "Shoulder pole with a laden tray",
+    "zh": "一头挂着满盘的担子"
    },
    "about": {
-    "en": "A shoulder pole with a hanging tray of goods.",
-    "zh": "挂着货盘的担子。",
+    "en": "The tray hangs at the left end, heaped with small things that cannot be made out.",
+    "zh": "盘子挂在左端，里面堆着小东西，看不清是什么。",
     "mark": "seen"
    },
    "ground": [],
@@ -13117,8 +13117,8 @@
     {
      "id": "it",
      "name": {
-      "en": "Shoulder pole with a hanging tray of goods",
-      "zh": "担子挂着的货盘"
+      "en": "Shoulder pole with a laden tray",
+      "zh": "一头挂着满盘的担子"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -13142,8 +13142,8 @@
     "zh": "伞旁小凳"
    },
    "about": {
-    "en": "A small bench beside a big umbrella.",
-    "zh": "大伞旁的一只小凳。",
+    "en": "Someone sits on it, bent to the left with the head low.",
+    "zh": "有人坐在上面，身子向左弯，头垂得很低。",
     "mark": "seen"
    },
    "ground": [],
@@ -13190,8 +13190,8 @@
     "zh": "放下的担子与带盖货"
    },
    "about": {
-    "en": "A shoulder pole and its covered loads, set down on the ground.",
-    "zh": "放在地上的担子和带盖的货。",
+    "en": "They lie on the ground; someone stands beside them with one arm over a load.",
+    "zh": "放在地上，有人站在旁边，一只手臂搭在货上。",
     "mark": "seen"
    },
    "ground": [],
@@ -13229,12 +13229,12 @@
    "census": "bridge-o-35",
    "kind": "object",
    "name": {
-    "en": "Low table with bundled goods",
-    "zh": "摆捆扎货物的矮桌"
+    "en": "Low table with tied bundles",
+    "zh": "摆着捆束的矮桌"
    },
    "about": {
-    "en": "A low stall table with bundled goods.",
-    "zh": "摆着成捆货物的矮摊桌。",
+    "en": "Long bundles, tied up, lie on it and beside it; what they are cannot be told.",
+    "zh": "桌上和桌旁放着扎好的长捆，看不出是什么。",
     "mark": "seen"
    },
    "ground": [],
@@ -13256,8 +13256,8 @@
     {
      "id": "it",
      "name": {
-      "en": "Low table with bundled goods",
-      "zh": "摆捆扎货物的矮桌"
+      "en": "Low table with tied bundles",
+      "zh": "摆着捆束的矮桌"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -13278,11 +13278,11 @@
    "kind": "object",
    "name": {
     "en": "Shoulder pole with two large baskets",
-    "zh": "担子两头的大编篮"
+    "zh": "两头挂大编筐的担子"
    },
    "about": {
-    "en": "A shoulder pole with two large baskets.",
-    "zh": "挂着两只大编篮的担子。",
+    "en": "Someone bends over it, one hand on the pole; the baskets hang on cords.",
+    "zh": "有人弯着腰，一手扶着杆子，两只大筐用绳系着。",
     "mark": "seen"
    },
    "ground": [],
@@ -13300,7 +13300,7 @@
      "id": "it",
      "name": {
       "en": "Shoulder pole with two large baskets",
-      "zh": "担子两头的大编篮"
+      "zh": "两头挂大编筐的担子"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -13324,8 +13324,8 @@
     "zh": "布上成排的小工具"
    },
    "about": {
-    "en": "Small tools laid out in rows on a cloth.",
-    "zh": "在布上摆成排的小工具。",
+    "en": "The cloth lies on the ground, and someone bends beside it with one arm out.",
+    "zh": "布铺在地上，有人在旁边弯着腰，伸出一只手臂。",
     "mark": "seen"
    },
    "ground": [],
@@ -13367,8 +13367,8 @@
     "zh": "棚下桌凳"
    },
    "about": {
-    "en": "Tables and stools under the mat-roofed shed.",
-    "zh": "席顶棚子下的桌凳。",
+    "en": "People sit here at the tables, under a roof of mats.",
+    "zh": "有人坐在桌边，头上是席子搭的棚顶。",
     "mark": "seen"
    },
    "ground": [],
@@ -13410,8 +13410,8 @@
     "zh": "挂窄条的弯杆"
    },
    "about": {
-    "en": "A curved rod hung with narrow strips.",
-    "zh": "挂着窄条的一根弯杆。",
+    "en": "Someone in a very wide hat holds it out; what the strips are cannot be told.",
+    "zh": "一个戴宽帽的人举着它，窄条是什么看不出。",
     "mark": "seen"
    },
    "ground": [],
@@ -13452,8 +13452,8 @@
     "zh": "小架和托盘上立着的浅色小件"
    },
    "about": {
-    "en": "Upright pale things on small stands and a tray, perhaps bottles or cups.",
-    "zh": "小架和托盘上立着的浅色小件，也许是瓶子或杯子。",
+    "en": "They are perhaps bottles or cups; the painting does not show clearly.",
+    "zh": "也许是瓶子或杯子，画中看不清楚。",
     "mark": "uncertain"
    },
    "ground": [],
@@ -13495,8 +13495,8 @@
     "zh": "草伞下摆碗的桌"
    },
    "about": {
-    "en": "A table with bowls under the thatched umbrella by the wineshop.",
-    "zh": "脚店旁草伞下摆着碗的桌子。",
+    "en": "It stands beside the wineshop, and someone bends over one end of it.",
+    "zh": "摆在脚店旁边，有人俯在桌子的一端。",
     "mark": "seen"
    },
    "ground": [],
@@ -13538,8 +13538,8 @@
     "zh": "脚店门边的流苏串"
    },
    "about": {
-    "en": "A string of tassels that hangs by the door of the wineshop.",
-    "zh": "挂在脚店门边的一串流苏。",
+    "en": "It hangs beside the slatted fence, with small ribbed things among the tassels.",
+    "zh": "挂在栅栏旁边，流苏之间还有带棱的小东西。",
     "mark": "seen"
    },
    "ground": [],
@@ -13580,8 +13580,8 @@
     "zh": "门前的赤褐色栅栏"
    },
    "about": {
-    "en": "A red-brown fence of slats before the door of the wineshop.",
-    "zh": "脚店门前的赤褐色栅栏。",
+    "en": "Its upright slats stand close together in front of the wineshop.",
+    "zh": "木条竖着密密排列，立在脚店前面。",
     "mark": "seen"
    },
    "ground": [],
@@ -13619,7 +13619,7 @@
    "kind": "cart",
    "name": {
     "en": "Loaded cart with no animals before it",
-    "zh": "卸了牲口的货车"
+    "zh": "没有套牲口的货车"
    },
    "about": {
     "en": "A loaded cart near the wineshop, with no animal in its shafts.",

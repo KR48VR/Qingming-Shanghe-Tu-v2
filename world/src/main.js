@@ -17,6 +17,7 @@ import * as painted from './looks/painted.js';
 import { hang } from './looks/patterns.js';
 import { addFigures } from './kinds/figure.js';
 import { paintedAt } from './kinds/built.js';
+import { inFront } from './in-front.js';
 import { Before } from './before.js';
 import { Smooth } from './smooth.js';
 import { addLife } from './life/life.js';
@@ -412,15 +413,17 @@ $('help').onclick = () => { if (!open) return; if ($('helpbox').hidden) { helpKi
 const area = o => { let s = 0; for (let i = 0; i < o.length; i++) { const p = o[i], q = o[(i + 1) % o.length]; s += p[0] * q[1] - q[0] * p[1]; } return Math.abs(s); };
 /** On the painting itself nothing has moved: a tap finds what he painted at that dot. First a painted head. Then the counting picture taken from his side, where every thing stands where he drew it and what lies
     behind another does not answer; but a body only within the box he painted it in, and a built thing only where he drew it himself (kinds/built.js, paintedAt): what we added is not his. Then what has only an outline traced from the painting; then the ground, or the river.
+    Last, in-front.js holds that answer against the painting's own outlines: what he drew in front answers before what lies behind it.
     (The outline a built thing carries will not do for this: it is only the box round the whole of it, and the box round the bridge holds the river too.) */
 function whatPainted(sx, sy) {
   const b = paintBox(), dot = [b.x0 + (b.x1 - b.x0) * sx / stage.clientWidth, b.y0 + (b.y1 - b.y0) * sy / stage.clientHeight]; if (dot[0] < 0 || dot[0] > P.PAINTING.w || dot[1] < 0 || dot[1] > P.PAINTING.h) return { mark: 'uncertain', dot, off: true };
   const v = look(); world.prepare(v); const [w, h] = small(1600), px = world.count(renderer, camera, w, h); redraw(); let e = null, best = 9;
   for (const q of world.entries) if (q.kind === 'figure' && q.count?.head && !q.count.head_hidden) { const d = Math.hypot(q.count.head[0] - dot[0], q.count.head[1] - dot[1]); if (d < best) { best = d; e = q; } }
-  const x = Math.min(w - 1, Math.floor(sx / stage.clientWidth * w)), y = Math.min(h - 1, Math.floor((1 - sy / stage.clientHeight) * h)), his = q => { if (q.kind === 'built') return !!paintedAt(dot, q.thing); if (q.kind !== 'figure') return true; const [p, , r] = q.shape; return dot[0] > p[0] - 4 && dot[0] < r[0] + 4 && dot[1] > p[1] - 4 && dot[1] < r[1] + 4; };
+  const head = !!e, x = Math.min(w - 1, Math.floor(sx / stage.clientWidth * w)), y = Math.min(h - 1, Math.floor((1 - sy / stage.clientHeight) * h)), his = q => { if (q.kind === 'built') return !!paintedAt(dot, q.thing); if (q.kind !== 'figure') return true; const [p, , r] = q.shape; return dot[0] > p[0] - 4 && dot[0] < r[0] + 4 && dot[1] > p[1] - 4 && dot[1] < r[1] + 4; };
   if (!e) { best = 17; for (let j = -4; j <= 4; j++) for (let i = -4; i <= 4; i++) { const X = x + i, Y = y + j, d = i * i + j * j, k = 4 * (Y * w + X); if (d >= best || X < 0 || Y < 0 || X >= w || Y >= h) continue; const q = world.entries[px[k + 1] + 256 * px[k + 2] - 1]; if (q && kinds[q.kind] && !['cover', 'shade'].includes(q.kind) && his(q)) { best = d; e = q; } } }      // a finger just beside a thin thing means the thing
   if (!e) { const p = paintedAt(dot); if (p) e = world.byId.get(p.id); }
   if (!e || !['built', 'figure', 'doubtful'].includes(e.kind)) e = world.entries.filter(q => kinds[q.kind] && !['cover', 'shade', 'built', 'figure', 'doubtful'].includes(q.kind) && !world.made.replaced.has(q.id)).map(q => ({ q, o: q.shape || q.footprint })).filter(q => q.o?.length > 2 && inside(q.o, ...dot)).sort((p, q) => area(p.o) - area(q.o))[0]?.q || e;      // where only plain blocks stand, their heights are guessed and they hide one another wrongly: there the outline traced from the painting tells, the smallest first
+  if (!head) e = inFront(world, dot, e);      // where our shapes and his strokes part, the painting itself has the last word (in-front.js)
   if (e) return { e, mark: 'seen', dot, painting: true }; const g = P.toGround(...dot); return { e: world.groundEntry(dot[0], dot[1], g.on === 'water'), mark: 'seen', dot, ground: true, painting: true };
 }
 let standing = null;                                       // what stands before a spot in the painting (before.js): put together at the first tap on the ground

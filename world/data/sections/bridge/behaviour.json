@@ -1874,8 +1874,8 @@
 "why_zh":"一根杆子挂着装满的口袋，杆子的另一端就在此人身上"
 },
 "now":{
-"en":"Shows behind the thick tree trunk: an arm in brown, part of the body and one lower leg. A long full bag hangs from a pole that ends at the body.",
-"zh":"粗树干后露出褐色的手臂、一部分身子和一条小腿；一只长长的满口袋挂在杆子上，杆子的一端就在此人身上。",
+"en":"Behind a thick tree trunk show a brown arm, part of the body and one lower leg. A long full bag hangs from a pole that ends at the body.",
+"zh":"粗树干后露出褐色的手臂、一部分身子和一条小腿。一只长长的满口袋挂在杆子上，杆子的一端就在此人身上。",
 "because":"seen",
 "at":[
 19653,
@@ -2060,7 +2060,7 @@
 "why_zh":"在船工走动的船舷走道上"
 },
 "now":{
-"en":"On the walkway along the boat's side, bends low to the left, one arm reaching ahead; a long pole runs in at the waist.",
+"en":"On the walkway along the boat's side, bends low to the left, one arm reaching ahead; a long pole crosses at the waist.",
 "zh":"在船舷走道上向左低低弯身，一臂前伸；一根长篙横在腰间。",
 "because":"seen",
 "at":[
@@ -2408,7 +2408,7 @@
 },
 "now":{
 "en":"Sits at the table with their back to the viewer, elbows out over the table.",
-"zh":"背对着我们坐在桌边，两肘架在桌上。",
+"zh":"背对着我们坐在桌边，两肘向外张在桌面上方。",
 "because":"seen",
 "at":[
 19345,
@@ -2521,8 +2521,8 @@
 "none":true
 },
 "now":{
-"en":"A dark cap or hair, a pale patch where the face would be and a dark garment show at a table beside a tall post on the bank; which way this person faces cannot be told.",
-"zh":"岸上高杆旁的桌边露出深色的帽子或头发、脸部位置的一块浅色和深色的衣服；看不清朝向哪边。",
+"en":"At a table by a tall post on the bank: a dark cap or hair, dark clothes, a pale patch for the face. Which way this person faces cannot be told.",
+"zh":"岸上高柱旁的桌边：深色的帽子或头发，深色的衣服，脸的位置是一块浅色。看不清朝向哪边。",
 "mark":"uncertain",
 "because":"seen",
 "at":[
@@ -2744,8 +2744,8 @@
 "none":true
 },
 "now":{
-"en":"Stands inside the open shop facing left, holding a round bowl or tray out in front.",
-"zh":"站在敞开的店里，脸朝左，身前端着圆碗或圆盘。",
+"en":"Stands inside the open shop turned to the left, holding a round bowl or tray out in front.",
+"zh":"站在敞开的店里，身子朝左，身前端着圆碗或圆盘。",
 "because":"seen",
 "at":[
 19195,
@@ -2968,8 +2968,8 @@
 "none":true
 },
 "now":{
-"en":"A dark rounded shape with a pale oval at its left, perhaps a bowed head, shows just above the roof below, beside a tilted board.",
-"zh":"下方屋顶上露出一团深色圆形，左边有一块浅色椭圆，也许是低着的头；旁边斜立一块板。",
+"en":"Just above the roof, by a tilted board: a dark round shape, a pale oval at its left, perhaps a bowed head.",
+"zh":"屋顶上方、斜立的木板旁：一团深色圆形，左边有一块浅色椭圆，也许是低着的头。",
 "mark":"uncertain",
 "because":"seen",
 "at":[
@@ -3692,7 +3692,7 @@
 },
 "now":{
 "en":"Bends low at the boat's side over a long pole that goes down into the water.",
-"zh":"在船边低低俯身，压着一根插入水中的长篙。",
+"zh":"在船边低低俯在一根插入水中的长篙上方。",
 "because":"seen",
 "at":[
 19045,
@@ -4025,8 +4025,8 @@
 "none":true
 },
 "now":{
-"en":"Walks near the top edge of the silk, which cuts off the head; a brown shape with upright lines is beside the body at the right.",
-"zh":"在画面上沿走动，头在画外；身子右侧有一个带竖线的褐色形状。",
+"en":"Walks near the top edge of the silk, which cuts off the head. A brown shape with upright lines is beside the body at the right.",
+"zh":"在画面上沿走动，头在画外。身子右侧有一个带竖线的褐色形状。",
 "because":"seen",
 "at":[
 18974,
@@ -4155,7 +4155,7 @@
 },
 "now":{
 "en":"Walks right with a basket hanging at each end of a shoulder pole; an awning hides the head.",
-"zh":"挑着两端挂篮的担子向右走，头被棚檐挡住。",
+"zh":"挑着两端挂筐的担子向右走，头被棚檐挡住。",
 "because":"seen",
 "at":[
 18932,
@@ -5224,7 +5224,7 @@
 },
 "now":{
 "en":"Leans over the railing of the walkway under the bridge, one arm hanging down over it.",
-"zh":"俯在桥下走道的栏杆上，一只手臂垂到栏外。",
+"zh":"俯在桥下栈道的栏杆上，一只手臂垂到栏外。",
 "because":"seen",
 "at":[
 18635,
@@ -5592,7 +5592,7 @@
 },
 "now":{
 "en":"Leans on the railing of the walkway under the bridge with folded arms, looking out over the water.",
-"zh":"双臂交叠，倚在桥下走道的栏杆上，望着水面。",
+"zh":"双臂交叠，倚在桥下栈道的栏杆上，望着水面。",
 "because":"seen",
 "at":[
 18560,
@@ -5980,8 +5980,8 @@
 "why_zh":"和众人一起挤在栏杆边"
 },
 "now":{
-"en":"On the outer side of the bridge rail with back to the viewer, bent over it, one leg stepping along the deck edge.",
-"zh":"在桥栏外侧背朝我们俯身，一腿踩在桥面边沿。",
+"en":"On the outer side of the bridge rail with back to the viewer, bent over it, one foot on the edge of the deck.",
+"zh":"在桥栏外侧背朝我们俯在栏杆上，一脚踩在桥面边沿。",
 "because":"seen",
 "at":[
 18520,
@@ -7718,7 +7718,7 @@
 },
 "now":{
 "en":"Stands with back to the viewer beside the tall post.",
-"zh":"背朝我们站在高杆旁。",
+"zh":"背朝我们站在高柱旁。",
 "because":"seen",
 "at":[
 18200,
@@ -8619,7 +8619,7 @@
 },
 "now":{
 "en":"Turned to the left with loads hanging in front, arms raised to them.",
-"zh":"身子向左，身前挂着货物，双臂抬起扶着。",
+"zh":"身子向左，身前挂着货物，双臂向货物抬起。",
 "because":"seen",
 "at":[
 18106,
@@ -9259,8 +9259,8 @@
 "none":true
 },
 "now":{
-"en":"Behind the person in the long brown robe, body turned left, back bent forward.",
-"zh":"在穿褐色长袍的人身后，身子向左，背微弯。",
+"en":"Behind the person in the long brown robe, body turned left, back bent a little forward.",
+"zh":"在穿褐色长袍的人身后，身子向左，背微微前弯。",
 "because":"seen",
 "at":[
 18050,
@@ -9807,7 +9807,7 @@
 "why_zh":"在桥对侧栏杆边那一排人中"
 },
 "now":{
-"en":"Stands with back to the viewer, bent forward, in the row at the far side of the bridge.",
+"en":"Stands with back to the viewer, bent a little forward, in the row at the far side of the bridge.",
 "zh":"背朝我们微微前倾，站在桥对侧那一排人中。",
 "because":"seen",
 "at":[
@@ -11878,7 +11878,7 @@
 },
 "now":{
 "en":"Walks with a pole across the bare shoulders and a basket hanging at each end.",
-"zh":"光着肩膀挑担行走，两端各挂一只篮子。",
+"zh":"光着肩膀挑担行走，两端各挂一只筐。",
 "because":"seen",
 "at":[
 17545,
@@ -12049,8 +12049,8 @@
 "because":"who-workman"
 },
 "now":{
-"en":"Back of a head and a light garment show just in front of the bearded person; a short rod slants at the back of the belt.",
-"zh":"有胡须的人身前露出后脑和浅色衣服；腰带背后斜插着一根短棍。",
+"en":"The back of a head and light clothes show just in front of the bearded person. A short rod slants at the back of the belt.",
+"zh":"有胡须的人身前露出后脑和浅色衣服。腰带背后斜插着一根短棍。",
 "because":"seen",
 "at":[
 17540,
@@ -12123,7 +12123,7 @@
 },
 "now":{
 "en":"Leans forward behind the loaded barrow, gripping its handles, one leg stretched back.",
-"zh":"在满载的独轮车后俯身推把，一条腿向后蹬。",
+"zh":"在满载的独轮车后俯身，双手握着车把，一条腿向后蹬。",
 "because":"seen",
 "at":[
 17518,
@@ -12414,7 +12414,7 @@
 },
 "now":{
 "en":"Bends over a pole held across the chest with one hand on it, a big basket on cords at each end.",
-"zh":"弯着腰，一手扶着横在胸前的杆子，两端各用绳系着一只大篮。",
+"zh":"弯着腰，一手扶着横在胸前的杆子，两端各用绳系着一只大筐。",
 "because":"seen",
 "at":[
 17350,
@@ -13398,7 +13398,7 @@
 },
 "now":{
 "en":"Crouches with rounded back over a wide shallow tray beside a tub.",
-"zh":"在木桶旁弓背蹲着，俯向一只宽浅的盘。",
+"zh":"在桶旁弓背蹲着，俯向一只宽浅的盘。",
 "because":"seen",
 "at":[
 16896,
@@ -13615,7 +13615,7 @@
 },
 "now":{
 "en":"Stands at the front of the big cart, a thick dark rope or rolled cloth held out toward it.",
-"zh":"站在大车前端，把一卷粗黑的绳或布递向车子。",
+"zh":"站在大车前端，把一卷粗黑的绳或布伸向车子。",
 "because":"seen",
 "at":[
 16686,

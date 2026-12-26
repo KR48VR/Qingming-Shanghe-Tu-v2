@@ -14,8 +14,8 @@
    "sources": [
     {
      "id": "dongjing-meng-hua-lu",
-     "where": "chapter 1, 河道 (rivers), leaf 3; picture 10 of 95",
-     "where_zh": "卷一“河道”，第3叶；95幅图像中的第10幅",
+     "where": "chapter 1, on rivers (河道): image 10",
+     "where_zh": "卷一“河道”：图像第10幅",
      "words": "從東水門外七里曰虹橋 其橋無柱 皆以巨木虛架 飾以丹雘 宛如飛虹",
      "translation": "The one seven li outside the East Water Gate is called the Rainbow Bridge. This bridge has no posts; it is all made of huge timbers framed over empty space, decorated with red paint, just like a rainbow in flight.",
      "read": "page picture, read once; a second check of the picture is still to be done",
@@ -180,8 +180,8 @@
    "sources": [
     {
      "id": "dongjing-meng-hua-lu",
-     "where": "chapter 1, 河道 (rivers), leaf 3; picture 10 of 95",
-     "where_zh": "卷一“河道”，第3叶；95幅图像中的第10幅",
+     "where": "chapter 1, on rivers (河道): image 10",
+     "where_zh": "卷一“河道”：图像第10幅",
      "words": "飾以丹雘",
      "translation": "decorated with red paint",
      "read": "page picture, read once; a second check of the picture is still to be done",
@@ -227,7 +227,7 @@
    "id": "bridge-far-foot-seen",
    "mark": "seen",
    "en": "At the far bank the bridge's foot meets a wall of squared stone blocks laid in level rows. A narrow walkway with a post-and-rail fence runs along that wall under the bridge, just above the water, and people stand on it. Long logs running the length of the bridge can be seen from below, side by side. Build all of this as seen, around painting dots x 18480 to 18850, y 330 to 560.",
-   "zh": "在对岸，桥脚抵在一道砌成水平层的方石墙上。墙边、桥下紧贴水面处有一条带栏杆的窄走道，上面站着人。从下方可以看到沿桥长方向并排的长木。以上均照画中所见建造，约在画面坐标 x 18480 至 18850、y 330 至 560。",
+   "zh": "在对岸，桥脚抵在一道砌成水平层的方石墙上。墙边、桥下紧贴水面处有一条带栏杆的窄栈道，上面站着人。从下方可以看到沿桥长方向并排的长木。以上均照画中所见建造，约在画面坐标 x 18480 至 18850、y 330 至 560。",
    "sources": [
     {
      "id": "hansen-1996",

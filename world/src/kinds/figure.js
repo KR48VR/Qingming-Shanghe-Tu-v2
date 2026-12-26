@@ -69,7 +69,7 @@ export function says(e) {
     else out.push({ mark: p.rest.mark, part: p.part, en: `${p.en}${en}: not seen in the painting${why ? ', made by the rule' + why : '; ' + lower(p.rest.why)}`, zh: `${p.zh}${zh}：画中不见，${why ? '据规则补成' + why : zhOf(p.rest)}` });
   }
   if (r.kind === 'thing') return out; const guess = r.sure === 'poor', beast = r.kind === 'animal', size = sizeSay(e); if (size) out.push(size);
-  out.push({ mark: guess ? 'uncertain' : 'reading', part: 'pose', en: `How the hidden limbs are placed is our fit to the painted ${beast ? 'animal' : 'figure'}${guess ? ', and little of this one shows' : ''}. Movement is an addition.`, zh: beast ? `看不见的腿和身体，姿势是我们依画中牲口拟合的${guess ? '，这头牲口可见部分很少' : ''}。动作为后加。` : `被遮挡的肢体姿势是我们依画中人物拟合的${guess ? '，此人可见部分很少' : ''}。动作为后加。` });
+  out.push({ mark: guess ? 'uncertain' : 'reading', part: 'pose', en: `The painting does not show every limb. We placed the hidden ones ourselves, to go with what is seen${guess ? '; little of this ' + (beast ? 'animal' : 'person') + ' shows' : ''}. Movement is an addition.`, zh: beast ? `画中没有画出全部肢体。看不见的部分，是我们照看得见的部分摆的${guess ? '；这头牲口露出得很少' : ''}。动作是后加的。` : `画中没有画出全部肢体。看不见的部分，是我们照看得见的部分摆的${guess ? '；此人露出得很少' : ''}。动作是后加的。` });
   return out;
 }
 /** This one's own painted size beside the size they are built at, to a tenth. Where the feet are hidden the count estimates them, and the line says so. */

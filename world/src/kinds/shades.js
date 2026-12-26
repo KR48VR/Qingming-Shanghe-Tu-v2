@@ -77,7 +77,7 @@ export function build(c) {
   awning(c, 'bridge-s-11', ['Mat awning on poles', '撑杆席棚'], [18536, 1120, 18930, 1222], ['bridge-building-18'], [[[18537, 1218], [18802, 1214], [18930, 1131], [18690, 1124], 1340, { seenPost: [1] }]]);
   { c.as('boards', ['Boards and benches under the awning', '席棚下的木板与长凳'], 'seen', 'back'); for (const [x, y0, y1] of [[18604, 1236, 1330], [18645, 1250, 1330], [18694, 1252, 1330]]) { const g = 1342, p = c.on(x, g), t = c.at(x, y0, g); c.timber(p, t, .08, .06, { tone: 'plank' }); void y1; } c.table(18566, 1352, 190, 26, 34, 40); }
   awning(c, 'bridge-s-20', ['Mat awning by the bridge rail', '桥栏边的席棚'], [17930, 598, 18170, 728], ['bridge-building-16'], [[[17938, 704], [18108, 728], [18171, 633], [17986, 598], 812]]);
-  awning(c, 'bridge-s-27', ['Mat awning over a stall on the bridge', '桥上食摊的席棚'], [17504, 488, 17804, 606], ['bridge-building-15'], [[[17506, 582], [17690, 604], [17803, 502], [17630, 488], 735, { seenPost: [1], cross: false }]]);
+  awning(c, 'bridge-s-27', ['Mat awning over a stall on the bridge', '桥上摊子的席棚'], [17504, 488, 17804, 606], ['bridge-building-15'], [[[17506, 582], [17690, 604], [17803, 502], [17630, 488], 735, { seenPost: [1], cross: false }]]);
   awning(c, 'bridge-s-33', ['Mat awning beside the laid-out tools', '摆放工具旁的席棚'], [17044, 908, 17362, 1092], ['bridge-building-13'], [[[17044, 1011], [17226, 1089], [17362, 979], [17165, 908], 1200, { k: .3 }]]);
   awning(c, 'bridge-s-34', ['Two mat awnings by the river edge', '河边两座席棚'], [17150, 716, 17536, 868], ['bridge-building-14'], [[[17222, 853], [17424, 866], [17536, 795], [17345, 768], 962, { bank: true }], [[17162, 787], [17340, 790], [17402, 738], [17298, 718], 916, { k: .3, bank: true }]]);
 

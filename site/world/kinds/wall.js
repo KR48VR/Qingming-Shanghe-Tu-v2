@@ -28,8 +28,8 @@ export function draw(e, { P, pen }) {
 }
 export function says(e) {
   return [
-    e.mark === 'seen' ? { mark: 'seen', en: 'Its footing and its top edge are traced from the painting.', zh: '墙脚和墙头依画面描出。' } : { mark: 'reading', en: e.why, zh: e.why_zh },
-    { mark: 'reading', en: 'The plain block is a stand-in, clothed in the painting’s own brushwork where the painter could see it. Its far side is ours.', zh: '这个简单的块体只是暂时代替，画家看得见的那几面铺着原画的笔墨；背面是我们补的。' },
+    e.mark === 'seen' ? { mark: 'seen', en: 'Its footing and its top edge are traced from the painting.', zh: '墙脚和墙头依画面描出。' } : { mark: 'reading', en: e.why, zh: e.why_zh, work: true },
+    { mark: 'reading', en: 'We built it as a plain block. The sides that the painter could see wear the painting’s own brushwork. Its far side is ours.', zh: '我们把它搭成一个简单的块体，画家看得见的那几面铺着原画的笔墨；背面是我们补的。' },
     ...(e.thin ? [{ mark: 'reading', en: e.thin.en, zh: e.thin.zh }] : []),
   ];
 }

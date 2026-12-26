@@ -79,7 +79,7 @@ export function build(c) {
   painted(c, 'tables', TAB, [[18392, 58, 44, 9, 22, 8], [18470, 66, 40, 10, 24, 8], [18502, 76, 38, 10, 24, 12], [18548, 78, 40, 8, 22, 8], [18388, 68, 40, 4, 12, 4], [18458, 78, 34, 4, 14, 4]]);
   h = house(c, 'bridge-s-04', ['House with an open porch', '带敞廊的房屋'], [19238, 0, 19566, 262], ['bridge-building-9'], { ridge: [[19526, 8, 232], [19566, -100, 124]], eave: [[19254, 102, 214], [19294, -6, 106]], far: [[19792, 118, 250], [19832, 10, 142]], posts: [[19318, 222], [19352, 112]], even: 3, front: [['bars', 0, 'bar-window'], ['wall', 0, 'back-wall']], left: 'none', right: 'door', back: ['wall', 'bars'], door: false, sag: .05, post: .13, k: .38 });
   porch(c, h);
-  c.begin('bridge-s-02', 'fence', { name: ['Reed fence', '芦席篱'], box: [19766, 96, 19846, 222], ground: ['bridge-wall-2'] });
+  c.begin('bridge-s-02', 'fence', { name: ['Reed fence', '芦苇篱笆'], box: [19766, 96, 19846, 222], ground: ['bridge-wall-2'] });
   { c.as('fence', ['Upright reeds tied together', '竖排捆扎的芦苇'], 'seen', 'back'); const top = [[19768, 122], [19846, 94], [19900, 84]], ft = [[19768, 220], [19846, 208], [19900, 202]], s = c.m(19800, 215); for (let i = 0; i < 2; i++) { const a = c.on(...ft[i]), b = c.on(...ft[i + 1]), A = c.at(top[i][0], top[i][1], ft[i][1]), B = c.at(top[i + 1][0], top[i + 1][1], ft[i + 1][1]); c.sheet([a, b, B, A], { tone: 'reed', shade: .15, thick: .05 }); c.bar(a, b); const n = i ? 16 : 24; for (let j = 1; j < n; j++) c.ink([mix(a, b, j / n), mix(A, B, j / n)], { width: .025 * s, dark: .6 }); for (const k of [.3, .75]) c.ink([mix(a, A, k), mix(b, B, k)], { width: .05 * s, dark: .6 }); } }
 
   /* ---- the near bank ---- */

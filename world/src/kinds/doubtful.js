@@ -13,9 +13,9 @@ export function draw() { /* drawn by addDoubtful */ }
 
 export function says(e) {
   const r = e.doubt, animal = r.kind === 'animal', what = animal ? { en: `Seen here: ${r.seen}.`, zh: '画中可见：上边缘下有两条弯曲的腿，辨不出是什么动物。' } : r.doing;
-  return [{ mark: 'uncertain', en: animal ? 'The count could not tell what animal this is, or be sure that it is one.' : 'The count could not tell whether this is a person.', zh: animal ? '清点时无法判断这是什么动物，也不能确定它是动物。' : '清点时无法判断这是不是一个人。' },
+  return [{ mark: 'uncertain', en: animal ? 'The painting does not show clearly what animal this is, or whether it is one.' : 'The painting does not show clearly whether this is a person.', zh: animal ? '画中看不清这是什么动物，也看不清是不是动物。' : '画中看不清这是不是一个人。' },
     { mark: 'uncertain', en: what.en, zh: what.zh },
-    { mark: 'uncertain', en: 'So only a soft cloud of ink stands where his mark lies, and it does not move. From his side, his own mark shows through.' + (r.foot_hidden ? ' Its foot is not seen; where it stands is a guess.' : ''), zh: '所以这里只留一团淡墨，不会移动；从画家那一面看，他的笔迹会透出来。' + (r.foot_hidden ? '脚部不可见，站立的位置是估计的。' : '') }];
+    { mark: 'uncertain', en: 'So only a soft cloud of ink stands where the painter’s mark lies, and it does not move. Seen from the painter’s side, the painted mark shows through.' + (r.foot_hidden ? ' Its foot is not seen; where it stands is a guess.' : ''), zh: '所以这里只留一团淡墨，不会移动；从画家那一面看，他的笔迹会透出来。' + (r.foot_hidden ? '脚部不可见，站立的位置是估计的。' : '') }];
 }
 
 /* Two peep out of a boat, and the place we guess for the hidden foot lies inside our cabin wall. Each stands so many

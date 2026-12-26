@@ -51,7 +51,7 @@ function stall(e, pen, deckPoint, P) {
 }
 export function says(e) {
   return [
-    e.mark === 'seen' ? { mark: 'seen', en: 'Where it stands is traced from the painting.', zh: '位置依画面描出。' } : { mark: 'reading', en: e.why, zh: e.why_zh },
+    e.mark === 'seen' ? { mark: 'seen', en: 'Where it stands is traced from the painting.', zh: '位置依画面描出。' } : { mark: 'reading', en: e.why, zh: e.why_zh, work: true },
     { mark: 'reading', en: 'This plain block only marks where the house stands. It is clothed in the painting’s own brushwork where the painter could see it. Its height is worked out from the painted roof, where the roof can be read; its shape, its back and its walls are ours. This house has not been studied closely yet.', zh: '这个简单的块体只标出房屋的位置，画家看得见的那几面铺着原画的笔墨：能看清屋顶的，高度依画中的屋顶推算；形状、背面和墙面都是我们补的。这座房屋还没有仔细研究过。' },
     ...(e.thin ? [{ mark: 'reading', en: e.thin.en, zh: e.thin.zh }] : []),
   ];

@@ -74,7 +74,7 @@ export function build(c) { trouble(c); far5(c); far7(c); right1(c); near2(c); ba
 
 /** The boat in trouble at the bridge, its mast being laid down: the centre of the whole painting. */
 function trouble(c) {
-  const b = new Boat(c, 'bridge-b-03', ['The boat in trouble at the bridge', '桥下遇险的船'], [18700, 180, 19690, 810], {
+  const b = new Boat(c, 'bridge-b-03', ['The boat in trouble at the bridge', '桥边遇险的船'], [18700, 180, 19690, 810], {
     water: [[18950, 791], [19040, 797], [19100, 786], [19200, 764], [19300, 744], [19400, 706], [19500, 652], [19560, 626], [19680, 588]], low: [[18950, 791], [19040, 797], [19100, 786], [19200, 764], [19300, 744], [19400, 706], [19500, 648], [19550, 622], [19600, 580], [19625, 540], [19650, 488], [19680, 438]],
     top: [[18940, 736], [19040, 730], [19095, 704], [19200, 699], [19290, 688], [19330, 654], [19430, 622], [19500, 602], [19555, 582], [19600, 508], [19640, 450], [19680, 408]], rudderIn: .02, wide: 2.55, narrow: t => t < .12 ? .92 + .6 * t : t > .72 ? 1 - (t - .72) * .85 : 1 });
   const { s } = b, at = (x, y, i) => b.at(x, y, i), W = b.wide;

@@ -27,7 +27,7 @@ export const words = {
   seenMeans: ['The painting shows it, at a place there that can be pointed to.', '画中看得见，并能指出在画中的哪一处。'],
   documentedMeans: ['A text of the time, or a study of it, says so. The source is named.', '当时的文献或后人的研究有记载，并注明出处。'],
   readingMeans: ['An interpretation, ours or a scholar’s. The card says what it rests on.', '我们或某位学者的理解，卡片上说明依据。'],
-  uncertainMeans: ['Nothing tells us. We use the plainest form that fits.', '没有资料可查，只取最朴素、最合适的样子。'],
+  uncertainMeans: ['The painting is not clear here, or nothing tells us. What we add is kept plain.', '画中看不清楚，或者没有资料可查。补上的部分只取朴素的样子。'],
   disagreeMeans: ['Scholars see it differently. The card gives each side.', '学者说法不同，卡片上把各方都列出来。'],
   evidenceNote: ['Share of what is on screen', '当前画面中的比例'],
   time: ['Let time run', '让时间流动'], pause: ['Hold still', '让时间停住'],
@@ -76,7 +76,7 @@ export const words = {
   detail: ['The painting’s own detail of this place', '原画中的这一处'],
   bare: ['Bare silk', '空白的绢'], bareSay: ['Beyond the edge of the painting. Nothing is known here, so nothing is shown but silk.', '已在画外。这里没有依据，所以只留一片素绢。'],
   hidden: ['In the painting {thing} stands in front of this spot, so the ground here is filled in with plain silk.', '原画中，{thing}挡在这一处前面，所以这里的地面只用素绢补上。'],
-  hiddenWater: ['In the painting {thing} stands in front of this spot, so we filled in the water here, with lines like his.', '原画中，{thing}挡在这一处前面，所以这里的水面是我们仿照画家的水纹补画的。'],
+  hiddenWater: ['In the painting {thing} stands in front of this spot, so we filled in the water here, with lines like the painter’s.', '原画中，{thing}挡在这一处前面，所以这里的水面是我们仿照画家的水纹补画的。'],
   brush: ['This surface is the painting’s own brushwork, laid on the ground.', '这里的表面是原画的笔墨，铺在地面上。'],
   grain: ['The fine silk threads and ink specks close to your feet are added, to keep the ground silk and ink where the painting has too few dots.', '脚边细密的绢丝和墨点是我们加上的，因为走近时原画的细节不够。'],
   smaller: ['Painted at about {n} tenths of its true size: far things are drawn small in this painting. Here it has its true size.', '画中约按真实大小的十分之{n}画成：这幅画里远处的东西画得小。这里用的是真实大小。'],
@@ -84,7 +84,7 @@ export const words = {
   larger: ['Painted about {n} parts in ten larger than its true size: near things are drawn large in this painting. Here it has its true size.', '画中约比真实大小大十分之{n}：这幅画里近处的东西画得大。这里用的是真实大小。'],
   seen: ['Seen in the painting', '画中可见'], documented: ['Documented', '有文献记载'], reading: ['A reading', '一种解读'], uncertain: ['Uncertain', '尚不确定'], disagree: ['Scholars disagree', '学者看法不一'],
   boat: ['a boat', '一条船'], people: ['a figure or a group of people', '人物'], person: ['a figure', '一个人'], animal: ['an animal', '牲口'], cart: ['a cart', '一辆车'], stall: ['a stall or awning', '摊棚'], umbrella: ['a big umbrella', '一把大伞'], goods: ['a load of goods', '货物'], plant: ['a shrub or reeds', '灌木或芦苇'], seal: ['a collector’s seal, printed on the silk,', '钤在绢上的收藏印'], other: ['something', '别的东西'],
-  rainbow: ['the bridge', '虹桥'], building: ['a house', '一座房屋'], wall: ['a wall or fence', '墙或篱笆'], tree: ['a tree', '一棵树'], post: ['a tall post', '一根高柱'], frame: ['the tall frame of poles before the wineshop', '脚店门前的彩楼欢门'], flag: ['a wine banner', '一面酒旗'], walkway: ['the walkway and bank wall under the bridge', '桥下的走道与岸墙'], table: ['a table, bench or stand', '桌凳或架子'],
+  rainbow: ['the bridge', '大木桥'], building: ['a house', '一座房屋'], wall: ['a wall or fence', '墙或篱笆'], tree: ['a tree', '一棵树'], post: ['a tall post', '一根高柱'], frame: ['the tall frame of poles before the wineshop', '脚店门前的彩楼欢门'], flag: ['a wine banner', '一面酒旗'], walkway: ['the walkway and bank wall under the bridge', '桥下的栈道与岸墙'], table: ['a table, bench or stand', '桌凳或架子'],
 };
 export let lang = 'en';
 export const setLang = l => { lang = l === 'zh' ? 'zh' : 'en'; };

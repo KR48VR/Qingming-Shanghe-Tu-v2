@@ -4,7 +4,7 @@ import { V } from './craft.js';
 const { add, sub, mul, mix, unit, cross } = V;
 
 export function build(c) {
-  const T = c.begin('bridge-v-04', 'cart', { name: ['Loaded cart with no animals before it', '卸了牲口的货车'], box: [16632, 1278, 17030, 1552] }), s = c.m(16830, 1510);
+  const T = c.begin('bridge-v-04', 'cart', { name: ['Loaded cart with no animals before it', '没有套牲口的货车'], box: [16632, 1278, 17030, 1552] }), s = c.m(16830, 1510);
   const at = (x, y, far = 0) => c.at(x, y, 1532 - .177 * (x - 58 * far - 16835) - 42 * far), foot = (x, far = 0) => { const p = at(x, 1, far); return [p[0], 0, p[2]]; }, part = (k, n, r = 'cart', b = 'cart-back', o) => c.as(k, n, r, b, o), bar = (a, b, w, h, o = {}) => c.timber(at(...a), at(...b), w, h, { s, tone: 'timber', ...o });
   part('frame', ['Floor and side beams of the cart', '车底板与两侧车辕']); const A = at(16684, 1456), B = at(16905, 1417), b2 = at(16963, 1382, 1), a2 = at(16742, 1421, 1); const lo = p => [p[0], p[1] - .09 * s, p[2]], mid = lo(mix(A, b2, .5));
   c.face([A, B, b2, a2], { tone: 'plank', shade: .1, out: mid }); c.face([lo(A), lo(B), lo(b2), lo(a2)], { tone: 'plank', shade: .4, out: add(mid, [0, 9, 0]) }); for (const [p, q] of [[A, B], [B, b2], [b2, a2], [a2, A]]) c.face([lo(p), lo(q), q, p], { tone: 'plank', shade: .16, out: mid });

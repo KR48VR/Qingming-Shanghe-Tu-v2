@@ -36,6 +36,6 @@ export function build(c) {
     c.metres = false; c.restOf = null;
   }
   /* The table and the bench by the tall post on the far landing are painted, both of them. Their sitter rests on the landing's edge. */
-  start('017', ['Table and bench by the tall post', '高杆旁的桌子和长凳'], [19300, 198, 19408, 268]); c.as('it', ['Table and bench by the tall post', '高杆旁的桌子和长凳'], 'goods', 'back'); c.table(19341, 257, 50, 27, 30, 16); c.table(19305, 265, 20, 19, 25, 10);
+  start('017', ['Table and bench by the tall post', '高柱旁的桌子和长凳'], [19300, 198, 19408, 268]); c.as('it', ['Table and bench by the tall post', '高柱旁的桌子和长凳'], 'goods', 'back'); c.table(19341, 257, 50, 27, 30, 16); c.table(19305, 265, 20, 19, 25, 10);
   for (const f of c.thing.parts[0].faces) f.cut = true;      // drawn so small that his brush, brought to true size, is a blur: it is worn in the painter's view only
 }

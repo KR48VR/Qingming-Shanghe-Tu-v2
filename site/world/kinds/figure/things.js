@@ -9,7 +9,7 @@ import { person as F } from './bones.js';
 import { Shape } from './shape.js';
 const I = F.index, TAU = Math.PI * 2;
 export const THINGS = {
-  'shoulder-pole': ['Shoulder pole', '扁担', 'street-peddlers'], 'chair-pole': ['Pole of the sedan chair', '轿杆', 'carts-sedan'], 'boat-pole': ['Boat pole', '撑篙', 'boats-poles'], stick: ['Stick or rod', '细棍', null], basket: ['Basket', '篮筐', null], tub: ['Tub', '桶', null], tray: ['Tray', '托盘', null],
+  'shoulder-pole': ['Shoulder pole', '扁担', 'street-peddlers'], 'chair-pole': ['Pole of the sedan chair', '轿杆', 'carts-sedan'], 'boat-pole': ['Boat pole', '撑篙', 'boats-poles'], stick: ['Stick or rod', '细棍', null], basket: ['Basket', '筐', null], tub: ['Tub', '桶', null], tray: ['Tray', '托盘', null],
   fold: ['A handful of the robe', '一把袍襟', null], sack: ['Sack', '布袋', 'street-porters-sacks'], bundle: ['Bundle', '包裹', null], pack: ['Load on the back', '背负之物', null], rope: ['Rope', '绳索', null], coil: ['Coil of rope', '绳圈', null], bowl: ['Bowl', '碗', null], bowls: ['Bowls', '数只碗', 'street-carrying-bowls'], bag: ['Bag', '提袋', null], fan: ['Round fan', '团扇', null], 'rod-with-strips': ['Rod hung with strips', '挂满长条的杆子', null],
 };
 export function thingsOf(s, loads = []) { for (const l of loads) (MAKE[l.type] || MAKE.bundle)(s, l, I[l.on], F.rest[I[l.on]]); }

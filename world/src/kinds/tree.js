@@ -62,7 +62,7 @@ export function draw(e, { P, pen, draws }) {
 export function says(e) {
   const w = e.whole && { mark: 'reading', en: e.whole.why, zh: e.whole.why_zh };
   return [
-    ...(w ? [w] : []), w && e.mark === 'seen' ? { mark: 'seen', en: 'Where it stands, and the part of it that shows, are traced from the painting.', zh: '它的位置和露出的部分依画面描出。' } : e.mark === 'seen' ? { mark: 'seen', en: 'Where it stands, and how tall and wide it is, are traced from the painting.', zh: '它的位置、高低和宽窄依画面描出。' } : { mark: 'reading', en: e.why, zh: e.why_zh },
-    { mark: 'reading', en: 'The tree you walk round is drawn by us, in his manner: the painting shows only one side. In the painter’s view you see his own.', zh: '可以绕着走的这棵树，是我们仿他的笔意画的，因为原画只画了一面。在“画家视角”里看到的是他亲笔画的那棵。' },
+    ...(w ? [w] : []), w && e.mark === 'seen' ? { mark: 'seen', en: 'Where it stands, and the part of it that shows, are traced from the painting.', zh: '它的位置和露出的部分依画面描出。' } : e.mark === 'seen' ? { mark: 'seen', en: 'Where it stands, and how tall and wide it is, are traced from the painting.', zh: '它的位置、高低和宽窄依画面描出。' } : { mark: 'reading', en: e.why, zh: e.why_zh, work: true },
+    { mark: 'reading', en: 'The tree you walk round is drawn by us in the painter’s manner, for the painting shows only one side. In the painter’s view you see the painted tree itself.', zh: '可以绕着走的这棵树，是我们仿画家的笔意画的，因为原画只画了一面。在“画家视角”里看到的是原画中的那棵。' },
   ];
 }

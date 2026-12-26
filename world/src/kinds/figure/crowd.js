@@ -185,6 +185,6 @@ class Box extends Box3 {
   set(X, Y, Z, s) { (this.min ||= new Vector3()).set(X - s, Y - .3 * s, Z - s); (this.max ||= new Vector3()).set(X + s, Y + 1.5 * s, Z + s); return this; }
   dots() { const a = P.toPainting(this.min.x, this.max.y, this.min.z), b = P.toPainting(this.max.x, this.min.y, this.max.z); return { x0: a[0], x1: b[0], y0: a[1], y1: b[1] }; }
 }
-const ZH = { boatman: '船工', porter: '脚夫', onlooker: '看热闹的人', child: '孩童', woman: '妇女', groom: '牵马人', carter: '车夫', attendant: '随从', peddler: '小贩', stallholder: '摊主', 'barrow man': '推车人', 'donkey driver': '赶驴人', 'chair-bearer': '轿夫', 'shop servant': '店伙计', 'traveller of some standing': '有身份的行人', 'the mounted traveller of the atlas note': '图志中提到的骑马人' };
+const ZH = { boatman: '船工', porter: '脚夫', onlooker: '看热闹的人', child: '孩童', woman: '妇女', groom: '牵马人', carter: '车夫', attendant: '随从', peddler: '小贩', stallholder: '摊主', 'barrow man': '推车人', 'donkey driver': '赶驴人', 'chair-bearer': '轿夫', 'shop servant': '店伙计', 'traveller of some standing': '有身份的行人' };
 export const roleZh = g => ZH[g] || g;
 function nameOf(r, c) { if (r.kind === 'animal') return { en: r.name[0], zh: r.name[1] }; return c.size === 'child' ? { en: 'A child', zh: '孩童' } : { en: 'A person', zh: '人物' }; }
