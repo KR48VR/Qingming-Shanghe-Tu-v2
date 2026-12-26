@@ -72,6 +72,12 @@
   },
   "frame": {
    "mark": "seen",
+   "source": null,
+   "where": null,
+   "rule": "buildings-frame"
+  },
+  "frame-read": {
+   "mark": "reading",
    "source": "hansen-1996",
    "where": "section 2, PDF page 13 of the booklet on the journal’s site",
    "rule": "buildings-frame"
@@ -205,6 +211,12 @@
   },
   "banner": {
    "mark": "seen",
+   "source": null,
+   "where": null,
+   "rule": "buildings-banners"
+  },
+  "banner-read": {
+   "mark": "reading",
    "source": "hansen-1996",
    "where": "section 15, PDF page 39 of the booklet on the journal’s site",
    "rule": "buildings-banners"
@@ -262,8 +274,19 @@
    "source": null,
    "where": null
   },
+  "cart-read": {
+   "mark": "reading",
+   "source": null,
+   "where": "Nothing is harnessed, and the neck gear hangs empty."
+  },
   "cart-props": {
    "mark": "seen",
+   "source": null,
+   "where": null,
+   "rule": "carts-taiping"
+  },
+  "cart-props-read": {
+   "mark": "documented",
    "source": "dongjing-meng-hua-lu",
    "where": "chapter 3, on carrying and hauling (般載雜賣): image 31, left page",
    "rule": "carts-taiping"
@@ -403,6 +426,12 @@
   },
   "mast": {
    "mark": "seen",
+   "source": null,
+   "where": null,
+   "rule": "boats-mast-legs"
+  },
+  "mast-read": {
+   "mark": "reading",
    "source": "green-1997",
    "where": "printed page 11",
    "rule": "boats-mast-legs"
@@ -430,6 +459,12 @@
   },
   "mast-down": {
    "mark": "seen",
+   "source": null,
+   "where": null,
+   "rule": "boats-mast-lowers"
+  },
+  "mast-down-read": {
+   "mark": "reading",
    "source": "chang-2010",
    "where": "printed page 75",
    "rule": "boats-mast-lowers"
@@ -496,6 +531,12 @@
   },
   "anchor": {
    "mark": "seen",
+   "source": null,
+   "where": null,
+   "rule": "boats-anchor"
+  },
+  "anchor-read": {
+   "mark": "reading",
    "source": "chang-2010",
    "where": "printed page 76",
    "rule": "boats-anchor"
@@ -525,6 +566,12 @@
   },
   "tow-rope": {
    "mark": "seen",
+   "source": null,
+   "where": null,
+   "rule": "boats-trouble-disagree"
+  },
+  "tow-rope-read": {
+   "mark": "reading",
    "source": "hansen-1996",
    "where": "section 13, PDF page 35 of the booklet on the journal’s site",
    "rule": "boats-trouble-disagree"
@@ -784,8 +831,8 @@
    "id": "bridge-p-177-seat/it",
    "for": "bridge-p-177",
    "name": {
-    "en": "Low stool at the work board",
-    "zh": "案板前的矮凳"
+    "en": "Low stool at the board",
+    "zh": "板前的矮凳"
    },
    "on_true_place": [198.52, 17.69],
    "top_metres": 0.22,
@@ -798,8 +845,8 @@
    "id": "bridge-p-177-seat/board",
    "for": "bridge-p-177",
    "name": {
-    "en": "Work board on two blocks",
-    "zh": "两块垫木上的案板"
+    "en": "Board on two blocks",
+    "zh": "两块垫木上的板"
    },
    "on_true_place": [198.5, 18.35],
    "top_metres": 0.28,
@@ -1200,14 +1247,14 @@
     {
      "id": "thrown-rope",
      "name": {
-      "en": "Rope thrown from the bridge",
-      "zh": "从桥上抛下的绳"
+      "en": "Loose rope hanging from the bridge",
+      "zh": "桥上垂下的松绳"
      },
      "shown": "tow-rope",
      "not_shown": "back",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 13, PDF page 35 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 17480 150 19420 1230",
      "faces": {
       "tow-rope": 224,
       "back": 240
@@ -1485,8 +1532,8 @@
      "shown": "frame",
      "not_shown": "raised",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 2, PDF page 13 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 15926 20 16102 206",
      "faces": {
       "raised": 16,
       "off-picture": 2,
@@ -1869,8 +1916,8 @@
      "shown": "frame",
      "not_shown": "raised",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 2, PDF page 13 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 16400 0 16600 150",
      "faces": {
       "raised": 16,
       "frame": 6,
@@ -2191,8 +2238,8 @@
      "shown": "frame",
      "not_shown": "raised",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 2, PDF page 13 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 16595 0 17078 160",
      "faces": {
       "raised": 28,
       "frame": 11,
@@ -2593,8 +2640,8 @@
      "shown": "frame",
      "not_shown": "raised",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 2, PDF page 13 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 17070 0 17432 198",
      "faces": {
       "raised": 16,
       "frame": 4,
@@ -2948,8 +2995,8 @@
      "shown": "frame",
      "not_shown": "raised",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 2, PDF page 13 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 17420 30 17548 160",
      "faces": {
       "raised": 10,
       "frame": 4,
@@ -3134,8 +3181,8 @@
      "shown": "frame",
      "not_shown": "back-frame",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 2, PDF page 13 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 17548 20 17890 300",
      "faces": {
       "back-frame": 28,
       "frame": 7,
@@ -3535,8 +3582,8 @@
      "shown": "frame",
      "not_shown": "raised",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 2, PDF page 13 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 17740 0 18370 178",
      "faces": {
       "raised": 10,
       "hidden": 6
@@ -3777,8 +3824,8 @@
      "shown": "frame",
      "not_shown": "raised",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 2, PDF page 13 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 18380 0 18612 82",
      "faces": {
       "raised": 16,
       "frame": 7,
@@ -4054,8 +4101,8 @@
      "shown": "frame",
      "not_shown": "raised",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 2, PDF page 13 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 19238 0 19566 262",
      "faces": {
       "raised": 16,
       "frame": 1,
@@ -4328,8 +4375,8 @@
     {
      "id": "sweets",
      "name": {
-      "en": "Low stall with cakes beside the post",
-      "zh": "柱旁摆着糕点的矮摊"
+      "en": "Low stall with small things on it beside the post",
+      "zh": "柱旁摆着小东西的矮摊"
      },
      "shown": "seen",
      "not_shown": "back",
@@ -4470,8 +4517,8 @@
      "shown": "frame",
      "not_shown": "raised",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 2, PDF page 13 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 16784 920 17126 1250",
      "faces": {
       "raised": 16,
       "frame": 8,
@@ -4654,8 +4701,8 @@
      "shown": "frame",
      "not_shown": "raised",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 2, PDF page 13 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 18200 992 18625 1260",
      "faces": {
       "raised": 16,
       "hidden": 4,
@@ -4750,8 +4797,8 @@
     "zh": "桥头大瓦房"
    },
    "about": {
-    "en": "A big tiled house by the bridge; the painter shows its high roof, not its walls.",
-    "zh": "桥边的一座大瓦房，画中只见高高的屋顶，不见墙。",
+    "en": "A big tiled house by the bridge: a high roof, and a gable wall with posts and a beam.",
+    "zh": "桥边的一座大瓦房，可见高高的屋顶，和有柱有梁的山墙。",
     "mark": "seen"
    },
    "ground": [
@@ -5022,8 +5069,8 @@
     "zh": "桥头大瓦房的左坡与山面"
    },
    "about": {
-    "en": "The left half of the big tiled house by the bridge, with its yard wall.",
-    "zh": "桥边大瓦房的左半边，连着一道院墙。",
+    "en": "Left half of the big tiled house: roof, gable wall with posts and a beam, and a yard wall.",
+    "zh": "桥边大瓦房的左半边：屋顶，有柱有梁的山墙，连着一道院墙。",
     "mark": "seen"
    },
    "ground": [
@@ -5213,8 +5260,8 @@
      "shown": "frame",
      "not_shown": "raised",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 2, PDF page 13 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 18640 1145 19700 1757",
      "faces": {
       "raised": 22,
       "frame": 4,
@@ -6556,8 +6603,8 @@
      "shown": "frame",
      "not_shown": "back-frame",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 2, PDF page 13 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 15926 1118 16546 1757",
      "faces": {
       "back-frame": 16,
       "frame": 8
@@ -7010,8 +7057,8 @@
     "zh": "大伞"
    },
    "about": {
-    "en": "A big umbrella behind a tiled roof, with someone in its shade.",
-    "zh": "瓦屋顶后面的一把大伞，伞下有人。",
+    "en": "A big umbrella, partly behind a tiled roof.",
+    "zh": "一把大伞，被瓦屋顶挡住一部分。",
     "mark": "seen"
    },
    "ground": [],
@@ -7085,8 +7132,8 @@
     "zh": "大伞"
    },
    "about": {
-    "en": "A big umbrella between two mat roofs, with someone in its shade.",
-    "zh": "两座席顶之间的一把大伞，伞下有人。",
+    "en": "A big umbrella between two mat roofs.",
+    "zh": "两座席顶之间的一把大伞。",
     "mark": "seen"
    },
    "ground": [],
@@ -7160,8 +7207,8 @@
     "zh": "摊上的大伞"
    },
    "about": {
-    "en": "A big umbrella on the far bank, over a stall table set with round dishes.",
-    "zh": "对岸的一把大伞，伞下的摊桌上摆着圆盘。",
+    "en": "A big umbrella on the far bank, over a stall table.",
+    "zh": "对岸的一把大伞，伞下有一张摊桌。",
     "mark": "seen"
    },
    "ground": [],
@@ -7997,9 +8044,9 @@
     "zh": "长桌上的遮棚"
    },
    "about": {
-    "en": "An awning over a long table on the far bank, cut by the top edge of the painting.",
-    "zh": "对岸长桌上方的遮棚，被画的上边缘切断。",
-    "mark": "seen"
+    "en": "A long table on the far bank at the top edge of the painting, perhaps under an awning.",
+    "zh": "对岸紧靠画面上沿的一张长桌，上方也许有遮棚。",
+    "mark": "uncertain"
    },
    "ground": [],
    "census_box": [18790, 0, 18962, 62],
@@ -8290,8 +8337,8 @@
     "zh": "桥上食摊的席棚"
    },
    "about": {
-    "en": "A mat awning over a stall on the bridge that sells food from round trays.",
-    "zh": "桥上食摊的席棚，摊上用圆盘盛着食物。",
+    "en": "A mat awning over a stall on the bridge, with round trays on its table.",
+    "zh": "桥上摊子的席棚，摊桌上摆着圆盘。",
     "mark": "seen"
    },
    "ground": [
@@ -9028,11 +9075,9 @@
     "zh": "三幅酒旗"
    },
    "about": {
-    "en": "A striped banner on a long pole, the sign of a wineshop.",
-    "zh": "挂在长杆上的条纹旗，是酒店的标志。",
-    "mark": "seen",
-    "src": "hansen-1996",
-    "where": "section 15, PDF page 39 of the booklet on the journal’s site"
+    "en": "A striped banner hung from a long pole beside the wineshop.",
+    "zh": "脚店旁长杆上挂着的一面条纹旗。",
+    "mark": "seen"
    },
    "ground": [],
    "census_box": [16574, 880, 16786, 1112],
@@ -9054,8 +9099,8 @@
      "shown": "banner",
      "not_shown": "back",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 15, PDF page 39 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 16574 880 16786 1112",
      "faces": {
       "banner": 4,
       "back": 4
@@ -9070,8 +9115,8 @@
      "shown": "banner",
      "not_shown": "back",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 15, PDF page 39 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 16574 880 16786 1112",
      "faces": {
       "back": 3,
       "banner": 3
@@ -9086,8 +9131,8 @@
      "shown": "banner",
      "not_shown": "back",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 15, PDF page 39 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 16574 880 16786 1112",
      "faces": {
       "banner": 4,
       "back": 4
@@ -9102,8 +9147,8 @@
      "shown": "banner",
      "not_shown": "back",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 15, PDF page 39 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 16574 880 16786 1112",
      "faces": {
       "banner": 4,
       "back": 4
@@ -9118,8 +9163,8 @@
      "shown": "banner",
      "not_shown": "back",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 15, PDF page 39 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 16574 880 16786 1112",
      "faces": {
       "banner": 12,
       "back": 12
@@ -9134,8 +9179,8 @@
      "shown": "banner",
      "not_shown": "back",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 15, PDF page 39 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 16574 880 16786 1112",
      "faces": {
       "banner": 4,
       "back": 4
@@ -9150,8 +9195,8 @@
      "shown": "banner",
      "not_shown": "back",
      "mark": "seen",
-     "source": "hansen-1996",
-     "where": "section 15, PDF page 39 of the booklet on the journal’s site",
+     "source": null,
+     "where": "painting dots 16574 880 16786 1112",
      "faces": {
       "banner": 4,
       "back": 4
@@ -9214,8 +9259,8 @@
     "zh": "桥下遇险的船"
    },
    "about": {
-    "en": "A big boat at the bridge, its mast coming down while people hurry to help.",
-    "zh": "桥前的一条大船，桅杆正在放倒，众人忙着相助。",
+    "en": "A big boat at the bridge, its mast tilted low, with many people on board.",
+    "zh": "桥前的一条大船，桅杆斜斜放低，船上有许多人。",
     "mark": "seen"
    },
    "ground": [],
@@ -9318,8 +9363,8 @@
      "shown": "anchor",
      "not_shown": "back",
      "mark": "seen",
-     "source": "chang-2010",
-     "where": "printed page 76",
+     "source": null,
+     "where": "painting dots 18700 180 19690 810",
      "faces": {
       "anchor": 10,
       "back": 10
@@ -9568,14 +9613,14 @@
     {
      "id": "mast",
      "name": {
-      "en": "Two-legged mast, being laid down",
-      "zh": "正在放倒的人字桅"
+      "en": "Two-legged mast, tilted low",
+      "zh": "低低斜着的人字桅"
      },
      "shown": "mast",
      "not_shown": "back",
      "mark": "seen",
-     "source": "green-1997",
-     "where": "printed page 11",
+     "source": null,
+     "where": "painting dots 18700 180 19690 810",
      "faces": {
       "mast": 14,
       "back": 13
@@ -10457,8 +10502,8 @@
     {
      "id": "side-bundles",
      "name": {
-      "en": "Boards and bamboo bundles fixed along the side",
-      "zh": "船侧系着的木板与竹束"
+      "en": "Boards and long bundles fixed along the side",
+      "zh": "船侧系着的木板和长捆束"
      },
      "shown": "side-bundle",
      "not_shown": "back",
@@ -10510,8 +10555,8 @@
      "shown": "mast-down",
      "not_shown": "back",
      "mark": "seen",
-     "source": "chang-2010",
-     "where": "printed page 75",
+     "source": null,
+     "where": "painting dots 16562 182 17545 366",
      "faces": {
       "mast-down": 8,
       "back": 10
@@ -10526,8 +10571,8 @@
      "shown": "mast-down",
      "not_shown": "back",
      "mark": "seen",
-     "source": "chang-2010",
-     "where": "printed page 75",
+     "source": null,
+     "where": "painting dots 16562 182 17545 366",
      "faces": {
       "mast-down": 4,
       "back": 3
@@ -11420,8 +11465,8 @@
      "shown": "mast-down",
      "not_shown": "back",
      "mark": "seen",
-     "source": "chang-2010",
-     "where": "printed page 75",
+     "source": null,
+     "where": "painting dots 18930 1035 19846 1205",
      "faces": {
       "hidden": 11,
       "back": 16
@@ -11848,8 +11893,8 @@
     "zh": "桥脚旁停泊的小船"
    },
    "about": {
-    "en": "Perhaps one end of a small boat, bound with rope, behind the foot of the bridge.",
-    "zh": "桥脚后缠着绳的长木，可能是一条小船的一端。",
+    "en": "A long curved timber bound with rope by the bridge foot, perhaps part of a small boat.",
+    "zh": "桥脚旁一根缠着绳的弯长木，可能是小船的一部分。",
     "mark": "reading"
    },
    "ground": [],
@@ -11867,8 +11912,8 @@
     {
      "id": "hull",
      "name": {
-      "en": "Plank hull",
-      "zh": "木板船身"
+      "en": "One long curved timber",
+      "zh": "一根弯弯的长木"
      },
      "shown": "bow-seen",
      "not_shown": "hull-back",
@@ -12082,8 +12127,8 @@
     "zh": "伞下的桌凳"
    },
    "about": {
-    "en": "A table with benches, set out for guests under two big umbrellas.",
-    "zh": "两把大伞下为客人摆好的桌凳。",
+    "en": "A table with benches under two big umbrellas.",
+    "zh": "两把大伞下的桌子和长凳。",
     "mark": "seen"
    },
    "ground": [],
@@ -12248,13 +12293,13 @@
    "census": "bridge-o-15",
    "kind": "object",
    "name": {
-    "en": "Tall brown pack above the crowd",
-    "zh": "人群上方的高背架"
+    "en": "Tall brown shape above the crowd",
+    "zh": "人群上方的高高的褐色东西"
    },
    "about": {
-    "en": "A tall brown pack that rises above the crowd on the bridge.",
-    "zh": "高出桥上人群的褐色背架。",
-    "mark": "seen"
+    "en": "A tall brown shape above the crowd on the bridge, perhaps a load.",
+    "zh": "桥上人群上方一件高高的褐色东西，也许是货物。",
+    "mark": "uncertain"
    },
    "ground": [],
    "census_box": [18530, 160, 18590, 215],
@@ -12275,8 +12320,8 @@
     {
      "id": "it",
      "name": {
-      "en": "Tall brown pack above the crowd",
-      "zh": "人群上方的高背架"
+      "en": "Tall brown shape above the crowd",
+      "zh": "人群上方的高高的褐色东西"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -12295,13 +12340,13 @@
    "census": "bridge-o-16",
    "kind": "object",
    "name": {
-    "en": "Bowls on the table under the mat shed",
-    "zh": "席棚桌上的碗"
+    "en": "Small things on the table under the mat shed",
+    "zh": "席棚桌上的小东西"
    },
    "about": {
-    "en": "Bowls on a table under the mat shed by the bridge.",
-    "zh": "桥边席棚下桌上的碗。",
-    "mark": "seen"
+    "en": "Small things on a table under the mat shed, perhaps bowls and boxes.",
+    "zh": "席棚下桌上的一些小东西，也许是碗和盒子。",
+    "mark": "uncertain"
    },
    "ground": [],
    "census_box": [18380, 1190, 18530, 1260],
@@ -12317,8 +12362,8 @@
     {
      "id": "it",
      "name": {
-      "en": "Bowls on the table under the mat shed",
-      "zh": "席棚桌上的碗"
+      "en": "Small things on the table under the mat shed",
+      "zh": "席棚桌上的小东西"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -12338,13 +12383,13 @@
    "census": "bridge-o-17",
    "kind": "object",
    "name": {
-    "en": "Slatted load behind the rider",
-    "zh": "骑者身后的条状货"
+    "en": "Slatted or striped thing behind the rider",
+    "zh": "骑者身后带条纹的东西"
    },
    "about": {
-    "en": "A slatted load carried behind the rider on the bridge.",
-    "zh": "桥上骑者身后驮着的条状货。",
-    "mark": "seen"
+    "en": "A slatted or striped thing behind the rider, perhaps a load; how it is borne is unclear.",
+    "zh": "骑者身后一件带条纹的东西，也许是货物；看不出怎样携带。",
+    "mark": "uncertain"
    },
    "ground": [],
    "census_box": [18320, 178, 18415, 240],
@@ -12365,8 +12410,8 @@
     {
      "id": "it",
      "name": {
-      "en": "Slatted load behind the rider",
-      "zh": "骑者身后的条状货"
+      "en": "Slatted or striped thing behind the rider",
+      "zh": "骑者身后带条纹的东西"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -12433,13 +12478,13 @@
    "census": "bridge-o-19",
    "kind": "object",
    "name": {
-    "en": "Pale hanging loads",
-    "zh": "浅色挂货"
+    "en": "Hanging loads in the crowd",
+    "zh": "人群中挂着的货物"
    },
    "about": {
-    "en": "Pale loads that hang above the crowd on the bridge.",
-    "zh": "悬在桥上人群上方的浅色货物。",
-    "mark": "seen"
+    "en": "Loads hanging in the crowd on the bridge; the pale one is perhaps the big sack beside it.",
+    "zh": "桥上人群中挂着的货物，浅色的一件也许就是旁边那只大袋。",
+    "mark": "uncertain"
    },
    "ground": [],
    "census_box": [18090, 205, 18150, 280],
@@ -12460,8 +12505,8 @@
     {
      "id": "it",
      "name": {
-      "en": "Pale hanging loads",
-      "zh": "浅色挂货"
+      "en": "Hanging loads in the crowd",
+      "zh": "人群中挂着的货物"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -12570,13 +12615,13 @@
    "census": "bridge-o-22",
    "kind": "object",
    "name": {
-    "en": "Stem hung with leaf-shaped goods",
-    "zh": "挂满叶形物的杆"
+    "en": "Stem with leaf-shaped pieces on both sides",
+    "zh": "两边满是叶形小片的杆子"
    },
    "about": {
-    "en": "A stem hung with leaf-shaped goods.",
-    "zh": "一根挂满叶形货物的杆子。",
-    "mark": "seen"
+    "en": "A stem with leaf-shaped pieces on both sides, perhaps goods.",
+    "zh": "一根杆子，两边满是叶形的小片，也许是货品。",
+    "mark": "uncertain"
    },
    "ground": [],
    "census_box": [17922, 1190, 18028, 1355],
@@ -12592,8 +12637,8 @@
     {
      "id": "it",
      "name": {
-      "en": "Stem hung with leaf-shaped goods",
-      "zh": "挂满叶形物的杆"
+      "en": "Stem with leaf-shaped pieces on both sides",
+      "zh": "两边满是叶形小片的杆子"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -12659,13 +12704,13 @@
    "census": "bridge-o-24",
    "kind": "object",
    "name": {
-    "en": "Stand with stacked trays",
-    "zh": "叠放托盘的架子"
+    "en": "Stand with level boards or trays",
+    "zh": "有几层平板或托盘的架子"
    },
    "about": {
-    "en": "A stand with trays stacked on it.",
-    "zh": "叠放着托盘的架子。",
-    "mark": "seen"
+    "en": "A stand with level boards, perhaps trays, beside the big umbrella.",
+    "zh": "大伞旁的一只架子，有几层平板，也许是托盘。",
+    "mark": "uncertain"
    },
    "ground": [],
    "census_box": [17800, 1038, 17845, 1100],
@@ -12686,8 +12731,8 @@
     {
      "id": "it",
      "name": {
-      "en": "Stand with stacked trays",
-      "zh": "叠放托盘的架子"
+      "en": "Stand with level boards or trays",
+      "zh": "有几层平板或托盘的架子"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -12707,12 +12752,12 @@
    "census": "bridge-o-25",
    "kind": "object",
    "name": {
-    "en": "Heaps of coiled and stacked goods",
-    "zh": "成堆的盘绕货物"
+    "en": "Heaps of coiled and stacked things",
+    "zh": "成堆盘绕的东西"
    },
    "about": {
-    "en": "Coiled and stacked goods, laid out for sale on the bridge.",
-    "zh": "摆在桥上出售的成堆盘绕货物。",
+    "en": "Coiled and stacked things beside the mat awning on the bridge.",
+    "zh": "桥上席棚旁成堆盘绕的东西。",
     "mark": "seen"
    },
    "ground": [],
@@ -12734,8 +12779,8 @@
     {
      "id": "it",
      "name": {
-      "en": "Heaps of coiled and stacked goods",
-      "zh": "成堆的盘绕货物"
+      "en": "Heaps of coiled and stacked things",
+      "zh": "成堆盘绕的东西"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -12755,13 +12800,13 @@
    "census": "bridge-o-26",
    "kind": "object",
    "name": {
-    "en": "Turned stand at the drinks stall",
-    "zh": "饮子摊的旋制立架"
+    "en": "Ringed upright under the umbrella",
+    "zh": "伞下带环纹的立柱"
    },
    "about": {
-    "en": "A turned stand under the umbrellas of the drinks stall.",
-    "zh": "饮子摊伞下的一只旋制立架。",
-    "mark": "seen"
+    "en": "A ringed upright under the umbrella, perhaps a stand, vessels or the umbrella’s pole.",
+    "zh": "伞下一根带环纹的立柱，也许是架子、器皿或伞杆。",
+    "mark": "uncertain"
    },
    "ground": [],
    "census_box": [17725, 1445, 17765, 1520],
@@ -12777,8 +12822,8 @@
     {
      "id": "it",
      "name": {
-      "en": "Turned stand at the drinks stall",
-      "zh": "饮子摊的旋制立架"
+      "en": "Ringed upright under the umbrella",
+      "zh": "伞下带环纹的立柱"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -12813,12 +12858,12 @@
    "census": "bridge-o-27",
    "kind": "object",
    "name": {
-    "en": "Stall table with round trays of food",
-    "zh": "摆圆盘食物的摊桌"
+    "en": "Stall table with round trays",
+    "zh": "摆着圆盘的摊桌"
    },
    "about": {
-    "en": "A stall table on the bridge, set with round trays of food.",
-    "zh": "桥上的摊桌，摆着一盘盘食物。",
+    "en": "A stall table on the bridge, set with round trays.",
+    "zh": "桥上的摊桌，摆着一只只圆盘。",
     "mark": "seen"
    },
    "ground": [],
@@ -12840,8 +12885,8 @@
     {
      "id": "it",
      "name": {
-      "en": "Stall table with round trays of food",
-      "zh": "摆圆盘食物的摊桌"
+      "en": "Stall table with round trays",
+      "zh": "摆着圆盘的摊桌"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -12861,12 +12906,12 @@
    "census": "bridge-o-28",
    "kind": "object",
    "name": {
-    "en": "Dark woven box at the stall",
-    "zh": "摊边的深色编箱"
+    "en": "Dark woven box or basket at the stall",
+    "zh": "摊边的深色编箱或篮子"
    },
    "about": {
-    "en": "A dark woven box that stands beside the food stall.",
-    "zh": "食摊旁的一只深色编箱。",
+    "en": "A dark woven box or basket beside the stall.",
+    "zh": "摊旁的一只深色编箱或篮子。",
     "mark": "seen"
    },
    "ground": [],
@@ -12888,8 +12933,8 @@
     {
      "id": "it",
      "name": {
-      "en": "Dark woven box at the stall",
-      "zh": "摊边的深色编箱"
+      "en": "Dark woven box or basket at the stall",
+      "zh": "摊边的深色编箱或篮子"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -12959,8 +13004,8 @@
     "zh": "折叠架上的大圆盘"
    },
    "about": {
-    "en": "A large round tray of food on a folding stand.",
-    "zh": "架在折叠架上的一只大圆食盘。",
+    "en": "A large round tray on a folding stand.",
+    "zh": "架在折叠架上的一只大圆盘。",
     "mark": "seen"
    },
    "ground": [],
@@ -13322,8 +13367,8 @@
     "zh": "棚下桌凳"
    },
    "about": {
-    "en": "Tables and stools for the guests of the mat-roofed shed.",
-    "zh": "席顶棚子里供客人用的桌凳。",
+    "en": "Tables and stools under the mat-roofed shed.",
+    "zh": "席顶棚子下的桌凳。",
     "mark": "seen"
    },
    "ground": [],
@@ -13403,13 +13448,13 @@
    "census": "bridge-o-40",
    "kind": "object",
    "name": {
-    "en": "Bottles on small stands and a tray",
-    "zh": "小架和托盘上的瓶"
+    "en": "Upright pale things on small stands and a tray",
+    "zh": "小架和托盘上立着的浅色小件"
    },
    "about": {
-    "en": "Bottles on small stands and a tray.",
-    "zh": "摆在小架和托盘上的瓶子。",
-    "mark": "seen"
+    "en": "Upright pale things on small stands and a tray, perhaps bottles or cups.",
+    "zh": "小架和托盘上立着的浅色小件，也许是瓶子或杯子。",
+    "mark": "uncertain"
    },
    "ground": [],
    "census_box": [16784, 1118, 16975, 1250],
@@ -13425,8 +13470,8 @@
     {
      "id": "it",
      "name": {
-      "en": "Bottles on small stands and a tray",
-      "zh": "小架和托盘上的瓶"
+      "en": "Upright pale things on small stands and a tray",
+      "zh": "小架和托盘上立着的浅色小件"
      },
      "shown": "goods",
      "not_shown": "back",
@@ -13577,8 +13622,8 @@
     "zh": "卸了牲口的货车"
    },
    "about": {
-    "en": "A loaded cart whose animals have been taken out, waiting near the wineshop.",
-    "zh": "停在脚店附近的一辆货车，牲口已经卸下。",
+    "en": "A loaded cart near the wineshop, with no animal in its shafts.",
+    "zh": "脚店附近一辆满载的车，辕间没有牲口。",
     "mark": "seen"
    },
    "ground": [],
@@ -13765,8 +13810,8 @@
      "shown": "cart-props",
      "not_shown": "cart-back",
      "mark": "seen",
-     "source": "dongjing-meng-hua-lu",
-     "where": "chapter 3, on carrying and hauling (般載雜賣): image 31, left page",
+     "source": null,
+     "where": "painting dots 16632 1278 17030 1552",
      "faces": {
       "cart-back": 14,
       "cart-props": 10

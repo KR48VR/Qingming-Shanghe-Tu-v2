@@ -1178,8 +1178,9 @@
 "why_zh":"画中可见。"
 },
 "now":{
-"en":"Painted here: no load seen; head low beside a tree trunk. Slim legs and long face; faint.",
-"zh":"看不见驮货；在树干旁低着头。细腿、长脸；画迹很淡。",
+"en":"Painted here: perhaps loaded: two pale rounded outlines with a dark band between them lie over its back; head low beside a tree trunk. Slim legs and long face; faint.",
+"zh":"也许驮着货：背上有两块浅色的圆形轮廓，中间一道深色；在树干旁低着头。细腿、长脸；画迹很淡。",
+"mark":"uncertain",
 "because":"seen",
 "at":[
 18759,
@@ -1364,8 +1365,8 @@
 "why_zh":"画中可见。"
 },
 "now":{
-"en":"Painted here: loaded with light rounded sacks. Dark head held low; most of the body is behind the load.",
-"zh":"驮着浅色的圆布袋。深色的头低垂着；身体大半在驮的货物后面。",
+"en":"Painted here: loaded with light rounded sacks. Dark head held low; neck, shoulder and flank show below the sacks; the sedan chair hides the rear.",
+"zh":"驮着浅色的圆布袋。深色的头低垂着；袋子下面露出颈、肩和身侧；臀部被轿子挡住。",
 "because":"seen",
 "at":[
 17878,
@@ -2368,8 +2369,9 @@
 "why_zh":"在船上"
 },
 "now":{
-"en":"Head and shoulders show above the roof line of the near boat.",
-"zh":"近处船的船篷上方露出头和肩。",
+"en":"Two dark head shapes show side by side above the roof of the near boat, with light shoulders below. Whether they are one head parted by damage to the silk or two people cannot be told.",
+"zh":"近处船的船篷上方并排露出两个深色的头形，下面是浅色的肩。是绢面破损把一个头分成两半，还是两个人，看不清。",
+"mark":"uncertain",
 "because":"seen",
 "at":[
 19365,
