@@ -58,7 +58,8 @@ function sayAll() {
 function sayFailed() { if (window.first) first.done = true;      // the counter of loading falls silent, whatever still comes in
   const a = document.createElement('a'); a.href = '../#at-' + here; a.textContent = t('back'); $('wait').replaceChildren(t('failed') + ' ', a); }
 $('lang').onclick = () => { $('news').textContent = '';      // what was last said aloud was said in the other language
-  setLang(lang === 'zh' ? 'en' : 'zh'); try { localStorage.setItem('river-atlas-lang', lang); } catch { /* fine */ } sayAll(); if (open) news(t('nowLang')); };
+  setLang(lang === 'zh' ? 'en' : 'zh'); try { localStorage.setItem('river-atlas-lang', lang); } catch { /* fine */ } if (asked.has('lang')) { const u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(history.state, '', u.pathname + u.search.replace(/%2C/gi, ',') + u.hash); }      // a link that asked for the other language must not bring it back
+  sayAll(); if (open) news(t('nowLang')); };
 
 /** Buttons and labels follow what is so. */
 function state() {
@@ -81,10 +82,10 @@ function whereAt() {
 /** Whether someone just outside looks back at what is built, near enough to see it. */
 function facesBuilt() { if (!reach || paint) return false; const d = mover.X < reach[0] ? reach[0] - mover.X : mover.X - reach[1]; return d < 45 && Math.sin(mover.yaw) * (mover.X < reach[0] ? 1 : -1) > .35; }
 /** At the end of the world a walker is stopped (world.js, outward) while there is still ground to see. A line says so, for as long as they face that way: once stopped, it is
-    the way last asked for that counts, turned with the eyes, so that it goes when they turn back. */
+    the way last asked for that counts, turned with the eyes, so that it goes when they turn back. In the air it shows as soon as little of the world is left before the eyes (move.js, inView). */
 let ended = false, went = [1, 0];
 function atEnd() {
-  if (!open || paint || still || glide || mover.mode !== 'walk') return false; if (want.ahead || want.side) went = [want.ahead, want.side]; else if (!ended) return false;
+  if (!open || paint || still || glide) return false; if (mover.mode !== 'walk') return mover.atEdge(ended); if (want.ahead || want.side) went = [want.ahead, want.side]; else if (!ended) return false;
   const n = Math.hypot(...went), s = Math.sin(mover.yaw), c = Math.cos(mover.yaw), x = (s * went[0] + c * went[1]) / n, z = (-c * went[0] + s * went[1]) / n;
   if (world.outward(mover.X, mover.Z, x, z) < .2) return true; const q = Q.seenAt(mover.X + x * .4, 0, mover.Z + z * .4), out = q[0] < 40 || q[0] > P.PAINTING.w - 40; return out;      // the two ends of the scroll itself
 }
@@ -242,11 +243,12 @@ new ResizeObserver(() => { if (renderer && !failed) resize(); }).observe(stage);
 /** The panels stand clear of the controls (--bar). The pad and the arrows stand clear of as many rows as the controls can ever take
     here (--most), so that they stay where the thumb has found them when time starts. */
 function barHeight() {
+  const card = $('card'); if (!card.hidden) { document.documentElement.style.setProperty('--card', card.offsetHeight + 'px'); }      // with a card open the one button that stays stands right beside it
   const bar = $('bar'), h = bar.offsetHeight; if (h) document.documentElement.style.setProperty('--bar', h + 'px'); if (!h || paint || still || !$('card').hidden) return;
   const was = ['pace', 'moment'].map(i => $(i).hidden), word = $('time').textContent, clock = $('clock').textContent; let most = 0; $('pace').hidden = $('moment').hidden = false; for (const w of ['time', 'pause']) { $('time').textContent = t(w); most = Math.max(most, bar.offsetHeight); }
   $('time').textContent = word; $('clock').textContent = clock; ['pace', 'moment'].forEach((i, n) => { $(i).hidden = was[n]; }); document.documentElement.style.setProperty('--most', most + 'px');
 }
-addEventListener('resize', () => barHeight()); new ResizeObserver(() => { const h = $('bar').offsetHeight; if (h) document.documentElement.style.setProperty('--bar', h + 'px'); }).observe($('bar'));
+addEventListener('resize', () => barHeight()); new ResizeObserver(() => { const h = $('bar').offsetHeight; if (h) document.documentElement.style.setProperty('--bar', h + 'px'); }).observe($('bar')); new ResizeObserver(() => barHeight()).observe($('card'));
 
 /* THE LENS. 60 degrees from corner to corner, on any screen: a little wider than the 53 of a normal lens (so that a phone
    held upright is not a keyhole), and far from the wide lens this page had before, which pulled things apart at the edges
@@ -329,6 +331,7 @@ stage.addEventListener('pointermove', e => {
   else if (!still) mover.drag(-dx * .0042, dy * .0036);
 });
 const upAt = e => { const was = pressed; touches.delete(e.pointerId); pressed = null; if (e.type === 'pointerup' && was && was.far < 6 && e.timeStamp - was.at < 700 && open) ask(e.offsetX, e.offsetY); };
+stage.addEventListener('touchend', e => e.preventDefault(), { passive: false });      // a finger's tap is done with at pointerup; the click a browser sends after it would press whatever has just opened under the finger
 stage.addEventListener('pointerup', upAt); stage.addEventListener('pointercancel', upAt);
 stage.addEventListener('wheel', e => { e.preventDefault(); if (!open) return; const d = Math.max(-1, Math.min(1, e.deltaY / 100)); if (paint) { paint.h *= 1 + d * .12; keepPaint(); redraw(); } else if (!still) { if (mover.mode === 'walk') mover.drag(0, -d * .06); else mover.v.climb += d * 5; } }, { passive: false });
 
@@ -462,6 +465,7 @@ function detail(a) {
   const c = make('canvas'), box = { x0: cx - w / 2, x1: cx + w / 2, y0: cy - h / 2, y1: cy + h / 2 }; c.width = 680; c.height = Math.round(680 * h / w); c.setAttribute('role', 'img'); c.setAttribute('aria-label', t('detail'));
   const g = c.getContext('2d'); let tries = 0; const paintIt = () => { if (!drawPainting(g, box, c.width, c.height) && tries++ < 60) setTimeout(paintIt, 120); }; paintIt(); return c;
 }
+const onItsSide = matchMedia('(max-height: 480px) and (min-width: 481px)');      // as in app.css
 /** The card: short first (its name, its mark, a sentence or two, and the painting's own detail), the rest under "More". */
 function showCard() {
   const { a, x, y, all } = asking, box = $('card'), e = a.e, bare = a.off || a.mark === 'none' || !e, lines = everything(a), top = lead(bare ? null : seenFrom(a), lines, bare ? null : e.name || kinds[e.kind].name), i = lang === 'zh' ? 'zh' : 'en';
@@ -471,8 +475,8 @@ function showCard() {
   const rest = make('div', 'rest'); rest.hidden = !all; rest.id = 'card-rest';
   const told = new Set(), about = top.first?.mark ? [{ ...top.first }, ...lines] : lines; for (const l of about) { const p = make('p', l.note ? 'note' : ''); if (!l.note) p.append(badge(l.mark)); p.append(l[i] || l.en); const c = cite(l.src, i); if (c) p.append(make('span', 'src', t('source') + (told.has(c) ? t('asAbove').replace('{name}', cite(l.src.map(q => ({ id: q.id })), i)) : c))); told.add(c); rest.append(p); } rest.append(make('p', 'who', t('who')));
   const foot = make('div', 'foot'), more = make('button', '', t(all ? 'lessOf' : 'more')); more.type = 'button'; more.setAttribute('aria-expanded', String(all)); more.setAttribute('aria-controls', rest.id); more.onclick = () => { asking.all = !asking.all; showCard(); box.querySelector('.foot > button:last-of-type').focus({ preventScroll: true }); };
-  if (translated(top, i)) foot.append(make('div', 'who', t('whoShort'))); if (all) { foot.append(marksButton()); if (!still && !paint) { const b = make('button', 'cardtime', t(world.clock.running ? 'pause' : 'time')); b.type = 'button'; b.onclick = () => { $('time').click(); b.textContent = t(world.clock.running ? 'pause' : 'time'); }; foot.append(b); } } foot.append(more); box.append(rest, foot);
-  box.classList.toggle('low', y < stage.clientHeight / 2); box.classList.toggle('right', x < 430);      // away from what was tapped
+  if (translated(top, i)) foot.append(make('div', 'who', t('whoShort'))); if (all) foot.append(marksButton()); if (!still && !paint) { const b = make('button', 'cardtime', t(world.clock.running ? 'pause' : 'time')); b.type = 'button'; b.onclick = () => { $('time').click(); b.textContent = t(world.clock.running ? 'pause' : 'time'); }; foot.append(b); } foot.append(more); box.append(rest, foot);
+  box.classList.toggle('low', y < stage.clientHeight / 2); box.classList.toggle('right', x < (onItsSide.matches ? stage.clientWidth / 2 : 430));      // away from what was tapped
   box.hidden = false; box.scrollTop = 0; state();
 }
 

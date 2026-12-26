@@ -2,6 +2,8 @@
      walk   at eye height on the ground, the same height everywhere, for the world is a place (place.js); not into water (except over a bridge), a building, or off the scroll
      fly    a small drone: forward and back, turn, climb, tilt
      soar   high above, gliding along and across the scroll, looking down like a bird
+   In the air nobody is fenced in by a line on the ground: what counts is what the eye still has of the world (inView). Where the way ahead would leave nothing but bare silk before it, one is eased to a stop
+   while there is still ground to see; and whoever goes on pushing there is turned back toward the bridge.
    What the visitor asks for comes in as `want`: ahead, side, turn, climb, tilt, each from -1 to 1. */
 import * as P from './painter.js';
 import * as Q from './place.js';
@@ -9,14 +11,17 @@ import * as Q from './place.js';
 export const EYE = Q.TRUE_EYE;                          // metres, the same everywhere
 const LIMIT = { walk: { pace: 2.6, turn: 1.1 }, fly: { pace: 11, turn: .95 }, soar: { pace: 34, turn: .6 } };
 const HEIGHT = { fly: [1.6, 42], soar: [38, 150] }, TILT = { walk: [-.75, .6], fly: [-1.2, .5], soar: [-1.35, -.45] };
+const LEVEL = { fly: -.32, soar: -.95 };                  // how a flyer and a soarer look when they set out
+const CLEAR = { fly: 200, soar: 400 };                    // metres: ground farther off than this is all but lost in the mist (MISTS, main.js)
+export const STOP = .1, TELL = .24;                       // parts of the picture that are ground of the world: at TELL one begins to slow, and the line that tells the world's end shows; at STOP there is no farther
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 export class Mover {
-  constructor(world) { this.world = world; this.size = 1; this.mode = 'walk'; this.X = this.Z = 0; this.Y = EYE; this.floor = 0; this.yaw = -Math.PI / 2; this.pitch = 0; this.v = { ahead: 0, side: 0, climb: 0 }; this.w = { turn: 0, tilt: 0 }; this.look = { yaw: 0, pitch: 0 }; }
+  constructor(world) { this.world = world; this.size = 1; this.mode = 'walk'; this.X = this.Z = 0; this.Y = EYE; this.floor = 0; this.yaw = -Math.PI / 2; this.pitch = 0; this.v = { ahead: 0, side: 0, climb: 0 }; this.w = { turn: 0, tilt: 0 }; this.look = { yaw: 0, pitch: 0 }; this.pushed = 0; this.turning = false; }
 
   /** Go to a place at once. spot: {X, Z, yaw, pitch, Y}. yaw 0 looks into the picture, -90 degrees along it to the left. */
   put(mode, s) {
-    this.mode = mode; this.X = s.X; this.Z = s.Z; this.yaw = s.yaw; this.v = { ahead: 0, side: 0, climb: 0 }; this.w = { turn: 0, tilt: 0 }; this.look = { yaw: 0, pitch: 0 };
+    this.pushed = 0; this.turning = false; this.mode = mode; this.X = s.X; this.Z = s.Z; this.yaw = s.yaw; this.v = { ahead: 0, side: 0, climb: 0 }; this.w = { turn: 0, tilt: 0 }; this.look = { yaw: 0, pitch: 0 };
     if (mode === 'walk') { this.settle(s.Y, s.exactly); this.Y = this.floor + EYE * this.size; this.pitch = s.pitch ?? 0; }
     else if (s.exactly) { this.Y = s.Y; this.pitch = s.pitch; }      // by link: just there
     else { this.Y = clamp(s.Y ?? (mode === 'fly' ? 11 : 62), ...HEIGHT[mode]); this.pitch = s.pitch ?? (mode === 'fly' ? -.32 : -.95); }
@@ -42,7 +47,8 @@ export class Mover {
     this.w.turn += (want.turn * L.turn - this.w.turn) * soft; this.w.tilt += (want.tilt * .7 - this.w.tilt) * soft;
     const part = 1 - Math.exp(-dt / .07), dy = this.look.yaw * part, dp = this.look.pitch * part; this.look.yaw -= dy; this.look.pitch -= dp;
     this.yaw += this.w.turn * dt + dy; this.pitch = clamp(this.pitch + this.w.tilt * dt + dp, ...TILT[this.mode]);
-    const s = Math.sin(this.yaw), c = Math.cos(this.yaw), dX = (s * this.v.ahead + c * this.v.side) * dt, dZ = (-c * this.v.ahead + s * this.v.side) * dt;
+    let ahead = this.v.ahead, aside = this.v.side; if (this.mode !== 'walk') { const s = Math.sin(this.yaw), c = Math.cos(this.yaw), f = Math.sign(ahead), a = Math.sign(aside), k = f ? this.wayOn(s * f, -c * f, f > 0) : 1; ahead *= k; if (a) aside *= this.wayOn(c * a, s * a, false); this.turnBack(dt, want, k); }
+    const s = Math.sin(this.yaw), c = Math.cos(this.yaw), dX = (s * ahead + c * aside) * dt, dZ = (-c * ahead + s * aside) * dt;
     if (this.mode === 'walk') this.walk(dX, dZ, dt); else this.glide(dX, dZ, dt);
   }
   /** One step on foot: on dry ground, short of walls, half a metre from everybody. Where somebody stands in the way one goes round them, on the side one has begun with. */
@@ -68,6 +74,25 @@ export class Mover {
       if (!best) return; [this.X, this.Z, now] = best; this.floor = w.standAt(this.X, this.Z, this.floor).Y;
     }
   }
+  /** How much of the picture is ground of the world, 0 to 1, looked at from a place in the air: not beyond where the world ends (world.js, setEdge), nor lost in the mist. */
+  inView(X = this.X, Z = this.Z, yaw = this.yaw, pitch = this.pitch) {
+    const w = this.world, l = this.lens; if (!w.edgeAt || !l) return 1; const across = 9, down = 16, s = Math.sin(yaw), c = Math.cos(yaw), sp = Math.sin(pitch), cp = Math.cos(pitch), far = CLEAR[this.mode] || 100; let n = 0;
+    for (let j = 0; j < down; j++) { const v = (1 - (2 * j + 1) / down) * l.up, y = v * cp + sp, f = cp - v * sp; if (y > -1e-3) continue; const t = -this.Y / y; for (let i = 0; i < across; i++) { const r = ((2 * i + 1) / across - 1) * l.out; if (t * Math.hypot(r, y, f) > far) continue; const x = X + t * (r * c + f * s), z = Z + t * (r * s - f * c); if (x < 3 || x > 423) continue; const [a, b] = w.edgeAt(x); if (z > a - 2 && z < b + 2) n++; } }
+    return n / across / down;
+  }
+  /** How freely one goes on along (x, z): 1, less and less, 0. Whatever brings more of the world before the eye is always free. Straight ahead, where it brings neither more nor less of nothing, it is not. */
+  wayOn(x, z, ahead) { const m = this.mode === 'soar' ? 8 : 3, now = this.inView(), then = this.inView(this.X + x * m, this.Z + z * m); if (then > now || (!ahead && then === now)) return 1; const t = clamp((then - STOP) / (TELL - STOP), 0, 1); return t * t * (3 - 2 * t); }
+  /** Whether the world is all but out of sight. Not so for someone who only looks up at the sky. told: whether the line shows already; it does not flicker. */
+  atEdge(told) { return this.inView(this.X, this.Z, this.yaw, Math.min(this.pitch, LEVEL[this.mode])) < TELL + (told ? .03 : 0) && this.inView() < TELL + (told ? .03 : 0); }
+  /** Which way is back: to the bridge; from close above it, along the scroll. */
+  homeward() { const f = this.world.places.frame, a = f.near_foot.centre, b = f.far_foot.centre, x = (a[0] + b[0]) / 2 - this.X, z = (a[1] + b[1]) / 2 - this.Z; return Math.hypot(x, z) > (this.mode === 'soar' ? 45 : 16) ? Math.atan2(x, -z) : Math.sin(this.yaw) < 0 ? -Math.PI / 2 : Math.PI / 2; }
+  /** Whoever goes on pushing where there is no farther is turned round, no faster than they would turn themselves, until the way back lies before them. Only while they push, and never against their own hands. */
+  turnBack(dt, want, k) {
+    if (want.ahead < .3 || want.turn || want.tilt || Math.abs(this.look.yaw) + Math.abs(this.look.pitch) > .01) { this.pushed = 0; this.turning = false; return; }
+    if (!this.turning) { this.pushed = k < .12 ? this.pushed + dt : 0; if (this.pushed < .8) return; this.turning = true; this.home = this.homeward(); this.spin = 0; }
+    const off = Math.atan2(Math.sin(this.home - this.yaw), Math.cos(this.home - this.yaw)), low = this.inView(this.X, this.Z, this.home) < TELL ? LEVEL[this.mode] - this.pitch : 0, most = LIMIT[this.mode].turn;
+    this.spin += (clamp(off * 1.8, -most, most) - this.spin) * (1 - Math.exp(-dt / .3)); this.yaw += this.spin * dt; this.pitch += clamp(low * 1.8, -.7, .7) * dt; if (Math.abs(off) < .08 && Math.abs(low) < .08) { this.turning = false; this.pushed = 0; }
+  }
   glide(dX, dZ, dt) {
     const [lo, hi] = HEIGHT[this.mode], r = P.reach(), X = this.X + dX, Z = this.Z + dZ;
     this.X = clamp(X, r.left + 2, r.right - 2); const deep = Q.dotsOf(this.X, 0)[0];
@@ -76,6 +101,6 @@ export class Mover {
     if (this.Y < floor - .01) this.Y += (floor + .02 - this.Y) * (1 - Math.exp(-dt / .4)) + Math.max(0, this.v.climb) * dt;      // eased up to where it flies, never snatched
     else this.Y = clamp(this.Y + this.v.climb * dt, floor, hi);
   }
-  aim(camera, fov) { camera.position.set(this.X, this.Y, this.Z); camera.rotation.set(this.pitch, -this.yaw, 0, 'YXZ'); camera.near = this.mode === 'walk' ? .12 * this.size : this.mode === 'fly' ? .15 : .6;      /* a flying eye passes close under eaves and umbrellas: they are not to be cut open */ camera.far = this.mode === 'soar' ? 900 : 420; if (fov) camera.fov = fov; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); }
+  aim(camera, fov) { camera.position.set(this.X, this.Y, this.Z); camera.rotation.set(this.pitch, -this.yaw, 0, 'YXZ'); camera.near = this.mode === 'walk' ? .12 * this.size : this.mode === 'fly' ? .15 : .6;      /* a flying eye passes close under eaves and umbrellas: they are not to be cut open */ camera.far = this.mode === 'soar' ? 900 : 420; if (fov) camera.fov = fov; const up = Math.tan(camera.fov * Math.PI / 360); this.lens = { up, out: up * camera.aspect }; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); }
   state() { return { mode: this.mode, X: this.X, Y: this.Y, Z: this.Z, yaw: this.yaw, pitch: this.pitch, floor: this.floor, size: this.size }; }
 }

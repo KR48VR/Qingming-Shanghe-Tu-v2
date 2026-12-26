@@ -1,7 +1,10 @@
 /* A building, for now: a plain pale block with ink edges, on the footprint traced from the painting, as high as the
    painting shows its ridge and front eave. The houses of the bridge stretch have real shapes (houses.js). */
+import { tops } from './wall.js';
 export const name = { en: 'Building', zh: '房屋' };
 
+/** The top of the wall under a building that stands on one: the highest that has the building's middle within its footing. Without one, nothing. */
+const wallUnder = f => { const x = f.reduce((s, p) => s + p[0] / f.length, 0), y = f.reduce((s, p) => s + p[1] / f.length, 0), on = [...tops.values()].filter(({ footprint: o }) => o.reduce((n, p, i) => { const q = o[(i + 1) % o.length]; return (p[1] > y) !== (q[1] > y) && x < p[0] + (q[0] - p[0]) * (y - p[1]) / (q[1] - p[1]) ? !n : n; }, false)); return on.length ? Math.max(...on.map(t => t.Y)) : Infinity; };
 const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 /** Where the ridge runs over the footprint, and how high ridge and eave are, in metres, read from the painting. */
 export function measure(e, P) {
@@ -23,7 +26,7 @@ export function draw(e, { P, pen, deckPoint }) {
   if (e.on === 'bridge') { stall(e, pen, deckPoint, P); return; }
   const f = e.footprint.map(p => { const q = P.toLevel(p[0], p[1]); return [q.X, q.Z]; }), m = measure(e, P);
   const q = m.along ? f : [f[1], f[2], f[3], f[0]];             // turned so that the ridge runs from side 3-0 to side 1-2
-  const up = e.floor_dots ? P.heightOf(e.footprint[0][0], (e.footprint[0][1] + e.footprint[2][1]) / 2, e.floor_dots) : 0;      // a tower stands on its base
+  const up = e.floor_dots ? Math.min(wallUnder(e.footprint), P.heightOf(e.footprint[0][0], (e.footprint[0][1] + e.footprint[2][1]) / 2, e.floor_dots)) : 0;      // a tower stands on its base: its roof stays as high as he drew it, and its walls come down to the top of the base as we built it, with no air between
   const [a, b, c, d] = q, at = (p, Y) => [p[0], Y || up, p[1]], E = m.eave, R = m.ridge, w = { width: .055, dark: .8 };
   const cut = [...(e.eave || []), ...(e.ridge || [])].some(p => p[1] > P.PAINTING.h - 8), roof = /thatch|reed|straw|mat\b/i.test(e.name.en + ' ' + e.why) ? 'thatch' : 'roof';      // cut: the bottom of the silk runs through its roof
   const g0 = mid(a, d), g1 = mid(b, c), out = (p, o, by) => { const n = Math.hypot(p[0] - o[0], p[1] - o[1]) || 1, s = by / n; return [p[0] + (p[0] - o[0]) * s, p[1] + (p[1] - o[1]) * s]; };

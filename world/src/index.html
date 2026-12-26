@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="app.css">
 <script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js" } }</script>
 <!-- the program files -->
-<script>/* The language, before anything is drawn: as the link asks (?lang=zh), as chosen here before, or as the browser is set. */
-(function () { var l = (/[?&]lang=(zh|en)/.exec(location.search) || [])[1]; try { l = l || localStorage.getItem('river-atlas-lang'); } catch (e) { /* storage may be closed off */ } if (!l) l = /^zh/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'zh' : 'en'; if (l === 'zh') { document.documentElement.lang = 'zh-Hans'; document.title = '清明上河图 · 立体长卷'; } })();</script>
+<script>/* The language, before anything is drawn: as the link asks (?lang=zh; the atlas is told too, so that the way back to the painting keeps it), as chosen here before, or as the browser is set. */
+(function () { var l = (/[?&]lang=(zh|en)/.exec(location.search) || [])[1]; try { if (l) localStorage.setItem('river-atlas-lang', l); else l = localStorage.getItem('river-atlas-lang'); } catch (e) { /* storage may be closed off */ } if (!l) l = /^zh/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '') ? 'zh' : 'en'; if (l === 'zh') { document.documentElement.lang = 'zh-Hans'; document.title = '清明上河图 · 立体长卷'; } })();</script>
 </head>
 <body>
 <header class="banner" id="banner">
