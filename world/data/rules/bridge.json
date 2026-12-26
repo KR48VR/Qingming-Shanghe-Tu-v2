@@ -14,8 +14,8 @@
    "sources": [
     {
      "id": "dongjing-meng-hua-lu",
-     "where": "chapter 1, on rivers (河道): image 10",
-     "where_zh": "卷一“河道”：图像第10幅",
+     "where": "chapter 1, on rivers (河道), leaf 3: image 10",
+     "where_zh": "卷一“河道”，第3叶：图像第10幅",
      "words": "從東水門外七里曰虹橋 其橋無柱 皆以巨木虛架 飾以丹雘 宛如飛虹",
      "translation": "The one seven li outside the East Water Gate is called the Rainbow Bridge. This bridge has no posts; it is all made of huge timbers framed over empty space, decorated with red paint, just like a rainbow in flight.",
      "read": "page picture, read once; a second check of the picture is still to be done",
@@ -180,8 +180,8 @@
    "sources": [
     {
      "id": "dongjing-meng-hua-lu",
-     "where": "chapter 1, on rivers (河道): image 10",
-     "where_zh": "卷一“河道”：图像第10幅",
+     "where": "chapter 1, on rivers (河道), leaf 3: image 10",
+     "where_zh": "卷一“河道”，第3叶：图像第10幅",
      "words": "飾以丹雘",
      "translation": "decorated with red paint",
      "read": "page picture, read once; a second check of the picture is still to be done",

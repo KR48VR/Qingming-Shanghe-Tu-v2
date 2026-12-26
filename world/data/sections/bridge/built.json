@@ -317,7 +317,7 @@
   "red-paint": {
    "mark": "reading",
    "source": "dongjing-meng-hua-lu",
-   "where": "chapter 1, on rivers (河道): image 10",
+   "where": "chapter 1, on rivers (河道), leaf 3: image 10",
    "rule": "bridge-red"
   },
   "red-paint-yuhui": {
@@ -914,7 +914,7 @@
     "zh": "一座大木桥，一跨过河，形如飞虹，水中不立柱。",
     "mark": "documented",
     "src": "dongjing-meng-hua-lu",
-    "where": "chapter 1, on rivers (河道): image 10"
+    "where": "chapter 1, on rivers (河道), leaf 3: image 10"
    },
    "ground": [
     "bridge-bridge-1"

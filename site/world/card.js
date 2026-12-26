@@ -20,7 +20,7 @@ const MORE = {
   'transcript, narrator, on the ramps at each end of the 1999 bridge': '文字稿，旁白，论1999年所建桥两端的引坡',
   'printed page 35, on the first bridge of this kind, at Qingzhou, not on this one': '印刷页码第35页，所论是青州最早的这种桥，并非此桥',
   'printed pages 9 and 11, on the hull types and on flush planks and nails': '印刷页码第9、11页，论船型以及平接的船板和钉',
-  'the painting itself': '画作本身', 'section 14': '第14节', 'section 15': '第15节',
+  'the painting itself': '画作本身', 'section 14': '第14节', 'section 15': '第15节', 'section 25': '第25节',
 };
 const CODE = () => new RegExp(`(?<![\\w-])(${Object.keys(book.names).sort((a, b) => b.length - a.length).join('|')})(?![\\w-])`, 'g');
 export const nameOf = (id, lang) => book.names[id]?.[lang] || '';

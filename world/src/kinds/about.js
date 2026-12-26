@@ -3,7 +3,7 @@
    cuts it. The places are written as the rule books write them (world/data/rules); world/checks/try_about.mjs holds every line to all this. */
 const H = (n, page) => ['hansen-1996', `section ${n}, PDF page ${page} of the booklet on the journal’s site`], STOOL = ['yuhui-2012', 'the part on customs and craft'], CITY = ['yuhui-2012', 'the part on the city seen from the air'];
 const LIST = {
-  bridge: ['documented', 'A great wooden bridge in one span, curved like a rainbow, with no post in the water.', '一座大木桥，一跨过河，形如飞虹，水中不立柱。', 'dongjing-meng-hua-lu', 'chapter 1, on rivers (河道): image 10'],
+  bridge: ['documented', 'A great wooden bridge in one span, curved like a rainbow, with no post in the water.', '一座大木桥，一跨过河，形如飞虹，水中不立柱。', 'dongjing-meng-hua-lu', 'chapter 1, on rivers (河道), leaf 3: image 10'],
   'b-01': ['reading', 'One end of a boat with a long mat roof of the kind that covered cargo.', '一条船的一端，上有长长的席篷，货船常用这样的篷。', 'chang-2010', 'printed pages 36 and 37'],
   'b-02': ['seen', 'A boat behind the riverside houses, its mat roof and coils of rope showing above them.', '停在临河房屋后面的船，露出席篷和一盘盘绳索。'],
   'b-03': ['seen', 'A big boat at the bridge, its mast tilted low, with many people on board.', '桥前的一条大船，桅杆斜斜放低，船上有许多人。'],
