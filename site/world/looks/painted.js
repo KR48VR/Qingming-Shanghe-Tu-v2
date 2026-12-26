@@ -51,7 +51,7 @@ const names = Object.keys(tones);
 export const toneIndex = (n, fixed) => Math.max(0, names.indexOf(n)) + (fixed ? 64 : 0);
 
 export const shared = {
-  uShow: { value: 0 }, uAsked: { value: 0 }, uMist: { value: rgb(MIST) }, uMistFar: { value: new THREE.Vector2(60, 260) }, uEye: { value: new THREE.Vector3() },
+  uShow: { value: 0 }, uMist: { value: rgb(MIST) }, uMistFar: { value: new THREE.Vector2(60, 260) }, uEye: { value: new THREE.Vector3() },
   uSize: { value: new THREE.Vector2(1, 1) }, uMinInk: { value: 1 }, uTime: { value: 0 }, uFine: { value: 1 }, uGrain: { value: 1 }, uHatch: { value: 1 }, uInside: { value: 0 }, uGiveN: { value: 0 }, uGive: { value: Array.from({ length: 8 }, () => new THREE.Vector2(-1, 0)) }, uSheet: { value: new THREE.Matrix3() }, uSheetAt: { value: new THREE.Vector2() },
   uMarks: { value: [new THREE.Vector3(), ...MARKS.slice(1).map(m => rgb(MARK_COLOURS[m]))] },
   uTones: { value: names.map(n => rgb(tones[n])) }, uTurn: { value: 0 }, uEdge: { value: null }, uRiver: { value: null }, uRiverFar: { value: null },
@@ -312,7 +312,7 @@ export function groundMaterial({ silk, isWater, isBank }) {
       attribute vec2 aDot, aLevel; varying vec2 vDot, vLevel; varying vec3 vWorld; varying float vDist; uniform vec3 uEye;
       void main(){ vDot = aDot; vLevel = aLevel; vWorld = position; vDist = distance(position, uEye); gl_Position = seeWorld(position); }`,
     fragmentShader: SHOW_MARKED.replace(HATCH_GLSL, 'uniform vec3 uEye;' + HATCH_GLSL) + NOISE + PAINT_GLSL + BRUSH.replace('uniform vec3 uEye;', '') + (isWater || isBank ? '' : SHADE_GLSL) + `
-      uniform sampler2D uEdge; varying vec2 vDot, vLevel; varying vec3 vWorld; varying float vDist; uniform float uTime, uFine, uGrain, uAsked;
+      uniform sampler2D uEdge; varying vec2 vDot, vLevel; varying vec3 vWorld; varying float vDist; uniform float uTime, uFine, uGrain;
       uniform sampler2D uTile, uMask, uSilk${isWater ? ', uRiver, uRiverFar' : ''}; uniform vec4 uBox, uMaskBox; uniform float uHas;
       ${isWater ? RIVER : ''}
       void main(){
@@ -356,7 +356,6 @@ export function groundMaterial({ silk, isWater, isBank }) {
         vec2 edge = texture2D(uEdge, vec2((vWorld.x + 40.) / 540., .5)).rg; float past = max(max(edge.r - vWorld.z, vWorld.z - edge.g), max(3. - vWorld.x, vWorld.x - 423.)); c = mix(c, uMist, max(smoothstep(1.5, 12., past) * (1. - uLensOn), smoothstep(0., 620., max(-vDot.x, vDot.x - 36824.))));
         ${isWater ? 'if (his > .5) cover = 0.;' : ''} float mark = off > 0. ? 4. : cover > .5 || grain > .05 ? 3. : 1.;             // where the added grain shows, it counts as added
         ${isWater || isBank ? 'const float under = 0., no = 0.;' : `float under = shadeAt(vWorld, true), no = 0.; if (under > 0.) { if (uShow != 1) under *= .9 + .1 * noise(vWorld.xz * 9.); if (under > .3) { no = uShadeNo; mark = 3.; } c *= 1. - ${DARK} * under * vec3(1., 1., .86); }`}
-        if (uShow == 2 && uAsked > .5 && no < .5) mark = off > 0. ? 4. : texture2D(uMask, (vDot - uMaskBox.xy) / uMaskBox.zw).g > .66 ? 3. : 1.;      // a tap asks whether something stands before this spot in the painting, whoever drew the surface that lies here: inside an outline, not in the rim spread round it (ground.js). The shares of the marks ask who drew it
         if (uShow == 1) gHatch = hatch(int(mark + .5), vDot);
         gl_FragColor = finish(c, mark, no, vDist);
       }`,

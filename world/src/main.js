@@ -17,6 +17,7 @@ import * as painted from './looks/painted.js';
 import { hang } from './looks/patterns.js';
 import { addFigures } from './kinds/figure.js';
 import { paintedAt } from './kinds/built.js';
+import { Before } from './before.js';
 import { Smooth } from './smooth.js';
 import { addLife } from './life/life.js';
 import { addDoubtful } from './kinds/doubtful.js';
@@ -418,6 +419,7 @@ function whatPainted(sx, sy) {
   if (!e || !['built', 'figure', 'doubtful'].includes(e.kind)) e = world.entries.filter(q => kinds[q.kind] && !['cover', 'shade', 'built', 'figure', 'doubtful'].includes(q.kind) && !world.made.replaced.has(q.id)).map(q => ({ q, o: q.shape || q.footprint })).filter(q => q.o?.length > 2 && inside(q.o, ...dot)).sort((p, q) => area(p.o) - area(q.o))[0]?.q || e;      // where only plain blocks stand, their heights are guessed and they hide one another wrongly: there the outline traced from the painting tells, the smallest first
   if (e) return { e, mark: 'seen', dot, painting: true }; const g = P.toGround(...dot); return { e: world.groundEntry(dot[0], dot[1], g.on === 'water'), mark: 'seen', dot, ground: true, painting: true };
 }
+let standing = null;                                       // what stands before a spot in the painting (before.js): put together at the first tap on the ground
 function what(sx, sy) {                                   // read the counting picture under the finger
   if (onlyPainting()) return whatPainted(sx, sy);
   const v = look(); world.prepare(v); const [w, h] = small(1600), px = world.count(renderer, camera, w, h); redraw();
@@ -430,8 +432,8 @@ function what(sx, sy) {                                   // read the counting p
   if (paint) { const b = paintBox(); dot = [b.x0 + (b.x1 - b.x0) * sx / stage.clientWidth, b.y0 + (b.y1 - b.y0) * sy / stage.clientHeight]; }
   else { corner.set(sx / stage.clientWidth * 2 - 1, 1 - sy / stage.clientHeight * 2, .5).unproject(camera).sub(eye).normalize(); if (corner.y > -1e-3) return { mark: 'none', sky: true }; const hit = Y => { const k = (Y - eye.y) / corner.y; return [eye.x + corner.x * k, Y, eye.z + corner.z * k]; }; let q = hit(0); if (Q.groundAt(q[0], q[2]).on === 'water') q = hit(P.waterLevel()); dot = Q.seenAt(...q); }
   if (mark === 'none' || dot[0] < 0 || dot[0] > P.PAINTING.w || dot[1] < 0 || dot[1] > P.PAINTING.h) return { mark: 'uncertain', dot, off: true };
-  if (shade) return { e: shade, mark, dot }; const g = P.toGround(...dot), cover = world.entries.filter(e => e.kind === 'cover' && inside(e.shape, ...dot)).sort((a, b) => area(a.shape) - area(b.shape))[0];
-  return { e: world.groundEntry(dot[0], dot[1], g.on === 'water'), mark, dot, ground: true, cover };
+  if (shade) return { e: shade, mark, dot }; const wet = P.toGround(...dot).on === 'water', before = (standing ||= new Before(world.entries, world.made.things)).at(dot);      // the surface that lies here is ours or his: what is told is whether he left the spot open
+  return { e: world.groundEntry(dot[0], dot[1], wet), mark: before ? 'reading' : 'seen', dot, ground: true, wet, before };
 }
 function ask(sx, sy) { asking = { a: what(sx, sy), x: sx, y: sy, all: false }; $('helpbox').hidden = true; showCard(); if (document.activeElement === stage) $('card').focus({ preventScroll: true }); }
 /** 十分之六, not 十分之6. */
@@ -443,7 +445,7 @@ const seenFrom = a => a.ground && a.mark === 'reading' && a.e.kind === 'land' ? 
 function everything(a) {
   const e = a.e, list = [], line = (mark, [en, zh]) => list.push({ mark, en, zh }); if (a.sky) { line('seen', words.skySay); return tidy(null, list); } if (a.off || a.mark === 'none' || !e) { line('uncertain', words.bareSay); return tidy(null, list); }
   const hid = a.ground && a.mark === 'reading';      // in the painting something stands before the very spot that was tapped: then nothing here says that the spot is seen, or bare
-  if (hid) line('reading', words.hidden.map((w, i) => w.replace('{thing}', (words[a.cover?.of] || words.other)[i]))); if (!hid || e.mark !== 'seen') for (const s of world.life.says(e, kinds[e.kind].says(e, a.mark))) list.push(s);      // first what the thing is; what covers it, and what its silk is, come after
+  if (hid) line('reading', words[a.wet ? 'hiddenWater' : 'hidden'].map((w, i) => w.replace('{thing}', (words[a.before] || words.other)[i]))); if (!hid || e.mark !== 'seen') for (const s of world.life.says(e, kinds[e.kind].says(e, a.mark))) list.push(s);      // first what the thing is; what covers it, and what its silk is, come after
   if (a.ground && !a.painting && !hid && e.mark !== 'seen' && !COVERED.test(list.map(l => l.en).join(' ') + (e.about?.en || ''))) line(a.mark, words.brush); if (a.ground && !paint && mover.mode === 'walk') line('reading', words.grain);
   if (e.kind === 'shade') return tidy(e, list);
   const foot = a.ground ? a.dot : e.at || (e.footprint && e.footprint[0]), how = foot && P.localSize(...foot); if (how && Math.abs(how - 1) > .15) { const n = Math.round(how < 1 ? how * 10 : (how - 1) * 10); line('reading', (how < 1 ? words.smaller : words.larger).map((w, i) => w.replace('{n}', i ? zhNumber(n) : n))); }

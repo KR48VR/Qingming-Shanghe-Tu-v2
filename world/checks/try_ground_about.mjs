@@ -6,6 +6,7 @@
        ground that something stands in front of says so, and names what, and never that it is bare. What is bare and what is covered is not asked of the page: it is worked out
        here from the outlines traced from the painting (ground.json) and the boxes of the count. Bare ground counts as one thing with two taps, both of which must be right.
    A3  the same asked of open ground all over what can be seen from there: at least 80 in 100 of the bare spots are told as bare, at least 95 in 100 of the covered ones as covered (the rest lie by the edge of an outline)
+       A2 and A3 leave out every spot inside a box of the count, the box of the bridge too, and never ask it of the river: try_spots.mjs judges those, spot by spot, from the same outlines
        SITE=folder: another build, held against the words and outlines of this one */
 import fs from 'node:fs'; import http from 'node:http'; import path from 'node:path'; import { createRequire } from 'node:module'; import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright'), HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, '../..'), SITE = process.env.SITE || path.join(ROOT, 'site'), read = f => JSON.parse(fs.readFileSync(path.join(ROOT, f))); let bad = 0; const say = (id, ok, s) => { if (!ok) bad++; console.log(`${ok ? 'pass' : 'FAIL'}  ${id}  ${s}`); };
