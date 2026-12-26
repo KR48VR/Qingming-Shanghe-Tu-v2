@@ -331,7 +331,7 @@ stage.addEventListener('pointermove', e => {
   else if (!still) mover.drag(-dx * .0042, dy * .0036);
 });
 const upAt = e => { const was = pressed; touches.delete(e.pointerId); pressed = null; if (e.type === 'pointerup' && was && was.far < 6 && e.timeStamp - was.at < 700 && open) ask(e.offsetX, e.offsetY); };
-stage.addEventListener('touchend', e => e.preventDefault(), { passive: false });      // a finger's tap is done with at pointerup; the click a browser sends after it would press whatever has just opened under the finger
+stage.addEventListener('touchend', e => { if (e.cancelable) e.preventDefault(); }, { passive: false });      // a finger's tap is done with at pointerup; the click a browser sends after it would press whatever has just opened under the finger
 stage.addEventListener('pointerup', upAt); stage.addEventListener('pointercancel', upAt);
 stage.addEventListener('wheel', e => { e.preventDefault(); if (!open) return; const d = Math.max(-1, Math.min(1, e.deltaY / 100)); if (paint) { paint.h *= 1 + d * .12; keepPaint(); redraw(); } else if (!still) { if (mover.mode === 'walk') mover.drag(0, -d * .06); else mover.v.climb += d * 5; } }, { passive: false });
 
