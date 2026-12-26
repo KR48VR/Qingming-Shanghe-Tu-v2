@@ -135,6 +135,7 @@ function linkTo() { const m = mover, f = (q, k = 2) => +q.toFixed(k); return `${
 
 /** Good places to stand by the bridge, with it in view and room ahead: [X, Z, heading in degrees]. The first is where the page opens. */
 const SPOTS = [[224.7, 21.1, -48], [216, 16, -21], [208, 20, 10], [200, 20, 33], [188, 16, 61], [208, -12, 169], [220, -16, -155], [224, 24, -32]];
+const INSIDE = 385;                                       // metres along: the drawn ground ends at 423 (looks/painted.js), and whoever is set down in the air has some of it on either hand
 function placeOf(s, mode, n = 0) {
   if (s === 'bridge' && n) {
     const [X, Z, h] = SPOTS[n], yaw = h * Math.PI / 180; if (mode === 'walk') return { X, Z, yaw };
@@ -144,8 +145,8 @@ function placeOf(s, mode, n = 0) {
   let from = a, to = b; if (n) { const x = r - (r - l) * [0, .5, .85][n]; from = [x, 1300]; to = [x - 900, 1150]; }
   const p = Q.spot(...from), q = Q.spot(...to), yaw = Math.atan2(q.X - p.X, -(q.Z - p.Z));
   if (mode === 'walk') return { X: p.X, Z: p.Z, yaw };
-  if (mode === 'fly') { const X = s === 'bridge' ? p.X + 5 : Math.min(p.X + 5, Q.spot(r - 60, 1757).X), Z = Q.spot(from[0], 1757).Z + 5; return { X, Z, yaw: Math.atan2(q.X - X, Z - q.Z), Y: 12, pitch: -.36 }; }      // not over the edge into the place before
-  const m = Q.spot(from[0] - 900, 1757); return { X: m.X, Z: m.Z + 20, yaw: -.12, Y: 58, pitch: -.98 };
+  if (mode === 'fly') { const X = s === 'bridge' ? p.X + 5 : Math.min(p.X + 5, Q.spot(r - 60, 1757).X), Z = Q.spot(from[0], 1757).Z + 5; return { X: Math.min(X, INSIDE), Z, yaw: Math.atan2(q.X - X, Z - q.Z), Y: 12, pitch: -.36 }; }      // not over the edge into the place before
+  const m = Q.spot(from[0] - 900, 1757); return { X: Math.min(m.X, INSIDE), Z: m.Z + 20, yaw: -.12, Y: 58, pitch: -.98 };
 }
 function goTo(s, mode = mover.mode, n = 0) {
   if (open) news(`${t('nowPlace').replace('{name}', placeName(s))}${BUILT.includes(s) ? '' : ' ' + t('arrive')}`); here = s; spot = n; const put = () => { if (paint) { paint.cx = world.data.starts[s][0][0] - 300; keepPaint(); } else mover.put(mode, placeOf(s, mode, n)); redraw(); state(); };
