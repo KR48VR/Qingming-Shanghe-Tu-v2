@@ -8,6 +8,11 @@ export const WHY = {
   'A pale patch shows where the face would be, and nothing of a face can be told in it; this one is a plain one, made in his manner.': '脸的位置只有一块浅色，看不出五官；这张脸是照画家的手法做的一张普通的脸。',
   'Whether a face shows beside the hair cannot be told; this one is a plain one, made in his manner.': '头发旁边是不是一张脸，看不清；这张脸是照画家的手法做的一张普通的脸。',
   'Only a short dark stroke shows at the hand; whether it is a stick cannot be told.': '手边只有一道短短的深色笔画，看不清是不是棍子。',
+  'The end of the pole is hidden there; whose basket it is cannot be told.': '杆子的那一头被挡住了；这只篮筐是谁的，看不出。',
+  'A round ribbed thing with a tassel shows at the hand; whether it is a fan cannot be told.': '手边是一件带穗的圆形有棱之物；是不是扇子，看不出。',
+  'A tall brown shape stands up behind the shoulders; whether it is a load cannot be told.': '肩后竖着一件高高的褐色东西；是不是货物，看不出。',
+  'A slatted or striped thing slopes down there; how it is carried, and by whom, cannot be told.': '那里有一件带条纹的东西斜着；怎样携带、由谁携带，看不出。',
+  'Left of the big wheel, under the shafts, a smaller curved line shows; whether it is a second wheel cannot be told.': '大轮子左边、车把下面有一道较小的弧线；是不是第二只轮子，看不出。',
   'The painter shows this person from behind or hidden; the face is a plain one, made in his manner.': '画家画的是此人的背面，或者此人被遮住了；这张脸是照画家的手法做的一张普通的脸。',
   'Carried over from the side the painter shows, on the ordinary build of the animal.': '依照这种牲畜平常的体形，从画家画出的一侧推到另一侧。',
   'Marked doubtful in the count: not built until someone decides.': '清点时标为拿不准：有人作出决定之前不做。',
@@ -26,7 +31,7 @@ export const WHY = {
 /* what the count says is seen of each vehicle: the English is census.json's. (Of the animals the count itself has the Chinese.) */
 export const SEEN = {
   'dark curved roof, closed sides; nobody is seen inside': '深色的弧形顶，四周封闭；里面看不到人',
-  'one large spoked wheel seen; covered or slatted load': '看得见一只有辐条的大轮子；货物盖着，或用条板围着',
+  'one large wheel seen; covered or slatted load': '看得见一只大轮子；货物盖着，或用条板围着',
   'one large spoked wheel in the middle; large basketwork and rope-bound load on both sides of the wheel': '中间一只有辐条的大轮子；轮子两侧都是大件货物，有编筐，用绳子捆着',
 };
 export function putChinese(out, census) {

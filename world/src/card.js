@@ -65,9 +65,11 @@ function plain(l) {                                       // one line of says():
 }
 
 const SIDE = { armR: ['right', '右'], armL: ['left', '左'] };
-function listed(parts) {                                  // 'Long sleeves (partly shown); Low shoes (not shown)', each once
+/* Parts of which the painting shows something that may be them, and no more can be told: neither 'shown' nor 'not shown' is true of them. Each was looked at (fourth_look.json). */
+const PERHAPS = { 'bridge-p-024': ['head'], 'bridge-p-027': ['legs', 'feet'], 'bridge-p-072': ['pack'], 'bridge-p-082': ['bundle'], 'bridge-p-123': ['head', 'top'], 'bridge-p-128': ['head'], 'bridge-p-150': ['stick'], 'bridge-p-158': ['basket'], 'bridge-p-208': ['fan'], 'bridge-v-01': ['wheel-2'] };
+function listed(parts, id) {                                  // 'Long sleeves (partly shown); Low shoes (not shown)', each once
   const names = new Map(); for (const p of parts) { const k = p.en + '|' + p.zh; if (!names.has(k)) names.set(k, { p, sides: [], some: false, none: false }); const n = names.get(k); if (SIDE[p.part]) n.sides.push(SIDE[p.part]); if (p.seen) n.some = true; else n.none = true; }
-  const say = i => [...names.values()].map(({ p, sides, some, none }) => { const how = [...(sides.length === 1 ? [sides[0][i]] : []), some ? ['partly shown', '画出一部分'][i] : ['not shown', '画中未见'][i]]; void none; return (i ? p.zh : p.en) + (i ? `（${how.join('，')}）` : ` (${how.join(', ')})`); }).join(i ? '；' : '; ');
+  const say = i => [...names.values()].map(({ p, sides, some, none }) => { const how = [...(sides.length === 1 ? [sides[0][i]] : []), PERHAPS[id]?.includes(p.part === 'load' ? p.type : p.part) ? ['perhaps shown', '也许画出了一部分'][i] : some ? ['partly shown', '画出一部分'][i] : ['not shown', '画中未见'][i]]; void none; return (i ? p.zh : p.en) + (i ? `（${how.join('，')}）` : ` (${how.join(', ')})`); }).join(i ? '；' : '; ');
   return [say(0), say(1)];
 }
 /** A person has a dozen parts. Each is told once: whether the painting shows some of it, and, beside those it speaks for, the
@@ -77,7 +79,7 @@ function parts(r) {
   const group = p => [p.rest.mark, (p.rest.sources || []).join() && p.rest.rule, (p.rest.sources || []).join()].join('|');
   for (const p of r.parts) { const name = p.en + '|' + p.zh, g = at.get(name) ?? group(p); at.set(name, g); if (!by.has(g)) by.set(g, []); by.get(g).push(p); }      // a pair of sleeves is one thing to a reader, and stands in one place
   for (const g of by.values()) {
-    const q = g[0].rest, [en, zh] = listed(g), ids = q.sources || [], from = (book.rules[q.rule] || []).filter(s => ids.includes(s.id)), src = [...from, ...ids.filter(i => !from.some(s => s.id === i)).map(id => ({ id }))];
+    const q = g[0].rest, [en, zh] = listed(g, r.id), ids = q.sources || [], from = (book.rules[q.rule] || []).filter(s => ids.includes(s.id)), src = [...from, ...ids.filter(i => !from.some(s => s.id === i)).map(id => ({ id }))];
     out.push(ids.length ? { mark: q.mark, en: `${en}.`, zh: `${zh}。`, src }
       : { mark: q.mark, en: `${en}. Why: ${[...new Set(g.map(p => p.rest.why))].join(' ')}`, zh: `${zh}。依据：${[...new Set(g.map(p => p.rest.why_zh || '按看得见的部分，取最朴素的样式补成。'))].join('')}`, src });
   }

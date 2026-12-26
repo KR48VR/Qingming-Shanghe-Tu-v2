@@ -155,7 +155,7 @@ function porch(c, h) {
   c.as('porch-posts', ['Porch posts', '廊柱'], 'seen', 'back-frame'); for (const [x, f] of [[19300, 232], [19326, 226], [19418, 232], [19580, 262], [19690, 256]]) { const q = c.on(x, f), t = c.at(x, x > 19570 ? 150 : 146, 238)[1]; c.timber(q, [q[0], t, q[2]], .11, .11, { s, tone: 'pale' }); c.wall([q[0] - .07, 0, q[2] - .07], [q[0] + .07, 0, q[2] - .07], [q[0] + .07, 0, q[2] + .07], [q[0] - .07, 0, q[2] + .07]); }
   });
   painted(c, 'tables', ['Tables and benches', '桌凳'], [[19342, 248, 44, 22, 24, 18], [19302, 256, 26, 14, 18, 12], [19518, 248, 50, 22, 24, 12], [19498, 256, 16, 26, 26, 8], [19572, 254, 24, 18, 26, 12], [19646, 244, 44, 14, 28, 10], [19636, 256, 34, 6, 14, 6]]);
-  c.as('sweets', ['Low stall with cakes beside the post', '柱旁摆着糕点的矮摊'], 'seen', 'back'); const t = c.table(19172, 262, 78, 14, 28, 0, { tone: 'woodShade' }); for (let i = 0; i < 6; i++) c.round(t.put(.12 + .15 * i, .5), [[.1, 0], [.1, .06], [.04, .1], [0, .1]], { n: 8, tone: 'pale', line: .014 }); c.table(19246, 262, 46, 18, 48, 8, { tone: 'dark' });
+  c.as('sweets', ['Low stall with small things on it beside the post', '柱旁摆着小东西的矮摊'], 'seen', 'back'); const t = c.table(19172, 262, 78, 14, 28, 0, { tone: 'woodShade' }); for (let i = 0; i < 6; i++) c.round(t.put(.12 + .15 * i, .5), [[.1, 0], [.1, .06], [.04, .1], [0, .1]], { n: 8, tone: 'pale', line: .014 }); c.table(19246, 262, 46, 18, 48, 8, { tone: 'dark' });
 }
 
 /** The big tiled house in front of the bridge. Its right slope and ridge are bridge-s-14; its left slope, its gable and the yard wall are bridge-s-23. */

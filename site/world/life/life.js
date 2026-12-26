@@ -84,7 +84,7 @@ export function addLife(world, data, walk) {
   /** A sedan chair or a barrow speaks for itself: what it is doing now, and what comes next. Its party goes by the card of whoever is at its head; the reason is that of the chair or the barrow, or of whatever holds them up. */
   const OWN = {
     chair: { why: 'chair', painted: ['The chair is on the bridge, borne on the shoulders of two men.', '轿子正在桥上，由两人用肩抬着。'], to: ['is being carried to', '轿子正被抬往'], along: ['is being carried off by', '轿子正沿', '抬去'], next: ['is carried to', '被抬往'], nextAlong: ['is carried off by', '沿', '抬去'], stands: ['still on its bearers’ shoulders', '仍由轿夫扛在肩上'], name: ['The chair', '轿子'] },
-    barrow: { why: 'barrow', painted: ['The barrow is loaded and on its way, hauled in front and pushed from behind.', '独轮车满载着货正在路上，前面有拉的，后面有推的。'], to: ['is rolling to', '独轮车正推往'], along: ['is rolling off by', '独轮车正沿', '推去'], next: ['goes on to', '推往'], nextAlong: ['goes off by', '沿', '推去'], stands: ['resting', '歇着'], name: ['The barrow', '独轮车'] },
+    barrow: { why: 'barrow', painted: ['The barrow is loaded. People and an animal are with it.', '车上装着货，旁边有人和牲口。'], to: ['is rolling to', '独轮车正推往'], along: ['is rolling off by', '独轮车正沿', '推去'], next: ['goes on to', '推往'], nextAlong: ['goes off by', '沿', '推去'], stands: ['resting', '歇着'], name: ['The barrow', '独轮车'] },
   };
   const itself = t => {
     const w = OWN[t.r.type], a = people.byId.get(t.by[0].id).head, s = a.c.then[a.i], m = a.head.meet, at = q => data.places[q.by || q.to], going = (q, near, far) => { const p = at(q); return p.within || q.do === 'go' ? { en: `${w.name[0]} ${near[0]} ${p.en}.`, zh: `${near[1]}${p.zh}。` } : { en: `${w.name[0]} ${far[0]} ${p.en}.`, zh: `${far[1]}${p.zh}${far[2]}。` }; };
